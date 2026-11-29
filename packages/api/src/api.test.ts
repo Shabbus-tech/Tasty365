@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { friendlyAuthError, readSupabaseConfig, sendEmailCode, verifyEmailCode, deleteMyAccount, setRecipeSaved, logCooked } from './index';
+import { friendlyAuthError, readSupabaseConfig, sendEmailCode, verifyEmailCode, deleteMyAccount, setRecipeSaved, logCooked, completeEmailLink } from './index';
 
 const fakeClient = (overrides: Record<string, unknown> = {}) => {
   const auth = {
@@ -111,5 +111,23 @@ describe('recipes api', () => {
     const { c } = client({ error: null });
     expect((await logCooked(c, 'rajma', 6)).ok).toBe(false);
     expect(await logCooked(c, 'rajma', 5)).toEqual({ ok: true });
+  });
+});
+
+describe('completeEmailLink', () => {
+  const c = (error: unknown) => ({ auth: { exchangeCodeForSession: vi.fn().mockResolvedValue({ error }) } }) as unknown as SupabaseClient;
+  it('rejects missing or malformed codes without a request', async () => {
+    expect((await completeEmailLink(c(null), null)).ok).toBe(false);
+    expect((await completeEmailLink(c(null), 'x y')).ok).toBe(false);
+  });
+  it('exchanges a valid code', async () => {
+    expect(await completeEmailLink(c(null), 'abc-123-def')).toEqual({ ok: true });
+  });
+  it('explains the same-device requirement', async () => {
+    const r = await completeEmailLink(c({ message: 'PKCE code verifier not found in storage.' }), 'abc-123-def');
+    expect(r).toEqual({ ok: false, error: expect.stringMatching(/same device/) });
+  });
+  it('maps expired links', async () => {
+    expect((await completeEmailLink(c({ message: 'Token has expired or is invalid' }), 'abc-123-def')).ok).toBe(false);
   });
 });

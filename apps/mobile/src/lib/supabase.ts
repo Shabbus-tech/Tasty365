@@ -9,7 +9,8 @@ const config = readSupabaseConfig(process.env.EXPO_PUBLIC_SUPABASE_URL, process.
 /** Supabase client for the app, or null until the project is configured. */
 export const supabase: SupabaseClient | null = config
   ? createClient(config.url, config.anonKey, {
-      auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },
+      // PKCE: the email link carries a one-time code that only works on this device.
+      auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false, flowType: 'pkce' },
     })
   : null;
 

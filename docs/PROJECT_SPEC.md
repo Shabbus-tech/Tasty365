@@ -30,6 +30,7 @@
 | D17 | **Recipes are version-controlled content** (`packages/content`), compiled into the web and mobile apps. The database stores only user data (saved recipes, cooking log). Revisit when the admin dashboard is built. | Works offline, fully static SEO pages, reviewable in git, no backend needed to browse; mobile recipe updates ship via EAS Update. |
 | D18 | Nutrition data from **USDA FoodData Central (SR Legacy)**, public domain, until IFCT 2017 data is properly licensed from NIN. The open-source `ifct2017` package is AGPL and is **not** used. | Licence safety for a commercial app. |
 | D19 | Recipe **diet, allergens, Jain suitability and health tags are derived** from ingredients and calculated nutrition — never set by hand. Health tags use published per-serving thresholds (`HEALTH_TAG_RULES`). | Removes a whole class of human error. |
+| D20 | Sign-in accepts **either the email link or the typed code** (secure PKCE flow; the link works on the same device/browser). Typed codes need custom SMTP to edit email templates, which in turn needs a domain. | Founder has no domain yet; Supabase free plan locks templates without SMTP. |
 | D16 | Seed recipes move to **Phase 3**, with the nutrition engine, so no recipe ever ships with uncalculated nutrition. | AI_RULES §1. |
 
 ---

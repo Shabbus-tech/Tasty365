@@ -44,7 +44,7 @@ tasty365/
 
 ## Authentication (Phase 2)
 
-- Email one-time code via Supabase Auth (`signInWithOtp` → `verifyOtp`). The email template must include `{{ .Token }}` (see `supabase/README.md`).
+- Email sign-in via Supabase Auth `signInWithOtp`, completed either by typing the code (`verifyOtp`) or by tapping the email link, which returns to `/auth/callback` (web) or `tasty365://auth/callback` (mobile) with a PKCE code. Web's browser client exchanges the code automatically (`detectSessionInUrl`); mobile calls `completeEmailLink`. Redirect URLs must be allow-listed in Supabase (see `supabase/README.md`).
 - **Web:** `@supabase/ssr` browser client; session in cookies. Pages needing the user are client components (`useAccount`). Server-side session refresh via `proxy.ts` arrives in Phase 3 when server components read user data.
 - **Mobile:** `@supabase/supabase-js` with AsyncStorage; auto-refresh only while the app is in the foreground. `AccountProvider` shares state across screens.
 - New users get an empty `profiles` row from a database trigger; `onboarding_completed_at` decides whether to show onboarding.

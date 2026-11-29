@@ -38,6 +38,20 @@ export async function verifyEmailCode(client: SupabaseClient, email: string, cod
   return error ? fail(friendlyAuthError(error.message)) : { ok: true };
 }
 
+/**
+ * Completes sign-in from the link in the email. The link carries a one-time `code`
+ * that only works on the device and browser where sign-in was started (PKCE).
+ */
+export async function completeEmailLink(client: SupabaseClient, code: string | null | undefined): Promise<Result> {
+  if (!code || !/^[\w-]{6,200}$/.test(code)) return fail('This sign-in link is incomplete. Request a new code.');
+  const { error } = await client.auth.exchangeCodeForSession(code);
+  if (!error) return { ok: true };
+  if (/code verifier/i.test(error.message)) {
+    return fail('Open the link on the same device and browser where you asked to sign in, or type the code instead.');
+  }
+  return fail(friendlyAuthError(error.message));
+}
+
 export async function signOut(client: SupabaseClient): Promise<void> {
   await client.auth.signOut();
 }

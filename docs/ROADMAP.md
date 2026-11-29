@@ -29,4 +29,6 @@
 - [ ] Expo account (EAS builds)
 - [ ] App icon and splash artwork
 - [ ] Privacy policy and terms: legal review of the drafts at /privacy and /terms, plus contact details
-- [ ] Supabase project (Mumbai region), migrations applied, email template with `{{ .Token }}`, custom SMTP
+- [x] Supabase project created
+- [ ] Migrations applied; redirect URLs allow-listed (`supabase/README.md`)
+- [ ] Domain + custom SMTP (e.g. Resend), then email templates showing the code

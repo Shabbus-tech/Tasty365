@@ -10,18 +10,33 @@ Either:
 
 ## Auth settings (Dashboard → Authentication)
 
-The apps sign people in with a **6-digit code typed into the app**, not a link. Supabase's
-default emails contain only a link, so the emails must be changed to show the code.
-`{{ .Token }}` is the placeholder Supabase replaces with the code.
+Users can sign in two ways from the same email:
+- **Tap the link** in the email (works with Supabase's default emails, no setup). The link
+  only works on the device and browser where sign-in was started.
+- **Type the code** from the email. This needs the email templates to show `{{ .Token }}`,
+  and Supabase only allows editing templates once **custom SMTP** is set up (step 6).
+
+### Required now: redirect URLs
+
+**Authentication → URL Configuration → Redirect URLs**, add:
+- `http://localhost:3000/auth/callback` (local web development)
+- `tasty365://auth/callback` (Android/iOS app)
+- `exp://**` (testing in Expo Go)
+- later, your live web address, e.g. `https://<your-site>/auth/callback`
+
+Set **Site URL** to the live web address once deployed.
+
+### Later, with custom SMTP: show the code in emails
 
 1. **Authentication → Emails → Templates** (older dashboards: Authentication → Email Templates).
 2. Open **Magic Link** (sent to existing users). Subject: `Your Tasty365 sign-in code`.
    Replace the message body with the contents of `email-templates/sign-in-code.html`. Save.
 3. Open **Confirm signup** (sent to brand-new users) and do the same. Save.
 4. **Authentication → Sign In / Providers → Email:** enabled.
-5. **URL Configuration:** Site URL = the web app's URL; add `tasty365://` as a redirect URL.
-6. Before launch, configure a custom SMTP provider (the built-in sender is rate-limited and
-   meant for testing).
+5. Keep `{{ .ConfirmationURL }}` in the template too if you want the link to keep working.
+6. **Custom SMTP is required before launch:** Supabase's built-in sender only emails members
+   of your Supabase team and is heavily rate-limited. Recommended: Resend with your own
+   domain (Authentication → Emails → Set up SMTP).
 
 ## Test locally
 

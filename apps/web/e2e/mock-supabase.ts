@@ -22,6 +22,8 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     cooked: [] as { recipe_slug: string; rating: number | null }[],
     calls: [] as string[],
     otpEmail: "",
+    otpRedirect: "" as string | null,
+    otpChallenge: "" as string | undefined,
     patch: null as ProfileRow | null,
     deleted: false,
   };
@@ -40,7 +42,17 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     if (m === "OPTIONS") return json(200, {});
     state.calls.push(`${m} ${url.pathname}`);
     const p = url.pathname;
-    if (p === "/auth/v1/otp") { state.otpEmail = req.postDataJSON().email; return json(200, {}); }
+    if (p === "/auth/v1/otp") {
+      const body = req.postDataJSON();
+      state.otpEmail = body.email;
+      state.otpChallenge = body.code_challenge;
+      state.otpRedirect = url.searchParams.get("redirect_to");
+      return json(200, {});
+    }
+    if (p === "/auth/v1/token" && url.searchParams.get("grant_type") === "pkce") {
+      const body = req.postDataJSON();
+      return body.auth_code === "link-code-123" && body.code_verifier ? json(200, session) : json(400, { msg: "invalid code" });
+    }
     if (p === "/auth/v1/verify") return req.postDataJSON().token === "123456" ? json(200, session) : json(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" });
     if (p === "/auth/v1/user") return json(200, user);
     if (p === "/auth/v1/logout") return json(204);

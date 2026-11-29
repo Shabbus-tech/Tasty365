@@ -23,7 +23,9 @@ export function LoginForm() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const r = await sendEmailCode(supabase!, email);
+    // The default Supabase email contains a link; it returns to /auth/callback on this browser.
+    const redirect = `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath("/"))}`;
+    const r = await sendEmailCode(supabase!, email, redirect);
     setBusy(false);
     if (r.ok) setStep("code");
     else setError(r.error);
@@ -49,7 +51,7 @@ export function LoginForm() {
         <p className="text-text-muted">
           {step === "email"
             ? "We’ll email you a one-time code. No password needed — new here? This creates your account."
-            : `Enter the code we sent to ${email}.`}
+            : `Check ${email.trim()}. Tap the sign-in link in the email on this device, or type the code if the email shows one.`}
         </p>
       </header>
 

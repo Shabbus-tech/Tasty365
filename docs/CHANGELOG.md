@@ -1,5 +1,11 @@
 # Changelog
 
+## Sign-in by email link (between Phase 3 and 4)
+
+- Sign-in now also works by tapping the link in Supabase's default email, so testing doesn't need custom SMTP or a domain. Web: `/auth/callback`; mobile: `tasty365://auth/callback` deep link with PKCE (`completeEmailLink`). Friendly errors for links opened on another device or expired links.
+- e2e: 3 new tests (link sign-in, wrong browser, expired link).
+- `supabase/README.md`: redirect URLs to allow-list; email template steps moved to "after SMTP".
+
 ## Phase 3 — Recipe library and nutrition
 
 - **Nutrition engine** (`@tasty365/core`): unit conversion (g, ml, tsp, tbsp, cup, katori, piece, pinch) using ingredient-specific USDA portion weights; per-serving totals; "partial data" flags; health tags from published thresholds; quantity scaling and kitchen-fraction formatting. Hand-calculated reference test.

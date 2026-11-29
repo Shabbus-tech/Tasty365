@@ -1,3 +1,4 @@
+import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
@@ -27,7 +28,8 @@ export default function LoginScreen() {
   async function sendCode() {
     setBusy(true);
     setError(null);
-    const r = await sendEmailCode(client, email);
+    // Default Supabase emails contain a link; it opens the app at /auth/callback.
+    const r = await sendEmailCode(client, email, Linking.createURL('auth/callback'));
     setBusy(false);
     if (r.ok) setStep('code');
     else setError(r.error);
@@ -55,7 +57,7 @@ export default function LoginScreen() {
           <Text style={type.muted}>
             {step === 'email'
               ? 'We’ll email you a one-time code. No password needed — new here? This creates your account.'
-              : `Enter the code we sent to ${email.trim()}.`}
+              : `Check ${email.trim()}. Tap the sign-in link in the email on this phone, or type the code if the email shows one.`}
           </Text>
         </View>
         {error ? <Notice tone="error">{error}</Notice> : null}

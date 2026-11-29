@@ -50,3 +50,31 @@ test("sign in, onboard, view profile and delete account", async ({ page }) => {
   expect(sb.deleted).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test("sign in by tapping the email link on the same browser", async ({ page }) => {
+  const sb = await mockSupabase(page);
+  await page.goto("/login");
+  await page.getByLabel("Email address").fill("asha@example.com");
+  await page.getByRole("button", { name: "Email me a code" }).click();
+  await expect(page.getByText(/Tap the sign-in link/)).toBeVisible();
+  expect(sb.otpRedirect).toBe("http://localhost:3101/auth/callback?next=%2F");
+  expect(sb.otpChallenge, "PKCE challenge sent with the request").toBeTruthy();
+
+  // The email link sends the user back with a one-time code.
+  await page.goto("/auth/callback?code=link-code-123");
+  await expect(page).toHaveURL(/\/onboarding$/);
+  expect(sb.calls).toContain("POST /auth/v1/token");
+});
+
+test("a link opened in a different browser explains what to do", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/auth/callback?code=link-code-123");
+  await expect(page.getByText(/same device and browser/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Back to sign in" })).toBeVisible();
+});
+
+test("an expired link says so", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/auth/callback?error=access_denied&error_description=Email+link+is+invalid+or+has+expired");
+  await expect(page.getByText(/expired or was already used/)).toBeVisible();
+});
