@@ -3,11 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getMyProfile } from "@tasty365/api";
-import { needsOnboarding } from "@tasty365/core";
 import { NotConfigured, Notice, Spinner } from "@/components/ui";
 import { getSupabase } from "@/lib/supabase";
-import { nextPath } from "@/lib/use-account";
+import { afterSignIn } from "@/lib/after-sign-in";
 
 /** Finishes sign-in when the user taps the link in the sign-in email. */
 export function AuthCallback() {
@@ -15,7 +13,9 @@ export function AuthCallback() {
   const supabase = getSupabase();
   const [error, setError] = useState<string | null>(null);
   // Read before the Supabase client strips ?code= from the address bar.
-  const [linkError] = useState(() => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("error_description"));
+  const [params] = useState(() => (typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams()));
+  const linkError = params.get("error_description") ?? params.get("error");
+  const method = params.get("method") === "google" ? "google" : "email";
 
   useEffect(() => {
     if (!supabase) return;
@@ -25,16 +25,20 @@ export function AuthCallback() {
       // getSession() waits for that to finish.
       const { data } = await supabase.auth.getSession();
       if (!live) return;
-      if (linkError) return setError("This sign-in link has expired or was already used. Request a new one.");
+      if (linkError) {
+        if (/cancel|denied/i.test(linkError)) return setError("Sign-in was cancelled.");
+        return setError(
+          method === "google" ? "Google sign-in didn’t complete. Please try again." : "This sign-in link has expired or was already used. Request a new one.",
+        );
+      }
       if (!data.session)
         return setError("This link didn’t work. Open it on the same device and browser where you asked to sign in, or type the code instead.");
-      const profile = await getMyProfile(supabase).catch(() => null);
-      router.replace(needsOnboarding(profile) ? "/onboarding" : nextPath("/"));
+      router.replace(await afterSignIn(supabase, method));
     })();
     return () => {
       live = false;
     };
-  }, [supabase, router, linkError]);
+  }, [supabase, router, linkError, method]);
 
   if (!supabase) return <NotConfigured />;
   return (

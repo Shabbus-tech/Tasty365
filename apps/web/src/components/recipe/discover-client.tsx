@@ -49,7 +49,9 @@ export function DiscoverClient() {
   const { recipes, hiddenForUser } = useMemo(() => discoverRecipes(RECIPES, filters, user), [params, state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (key: string, value: string | undefined) => {
-    const p = new URLSearchParams(params.toString());
+    // Build from the live address, not the last render: quick taps and typing would
+    // otherwise overwrite each other's filters.
+    const p = new URLSearchParams(window.location.search);
     if (value) p.set(key, value);
     else p.delete(key);
     router.replace(`${pathname}${p.size ? `?${p}` : ""}`, { scroll: false });

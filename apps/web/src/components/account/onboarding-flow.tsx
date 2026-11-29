@@ -26,6 +26,7 @@ import {
   type ProfileRow,
 } from "@tasty365/core";
 import { Button, Choice, Notice } from "@/components/ui";
+import { track } from "@/lib/analytics";
 import { getSupabase } from "@/lib/supabase";
 
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
@@ -62,6 +63,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
     const r = await saveMyProfile(getSupabase()!, value, { completeOnboarding: true });
     setBusy(false);
     if (!r.ok) return setError(r.error);
+    if (mode === "onboarding") track({ name: "onboarding_completed" });
     router.replace(mode === "edit" ? "/profile" : "/");
   }
 
@@ -84,7 +86,28 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
         </div>
       </div>
 
+      {mode === "onboarding" && index === 0 && (
+        <p className="rounded-lg bg-secondary-soft px-4 py-3 text-primary">
+          <strong>Welcome to {brand.name}! 🎉</strong> Let&rsquo;s set up your kitchen — it takes about a minute, and you can change
+          anything later.
+        </p>
+      )}
+
       <h1 className="text-3xl font-bold tracking-tight">{step.title}</h1>
+
+      {step.key === "diet" && (
+        <label className="block max-w-sm space-y-2">
+          <span className="text-sm font-medium">What should we call you? (optional)</span>
+          <input
+            value={draft.displayName ?? ""}
+            onChange={(e) => set({ displayName: e.target.value || null })}
+            maxLength={60}
+            autoComplete="given-name"
+            placeholder="First name"
+            className="w-full rounded-md border border-border bg-surface px-4 py-3 outline-none focus:border-primary"
+          />
+        </label>
+      )}
 
       {step.key === "diet" && (
         <div role="radiogroup" aria-label="Diet" className="grid gap-3 sm:grid-cols-2">

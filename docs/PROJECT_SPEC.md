@@ -33,6 +33,7 @@
 | D20 | Sign-in accepts **either the email link or the typed code** (secure PKCE flow; the link works on the same device/browser). Typed codes need custom SMTP to edit email templates, which in turn needs a domain. | Founder has no domain yet; Supabase free plan locks templates without SMTP. |
 | D21 | The **grocery list is computed** from the week's plan every time; only ticks and custom items are stored. Weeks run Monday–Sunday in India time. Planner is free for now; which parts become Premium is decided in Phase 6. | Always consistent with the plan; less data to keep in sync. |
 | D22 | Recommendations are a **deterministic, explainable score** (`rec-v1` in `core/recommend.ts`) applied only after the safety filter. Today's picks are **pinned on the device** (per user, per day) rather than in a `daily_recommendations` table. | Explainability; no extra table or server job; works offline. Revisit if picks must sync across devices. |
+| D23 | **One "Sign in or create an account" entry point** (email link/code or Google). New accounts are created on first sign-in and routed to onboarding; returning users go Home ("Welcome back"). The app never reveals whether an email has an account. Sign-up vs sign-in is still distinguished for analytics. | Passwordless auth makes sign-up and sign-in the same action; avoids dead ends and account enumeration. |
 | D16 | Seed recipes move to **Phase 3**, with the nutrition engine, so no recipe ever ships with uncalculated nutrition. | AI_RULES §1. |
 
 ---

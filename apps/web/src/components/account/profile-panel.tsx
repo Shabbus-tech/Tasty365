@@ -88,6 +88,12 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
         </div>
         {p && onboarded ? (
           <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[max-content_1fr]">
+            {p.displayName && (
+              <>
+                <dt className="text-text-muted">Name</dt>
+                <dd>{p.displayName}</dd>
+              </>
+            )}
             <dt className="text-text-muted">Diet</dt>
             <dd>{USER_DIET_LABELS[p.diet].label}</dd>
             <dt className="text-text-muted">Allergies</dt>

@@ -26,6 +26,7 @@ import {
 import { Screen } from '@/components/screen';
 import { Button, Choice, Field, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
+import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
 import { colors, radius, spacing, type } from '@/theme';
 
@@ -70,6 +71,7 @@ export default function OnboardingScreen() {
       setBusy(false);
       return setError(r.error);
     }
+    if (!editing) track({ name: 'onboarding_completed' });
     await reload();
     setBusy(false);
     router.back();
@@ -88,7 +90,20 @@ export default function OnboardingScreen() {
           <View style={[styles.fill, { width: `${((index + 1) / ONBOARDING_STEPS.length) * 100}%` }]} />
         </View>
       </View>
+      {!editing && index === 0 && (
+        <Notice>{`Welcome to ${brand.name}! 🎉 Let’s set up your kitchen — it takes about a minute, and you can change anything later.`}</Notice>
+      )}
       <Text style={type.display}>{step.title}</Text>
+      {step.key === 'diet' && (
+        <Field
+          label="What should we call you? (optional)"
+          value={draft.displayName ?? ''}
+          onChangeText={(t) => set({ displayName: t || null })}
+          maxLength={60}
+          autoComplete="given-name"
+          placeholder="First name"
+        />
+      )}
 
       {step.key === 'diet' && (
         <View style={styles.list} accessibilityRole="radiogroup">

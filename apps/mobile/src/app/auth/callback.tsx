@@ -1,8 +1,8 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
-import { completeEmailLink, getMyProfile } from '@tasty365/api';
-import { needsOnboarding } from '@tasty365/core';
+import { completeEmailLink } from '@tasty365/api';
+import { afterSignIn } from '@/lib/after-sign-in';
 import { Screen } from '@/components/screen';
 import { Button, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
@@ -26,8 +26,8 @@ export default function AuthCallbackScreen() {
       if (!live) return;
       if (!r.ok) return setError(r.error);
       await reload();
-      const profile = await getMyProfile(client).catch(() => null);
-      router.replace(needsOnboarding(profile) ? '/onboarding' : '/');
+      const { onboarding } = await afterSignIn(client, 'email');
+      router.replace(onboarding ? '/onboarding' : '/');
     })();
     return () => {
       live = false;

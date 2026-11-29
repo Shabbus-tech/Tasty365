@@ -1,5 +1,13 @@
 # Changelog
 
+## Google sign-in and a clearer sign-in experience
+
+- **"Continue with Google"** on web (redirect) and mobile (in-app browser session, PKCE). Shown only when Google is enabled in Supabase (`getEnabledProviders` reads public auth settings), so users never see a broken button. Setup steps in `supabase/README.md`.
+- Single entry point: **"Sign in or create an account"**, **"Continue with email"**; new accounts go to onboarding with a **"Welcome to Tasty365!"** banner; returning users see **"Welcome back, <name>"** on Home. Optional first-name field in onboarding; name shown in Profile.
+- **Analytics events** `sign_up_completed` / `sign_in_completed` (with method) and `onboarding_completed`, queued for a future provider (no provider connected yet).
+- Fixed a race on Discover where quick taps and typing could overwrite each other's filters.
+- Privacy policy mentions data received from Google.
+
 ## Sign-in polish (after Phase 5)
 
 - Navigation shows **Sign in** when signed out and **Profile** when signed in (web top bar and phone tab bar, mobile tab bar).

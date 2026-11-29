@@ -27,6 +27,10 @@ Automated tests check WCAG AA contrast (4.5:1) for the core text/background pair
 - Radius: sm 8 · md 12 · lg 16 (cards) · xl 24 · pill
 - Font sizes: 12 · 14 · 16 · 18 · 22 · 28 · 34. System fonts for now (fast, native feel); a brand typeface can be added later.
 
+## Exceptions
+
+- The Google "G" mark on the sign-in button uses Google's own colours, as their branding guidelines require; it is the only hard-coded colour in the apps.
+
 ## Patterns
 
 - Mobile-first; spacious layouts; rounded cards with subtle borders; minimal clutter.

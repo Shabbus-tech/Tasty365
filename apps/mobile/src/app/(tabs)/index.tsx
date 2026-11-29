@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { brand, MEAL_TYPE_LABELS, MEAL_TYPES, PICK_SLOTS, type PickSlot } from '@tasty365/core';
+import { brand, MEAL_TYPE_LABELS, MEAL_TYPES, PICK_SLOTS, profileFromRow, type PickSlot } from '@tasty365/core';
 import { Chip } from '@/components/chip';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { Screen } from '@/components/screen';
+import { useAccount } from '@/lib/account';
 import { useTodayPicks } from '@/lib/recommendations';
 import { colors, radius, spacing, type } from '@/theme';
 
@@ -11,6 +12,10 @@ const LABELS: Record<PickSlot, string> = { veg: 'Veg pick of the day', nonVeg: '
 
 export default function HomeScreen() {
   const today = useTodayPicks();
+  const { state } = useAccount();
+  const returning = state.status === 'signed_in' && !!state.profile?.onboarding_completed_at;
+  const name = returning && state.profile ? profileFromRow(state.profile).displayName?.trim() : null;
+  const greeting = returning ? `Welcome back${name ? `, ${name}` : ''} 👋` : 'Namaste 👋';
   const items =
     today.mode === 'loading'
       ? []
@@ -23,7 +28,7 @@ export default function HomeScreen() {
   return (
     <Screen>
       <View style={styles.hero}>
-        <Text style={styles.greeting}>Namaste 👋</Text>
+        <Text style={styles.greeting}>{greeting}</Text>
         <Text style={type.display}>What shall we cook today?</Text>
         <Text style={type.muted}>{brand.positioning}</Text>
       </View>

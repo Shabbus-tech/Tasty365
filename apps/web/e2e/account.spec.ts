@@ -10,7 +10,7 @@ test("sign in, onboard, view profile and delete account", async ({ page }) => {
   await expect(page).toHaveURL(/\/login\?next=\/onboarding/);
 
   await page.getByLabel("Email address").fill("  Asha@Example.com ");
-  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByRole("button", { name: "Continue with email" }).click();
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
   await page.getByText("Have a code instead?").click();
   await page.getByLabel("One-time code").fill("000000");
@@ -57,7 +57,7 @@ test("sign in by tapping the email link on the same browser", async ({ page }) =
   const sb = await mockSupabase(page);
   await page.goto("/login");
   await page.getByLabel("Email address").fill("asha@example.com");
-  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByRole("button", { name: "Continue with email" }).click();
   await expect(page.getByText(/We sent a sign-in link to/)).toBeVisible();
   await expect(page.getByRole("button", { name: /Send again in \d+s/ })).toBeDisabled();
   expect(sb.otpRedirect).toBe("http://localhost:3101/auth/callback?next=%2F");
@@ -86,7 +86,7 @@ test("the waiting tab moves on by itself after the link is tapped in another tab
   await mockSupabase(page);
   await page.goto("/login");
   await page.getByLabel("Email address").fill("asha@example.com");
-  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByRole("button", { name: "Continue with email" }).click();
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
 
   // The email client opens the link in a new tab of the same browser.
@@ -117,10 +117,10 @@ test("asking twice for the same address explains the wait instead of failing", a
   await mockSupabase(page);
   await page.goto("/login");
   await page.getByLabel("Email address").fill("asha@example.com");
-  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByRole("button", { name: "Continue with email" }).click();
   await page.getByRole("button", { name: "Use a different email" }).click();
   await page.getByLabel("Email address").fill("asha@example.com");
-  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByRole("button", { name: "Continue with email" }).click();
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
   await expect(page.getByText(/sent a link to this address a moment ago/)).toBeVisible();
   await expect(page.getByRole("button", { name: /Send again in (5[0-2]|4\d)s/ })).toBeDisabled();

@@ -4,7 +4,8 @@
 |---|---|---|
 | 1 | Monorepo, tooling, CI, design system, docs, app shells with navigation (web, Android, iOS) | ✅ Done |
 | 2 | Schema + RLS for profiles/roles; email one-time-code sign-in; onboarding; profile editing; in-app account deletion; draft privacy policy and terms; white + royal blue rebrand | ✅ Built — waiting on Supabase project to go live |
-| 2b | Google sign-in and Sign in with Apple (need developer accounts) | Before store submission |
+| 2b | Google sign-in ✅ built (appears once enabled in Supabase); Sign in with Apple (needs Apple Developer account) | Apple before App Store submission |
+| — | Analytics provider (PostHog): forward the events already tracked (`sign_up_completed`, `sign_in_completed`, `onboarding_completed`) | Later |
 | 3 | Nutrition engine (USDA data), 16 draft recipes as content, home daily picks, discover with search/filters, recipe pages (nutrition, scaling, personal warnings, SEO), saved recipes, cooking mode with "I cooked this", on web and mobile | ✅ Built — recipes await kitchen testing and allergen review |
 | 3b | Admin dashboard for recipes; server-side session refresh (`proxy.ts`) once server components read user data | Later |
 | 4 | Weekly meal planner (web + mobile), automatic grocery list by aisle with ticks and custom items, "fill empty slots", WhatsApp sharing of menu (with Hindi names) and list | ✅ Built — run migration 3 in Supabase |

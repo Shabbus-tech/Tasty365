@@ -26,6 +26,24 @@ Users can sign in two ways from the same email:
 
 Set **Site URL** to the live web address once deployed.
 
+### Google sign-in ("Continue with Google")
+
+The apps show the Google button automatically once Google is switched on here.
+
+1. **Google Cloud Console** (console.cloud.google.com) → create a project (e.g. "Tasty365").
+2. **APIs & Services → OAuth consent screen**: User type **External**; app name *Tasty365*;
+   support email; add your email as a **test user** while the app is in "Testing".
+3. **APIs & Services → Credentials → Create credentials → OAuth client ID**:
+   type **Web application**; under **Authorised redirect URIs** add
+   `https://ujlabdejqrsutwhaxmcy.supabase.co/auth/v1/callback`. Create, then copy the
+   **Client ID** and **Client secret**.
+4. **Supabase → Authentication → Sign In / Providers → Google**: enable, paste the
+   Client ID and Client secret, **Save**. (The secret stays in Supabase, never in the apps.)
+5. Redirect URLs (below) must include your site's `/auth/callback` and `tasty365://auth/callback`.
+
+Someone who first signed in by email and later uses Google with the same address gets the
+same account (Supabase links verified identities by email).
+
 ### Later, with custom SMTP: show the code in emails
 
 1. **Authentication → Emails → Templates** (older dashboards: Authentication → Email Templates).

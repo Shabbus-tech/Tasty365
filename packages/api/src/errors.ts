@@ -51,6 +51,8 @@ export function friendlyAuthError(e: SupabaseLikeError | string | undefined): st
     return 'That email address doesn’t look right. Please check it and try again.';
   if (code === 'signup_disabled' || m.includes('signups not allowed'))
     return 'New accounts can’t be created right now. If you already have an account, check the email address.';
+  if (m.includes('provider is not enabled') || m.includes('unsupported provider'))
+    return 'That sign-in option isn’t switched on yet. Please continue with email.';
   if (code === 'otp_disabled' || code === 'email_provider_disabled' || m.includes('provider is disabled'))
     return 'Email sign-in is switched off at the moment. Please try again later.';
   if (code === 'otp_expired' || m.includes('token has expired') || m.includes('otp has expired') || m.includes('invalid otp') || m.includes('token is invalid'))

@@ -6,10 +6,10 @@ const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
 export type ProfileRow = Record<string, unknown>;
 
 /** In-memory fake of the Supabase endpoints the app uses. */
-export async function mockSupabase(page: Page, opts: { profile?: Partial<ProfileRow> } = {}) {
+export async function mockSupabase(page: Page, opts: { profile?: Partial<ProfileRow>; google?: boolean; userCreatedAt?: string } = {}) {
   const uid = "11111111-1111-1111-1111-111111111111";
   const now = Math.floor(Date.now() / 1000);
-  const user = { id: uid, aud: "authenticated", role: "authenticated", email: "asha@example.com", app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
+  const user = { id: uid, aud: "authenticated", role: "authenticated", email: "asha@example.com", app_metadata: {}, user_metadata: {}, created_at: opts.userCreatedAt ?? new Date().toISOString() };
   const jwt = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: uid, role: "authenticated", aud: "authenticated", exp: now + 60 * 86400, iat: now, email: user.email, session_id: "s1" })}.sig`;
   const session = { access_token: jwt, token_type: "bearer", expires_in: 60 * 86400, expires_at: now + 60 * 86400, refresh_token: "r1", user };
   const state = {
@@ -25,6 +25,7 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     calls: [] as string[],
     otpEmail: "",
     otpRedirect: "" as string | null,
+    oauthProvider: null as string | null,
     otpChallenge: "" as string | undefined,
     patch: null as ProfileRow | null,
     deleted: false,
@@ -60,6 +61,14 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     }
     if (p === "/auth/v1/verify") return req.postDataJSON().token === "123456" ? json(200, session) : json(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" });
     if (p === "/auth/v1/user") return json(200, user);
+    if (p === "/auth/v1/settings") return json(200, { external: { email: true, google: !!opts.google, apple: false }, disable_signup: false });
+    if (p === "/auth/v1/authorize") {
+      // Pretend Google approved and Supabase sent the user back with a code.
+      state.oauthProvider = url.searchParams.get("provider");
+      const back = new URL(url.searchParams.get("redirect_to")!);
+      back.searchParams.set("code", "link-code-123");
+      return route.fulfill({ status: 302, headers: { location: back.toString() } });
+    }
     if (p === "/auth/v1/logout") return json(204);
     if (p === "/rest/v1/profiles" && m === "GET") return json(200, state.profile);
     if (p === "/rest/v1/profiles" && m === "PATCH") { state.patch = req.postDataJSON(); state.profile = { ...state.profile, ...state.patch }; return json(204); }
@@ -104,7 +113,7 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
 export async function signIn(page: Page, next = "/") {
   await page.goto(`/login?next=${encodeURIComponent(next)}`);
   await page.getByLabel("Email address").fill("asha@example.com");
-  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByRole("button", { name: "Continue with email" }).click();
   await page.getByText("Have a code instead?").click();
   await page.getByLabel("One-time code").fill("123456");
   await page.getByRole("button", { name: "Sign in with code" }).click();

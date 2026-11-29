@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clock, Leaf, Salad, Sparkles, Wheat } from "lucide-react";
 import { brand, MEAL_TYPES } from "@tasty365/core";
+import { Greeting } from "@/components/greeting";
 import { TodayPicks } from "@/components/recipe/today-picks";
 
 const MEAL_LABEL: Record<(typeof MEAL_TYPES)[number], string> = {
@@ -21,7 +22,7 @@ export default function HomePage() {
   return (
     <div className="space-y-10">
       <section className="space-y-3">
-        <p className="text-sm font-medium text-accent-text">Namaste 👋</p>
+        <Greeting />
         <h1 className="text-3xl font-bold tracking-tight md:text-4xl">What shall we cook today?</h1>
         <p className="max-w-prose text-text-muted">{brand.positioning}</p>
       </section>

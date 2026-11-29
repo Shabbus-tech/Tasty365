@@ -1,13 +1,17 @@
 import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
-import { getMyProfile, sendEmailCode, verifyEmailCode } from '@tasty365/api';
-import { brand, needsOnboarding } from '@tasty365/core';
+import { completeEmailLink, getEnabledProviders, getOAuthUrl, parseAuthRedirect, readSupabaseConfig, sendEmailCode, verifyEmailCode } from '@tasty365/api';
+import { brand } from '@tasty365/core';
+import { afterSignIn } from '@/lib/after-sign-in';
 import { Screen } from '@/components/screen';
 import { Button, Field, NotConfigured, Notice } from '@/components/ui';
 import { supabase } from '@/lib/supabase';
 import { spacing, type } from '@/theme';
+
+const config = readSupabaseConfig(process.env.EXPO_PUBLIC_SUPABASE_URL, process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY);
 
 export default function LoginScreen() {
   const [step, setStep] = useState<'email' | 'code'>('email');
@@ -16,6 +20,17 @@ export default function LoginScreen() {
   const [busy, setBusy] = useState(false);
   const [showCode, setShowCode] = useState(false);
   const [info, setInfo] = useState<string | null>(null);
+  const [google, setGoogle] = useState(false);
+
+  // Show "Continue with Google" only once it is switched on in Supabase.
+  useEffect(() => {
+    if (!config) return;
+    let live = true;
+    getEnabledProviders(config).then((p) => live && setGoogle(p.google));
+    return () => {
+      live = false;
+    };
+  }, []);
   const [error, setError] = useState<string | null>(null);
 
   if (!supabase) {
@@ -42,6 +57,32 @@ export default function LoginScreen() {
     } else setError(r.error);
   }
 
+  async function continueWithGoogle() {
+    setBusy(true);
+    setError(null);
+    const redirectTo = Linking.createURL('auth/callback');
+    const start = await getOAuthUrl(client, 'google', redirectTo);
+    if (!start.ok || !start.url) {
+      setBusy(false);
+      return setError(start.ok ? 'Could not start Google sign-in.' : start.error);
+    }
+    const result = await WebBrowser.openAuthSessionAsync(start.url, redirectTo);
+    if (result.type !== 'success') {
+      setBusy(false);
+      return; // closed or cancelled by the user
+    }
+    const parsed = parseAuthRedirect(result.url);
+    const r = parsed.code ? await completeEmailLink(client, parsed.code) : { ok: false as const, error: parsed.error ?? 'Sign-in didn’t complete.' };
+    if (!r.ok) {
+      setBusy(false);
+      return setError(r.error);
+    }
+    const { onboarding } = await afterSignIn(client, 'google');
+    setBusy(false);
+    router.dismiss();
+    if (onboarding) router.push('/onboarding');
+  }
+
   async function verify() {
     setBusy(true);
     setError(null);
@@ -50,20 +91,20 @@ export default function LoginScreen() {
       setBusy(false);
       return setError(r.error);
     }
-    const profile = await getMyProfile(client).catch(() => null);
+    const { onboarding } = await afterSignIn(client, 'email');
     setBusy(false);
     router.dismiss();
-    if (needsOnboarding(profile)) router.push('/onboarding');
+    if (onboarding) router.push('/onboarding');
   }
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen hasHeader>
         <View style={{ gap: spacing.sm }}>
-          <Text style={type.display}>{step === 'email' ? `Sign in to ${brand.name}` : 'Check your email'}</Text>
+          <Text style={type.display}>{step === 'email' ? 'Sign in or create an account' : 'Check your email'}</Text>
           <Text style={type.muted}>
             {step === 'email'
-              ? 'We’ll email you a sign-in link. No password needed — new here? This creates your account.'
+              ? `New to ${brand.name}? Your account is created the first time you continue — no password needed.`
               : `We sent a sign-in link to ${email.trim()}. Open the email on this phone and tap “Sign in” — the app opens and signs you in. Can’t find it? Check spam or promotions.`}
           </Text>
         </View>
@@ -71,6 +112,12 @@ export default function LoginScreen() {
         {error ? <Notice tone="error">{error}</Notice> : null}
         {step === 'email' ? (
           <>
+            {google && (
+              <>
+                <Button title="Continue with Google" variant="secondary" onPress={continueWithGoogle} busy={busy} />
+                <Text style={[type.small, { textAlign: 'center' }]}>or</Text>
+              </>
+            )}
             <Field
               label="Email address"
               value={email}
@@ -83,7 +130,7 @@ export default function LoginScreen() {
               returnKeyType="send"
               onSubmitEditing={sendCode}
             />
-            <Button title="Email me a sign-in link" onPress={sendCode} busy={busy} />
+            <Button title="Continue with email" onPress={sendCode} busy={busy} />
           </>
         ) : (
           <>

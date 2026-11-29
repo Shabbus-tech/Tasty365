@@ -14,7 +14,8 @@ export default function PrivacyPage() {
 
       <h2>What we collect</h2>
       <ul>
-        <li><strong>Account:</strong> your email address, used to sign you in with one-time codes.</li>
+        <li><strong>Account:</strong> your email address, used to sign you in with a one-time link or code. If you continue with Google, we receive your name, email address and profile picture from Google; we use only your email address and, if you choose, your first name.</li>
+        <li><strong>Name (optional):</strong> the first name you give us, used to greet you.</li>
         <li><strong>Food preferences:</strong> diet, cuisines, goals, household size, cooking time, budget and ingredients you dislike.</li>
         <li><strong>Allergy information</strong> — only with your explicit consent, and only to hide recipes that may not be safe for you.</li>
         <li><strong>Usage:</strong> recipes you view, save or cook, to improve recommendations (from a later release).</li>

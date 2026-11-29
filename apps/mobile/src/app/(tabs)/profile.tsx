@@ -86,6 +86,7 @@ function SignedIn({ email, row }: { email: string; row: ProfileRow | null }) {
         <Text style={type.title}>Your preferences</Text>
         {p && onboarded ? (
           <View style={{ gap: spacing.sm }}>
+            {p.displayName ? <Row label="Name" value={p.displayName} /> : null}
             <Row label="Diet" value={USER_DIET_LABELS[p.diet].label} />
             <Row label="Allergies" value={list([...p.allergies.map((a) => ALLERGEN_LABELS[a]), ...p.customAllergies])} />
             <Row label="Cuisines" value={list(p.cuisines.map((c) => CUISINE_LABELS[c]))} />
