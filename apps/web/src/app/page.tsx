@@ -24,6 +24,7 @@ export default function HomePage() {
       <section className="space-y-3">
         <Greeting />
         <h1 className="text-3xl font-bold tracking-tight md:text-4xl">What shall we cook today?</h1>
+        <span aria-hidden className="block h-1 w-16 rounded-full bg-accent" />
         <p className="max-w-prose text-text-muted">{brand.positioning}</p>
       </section>
 

@@ -1,35 +1,47 @@
 /**
  * Tasty365 design tokens — the single source of truth for web and mobile.
  * Web turns these into CSS variables (see cssVariables); mobile reads them directly.
- * Brand colours: white + royal blue (decision D14). Dark mode is deferred.
+ * Brand colours from the Tasty365 logo: royal blue, amber-orange and leaf green (decision D24). Dark mode is deferred.
  */
 
 export const palette = {
-  royal900: '#142C80',
-  royal700: '#2448C4', // primary — deep royal blue (buttons, links, text-safe)
-  royal500: '#4169E1', // secondary — classic royal blue (highlights, borders, icons)
-  royal100: '#E3EAFC',
-  royal50: '#F4F7FE',
+  // From the Tasty365 logo (bowl and "Tasty" wordmark).
+  royal900: '#0E1F6B',
+  royal700: '#17309A', // primary — logo deep royal blue
+  royal500: '#3654D1', // lighter royal for highlights, borders, icons
+  royal100: '#E4E9FB',
+  royal50: '#F4F6FE',
+  // From the logo's steam and "365" (amber → orange).
+  amber400: '#F7B21A',
+  orange500: '#F29111', // accent — decorative fills only (fails contrast as text)
+  amber800: '#A04F05', // amber-toned text that passes AA on white
+  amber50: '#FFF6E5',
+  // From the logo's leaves.
+  leaf600: '#357A1A',
   white: '#FFFFFF',
-  line: '#E2E7F3',
-  ink900: '#111A33',
-  ink600: '#4A5573',
-  ink400: '#636D88',
+  line: '#E2E6F2',
+  ink900: '#101A3D',
+  ink600: '#475273',
+  ink400: '#5F6A88',
   red600: '#B3261E',
   red50: '#FCEEEE',
   vegGreen: '#2E8B3A', // Indian veg mark (regulatory convention, not brand)
   nonVegRed: '#A0352B', // Indian non-veg mark
 } as const;
 
-/** Brand: white + royal blue. */
+/** Brand: white, deep royal blue (primary) and amber-orange (accent), from the logo. */
 export const colors = {
   primary: palette.royal700,
   primaryPressed: palette.royal900,
   onPrimary: palette.white,
   secondary: palette.royal500,
   secondarySoft: palette.royal100,
-  accent: palette.royal500,
-  accentText: palette.royal700,
+  accent: palette.orange500,
+  accentLight: palette.amber400,
+  accentSoft: palette.amber50,
+  accentText: palette.amber800,
+  onAccent: palette.ink900,
+  fresh: palette.leaf600,
   background: palette.white,
   surface: palette.white,
   surfaceMuted: palette.royal50,

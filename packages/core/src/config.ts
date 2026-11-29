@@ -4,6 +4,6 @@
  */
 export const brand = {
   name: 'Tasty365',
-  tagline: 'Healthy food, made easy. Every day.',
+  tagline: 'Healthy Choices, Delicious Days.',
   positioning: 'Healthy Indian home cooking, made simple.',
 } as const;

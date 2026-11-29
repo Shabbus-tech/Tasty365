@@ -13,7 +13,7 @@ export function RecipeCard({ recipe, eyebrow }: { recipe: Recipe; eyebrow?: stri
     >
       <RecipeArt emoji={recipe.emoji} title={recipe.title} className="aspect-[16/10]" />
       <div className="flex flex-1 flex-col gap-2 p-4">
-        {eyebrow && <span className="text-xs font-semibold uppercase tracking-wide text-primary">{eyebrow}</span>}
+        {eyebrow && <span className="text-xs font-semibold uppercase tracking-wide text-accent-text">{eyebrow}</span>}
         <div className="flex items-start gap-2">
           <VegMark diet={recipe.diet} size={16} />
           <h3 className="font-semibold leading-snug group-hover:text-primary">{recipe.title}</h3>

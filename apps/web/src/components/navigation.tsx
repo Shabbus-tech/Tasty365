@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { CalendarDays, Heart, Home, LogIn, Search, ShoppingBasket, User, type LucideIcon } from "lucide-react";
 import { MAIN_SECTIONS, brand, type SectionKey } from "@tasty365/core";
 import { useAccount } from "@/lib/use-account";
+import { Wordmark } from "./wordmark";
 
 const ICONS: Record<SectionKey, LucideIcon> = {
   home: Home,
@@ -43,8 +44,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-6 px-4 md:px-6">
-        <Link href="/" className="text-xl font-bold tracking-tight text-primary">
-          {brand.name}
+        <Link href="/" className="text-2xl" aria-label={`${brand.name} home`}>
+          <Wordmark />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden md:block">
           <ul className="flex items-center gap-1">

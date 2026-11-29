@@ -27,6 +27,10 @@ export default function HomeScreen() {
 
   return (
     <Screen>
+      <Text style={styles.wordmark} accessibilityRole="header" accessibilityLabel={brand.name}>
+        <Text style={{ color: colors.primary }}>{brand.name.replace(/\d+$/, '')}</Text>
+        <Text style={{ color: colors.accent }}>{brand.name.match(/\d+$/)?.[0] ?? ''}</Text>
+      </Text>
       <View style={styles.hero}>
         <Text style={styles.greeting}>{greeting}</Text>
         <Text style={type.display}>What shall we cook today?</Text>
@@ -82,6 +86,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   hero: { gap: spacing.sm },
+  wordmark: { fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
   greeting: { color: colors.accentText, fontWeight: '500' },
   section: { gap: spacing.md },
   why: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, paddingHorizontal: spacing.xs },

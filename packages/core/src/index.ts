@@ -10,3 +10,4 @@ export * from './discover';
 export * from './warnings';
 export * from './planner';
 export * from './recommend';
+export * from './premium';

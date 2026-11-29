@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   art: { aspectRatio: 16 / 9, backgroundColor: colors.secondarySoft, alignItems: 'center', justifyContent: 'center' },
   artCompact: { aspectRatio: 1, width: 88 },
   body: { padding: spacing.lg, gap: spacing.xs, flex: 1 },
-  eyebrow: { fontSize: 11, fontWeight: '700', color: colors.primary, letterSpacing: 0.5 },
+  eyebrow: { fontSize: 11, fontWeight: '700', color: colors.accentText, letterSpacing: 0.5 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { fontSize: 16, flex: 1 },
 });

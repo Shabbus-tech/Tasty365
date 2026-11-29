@@ -124,7 +124,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
           <li key={date} className={`rounded-xl bg-surface p-4 ring-1 ${date === week.today ? "ring-2 ring-primary" : "ring-border"}`}>
             <h2 className="mb-3 flex items-center gap-2 font-semibold">
               {formatDay(date, { weekday: "long" })}
-              {date === week.today && <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-on-primary">Today</span>}
+              {date === week.today && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">Today</span>}
             </h2>
             <div className="space-y-3">
               {MEAL_TYPES.map((meal) => {

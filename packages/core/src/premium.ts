@@ -1,0 +1,69 @@
+import { addDays } from './planner';
+
+/**
+ * Free vs Premium (blueprint §14). Limits are enforced again in the database
+ * (supabase/migrations/*_premium.sql) — the apps only use these to explain them.
+ * Keep the numbers here and in the migration in sync (tested).
+ */
+
+export const PLANS = [
+  { id: 'monthly', label: 'Monthly', priceInr: 99, months: 1, productId: 'tasty365_premium_monthly' },
+  { id: 'quarterly', label: 'Quarterly', priceInr: 249, months: 3, productId: 'tasty365_premium_quarterly' },
+  { id: 'annual', label: 'Annual', priceInr: 799, months: 12, productId: 'tasty365_premium_annual' },
+] as const;
+export type PlanId = (typeof PLANS)[number]['id'];
+
+export const FREE_LIMITS = {
+  /** Saved recipes on the free plan. */
+  savedRecipes: 10,
+  /** Free users can plan today plus this many days ahead. */
+  planDaysAhead: 2,
+} as const;
+
+export type PremiumFeature = 'unlimited_saves' | 'full_week_planning' | 'fill_week' | 'nutrition_filters' | 'ad_free';
+
+export const PREMIUM_BENEFITS: { feature: PremiumFeature; title: string; free: string }[] = [
+  { feature: 'full_week_planning', title: 'Plan the whole week, and weeks ahead', free: `Today + ${FREE_LIMITS.planDaysAhead} days` },
+  { feature: 'fill_week', title: 'Fill my week automatically with personal picks', free: 'Add meals one by one' },
+  { feature: 'unlimited_saves', title: 'Save unlimited recipes', free: `Up to ${FREE_LIMITS.savedRecipes}` },
+  { feature: 'nutrition_filters', title: 'Filter by nutrition goals (high protein, high fibre…)', free: 'Diet, meal, time and cuisine filters' },
+  { feature: 'ad_free', title: 'No ads, ever', free: 'Occasional, clearly labelled ads (later)' },
+];
+
+export interface Entitlement {
+  premium: boolean;
+  plan?: PlanId | null;
+  expiresAt?: string | null;
+  willRenew?: boolean;
+  store?: string | null;
+}
+export const FREE: Entitlement = { premium: false };
+
+/** Monthly equivalent and saving vs paying monthly, for the paywall. */
+export function planValue(id: PlanId): { perMonth: number; savingPct: number } {
+  const plan = PLANS.find((p) => p.id === id)!;
+  const monthly = PLANS[0].priceInr;
+  const perMonth = Math.round(plan.priceInr / plan.months);
+  return { perMonth, savingPct: Math.round((1 - plan.priceInr / (monthly * plan.months)) * 100) };
+}
+
+export const canSaveMore = (savedCount: number, e: Entitlement) => e.premium || savedCount < FREE_LIMITS.savedRecipes;
+
+/** Free users may plan from the past up to today + planDaysAhead. */
+export const lastPlannableDate = (today: string, e: Entitlement): string | null => (e.premium ? null : addDays(today, FREE_LIMITS.planDaysAhead));
+export const canPlanDate = (date: string, today: string, e: Entitlement) => {
+  const last = lastPlannableDate(today, e);
+  return last === null || date <= last;
+};
+
+export const hasFeature = (f: PremiumFeature, e: Entitlement) => e.premium || !['fill_week', 'nutrition_filters', 'unlimited_saves', 'full_week_planning', 'ad_free'].includes(f);
+
+/** Why a paywall was shown — selects the headline. */
+export type PaywallReason = 'saves' | 'plan_ahead' | 'fill_week' | 'nutrition_filters' | 'browse';
+export const PAYWALL_HEADLINES: Record<PaywallReason, string> = {
+  saves: `You’ve saved ${FREE_LIMITS.savedRecipes} recipes — the free limit`,
+  plan_ahead: 'Plan your whole week with Premium',
+  fill_week: 'Let us fill your week with Premium',
+  nutrition_filters: 'Nutrition filters are a Premium feature',
+  browse: 'Tasty365 Premium',
+};

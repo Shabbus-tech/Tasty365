@@ -1,5 +1,12 @@
 # Changelog
 
+## Logo colours and tagline
+
+- Palette updated to the Tasty365 logo: royal blue primary, amber→orange accent, leaf green; contrast tests cover the new pairs (leaf green darkened to pass with white text).
+- Header wordmark "Tasty" (blue) + "365" (amber→orange); orange touches on daily-pick labels, the planner's "Today" badge and the Home heading.
+- Tagline is now "Healthy Choices, Delicious Days." (page titles, app).
+- Logo image not yet in the apps: the file needs to be added to the repository (see ROADMAP owner tasks).
+
 ## Google sign-in and a clearer sign-in experience
 
 - **"Continue with Google"** on web (redirect) and mobile (in-app browser session, PKCE). Shown only when Google is enabled in Supabase (`getEnabledProviders` reads public auth settings), so users never see a broken button. Setup steps in `supabase/README.md`.

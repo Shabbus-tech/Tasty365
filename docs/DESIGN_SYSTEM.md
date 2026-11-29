@@ -4,20 +4,25 @@ Tokens: `packages/design/src/tokens.ts` (single source of truth for web and mobi
 
 ## Colour
 
-Brand colours: **white and royal blue** (decision D14, replacing the blueprint's green/cream/gold palette).
+Brand colours come from the **Tasty365 logo** (decision D24): deep royal blue (bowl, "Tasty"), amber → orange (steam, "365") and leaf green, on white.
 
 | Token | Value | Use |
 |---|---|---|
-| primary | `#2448C4` deep royal blue | Buttons, links, active nav, brand text (7.5:1 with white) |
-| primaryPressed | `#142C80` | Pressed/hover state |
-| secondary | `#4169E1` royal blue | Highlights, borders, icons (4.85:1 with white) |
-| secondarySoft | `#E3EAFC` | Selected backgrounds, badges |
-| background / surface | `#FFFFFF` white | Page and cards (cards use a border to separate) |
-| surfaceMuted | `#F4F7FE` | Subtle panels, hover |
-| border | `#E2E7F3` | Dividers, card borders |
-| text / textMuted / textSubtle | `#111A33` / `#4A5573` / `#636D88` | Text hierarchy (all ≥ 4.5:1 on white) |
+| primary | `#17309A` logo royal blue | Buttons, links, active nav, brand text |
+| primaryPressed | `#0E1F6B` | Pressed/hover |
+| secondary | `#3654D1` lighter royal | Highlights, borders, icons |
+| secondarySoft | `#E4E9FB` | Selected backgrounds, badges |
+| accent / accentLight | `#F29111` / `#F7B21A` logo orange / amber | Decorative fills, "Today" badge, wordmark "365" — **never body text** |
+| accentText | `#A04F05` | Amber-toned text (passes AA) |
+| accentSoft / onAccent | `#FFF6E5` / `#101A3D` | Amber panels; text on orange |
+| fresh | `#357A1A` leaf green | Success / fresh highlights |
+| background / surface | `#FFFFFF` | Page and cards |
+| surfaceMuted / border | `#F4F6FE` / `#E2E6F2` | Panels / dividers |
+| text / textMuted / textSubtle | `#101A3D` / `#475273` / `#5F6A88` | Text hierarchy (all ≥ 4.5:1 on white) |
 | veg / nonVeg | `#2E8B3A` / `#A0352B` | Indian veg/non-veg marks (convention, not brand) |
 | danger | `#B3261E` | Errors, allergy warnings |
+
+Wordmark: "Tasty" in primary, "365" in the accentLight → accent gradient (logotypes are exempt from contrast rules). Tagline: **"Healthy Choices, Delicious Days."**
 
 Automated tests check WCAG AA contrast (4.5:1) for the core text/background pairs (`packages/design/src/tokens.test.ts`).
 

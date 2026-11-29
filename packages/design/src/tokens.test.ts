@@ -14,6 +14,9 @@ describe('colour accessibility (WCAG AA, 4.5:1 for body text)', () => {
     ['primary text on muted surface', colors.primary, colors.surfaceMuted],
     ['primary text on soft secondary', colors.primary, colors.secondarySoft],
     ['white on secondary (royal blue)', colors.onPrimary, colors.secondary],
+    ['dark text on accent (orange)', colors.onAccent, colors.accent],
+    ['amber text on soft amber', colors.accentText, colors.accentSoft],
+    ['white on leaf green', colors.onPrimary, colors.fresh],
     ['danger on surface', colors.danger, colors.surface],
   ];
   it.each(pairs)('%s', (_label, fg, bg) => {
@@ -24,7 +27,7 @@ describe('colour accessibility (WCAG AA, 4.5:1 for body text)', () => {
 describe('cssVariables', () => {
   it('exposes every colour token as a CSS variable', () => {
     const css = cssVariables();
-    expect(css).toContain('--t-color-primary: #2448C4;');
+    expect(css).toContain('--t-color-primary: #17309A;');
     expect(css).toContain('--t-color-text-muted:');
     expect(css).toContain('--t-radius-lg: 16px;');
   });
