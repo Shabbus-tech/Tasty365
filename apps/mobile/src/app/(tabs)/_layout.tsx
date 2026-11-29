@@ -1,4 +1,5 @@
 import { NativeTabs } from 'expo-router/native-tabs';
+import { useAccount } from '@/lib/account';
 import { colors } from '@/theme';
 
 /**
@@ -6,6 +7,8 @@ import { colors } from '@/theme';
  * uncluttered; the web app mirrors this on phone-width screens.
  */
 export default function TabsLayout() {
+  // Signed-out visitors see "Sign in"; signed-in users see "Profile".
+  const signedOut = useAccount().state.status === 'signed_out';
   return (
     <NativeTabs
       backgroundColor={colors.surface}
@@ -29,8 +32,11 @@ export default function TabsLayout() {
         <NativeTabs.Trigger.Icon sf={{ default: 'basket', selected: 'basket.fill' }} md="shopping_basket" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="profile">
-        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'person', selected: 'person.fill' }} md="person" />
+        <NativeTabs.Trigger.Label>{signedOut ? 'Sign in' : 'Profile'}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={signedOut ? 'person.crop.circle.badge.plus' : { default: 'person', selected: 'person.fill' }}
+          md={signedOut ? 'login' : 'person'}
+        />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

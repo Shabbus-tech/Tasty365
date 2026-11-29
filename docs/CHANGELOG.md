@@ -1,5 +1,11 @@
 # Changelog
 
+## Sign-in polish (after Phase 5)
+
+- Navigation shows **Sign in** when signed out and **Profile** when signed in (web top bar and phone tab bar, mobile tab bar).
+- Sign-in screen leads with the email link; the code is optional; the waiting tab continues by itself when the link is opened in another tab; "Send again" with a 60-second cooldown.
+- **Error messages reviewed**: each Supabase auth error code has its own message (per-address 60-second cooldown with the exact wait, hourly email limit, device rate limit, address not authorised during testing, invalid email, sign-ups or email sign-in disabled, wrong/expired code, network, server errors). Requesting a second link within 60 seconds now shows "Check your email" with the countdown instead of an error. Data errors distinguish expired sessions and connection problems. Messages never reveal whether an email address has an account.
+
 ## Phase 5 — Personal recommendations
 
 - **core** `recommend.ts` (rec-v1): explainable scoring from profile (cuisines, goals → health tags, cooking time, budget, disliked ingredients), saved recipes, ratings, recency of cooking and nearby plans; safety filter first. `personalPicks`, `resolvePicks`/`refreshPick` (picks pinned per day; "show me something else" cycles through every option; unsafe pins dropped), `planSuggestions` (personalised fill with week-level variety).

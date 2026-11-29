@@ -15,6 +15,7 @@ export default function LoginScreen() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [showCode, setShowCode] = useState(false);
+  const [info, setInfo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (!supabase) {
@@ -33,7 +34,12 @@ export default function LoginScreen() {
     const r = await sendEmailCode(client, email, Linking.createURL('auth/callback'));
     setBusy(false);
     if (r.ok) setStep('code');
-    else setError(r.error);
+    else if (r.retryAfterSeconds !== undefined) {
+      // A link was sent to this address moments ago: that one still works.
+      setStep('code');
+      setError(null);
+      setInfo(`We sent a link to this address a moment ago — use the latest email. You can request another in ${r.retryAfterSeconds} seconds.`);
+    } else setError(r.error);
   }
 
   async function verify() {
@@ -61,6 +67,7 @@ export default function LoginScreen() {
               : `We sent a sign-in link to ${email.trim()}. Open the email on this phone and tap “Sign in” — the app opens and signs you in. Can’t find it? Check spam or promotions.`}
           </Text>
         </View>
+        {info ? <Notice>{info}</Notice> : null}
         {error ? <Notice tone="error">{error}</Notice> : null}
         {step === 'email' ? (
           <>
@@ -103,6 +110,7 @@ export default function LoginScreen() {
                 setStep('email');
                 setCode('');
                 setError(null);
+                setInfo(null);
               }}
             />
           </>

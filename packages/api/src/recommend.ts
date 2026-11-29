@@ -1,3 +1,4 @@
+import { friendlyDataError } from './errors';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { addDays, type CookedRecord, type PlanEntryInput } from '@tasty365/core';
 import { listPlan } from './planner';
@@ -11,7 +12,7 @@ export async function listCookedHistory(client: SupabaseClient, since: string): 
     .select('recipe_slug, cooked_on, rating')
     .gte('cooked_on', since)
     .order('cooked_on', { ascending: false });
-  if (error) throw new Error('Could not load your cooking history.');
+  if (error) throw new Error(friendlyDataError(error, 'Could not load your cooking history.'));
   return ((data ?? []) as { recipe_slug: string; cooked_on: string; rating: number | null }[]).map((r) => ({
     slug: r.recipe_slug,
     cookedOn: r.cooked_on,

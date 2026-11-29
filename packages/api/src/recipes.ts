@@ -1,3 +1,4 @@
+import { friendlyDataError } from './errors';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Result } from './auth';
 
@@ -11,7 +12,7 @@ async function uid(client: SupabaseClient): Promise<string | null> {
 /** Slugs of the signed-in user's saved recipes, newest first. */
 export async function listSavedSlugs(client: SupabaseClient): Promise<string[]> {
   const { data, error } = await client.from('saved_recipes').select('recipe_slug').order('created_at', { ascending: false });
-  if (error) throw new Error('Could not load saved recipes.');
+  if (error) throw new Error(friendlyDataError(error, 'Could not load saved recipes.'));
   return (data ?? []).map((r: { recipe_slug: string }) => r.recipe_slug);
 }
 
@@ -22,7 +23,7 @@ export async function setRecipeSaved(client: SupabaseClient, slug: string, saved
   const { error } = saved
     ? await client.from('saved_recipes').upsert({ user_id: id, recipe_slug: slug }, { onConflict: 'user_id,recipe_slug', ignoreDuplicates: true })
     : await client.from('saved_recipes').delete().eq('user_id', id).eq('recipe_slug', slug);
-  return error ? { ok: false, error: 'Could not update saved recipes. Please try again.' } : { ok: true };
+  return error ? { ok: false, error: friendlyDataError(error, 'Could not update saved recipes. Please try again.') } : { ok: true };
 }
 
 /**
@@ -39,7 +40,7 @@ export async function logCooked(client: SupabaseClient, slug: string, rating?: n
     if (rating === undefined) return { ok: true };
     const today = new Date().toISOString().slice(0, 10);
     const r = await client.from('cooked_log').update({ rating }).eq('recipe_slug', slug).eq('cooked_on', today);
-    return r.error ? { ok: false, error: 'Could not save your rating.' } : { ok: true };
+    return r.error ? { ok: false, error: friendlyDataError(error, 'Could not save your rating.') } : { ok: true };
   }
-  return { ok: false, error: 'Could not save. Please try again.' };
+  return { ok: false, error: friendlyDataError(error, 'Could not save. Please try again.') };
 }

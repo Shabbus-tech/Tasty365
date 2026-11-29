@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { mockSupabase } from "./mock-supabase";
+import { mockSupabase, signIn } from "./mock-supabase";
 
 test("sign in, onboard, view profile and delete account", async ({ page }) => {
   const errors: string[] = [];
@@ -97,4 +97,32 @@ test("the waiting tab moves on by itself after the link is tapped in another tab
 
   await page.bringToFront();
   await expect(page).toHaveURL(/\/onboarding$/, { timeout: 10_000 });
+});
+
+test("navigation says Sign in when signed out and Profile when signed in @phone", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main" }).filter({ visible: true });
+  await expect(nav.getByRole("link", { name: "Sign in" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Profile" })).toHaveCount(0);
+  await nav.getByRole("link", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/login/);
+  await signIn(page, "/");
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(nav.getByRole("link", { name: "Profile" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Sign in" })).toHaveCount(0);
+});
+
+test("asking twice for the same address explains the wait instead of failing", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/login");
+  await page.getByLabel("Email address").fill("asha@example.com");
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByRole("button", { name: "Use a different email" }).click();
+  await page.getByLabel("Email address").fill("asha@example.com");
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  await expect(page.getByText(/sent a link to this address a moment ago/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Send again in (5[0-2]|4\d)s/ })).toBeDisabled();
+  await expect(page.getByText(/Too many attempts/)).toHaveCount(0);
 });

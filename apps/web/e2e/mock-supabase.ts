@@ -46,6 +46,9 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     const p = url.pathname;
     if (p === "/auth/v1/otp") {
       const body = req.postDataJSON();
+      // Like Supabase: one email per address per 60 seconds.
+      if (state.otpEmail === body.email)
+        return json(429, { code: "over_email_send_rate_limit", error_code: "over_email_send_rate_limit", msg: "For security purposes, you can only request this after 52 seconds." });
       state.otpEmail = body.email;
       state.otpChallenge = body.code_challenge;
       state.otpRedirect = url.searchParams.get("redirect_to");

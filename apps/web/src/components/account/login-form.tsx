@@ -19,6 +19,7 @@ export function LoginForm() {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
   const [resendIn, setResendIn] = useState(0);
 
   const finish = async () => {
@@ -65,6 +66,13 @@ export function LoginForm() {
     const redirect = `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath("/"))}`;
     const r = await sendEmailCode(supabase!, email, redirect);
     setBusy(false);
+    setInfo(null);
+    if (!r.ok && r.retryAfterSeconds !== undefined) {
+      // A link was sent to this address moments ago: that one still works.
+      setStep("sent");
+      setResendIn(r.retryAfterSeconds);
+      return setInfo("We sent a link to this address a moment ago — use the latest email.");
+    }
     if (!r.ok) return setError(r.error);
     setStep("sent");
     setResendIn(RESEND_SECONDS);
@@ -102,6 +110,7 @@ export function LoginForm() {
           </p>
         </header>
 
+        {info && <Notice>{info}</Notice>}
         {error && <Notice tone="error">{error}</Notice>}
 
         <div className="space-y-2 text-center text-sm text-text-muted">
@@ -140,6 +149,7 @@ export function LoginForm() {
             setStep("email");
             setCode("");
             setError(null);
+            setInfo(null);
           }}
         >
           Use a different email

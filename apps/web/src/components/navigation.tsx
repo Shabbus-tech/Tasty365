@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Heart, Home, Search, ShoppingBasket, User, type LucideIcon } from "lucide-react";
+import { CalendarDays, Heart, Home, LogIn, Search, ShoppingBasket, User, type LucideIcon } from "lucide-react";
 import { MAIN_SECTIONS, brand, type SectionKey } from "@tasty365/core";
+import { useAccount } from "@/lib/use-account";
 
 const ICONS: Record<SectionKey, LucideIcon> = {
   home: Home,
@@ -17,6 +18,20 @@ const ICONS: Record<SectionKey, LucideIcon> = {
 /** Mobile web shows five tabs; Saved lives under Profile there, matching the native apps. */
 const MOBILE_TABS: SectionKey[] = ["home", "discover", "planner", "grocery", "profile"];
 
+/**
+ * Signed-out visitors see "Sign in" where signed-in users see "Profile". While the
+ * session is still loading we keep "Profile" so signed-in users don't see a flicker.
+ */
+function useSections() {
+  const { state } = useAccount();
+  const signedOut = state.status === "signed_out";
+  return MAIN_SECTIONS.map((s) =>
+    s.key === "profile" && signedOut
+      ? { ...s, label: "Sign in", path: "/login", icon: LogIn as LucideIcon, matchPath: "/login" }
+      : { ...s, icon: ICONS[s.key], matchPath: s.path },
+  );
+}
+
 function useIsActive() {
   const pathname = usePathname();
   return (path: string) => (path === "/" ? pathname === "/" : pathname.startsWith(path));
@@ -24,6 +39,7 @@ function useIsActive() {
 
 export function SiteHeader() {
   const isActive = useIsActive();
+  const sections = useSections();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-6 px-4 md:px-6">
@@ -32,9 +48,9 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="ml-auto hidden md:block">
           <ul className="flex items-center gap-1">
-            {MAIN_SECTIONS.map((s) => {
-              const Icon = ICONS[s.key];
-              const active = isActive(s.path);
+            {sections.map((s) => {
+              const Icon = s.icon;
+              const active = isActive(s.matchPath);
               return (
                 <li key={s.key}>
                   <Link
@@ -59,7 +75,7 @@ export function SiteHeader() {
 
 export function MobileTabBar() {
   const isActive = useIsActive();
-  const tabs = MAIN_SECTIONS.filter((s) => MOBILE_TABS.includes(s.key));
+  const tabs = useSections().filter((s) => MOBILE_TABS.includes(s.key));
   return (
     <nav
       aria-label="Main"
@@ -67,8 +83,8 @@ export function MobileTabBar() {
     >
       <ul className="grid grid-cols-5">
         {tabs.map((s) => {
-          const Icon = ICONS[s.key];
-          const active = isActive(s.path);
+          const Icon = s.icon;
+          const active = isActive(s.matchPath);
           return (
             <li key={s.key}>
               <Link

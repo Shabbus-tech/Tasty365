@@ -4,3 +4,4 @@ export * from './profile';
 export * from './recipes';
 export * from './planner';
 export * from './recommend';
+export * from './errors';

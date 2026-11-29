@@ -1,3 +1,4 @@
+import { friendlyDataError } from './errors';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { profileSchema, profileToUpdate, type ProfileInput, type ProfileRow } from '@tasty365/core';
 import type { Result } from './auth';
@@ -7,7 +8,7 @@ export async function getMyProfile(client: SupabaseClient): Promise<ProfileRow |
   const { data: auth } = await client.auth.getUser();
   if (!auth.user) return null;
   const { data, error } = await client.from('profiles').select('*').eq('id', auth.user.id).maybeSingle();
-  if (error) throw new Error(`Could not load profile: ${error.message}`);
+  if (error) throw new Error(friendlyDataError(error, 'Could not load your profile.'));
   return (data as ProfileRow | null) ?? null;
 }
 
@@ -31,5 +32,5 @@ export async function saveMyProfile(
     completeOnboarding: opts.completeOnboarding,
   });
   const { error } = await client.from('profiles').update(update).eq('id', existing.id);
-  return error ? { ok: false, error: 'Could not save your preferences. Please try again.' } : { ok: true };
+  return error ? { ok: false, error: friendlyDataError(error, 'Could not save your preferences. Please try again.') } : { ok: true };
 }

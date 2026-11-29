@@ -51,7 +51,7 @@ test.describe("signed out", () => {
     for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next step" }).click();
     await page.getByRole("button", { name: "Finish" }).click();
     await expect(page.getByRole("heading", { name: "Enjoy your meal!" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "Sign in" })).toBeVisible();
   });
 
   test("sitemap lists recipes", async ({ request }) => {

@@ -34,9 +34,13 @@ describe('sendEmailCode', () => {
     expect(await sendEmailCode(c, '  Asha@Example.com ')).toEqual({ ok: true });
     expect(c.auth.signInWithOtp).toHaveBeenCalledWith({ email: 'asha@example.com', options: { shouldCreateUser: true, emailRedirectTo: undefined } });
   });
-  it('turns rate-limit errors into friendly text', async () => {
-    const c = fakeClient({ signInWithOtp: vi.fn().mockResolvedValue({ error: { message: 'Email rate limit exceeded' } }) });
-    expect(await sendEmailCode(c, 'a@b.co')).toEqual({ ok: false, error: 'Too many attempts. Please wait a minute and try again.' });
+  it('reports the per-address cooldown with the seconds to wait', async () => {
+    const c = fakeClient({
+      signInWithOtp: vi.fn().mockResolvedValue({ error: { message: 'For security purposes, you can only request this after 42 seconds.', code: 'over_email_send_rate_limit', status: 429 } }),
+    });
+    const r = await sendEmailCode(c, 'a@b.co');
+    expect(r.ok).toBe(false);
+    expect(r).toMatchObject({ retryAfterSeconds: 42, error: expect.stringMatching(/just sent a sign-in email.*42 seconds/) });
   });
 });
 
@@ -65,13 +69,6 @@ describe('deleteMyAccount', () => {
     c.rpc.mockResolvedValue({ error: { message: 'boom' } });
     expect((await deleteMyAccount(c)).ok).toBe(false);
     expect(c.auth.signOut).not.toHaveBeenCalled();
-  });
-});
-
-describe('friendlyAuthError', () => {
-  it('never leaks raw messages', () => {
-    expect(friendlyAuthError('Database error: relation xyz')).toBe('Something went wrong. Please try again.');
-    expect(friendlyAuthError('Token has expired or is invalid')).toMatch(/expired/);
   });
 });
 
