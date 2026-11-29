@@ -64,11 +64,18 @@ export function Notice({ tone = "info", children }: { tone?: "info" | "error"; c
   );
 }
 
+/** Shown when the Supabase settings are missing from this build. */
 export function NotConfigured() {
   return (
     <Notice>
-      Sign-in is not set up yet. Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-      <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to <code>apps/web/.env.local</code>.
+      Accounts aren&rsquo;t available on this site yet. You can still browse recipes.
+      {process.env.NODE_ENV !== "production" && (
+        <>
+          {" "}
+          (Developers: set <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in{" "}
+          <code>apps/web/.env.local</code> or your hosting settings, then rebuild.)
+        </>
+      )}
     </Notice>
   );
 }

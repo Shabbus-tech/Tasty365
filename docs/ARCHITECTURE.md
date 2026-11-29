@@ -86,3 +86,9 @@ Payments ─► RevenueCat ─► webhook ─► subscriptions table (server-ver
 ## Renaming the app
 
 The working name lives in: `packages/core/src/config.ts` (all UI text), `apps/mobile/app.json` (`name`, `slug`, `scheme`, `ios.bundleIdentifier`, `android.package`), and `package.json` names. Bundle IDs become permanent after the first store upload.
+
+## Deployment
+
+- **Web** is deployed on Vercel (`tasty365.vercel.app`, root directory `apps/web`). Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_SITE_URL` in Vercel → Settings → Environment Variables and **redeploy** — `NEXT_PUBLIC_*` values are compiled into the build.
+- Supabase → Authentication → URL Configuration: Site URL = the live site; Redirect URLs include `<site>/auth/callback`.
+- **Mobile** builds take `EXPO_PUBLIC_*` values from EAS environment variables (set before the first store build).

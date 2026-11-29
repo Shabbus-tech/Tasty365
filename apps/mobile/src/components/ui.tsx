@@ -92,7 +92,8 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'error'; c
 export function NotConfigured() {
   return (
     <Notice>
-      Sign-in is not set up yet. Add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to apps/mobile/.env.
+      Accounts aren’t available in this version of the app yet. You can still browse recipes.
+      {__DEV__ ? ' (Developers: set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in apps/mobile/.env or EAS settings.)' : ''}
     </Notice>
   );
 }
