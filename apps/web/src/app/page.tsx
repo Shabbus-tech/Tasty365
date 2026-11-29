@@ -77,7 +77,7 @@ export default function HomePage() {
 
       <section className="rounded-xl bg-primary p-6 text-on-primary">
         <div className="flex items-start gap-3">
-          <Leaf aria-hidden className="mt-1 shrink-0 text-accent" />
+          <Leaf aria-hidden className="mt-1 shrink-0 text-on-primary" />
           <div className="space-y-1">
             <h2 className="text-lg font-semibold">Plan your week in minutes</h2>
             <p className="text-sm opacity-90">

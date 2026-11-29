@@ -9,7 +9,7 @@ Run everything: `pnpm check` (lint + typecheck + unit tests across the monorepo)
 | Mobile bundle | `expo export` for Android + iOS | CI |
 | Web end-to-end | Playwright (from Phase 2) | `apps/web/e2e` |
 | Mobile end-to-end | Maestro (from Phase 3) | `apps/mobile/.maestro` |
-| Database | pgTAP / Supabase tests for RLS (from Phase 2) | `supabase/tests` |
+| Database | `pnpm test:db`: migrations + RLS on real PostgreSQL with Supabase auth stand-in | `supabase/tests` |
 
 ## Non-negotiable tests
 
@@ -19,6 +19,13 @@ Run everything: `pnpm check` (lint + typecheck + unit tests across the monorepo)
 - Premium (Phase 6): entitlement checked server-side.
 - Colour contrast for core token pairs.
 
+## Phase 2 verification
+
+- Unit: 31 core + 10 api + 12 design tests.
+- Database: every RLS rule, constraint, consent rule and account deletion asserted on PostgreSQL 16.
+- Web: browser run-through against a simulated Supabase (network interception): sign-in with wrong and right code, all onboarding steps incl. consent enforcement, exact saved payload, profile summary, typed-confirmation deletion. (Scripted ad hoc; a committed Playwright suite comes in Phase 3.)
+
 ## Not yet verified
 
-- Mobile apps have been bundled for Android and iOS but **not yet run on a device or simulator** (requires an Expo dev build or Expo Go on the founder's phone).
+- **Against a real Supabase project** — needs the founder's project URL and key.
+- Mobile apps compile for Android and iOS but have **not yet run on a device or simulator** (needs Expo Go or a dev build on a phone).

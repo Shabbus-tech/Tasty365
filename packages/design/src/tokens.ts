@@ -1,42 +1,39 @@
 /**
  * Tasty365 design tokens — the single source of truth for web and mobile.
  * Web turns these into CSS variables (see cssVariables); mobile reads them directly.
- * Dark mode is deferred (blueprint §17), so only a light palette exists for now.
+ * Brand colours: white + royal blue (decision D14). Dark mode is deferred.
  */
 
 export const palette = {
-  forest900: '#0F3324',
-  forest700: '#174D36', // primary — deep forest green
-  forest500: '#2E7A57',
-  sage400: '#84B88A', // secondary — natural green
-  sage100: '#E3F0E4',
-  cream50: '#FBFAF6',
-  cream100: '#F7F5EF', // background — warm cream
-  cream200: '#EDE9DE',
-  gold500: '#E8B56A', // accent — warm gold
-  gold700: '#9A6A1F',
-  ink900: '#1C2420',
-  ink600: '#4F5B55',
-  ink400: '#7D8882',
+  royal900: '#142C80',
+  royal700: '#2448C4', // primary — deep royal blue (buttons, links, text-safe)
+  royal500: '#4169E1', // secondary — classic royal blue (highlights, borders, icons)
+  royal100: '#E3EAFC',
+  royal50: '#F4F7FE',
   white: '#FFFFFF',
+  line: '#E2E7F3',
+  ink900: '#111A33',
+  ink600: '#4A5573',
+  ink400: '#636D88',
   red600: '#B3261E',
   red50: '#FCEEEE',
-  vegGreen: '#2E8B3A', // Indian veg mark
+  vegGreen: '#2E8B3A', // Indian veg mark (regulatory convention, not brand)
   nonVegRed: '#A0352B', // Indian non-veg mark
 } as const;
 
+/** Brand: white + royal blue. */
 export const colors = {
-  primary: palette.forest700,
-  primaryPressed: palette.forest900,
+  primary: palette.royal700,
+  primaryPressed: palette.royal900,
   onPrimary: palette.white,
-  secondary: palette.sage400,
-  secondarySoft: palette.sage100,
-  accent: palette.gold500,
-  accentText: palette.gold700,
-  background: palette.cream100,
+  secondary: palette.royal500,
+  secondarySoft: palette.royal100,
+  accent: palette.royal500,
+  accentText: palette.royal700,
+  background: palette.white,
   surface: palette.white,
-  surfaceMuted: palette.cream200,
-  border: palette.cream200,
+  surfaceMuted: palette.royal50,
+  border: palette.line,
   text: palette.ink900,
   textMuted: palette.ink600,
   textSubtle: palette.ink400,

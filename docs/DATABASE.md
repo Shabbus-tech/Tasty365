@@ -1,6 +1,6 @@
 # Database
 
-Status: **planned — implemented in Phase 2** as Supabase migrations under `supabase/migrations/`.
+Status: `profiles`, `user_roles`, `has_role()` and `delete_my_account()` are **implemented** (`supabase/migrations/20261129000000_profiles.sql`, tested by `pnpm test:db`). Recipe tables arrive in Phase 3. Columns below marked ✅ exist.
 
 All tables get primary keys, foreign keys, indexes on lookup columns, `created_at`/`updated_at` timestamps, check constraints for enum-like fields, and **Row Level Security**. Admin roles are enforced server-side.
 
@@ -8,7 +8,7 @@ All tables get primary keys, foreign keys, indexes on lookup columns, `created_a
 
 | Table | Key columns | Notes |
 |---|---|---|
-| `profiles` | id (= auth user), display_name, diet, cuisines[], goals[], allergies[], disliked_ingredient_ids[], cooking_time_pref, budget_band, household_size | Allergy data needs explicit consent (DPDP). Owner-only RLS. |
+| ✅ `profiles` | id (= auth user), display_name, diet, cuisines[], goals[], allergies[], custom_allergies[], disliked_ingredients[] (free text until the ingredient table exists), cooking_time, budget, household_size, allergy_data_consent_at, onboarding_completed_at | Created by sign-up trigger. Owner-only RLS (select/update; column-level grants). Allergies require consent timestamp. |
 | `recipes` | id, slug, title, description, image_url, diet, jain_friendly, cuisine, meal_types[], prep/cook/total_time, difficulty, servings, cost_band, status, source, review_status | Public read when `status = 'published'`. |
 | `ingredients` | id, name, canonical_name, category, food_composition_ref, allergen_tags[], is_root_vegetable | `is_root_vegetable` supports the Jain flag. |
 | `recipe_ingredients` | recipe_id, ingredient_id, quantity, unit, grams, preparation_note, optional | `grams` is the normalised quantity used by the nutrition engine. |
@@ -23,4 +23,4 @@ All tables get primary keys, foreign keys, indexes on lookup columns, `created_a
 | `subscriptions` | user_id, plan, status, provider, store, period_start, period_end | Written only by the RevenueCat webhook (service role). |
 | `daily_recommendations` | user_id (nullable for global picks), date, recipe_id, slot, algorithm_version | Keeps picks stable for the day. |
 | `user_activity` | user_id, event_type, recipe_id, metadata | Or delegate to PostHog. |
-| `user_roles` | user_id, role | Admin/editor; checked server-side. |
+| ✅ `user_roles` | user_id, role (admin/editor) | Read-own only; written by operators. `has_role()` for server-side checks. |

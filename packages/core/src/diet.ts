@@ -24,6 +24,12 @@ export interface RecipeSafetyFacts {
 export interface UserConstraints {
   diet: UserDiet;
   allergies: readonly Allergen[];
+  /**
+   * True when the user listed allergies outside our allergen vocabulary (e.g. mustard).
+   * These cannot be matched automatically, so unreviewed recipes stay hidden and the
+   * recipe page must tell the user to check ingredients themselves.
+   */
+  hasCustomAllergies?: boolean;
   dislikedIngredientIds: readonly string[];
 }
 
@@ -35,12 +41,13 @@ export type Suitability = { ok: true } | { ok: false; reason: ExclusionReason };
  * Hard filter applied before any ranking or recommendation. Safety rules:
  * - a recipe outside the user's diet is never shown;
  * - a recipe containing any of the user's allergens is never shown;
- * - a user with allergies never sees a recipe whose allergens are unreviewed (fail closed).
+ * - a user with any allergy (listed or custom) never sees a recipe whose allergens are
+ *   unreviewed (fail closed).
  */
 export function checkSuitability(recipe: RecipeSafetyFacts, user: UserConstraints): Suitability {
   if (!ALLOWED[user.diet].includes(recipe.diet)) return { ok: false, reason: 'diet' };
   if (user.diet === 'jain' && !recipe.jainFriendly) return { ok: false, reason: 'jain' };
-  if (user.allergies.length > 0) {
+  if (user.allergies.length > 0 || user.hasCustomAllergies) {
     if (!recipe.allergensReviewed) return { ok: false, reason: 'allergens_unreviewed' };
     if (recipe.allergens.some((a) => user.allergies.includes(a))) return { ok: false, reason: 'allergen' };
   }

@@ -12,6 +12,8 @@ Health-first Indian recipe and meal-planning app: web (Next.js) + Android/iOS (E
 - `pnpm dev:web` — web on http://localhost:3000
 - `pnpm dev:mobile` — Expo dev server
 - `pnpm --filter web build` — production web build
+- `pnpm test:db` — apply migrations + run RLS tests on a throwaway local PostgreSQL
+- Env: `apps/web/.env.local` (`NEXT_PUBLIC_SUPABASE_*`), `apps/mobile/.env` (`EXPO_PUBLIC_SUPABASE_*`); see `.env.example` files
 
 ## Rules
 - Work one roadmap phase at a time (`docs/ROADMAP.md`); report exactly what was built, tested and left.
@@ -20,4 +22,5 @@ Health-first Indian recipe and meal-planning app: web (Next.js) + Android/iOS (E
 - User-facing brand name comes from `brand` in `@tasty365/core` (working name, may change).
 - Unbuilt features use the ComingSoon placeholder; never fake data or claim completeness.
 - Update `docs/CHANGELOG.md`, `docs/ROADMAP.md` and other docs when decisions or features change.
-- Secrets never committed or bundled into clients.
+- Secrets never committed or bundled into clients. Apps only ever get the Supabase anon key.
+- Every schema change: new migration in `supabase/migrations`, RLS on every table, tests in `supabase/tests`, vocabulary sync test must pass.

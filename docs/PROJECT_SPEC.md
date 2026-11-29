@@ -25,6 +25,9 @@
 | D11 | Planned India-specific features: **share meal plan with household cook via WhatsApp**, regional languages (i18n-ready from the start), quick-commerce (Blinkit/Zepto/Instamart) deep links. | Differentiation for the Indian market. |
 | D12 | Nutrition reference data: **IFCT 2017 (NIN, Hyderabad)** first, USDA as fallback. | Covers Indian ingredients and preparations. |
 | D13 | Dark mode deferred (as in the blueprint); apps are light-only for now. | Blueprint §17. |
+| D14 | **Brand colours: white and royal blue** (primary `#2448C4`, secondary `#4169E1`), replacing green/cream/gold. | Founder decision. |
+| D15 | Phase 2 sign-in is **email one-time code**; Google and Sign in with Apple are added before store submission. Accounts are deleted in-app via a database function (no server secret needed). | Google/Apple need developer accounts; Apple requires in-app deletion. |
+| D16 | Seed recipes move to **Phase 3**, with the nutrition engine, so no recipe ever ships with uncalculated nutrition. | AI_RULES §1. |
 
 ---
 
@@ -205,7 +208,7 @@ Instagram recipe content · YouTube Shorts (quick meals, healthy breakfasts, ing
 
 ## 17. Design system
 
-See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Primary `#174D36` deep forest green · secondary `#84B88A` natural green · background `#F7F5EF` warm cream · accent `#E8B56A` warm gold. Mobile-first, high-quality food photography, spacious layouts, rounded cards, accessible contrast, smooth interactions. Dark mode deferred.
+See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). White and royal blue (D14): primary `#2448C4`, secondary `#4169E1`, white backgrounds. Mobile-first, high-quality food photography, spacious layouts, rounded cards, accessible contrast, smooth interactions. Dark mode deferred.
 
 ## 18. MVP scope
 

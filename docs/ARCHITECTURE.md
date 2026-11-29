@@ -9,12 +9,13 @@ tasty365/
 │  └─ mobile/       Expo SDK 58 + Expo Router — Android & iOS apps (native tabs)
 ├─ packages/
 │  ├─ core/         @tasty365/core — brand config, vocabularies, diet/allergy rules, navigation
-│  └─ design/       @tasty365/design — colour, spacing, radius, type tokens; contrast checks
+│  ├─ design/       @tasty365/design — colour, spacing, radius, type tokens; contrast checks
+│  └─ api/          @tasty365/api — Supabase auth + profile functions shared by web and mobile
+├─ supabase/        Migrations (schema + RLS) and SQL tests (`pnpm test:db`)
 ├─ docs/            Product and engineering documentation (this folder)
 └─ .github/         CI
 ```
 
-Planned: `packages/api` (typed Supabase client + queries, Phase 2), `supabase/` (migrations, RLS policies, seed data, Phase 2).
 
 ## Principles
 
@@ -40,7 +41,17 @@ Planned: `packages/api` (typed Supabase client + queries, Phase 2), `supabase/` 
 - Expo's own web target is disabled; the website is `apps/web`.
 - Builds and store submission via EAS (`eas.json`): `development`, `preview` (installable APK), `production`.
 
-## Data flow (from Phase 2)
+## Authentication (Phase 2)
+
+- Email one-time code via Supabase Auth (`signInWithOtp` → `verifyOtp`). The email template must include `{{ .Token }}` (see `supabase/README.md`).
+- **Web:** `@supabase/ssr` browser client; session in cookies. Pages needing the user are client components (`useAccount`). Server-side session refresh via `proxy.ts` arrives in Phase 3 when server components read user data.
+- **Mobile:** `@supabase/supabase-js` with AsyncStorage; auto-refresh only while the app is in the foreground. `AccountProvider` shares state across screens.
+- New users get an empty `profiles` row from a database trigger; `onboarding_completed_at` decides whether to show onboarding.
+- Account deletion calls `delete_my_account()` (security definer, deletes the caller's `auth.users` row; data cascades). No service-role key in any app.
+- Missing Supabase config shows a "not configured" notice instead of crashing.
+- **Next.js gotcha:** with Cache Components, hidden routes stay mounted (`<Activity>`), so client state can be stale when a page reappears. Re-check live state before acting on it (see `onboarding-gate.tsx`).
+
+## Data flow
 
 ```
 Web (server components / route handlers) ─┐

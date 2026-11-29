@@ -1,16 +1,40 @@
-import { Link } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { ComingSoon } from '@/components/coming-soon';
+import { Link, router } from 'expo-router';
+import { useState } from 'react';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { deleteMyAccount, signOut } from '@tasty365/api';
+import {
+  ALLERGEN_LABELS,
+  BUDGET_LABELS,
+  COOKING_TIME_LABELS,
+  CUISINE_LABELS,
+  GOAL_LABELS,
+  USER_DIET_LABELS,
+  profileFromRow,
+  type ProfileRow,
+} from '@tasty365/core';
 import { Screen } from '@/components/screen';
+import { Button, Card, NotConfigured, Notice } from '@/components/ui';
+import { useAccount } from '@/lib/account';
+import { supabase } from '@/lib/supabase';
 import { colors, radius, spacing, type } from '@/theme';
 
 export default function ProfileScreen() {
+  const { state } = useAccount();
   return (
     <Screen>
       <Text style={type.display}>Profile</Text>
-      <ComingSoon phase="Phase 2">
-        Sign in, dietary preferences, allergy management and account deletion.
-      </ComingSoon>
+      {state.status === 'unconfigured' && <NotConfigured />}
+      {state.status === 'loading' && <ActivityIndicator color={colors.primary} />}
+      {state.status === 'error' && <Notice tone="error">{state.message}</Notice>}
+      {state.status === 'signed_out' && (
+        <Card>
+          <Text style={type.title}>Personalise your recipes</Text>
+          <Text style={type.muted}>Sign in to save your diet, allergies and favourite cuisines.</Text>
+          <Button title="Sign in or create account" onPress={() => router.push('/login')} />
+        </Card>
+      )}
+      {state.status === 'signed_in' && <SignedIn email={state.session.user.email ?? ''} row={state.profile} />}
+
       <View style={styles.list}>
         <Link href="/saved" asChild>
           <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
@@ -23,9 +47,85 @@ export default function ProfileScreen() {
   );
 }
 
+function SignedIn({ email, row }: { email: string; row: ProfileRow | null }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const client = supabase!;
+  const onboarded = !!row?.onboarding_completed_at;
+  const p = row ? profileFromRow(row) : null;
+  const list = (xs: string[]) => (xs.length ? xs.join(', ') : 'None');
+
+  const confirmDelete = () =>
+    Alert.alert(
+      'Delete your account?',
+      'This permanently deletes your account and all your data, including preferences and allergy information. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            setBusy(true);
+            const r = await deleteMyAccount(client);
+            setBusy(false);
+            if (!r.ok) setError(r.error);
+          },
+        },
+      ],
+    );
+
+  return (
+    <>
+      <Card>
+        <Text style={type.small}>Signed in as</Text>
+        <Text style={type.title}>{email}</Text>
+        <Button title="Sign out" variant="secondary" onPress={() => signOut(client)} />
+      </Card>
+
+      <Card>
+        <Text style={type.title}>Your preferences</Text>
+        {p && onboarded ? (
+          <View style={{ gap: spacing.sm }}>
+            <Row label="Diet" value={USER_DIET_LABELS[p.diet].label} />
+            <Row label="Allergies" value={list([...p.allergies.map((a) => ALLERGEN_LABELS[a]), ...p.customAllergies])} />
+            <Row label="Cuisines" value={list(p.cuisines.map((c) => CUISINE_LABELS[c]))} />
+            <Row label="Goals" value={list(p.goals.map((g) => GOAL_LABELS[g]))} />
+            <Row label="Household" value={`${p.householdSize} ${p.householdSize === 1 ? 'person' : 'people'}`} />
+            <Row label="Cooking time" value={COOKING_TIME_LABELS[p.cookingTime]} />
+            <Row label="Budget" value={BUDGET_LABELS[p.budget].label} />
+            <Row label="Dislikes" value={list(p.dislikedIngredients)} />
+          </View>
+        ) : (
+          <Text style={type.muted}>Tell us how you eat so we can filter recipes for you.</Text>
+        )}
+        <Button title={onboarded ? 'Edit preferences' : 'Set up now'} variant={onboarded ? 'secondary' : 'primary'} onPress={() => router.push('/onboarding')} />
+      </Card>
+
+      <Card>
+        <Text style={type.title}>Delete account</Text>
+        <Text style={type.muted}>Permanently deletes your account and all your data.</Text>
+        {error ? <Notice tone="error">{error}</Notice> : null}
+        <Button title="Delete my account" variant="dangerOutline" onPress={confirmDelete} busy={busy} />
+      </Card>
+    </>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.kv}>
+      <Text style={[type.muted, styles.k]}>{label}</Text>
+      <Text style={[type.body, styles.v]}>{value}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  list: { backgroundColor: colors.surface, borderRadius: radius.lg, overflow: 'hidden' },
+  list: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: spacing.lg },
   pressed: { backgroundColor: colors.surfaceMuted },
   chevron: { fontSize: 22, color: colors.textSubtle },
+  kv: { flexDirection: 'row', gap: spacing.md },
+  k: { width: 110 },
+  v: { flex: 1 },
 });

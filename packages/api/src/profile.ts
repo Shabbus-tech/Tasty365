@@ -1,0 +1,35 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { profileSchema, profileToUpdate, type ProfileInput, type ProfileRow } from '@tasty365/core';
+import type { Result } from './auth';
+
+/** The signed-in user's profile row, or null when signed out / not found. */
+export async function getMyProfile(client: SupabaseClient): Promise<ProfileRow | null> {
+  const { data: auth } = await client.auth.getUser();
+  if (!auth.user) return null;
+  const { data, error } = await client.from('profiles').select('*').eq('id', auth.user.id).maybeSingle();
+  if (error) throw new Error(`Could not load profile: ${error.message}`);
+  return (data as ProfileRow | null) ?? null;
+}
+
+/**
+ * Validate and save preferences. With completeOnboarding, also marks onboarding done.
+ * The database re-checks every rule (CHECK constraints + RLS).
+ */
+export async function saveMyProfile(
+  client: SupabaseClient,
+  input: ProfileInput,
+  opts: { completeOnboarding: boolean },
+): Promise<Result> {
+  const parsed = profileSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]!.message };
+  const existing = await getMyProfile(client);
+  if (!existing) return { ok: false, error: 'Please sign in again.' };
+  const update = profileToUpdate(parsed.data, {
+    now: new Date(),
+    existingConsentAt: existing.allergy_data_consent_at,
+    existingCompletedAt: existing.onboarding_completed_at,
+    completeOnboarding: opts.completeOnboarding,
+  });
+  const { error } = await client.from('profiles').update(update).eq('id', existing.id);
+  return error ? { ok: false, error: 'Could not save your preferences. Please try again.' } : { ok: true };
+}

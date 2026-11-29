@@ -1,12 +1,60 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { brand } from "@tasty365/core";
+import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = { title: "Privacy Policy" };
 
-export default function Page() {
+export default function PrivacyPage() {
   return (
-    <ComingSoon title="Privacy Policy" phase="Phase 2" description="How we collect, use and protect your data.">
-      Required before app store submission. Will cover India&rsquo;s DPDP Act 2023, consent for allergy data and account deletion.
-    </ComingSoon>
+    <LegalPage title="Privacy Policy" updated="29 November 2026">
+      <p>
+        This policy explains what {brand.name} collects, why, and the choices you have. We follow India&rsquo;s
+        Digital Personal Data Protection Act, 2023 (DPDP Act).
+      </p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Account:</strong> your email address, used to sign you in with one-time codes.</li>
+        <li><strong>Food preferences:</strong> diet, cuisines, goals, household size, cooking time, budget and ingredients you dislike.</li>
+        <li><strong>Allergy information</strong> — only with your explicit consent, and only to hide recipes that may not be safe for you.</li>
+        <li><strong>Usage:</strong> recipes you view, save or cook, to improve recommendations (from a later release).</li>
+      </ul>
+      <p>We do not collect medical records, and we do not sell your personal data.</p>
+
+      <h2>How we use it</h2>
+      <ul>
+        <li>To sign you in and keep your account secure.</li>
+        <li>To filter and recommend recipes that match your diet and allergies.</li>
+        <li>To improve the service, using aggregated or de-identified data where possible.</li>
+      </ul>
+
+      <h2>Consent and withdrawal</h2>
+      <p>
+        You can remove your allergy information or withdraw consent at any time from your profile. When you
+        withdraw consent, we delete the allergy information we hold.
+      </p>
+
+      <h2>Where data is stored</h2>
+      <p>
+        Your data is stored with our database provider, Supabase, protected by access rules that allow only you
+        to read or change your own profile.
+      </p>
+
+      <h2>Your rights</h2>
+      <ul>
+        <li>See and correct your information in your profile.</li>
+        <li>
+          <strong>Delete your account</strong> at any time from Profile → Delete account. This permanently removes
+          your account and preferences.
+        </li>
+        <li>Contact us with questions or complaints (contact details to be added before launch).</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>{brand.name} is not intended for children under 18 without a parent or guardian&rsquo;s consent.</p>
+
+      <h2>Changes</h2>
+      <p>We will tell you about significant changes to this policy in the app.</p>
+    </LegalPage>
   );
 }

@@ -51,6 +51,11 @@ describe('allergy rules', () => {
     expect(checkSuitability(r, user({ allergies: ['peanuts'] }))).toEqual({ ok: false, reason: 'allergens_unreviewed' });
     expect(checkSuitability(r, user()).ok).toBe(true);
   });
+  it('also fails closed for users with only custom allergies', () => {
+    const r = recipe({ allergensReviewed: false });
+    expect(checkSuitability(r, user({ hasCustomAllergies: true }))).toEqual({ ok: false, reason: 'allergens_unreviewed' });
+    expect(checkSuitability(recipe(), user({ hasCustomAllergies: true })).ok).toBe(true);
+  });
 });
 
 describe('disliked ingredients', () => {

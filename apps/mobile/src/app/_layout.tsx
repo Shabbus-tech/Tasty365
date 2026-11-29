@@ -1,10 +1,11 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { AccountProvider } from '@/lib/account';
 import { colors } from '@/theme';
 
 export default function RootLayout() {
   return (
-    <>
+    <AccountProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -14,7 +15,9 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="saved" options={{ title: 'Saved recipes' }} />
+        <Stack.Screen name="login" options={{ title: 'Sign in', presentation: 'modal' }} />
+        <Stack.Screen name="onboarding" options={{ title: 'Your preferences', gestureEnabled: false }} />
       </Stack>
-    </>
+    </AccountProvider>
   );
 }

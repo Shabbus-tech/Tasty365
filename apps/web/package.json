@@ -10,6 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "@tasty365/api": "workspace:*",
     "@tasty365/core": "workspace:*",
     "@tasty365/design": "workspace:*",
     "lucide-react": "^1.84.0",

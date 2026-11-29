@@ -4,17 +4,19 @@ Tokens: `packages/design/src/tokens.ts` (single source of truth for web and mobi
 
 ## Colour
 
+Brand colours: **white and royal blue** (decision D14, replacing the blueprint's green/cream/gold palette).
+
 | Token | Value | Use |
 |---|---|---|
-| primary | `#174D36` deep forest green | Brand, primary buttons, active nav |
-| secondary | `#84B88A` natural green | Borders, highlights |
-| secondarySoft | `#E3F0E4` | Selected backgrounds, badges |
-| accent | `#E8B56A` warm gold | Decorative accents only (fails contrast as text) |
-| accentText | `#9A6A1F` | Gold-toned text |
-| background | `#F7F5EF` warm cream | Page background |
-| surface | `#FFFFFF` | Cards |
-| text / textMuted / textSubtle | `#1C2420` / `#4F5B55` / `#7D8882` | Text hierarchy (textSubtle for non-essential text only) |
-| veg / nonVeg | `#2E8B3A` / `#A0352B` | Indian veg/non-veg marks |
+| primary | `#2448C4` deep royal blue | Buttons, links, active nav, brand text (7.5:1 with white) |
+| primaryPressed | `#142C80` | Pressed/hover state |
+| secondary | `#4169E1` royal blue | Highlights, borders, icons (4.85:1 with white) |
+| secondarySoft | `#E3EAFC` | Selected backgrounds, badges |
+| background / surface | `#FFFFFF` white | Page and cards (cards use a border to separate) |
+| surfaceMuted | `#F4F7FE` | Subtle panels, hover |
+| border | `#E2E7F3` | Dividers, card borders |
+| text / textMuted / textSubtle | `#111A33` / `#4A5573` / `#636D88` | Text hierarchy (all ≥ 4.5:1 on white) |
+| veg / nonVeg | `#2E8B3A` / `#A0352B` | Indian veg/non-veg marks (convention, not brand) |
 | danger | `#B3261E` | Errors, allergy warnings |
 
 Automated tests check WCAG AA contrast (4.5:1) for the core text/background pairs (`packages/design/src/tokens.test.ts`).
