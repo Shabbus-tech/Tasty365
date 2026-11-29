@@ -1,0 +1,236 @@
+# Tasty365 — Product Specification
+
+> Source of truth for the product. Converted from *Tasty365 Startup Blueprint & Claude Build Specification* (PDF), with tables restored and the decisions agreed since then recorded in [§0](#0-decisions-since-the-original-blueprint). Keep this file current when decisions change.
+
+**Tagline:** Healthy food, made easy. Every day.
+**Positioning:** Healthy Indian home cooking, made simple.
+**Initial market:** India · built to expand globally.
+
+---
+
+## 0. Decisions since the original blueprint
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | Ship as **web app + Android (Google Play) + iOS (App Store)** from the start, not web-only. | Founder decision. |
+| D2 | **Monorepo: Next.js (web) + Expo/React Native (mobile)** with shared TypeScript packages. | Next.js gives the best SEO for recipe pages (main growth channel); Expo builds both store apps from one codebase without a Mac. |
+| D3 | **In-store billing for in-app subscriptions** via RevenueCat (App Store, Google Play, plus Razorpay/Stripe on web). | Apple and Google require their billing for digital subscriptions bought inside the app. |
+| D4 | **Sign-in: email OTP, Google and Sign in with Apple.** | Apple requires Sign in with Apple when other social logins are offered. |
+| D5 | **In-app account deletion.** | Apple requirement; also India's DPDP Act 2023. |
+| D6 | **"Tasty365" is a working name**, held in `packages/core/src/config.ts` and `apps/mobile/app.json`. | Possible conflict with BuzzFeed's "Tasty"; trademark not yet cleared. Store bundle IDs become permanent only at first submission. |
+| D7 | Diet types add **Jain** and treat **egg** as its own user diet (eggetarian). Fasting/vrat modes planned. | Common Indian dietary practices. |
+| D8 | Cost shown as **bands (low / medium / high)**, not exact rupees. | Prices vary by city and season; exact figures would often be wrong. |
+| D9 | Recipes with **unreviewed allergen data are hidden from users who have allergies** (fail closed). | Allergy safety. |
+| D10 | Mobile shows **5 tabs** (Home, Discover, Planner, Grocery, Profile); Saved lives under Profile. Web desktop shows all 6. | iOS tab bars collapse beyond 5 items. |
+| D11 | Planned India-specific features: **share meal plan with household cook via WhatsApp**, regional languages (i18n-ready from the start), quick-commerce (Blinkit/Zepto/Instamart) deep links. | Differentiation for the Indian market. |
+| D12 | Nutrition reference data: **IFCT 2017 (NIN, Hyderabad)** first, USDA as fallback. | Covers Indian ingredients and preparations. |
+| D13 | Dark mode deferred (as in the blueprint); apps are light-only for now. | Blueprint §17. |
+
+---
+
+## 1. Product vision
+
+Tasty365 is a personalised daily cooking and nutrition companion. It helps people decide what to cook through health-conscious recipes, nutritional information, meal planning, ingredient-based discovery and grocery lists.
+
+### Problems to solve
+- People struggle to decide what to cook every day.
+- Healthy recipes are hard to discover and evaluate.
+- People often lack practical nutritional information.
+- Meal planning and shopping lists take time.
+- Users need recipes matching ingredients, budget, time and dietary preferences.
+- Healthy eating can become repetitive or hard to sustain.
+
+### Product solution
+- 365-day recipe discovery.
+- Separate vegetarian and non-vegetarian experiences.
+- Nutrition-aware recipe recommendations.
+- Personalised daily meal suggestions.
+- Ingredient-to-recipe discovery.
+- Weekly meal planning.
+- Smart grocery lists.
+- Recipe favourites and cooking guidance.
+
+**Strongest differentiator:** not 365 recipes, but helping users make better food decisions every day based on preferences, ingredients, time, budget and lifestyle.
+
+## 2. Brand & audience
+
+- **Primary market:** India. **Secondary:** international markets.
+- **Audience:** working professionals and busy households; families cooking everyday meals; fitness- and nutrition-conscious users; students and budget-conscious cooks.
+- **Brand personality:** modern, friendly, trustworthy, practical, inclusive, healthy but not intimidating.
+
+## 3. Main navigation
+
+| Section | Purpose |
+|---|---|
+| Home | Personalised daily discovery |
+| Discover | Browse and search recipes |
+| Meal Planner | Weekly meal planning |
+| Grocery List | Shopping list management |
+| Saved | Favourite recipes |
+| Profile | Preferences, account and subscription |
+
+Defined once in `packages/core/src/navigation.ts`. See D10 for mobile layout.
+
+## 4. Home screen
+
+Personalised, attractive and useful: personal greeting · daily featured recipe(s) · Veg and Non-Veg entry points · breakfast, lunch, dinner and snacks · ingredient-based finder · quick recipes · health-focused categories · weekly planner preview · seasonal recipes · subtle premium upgrade.
+
+## 5. Recipe system
+
+### Classification
+- **Recipe diet** (what it contains): vegan, vegetarian, egg, pescatarian, non-vegetarian; plus a `jainFriendly` flag.
+- **Health tags** (rule-based, see [AI_RULES.md](AI_RULES.md)): balanced, high protein, high fibre, lower sodium, lower saturated fat, lighter portion. Outcome claims such as "weight loss" or "gut healing" are not used.
+- **Lifestyle:** under 15 minutes, under 30 minutes, budget-friendly, one-pot, family, meal-prep, beginner-friendly.
+- **Cuisine:** Andhra, Telangana, Tamil, Kerala, Karnataka, North Indian, Punjabi, Bengali, Maharashtrian, Gujarati, Indian fusion, other.
+
+### Recipe fields
+Name, slug, description, images · diet, cuisine, meal type, health tags · prep, cook and total time, difficulty, servings · ingredients with quantities, units and notes · steps and step media · nutrition and serving size · allergens (with review status), substitutions, cost band · status, source and review status.
+
+### Recipe detail page
+Hero image and title · description and health tags · times, difficulty, servings · cost band · nutrition panel · ingredients with quantity controls · serving-size adjustment · step-by-step instructions · tips and substitutions · allergen information · save, add to meal plan, add to grocery list · cooking mode.
+
+### Nutrition panel (per serving)
+
+| Nutrient | Unit |
+|---|---|
+| Calories | kcal |
+| Protein | g |
+| Carbohydrates | g |
+| Fat | g |
+| Fibre | g |
+| Sugar | g |
+| Sodium | mg |
+| Saturated fat | g |
+
+**Nutrition accuracy is critical:** never let AI invent nutrient values. Calculate from ingredient quantities using reliable food composition data, validate ingredient mappings, make portion sizes explicit, track sources and calculation versions, and clearly label estimates.
+
+## 6. 365-day recommendation system
+
+Not a static list. Each day: one featured vegetarian and one featured non-vegetarian recipe, optional breakfast/snack highlights, and personalised alternatives.
+
+**Inputs:** dietary preference and allergies · cuisine and disliked ingredients · cooking time and budget · goals and serving size · recipe history and recency · feedback and ratings · seasonal ingredients (when reliable data exists).
+
+**Rules:** start with a deterministic, explainable scoring system. Hard-exclude recipes that conflict with allergies or diet (`checkSuitability` in `packages/core`). Avoid repetition. Keep picks stable for the day unless the user refreshes.
+
+## 7. AI features (later phases)
+
+Ingredient-to-recipe assistant · substitution assistant · weekly meal-plan generator using verified recipes · recipe and cooking Q&A.
+
+AI output must be structured and validated, prefer existing verified recipes, never supply nutrition (calculated separately), and respect allergies, preferences, time and budget. Server-side calls only; API keys never in clients; rate limits, usage limits and logging.
+
+## 8. Onboarding
+
+- **Diet:** vegetarian, Jain, eggetarian, vegan, pescatarian, non-vegetarian, no preference.
+- **Cuisines** · **goals** (balanced eating, higher protein, meal-planning support, portion awareness, more vegetables, general wellness).
+- **Allergies:** dairy, peanuts, tree nuts, eggs, fish, shellfish, soy, gluten, sesame, plus custom.
+- Disliked ingredients · cooking time · budget · household size.
+- Collect optional information only when genuinely needed; avoid unnecessary sensitive health data.
+
+Progressive onboarding with a progress indicator; everything editable later. Never position the product as diagnosis or treatment.
+
+## 9. Sitemap
+
+Landing/app entry · onboarding · home · discover · veg and non-veg lists · health categories · cuisine and meal-type browsing · search · recipe detail · cooking mode · meal planner · grocery list · saved · profile and preferences · premium · login/signup · settings · privacy policy and terms.
+
+## 10. Technology stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Monorepo | pnpm workspaces + Turborepo | Shared code, one CI |
+| Web | Next.js (App Router), TypeScript | Website, SEO recipe pages, admin |
+| Web styling | Tailwind CSS, Lucide icons | Styling, icons |
+| Mobile | Expo + Expo Router (React Native), TypeScript | Android and iOS apps |
+| Mobile builds | EAS Build / Submit / Update | Store builds without a Mac, OTA updates |
+| Shared | `@tasty365/core`, `@tasty365/design` (later `@tasty365/api`) | Domain rules, design tokens, data access |
+| Backend | Supabase (Postgres, Auth, Storage, RLS) | Data, accounts, images |
+| Hosting | Vercel (web) | Deployment |
+| Payments | RevenueCat (+ App Store, Google Play, Razorpay/Stripe web) | Subscriptions |
+| Analytics | PostHog or comparable | Product analytics |
+| Email | Resend or comparable | Transactional email |
+| Nutrition | IFCT 2017, USDA fallback | Nutrition calculation |
+| AI | Provider-independent, server-side | AI features |
+
+Use a maintainable architecture and avoid unnecessary dependencies.
+
+## 11. Database
+
+See [DATABASE.md](DATABASE.md).
+
+## 12. Nutrition engine
+
+Normalise quantities to grams (including Indian household measures: katori, cup, tsp, "1 medium onion") → map ingredients to food composition records → compute per ingredient → aggregate → divide by servings → store with data provenance and calculation version → validate substitutions and mappings → label estimates. **AI is not the source of truth for nutrition.**
+
+## 13. Admin dashboard
+
+Overview · create, edit, delete, publish and unpublish recipes · upload images · manage ingredients, nutrition, tags, categories and steps · bulk CSV import · schedule daily and featured recipes · review user feedback · flag nutrition for review · user and subscription statistics · manage premium content · role-based access with server-side authorisation.
+
+## 14. Monetisation
+
+**Free:** daily recipes, basic discovery and search, basic nutrition, basic filters, limited saves, basic grocery list.
+
+**Premium:** full weekly meal planning, unlimited saves, advanced nutrition filters, AI ingredient-to-recipe and meal plans (when built), automated grocery lists, substitutions (when built), ad-free, premium collections.
+
+| Plan | Proposed test price |
+|---|---|
+| Monthly | ₹99 |
+| Quarterly | ₹249 |
+| Annual | ₹799 (lead with this; consider testing ₹499) |
+
+These are pricing experiments, not validated benchmarks. Validate demand with a waitlist before building payments. Premium entitlement must be checked server-side, never by UI visibility alone.
+
+**Other revenue:** non-intrusive ads for free users after validation; clearly labelled sponsored recipes; affiliate links (kitchen products, quick-commerce baskets); paid recipe collections and meal guides.
+
+## 15. Growth & marketing
+
+Instagram recipe content · YouTube Shorts (quick meals, healthy breakfasts, ingredient-based cooking, budget recipes) · Pinterest · **WhatsApp channel with the daily veg/non-veg pick** · SEO (healthy Indian recipes, cuisine-specific, high-protein, 15-minute meals, weekly meal planning) · app store optimisation.
+
+## 16. Analytics
+
+| Event | Purpose |
+|---|---|
+| Signup completed | Onboarding conversion |
+| Preference selected | Personalisation |
+| Recipe viewed | Content interest |
+| Recipe saved | Recipe value |
+| Recipe cooked ("I cooked this" button) | Real engagement |
+| Meal plan created | Feature use |
+| Grocery list created | User utility |
+| Premium page viewed | Monetisation interest |
+| Subscription purchased | Conversion |
+| Subscription cancelled | Churn |
+| Search performed | Discovery |
+| Ingredient search used | Feature interest |
+
+**North Star:** weekly recipes cooked. **Secondary:** WAU, recipes saved, meal plans, grocery lists, premium conversion, 30-day retention.
+
+## 17. Design system
+
+See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Primary `#174D36` deep forest green · secondary `#84B88A` natural green · background `#F7F5EF` warm cream · accent `#E8B56A` warm gold. Mobile-first, high-quality food photography, spacious layouts, rounded cards, accessible contrast, smooth interactions. Dark mode deferred.
+
+## 18. MVP scope
+
+**Build first:** web app plus Android and iOS apps · auth and onboarding · diet and allergy management · Veg/Non-Veg separation · recipe database and admin · daily featured recipes · discovery, search, filters · recipe detail and nutrition · favourites · meal planner · grocery list · analytics foundations · premium architecture.
+
+**Build later:** AI chatbot · photo-based pantry detection · AI nutrition coaching · community and sharing · cooking videos and voice assistant · grocery delivery integrations · wearables · medical meal plans.
+
+## 19. 90-day roadmap
+
+| Days | Focus |
+|---|---|
+| 1–15 | Validation: interviews, demand testing (landing page + WhatsApp channel), product decisions |
+| 16–30 | Content foundation, first verified recipes, schema |
+| 31–60 | MVP: onboarding, discovery, recipe details, favourites |
+| 61–75 | Meal planning, grocery list, premium foundations, testing |
+| 76–90 | Launch preparation, marketing, analytics, performance, feedback |
+
+Engineering phases: [ROADMAP.md](ROADMAP.md).
+
+## 20–22. Development workflow
+
+Implement one phase at a time; analyse and propose before coding; test each phase; commit working changes; keep docs current; avoid full rewrites for small fixes; **never claim placeholder functionality is complete.**
+
+## 23. Pre-launch audit
+
+Auth and sessions · database and RLS · admin authorisation · privacy and data protection (DPDP) · recipe quality and nutrition accuracy · allergy handling · recommendation constraints · planner and grocery workflows · premium and payment verification · API key security and rate limiting · responsive design and accessibility · SEO and performance · analytics and error handling · loading, empty and failure states · testing and deployment checklist · **app store requirements** (privacy labels, account deletion, Sign in with Apple, in-app purchase rules, content rating).
+
+Do not claim security, nutrition or health functionality is independently validated if it has not been reviewed.

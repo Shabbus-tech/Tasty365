@@ -1,0 +1,26 @@
+# Database
+
+Status: **planned — implemented in Phase 2** as Supabase migrations under `supabase/migrations/`.
+
+All tables get primary keys, foreign keys, indexes on lookup columns, `created_at`/`updated_at` timestamps, check constraints for enum-like fields, and **Row Level Security**. Admin roles are enforced server-side.
+
+## Core tables (from the blueprint, with agreed changes)
+
+| Table | Key columns | Notes |
+|---|---|---|
+| `profiles` | id (= auth user), display_name, diet, cuisines[], goals[], allergies[], disliked_ingredient_ids[], cooking_time_pref, budget_band, household_size | Allergy data needs explicit consent (DPDP). Owner-only RLS. |
+| `recipes` | id, slug, title, description, image_url, diet, jain_friendly, cuisine, meal_types[], prep/cook/total_time, difficulty, servings, cost_band, status, source, review_status | Public read when `status = 'published'`. |
+| `ingredients` | id, name, canonical_name, category, food_composition_ref, allergen_tags[], is_root_vegetable | `is_root_vegetable` supports the Jain flag. |
+| `recipe_ingredients` | recipe_id, ingredient_id, quantity, unit, grams, preparation_note, optional | `grams` is the normalised quantity used by the nutrition engine. |
+| `recipe_nutrition` | recipe_id, serving_size_g, calories, protein, carbohydrates, fat, fibre, sugar, sodium, saturated_fat, data_source, calculation_version, is_estimate | Calculated, never AI-generated. |
+| `recipe_allergens` | recipe_id, allergen, reviewed_by, reviewed_at | Unreviewed ⇒ hidden from users with allergies. |
+| `recipe_steps` | recipe_id, step_number, instruction, image_url, estimated_duration | |
+| `tags`, `recipe_tags` | | Health and lifestyle tags. |
+| `saved_recipes` | user_id, recipe_id | Owner-only. |
+| `meal_plans` | user_id, plan_date, meal_type, recipe_id, servings | Owner-only (household sharing later). |
+| `grocery_lists`, `grocery_list_items` | list: user_id, name; item: ingredient_id, quantity, unit, checked, source_recipe_id | Owner-only. |
+| `recipe_feedback` | user_id, recipe_id, rating, cooked_at, feedback | Feeds the "recipes cooked" North Star. |
+| `subscriptions` | user_id, plan, status, provider, store, period_start, period_end | Written only by the RevenueCat webhook (service role). |
+| `daily_recommendations` | user_id (nullable for global picks), date, recipe_id, slot, algorithm_version | Keeps picks stable for the day. |
+| `user_activity` | user_id, event_type, recipe_id, metadata | Or delegate to PostHog. |
+| `user_roles` | user_id, role | Admin/editor; checked server-side. |

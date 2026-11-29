@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/*
+ * Brand tokens come from @tasty365/design and are injected as --t-* variables
+ * in the root layout. This block maps them onto Tailwind utilities
+ * (bg-primary, text-text-muted, rounded-lg, ...).
+ */
+@theme inline {
+  --color-primary: var(--t-color-primary);
+  --color-primary-pressed: var(--t-color-primary-pressed);
+  --color-on-primary: var(--t-color-on-primary);
+  --color-secondary: var(--t-color-secondary);
+  --color-secondary-soft: var(--t-color-secondary-soft);
+  --color-accent: var(--t-color-accent);
+  --color-accent-text: var(--t-color-accent-text);
+  --color-background: var(--t-color-background);
+  --color-surface: var(--t-color-surface);
+  --color-surface-muted: var(--t-color-surface-muted);
+  --color-border: var(--t-color-border);
+  --color-text: var(--t-color-text);
+  --color-text-muted: var(--t-color-text-muted);
+  --color-text-subtle: var(--t-color-text-subtle);
+  --color-danger: var(--t-color-danger);
+  --color-danger-soft: var(--t-color-danger-soft);
+  --color-veg: var(--t-color-veg);
+  --color-non-veg: var(--t-color-non-veg);
+  --radius-sm: var(--t-radius-sm);
+  --radius-md: var(--t-radius-md);
+  --radius-lg: var(--t-radius-lg);
+  --radius-xl: var(--t-radius-xl);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--t-color-background);
+  color: var(--t-color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--t-color-primary);
+  outline-offset: 2px;
+}

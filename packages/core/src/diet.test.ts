@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import { checkSuitability, vegMark, type RecipeSafetyFacts, type UserConstraints } from './diet';
+
+const recipe = (over: Partial<RecipeSafetyFacts> = {}): RecipeSafetyFacts => ({
+  diet: 'vegetarian',
+  jainFriendly: false,
+  allergens: [],
+  allergensReviewed: true,
+  ingredientIds: ['rice', 'toor_dal'],
+  ...over,
+});
+const user = (over: Partial<UserConstraints> = {}): UserConstraints => ({
+  diet: 'no_preference',
+  allergies: [],
+  dislikedIngredientIds: [],
+  ...over,
+});
+
+describe('diet rules', () => {
+  it('never shows non-veg or egg dishes to vegetarians', () => {
+    expect(checkSuitability(recipe({ diet: 'non_vegetarian' }), user({ diet: 'vegetarian' }))).toEqual({ ok: false, reason: 'diet' });
+    expect(checkSuitability(recipe({ diet: 'egg' }), user({ diet: 'vegetarian' }))).toEqual({ ok: false, reason: 'diet' });
+  });
+  it('shows egg dishes to eggetarians but not fish', () => {
+    expect(checkSuitability(recipe({ diet: 'egg' }), user({ diet: 'eggetarian' })).ok).toBe(true);
+    expect(checkSuitability(recipe({ diet: 'pescatarian' }), user({ diet: 'eggetarian' })).ok).toBe(false);
+  });
+  it('shows vegans only vegan recipes', () => {
+    expect(checkSuitability(recipe({ diet: 'vegan' }), user({ diet: 'vegan' })).ok).toBe(true);
+    expect(checkSuitability(recipe({ diet: 'vegetarian' }), user({ diet: 'vegan' })).ok).toBe(false);
+  });
+  it('requires the Jain flag for Jain users', () => {
+    expect(checkSuitability(recipe(), user({ diet: 'jain' }))).toEqual({ ok: false, reason: 'jain' });
+    expect(checkSuitability(recipe({ jainFriendly: true }), user({ diet: 'jain' })).ok).toBe(true);
+  });
+  it('shows everything to non-vegetarians and no-preference users', () => {
+    for (const diet of ['non_vegetarian', 'no_preference'] as const) {
+      expect(checkSuitability(recipe({ diet: 'non_vegetarian' }), user({ diet })).ok).toBe(true);
+    }
+  });
+});
+
+describe('allergy rules', () => {
+  it('excludes recipes containing any of the user allergens', () => {
+    const r = recipe({ allergens: ['dairy', 'tree_nuts'] });
+    expect(checkSuitability(r, user({ allergies: ['tree_nuts'] }))).toEqual({ ok: false, reason: 'allergen' });
+    expect(checkSuitability(r, user({ allergies: ['peanuts'] })).ok).toBe(true);
+  });
+  it('fails closed when allergens are unreviewed and the user has allergies', () => {
+    const r = recipe({ allergensReviewed: false });
+    expect(checkSuitability(r, user({ allergies: ['peanuts'] }))).toEqual({ ok: false, reason: 'allergens_unreviewed' });
+    expect(checkSuitability(r, user()).ok).toBe(true);
+  });
+});
+
+describe('disliked ingredients', () => {
+  it('excludes recipes with a disliked ingredient', () => {
+    expect(checkSuitability(recipe(), user({ dislikedIngredientIds: ['toor_dal'] }))).toEqual({ ok: false, reason: 'disliked_ingredient' });
+  });
+});
+
+describe('vegMark', () => {
+  it('marks vegan and vegetarian as veg, everything else non-veg', () => {
+    expect(vegMark('vegan')).toBe('veg');
+    expect(vegMark('vegetarian')).toBe('veg');
+    expect(vegMark('egg')).toBe('non_veg');
+    expect(vegMark('non_vegetarian')).toBe('non_veg');
+  });
+});
