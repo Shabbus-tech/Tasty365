@@ -1,12 +1,26 @@
+import { router } from 'expo-router';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { brand, MEAL_TYPES } from '@tasty365/core';
-import { PickCard } from '@/components/pick-card';
+import { brand, dailyPicks, localDateKey, MEAL_TYPE_LABELS, MEAL_TYPES } from '@tasty365/core';
+import { RECIPES } from '@tasty365/content';
+import { Chip } from '@/components/chip';
+import { RecipeCard } from '@/components/recipe/recipe-card';
 import { Screen } from '@/components/screen';
+import { useAccount } from '@/lib/account';
+import { constraintsFor } from '@/lib/saved';
 import { colors, radius, spacing, type } from '@/theme';
 
-const MEAL_LABEL = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snacks' } as const;
-
 export default function HomeScreen() {
+  const { state } = useAccount();
+  const user = constraintsFor(state);
+  const today = localDateKey(new Date());
+  const picks = useMemo(() => dailyPicks(RECIPES, today, user), [today, state]); // eslint-disable-line react-hooks/exhaustive-deps
+  const items = [
+    picks.veg && { r: picks.veg, label: 'Veg pick of the day' },
+    picks.nonVeg && { r: picks.nonVeg, label: 'Non-veg pick of the day' },
+    picks.breakfast && { r: picks.breakfast, label: 'Breakfast idea' },
+  ].filter(Boolean) as { r: NonNullable<typeof picks.veg>; label: string }[];
+
   return (
     <Screen>
       <View style={styles.hero}>
@@ -17,20 +31,18 @@ export default function HomeScreen() {
 
       <View style={styles.section}>
         <Text style={type.title}>Today’s picks</Text>
-        <PickCard mark="veg" label="Vegetarian pick of the day" />
-        <PickCard mark="non_veg" label="Non-vegetarian pick of the day" />
-        <Text style={type.small}>
-          Daily picks start once the recipe library goes live (Phase 3) and become personalised in Phase 5.
-        </Text>
+        {items.length ? (
+          items.map(({ r, label }) => <RecipeCard key={label} recipe={r} eyebrow={label} />)
+        ) : (
+          <Text style={type.muted}>No recipes match your preferences yet.</Text>
+        )}
       </View>
 
       <View style={styles.section}>
         <Text style={type.title}>Browse by meal</Text>
         <View style={styles.chips}>
           {MEAL_TYPES.map((m) => (
-            <Text key={m} style={styles.chip}>
-              {MEAL_LABEL[m]}
-            </Text>
+            <Chip key={m} label={MEAL_TYPE_LABELS[m]} active={false} onPress={() => router.navigate({ pathname: '/discover', params: { meal: m } })} />
           ))}
         </View>
       </View>
@@ -50,17 +62,6 @@ const styles = StyleSheet.create({
   greeting: { color: colors.accentText, fontWeight: '500' },
   section: { gap: spacing.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  chip: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    overflow: 'hidden',
-    color: colors.text,
-    fontWeight: '500',
-  },
   banner: { backgroundColor: colors.primary, borderRadius: radius.xl, padding: spacing.xl, gap: spacing.xs },
   bannerTitle: { color: colors.onPrimary, fontSize: 18, fontWeight: '600' },
   bannerBody: { color: colors.onPrimary, opacity: 0.9, lineHeight: 20 },

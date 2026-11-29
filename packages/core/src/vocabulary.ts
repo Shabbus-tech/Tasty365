@@ -78,3 +78,10 @@ export const GOALS = [
   'general_wellness',
 ] as const;
 export type Goal = (typeof GOALS)[number];
+
+export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+/** Hand-set lifestyle tags. "Quick" and "budget-friendly" are derived, not set. */
+export const LIFESTYLE_TAGS = ['one_pot', 'meal_prep', 'beginner_friendly', 'family', 'tiffin'] as const;
+export type LifestyleTag = (typeof LIFESTYLE_TAGS)[number];

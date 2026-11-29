@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clock, Leaf, Salad, Sparkles, Wheat } from "lucide-react";
 import { brand, MEAL_TYPES } from "@tasty365/core";
+import { TodayPicks } from "@/components/recipe/today-picks";
 
 const MEAL_LABEL: Record<(typeof MEAL_TYPES)[number], string> = {
   breakfast: "Breakfast",
@@ -10,10 +11,10 @@ const MEAL_LABEL: Record<(typeof MEAL_TYPES)[number], string> = {
 };
 
 const QUICK_CATEGORIES = [
-  { label: "Under 15 minutes", icon: Clock },
-  { label: "High protein", icon: Sparkles },
-  { label: "High fibre", icon: Wheat },
-  { label: "More vegetables", icon: Salad },
+  { label: "Under 15 minutes", icon: Clock, href: "/discover?time=15" },
+  { label: "High protein", icon: Sparkles, href: "/discover?tag=high_protein" },
+  { label: "High fibre", icon: Wheat, href: "/discover?tag=high_fibre" },
+  { label: "Lighter meals", icon: Salad, href: "/discover?tag=lighter_portion" },
 ];
 
 export default function HomePage() {
@@ -26,16 +27,15 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="today" className="space-y-4">
-        <h2 id="today" className="text-xl font-semibold">
-          Today&rsquo;s picks
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <PickCard mark="veg" label="Vegetarian pick of the day" />
-          <PickCard mark="non_veg" label="Non-vegetarian pick of the day" />
+        <div className="flex items-end justify-between gap-4">
+          <h2 id="today" className="text-xl font-semibold">
+            Today&rsquo;s picks
+          </h2>
+          <Link href="/discover" className="text-sm font-semibold text-primary">
+            See all recipes
+          </Link>
         </div>
-        <p className="text-sm text-text-subtle">
-          Daily picks start once the recipe library goes live (Phase 3) and become personalised in Phase 5.
-        </p>
+        <TodayPicks />
       </section>
 
       <section aria-labelledby="meals" className="space-y-4">
@@ -46,7 +46,7 @@ export default function HomePage() {
           {MEAL_TYPES.map((m) => (
             <li key={m}>
               <Link
-                href="/discover"
+                href={`/discover?meal=${m}`}
                 className="inline-block rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-secondary"
               >
                 {MEAL_LABEL[m]}
@@ -61,10 +61,10 @@ export default function HomePage() {
           Healthy shortcuts
         </h2>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {QUICK_CATEGORIES.map(({ label, icon: Icon }) => (
+          {QUICK_CATEGORIES.map(({ label, icon: Icon, href }) => (
             <li key={label}>
               <Link
-                href="/discover"
+                href={href}
                 className="flex h-full flex-col gap-3 rounded-lg bg-surface p-4 shadow-sm ring-1 ring-border hover:ring-secondary"
               >
                 <Icon className="text-primary" size={22} aria-hidden />
@@ -87,25 +87,5 @@ export default function HomePage() {
         </div>
       </section>
     </div>
-  );
-}
-
-function PickCard({ mark, label }: { mark: "veg" | "non_veg"; label: string }) {
-  const color = mark === "veg" ? "border-veg" : "border-non-veg";
-  const dot = mark === "veg" ? "bg-veg" : "bg-non-veg";
-  return (
-    <article className="overflow-hidden rounded-lg bg-surface shadow-sm ring-1 ring-border">
-      <div className="aspect-[16/9] bg-surface-muted" aria-hidden />
-      <div className="flex items-center gap-3 p-4">
-        <span
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border-2 ${color}`}
-          role="img"
-          aria-label={mark === "veg" ? "Vegetarian" : "Non-vegetarian"}
-        >
-          <span className={`h-2 w-2 rounded-full ${dot}`} />
-        </span>
-        <span className="font-medium">{label}</span>
-      </div>
-    </article>
   );
 }

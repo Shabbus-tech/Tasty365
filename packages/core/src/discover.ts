@@ -1,0 +1,111 @@
+import { checkSuitability, type UserConstraints } from './diet';
+import { CUISINE_LABELS, MEAL_TYPE_LABELS } from './labels';
+import type { Recipe } from './recipe';
+import type { Cuisine, HealthTag, MealType, RecipeDiet } from './vocabulary';
+
+export const isVegDiet = (d: RecipeDiet) => d === 'vegan' || d === 'vegetarian';
+
+export interface RecipeFilters {
+  query?: string;
+  veg?: 'veg' | 'non_veg';
+  mealType?: MealType;
+  cuisine?: Cuisine;
+  maxMinutes?: number;
+  healthTag?: HealthTag;
+  jainOnly?: boolean;
+}
+
+const normalise = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ');
+
+function haystack(r: Recipe): string {
+  return normalise(
+    [
+      r.title,
+      r.hindiTitle ?? '',
+      r.description,
+      CUISINE_LABELS[r.cuisine],
+      ...r.mealTypes.map((m) => MEAL_TYPE_LABELS[m]),
+      ...r.ingredients.flatMap((i) => [i.name, i.hindi ?? '']),
+    ].join(' '),
+  );
+}
+
+/** Every word of the query must appear somewhere in the recipe (title, ingredients, cuisine…). */
+export function matchesQuery(r: Recipe, query: string): boolean {
+  const words = normalise(query).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return true;
+  const h = haystack(r);
+  return words.every((w) => h.includes(w));
+}
+
+export function matchesFilters(r: Recipe, f: RecipeFilters): boolean {
+  if (f.veg === 'veg' && !isVegDiet(r.diet)) return false;
+  if (f.veg === 'non_veg' && isVegDiet(r.diet)) return false;
+  if (f.mealType && !r.mealTypes.includes(f.mealType)) return false;
+  if (f.cuisine && r.cuisine !== f.cuisine) return false;
+  if (f.maxMinutes !== undefined && r.totalMinutes > f.maxMinutes) return false;
+  if (f.healthTag && !r.healthTags.includes(f.healthTag)) return false;
+  if (f.jainOnly && !r.jainFriendly) return false;
+  return f.query ? matchesQuery(r, f.query) : true;
+}
+
+export interface DiscoverResult {
+  recipes: Recipe[];
+  /** Matching recipes hidden because of the user's diet, allergies or dislikes. */
+  hiddenForUser: number;
+}
+
+/**
+ * Filters recipes for display. The user's safety constraints are always applied
+ * first (checkSuitability) — no filter combination can surface an unsafe recipe.
+ */
+export function discoverRecipes(all: readonly Recipe[], f: RecipeFilters, user: UserConstraints | null): DiscoverResult {
+  const matching = all.filter((r) => matchesFilters(r, f));
+  const recipes = user ? matching.filter((r) => checkSuitability(r, user).ok) : matching;
+  return { recipes, hiddenForUser: matching.length - recipes.length };
+}
+
+/** "YYYY-MM-DD" for the given instant in a time zone (India by default). */
+export function localDateKey(date: Date, timeZone = 'Asia/Kolkata'): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
+}
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/**
+ * Deterministic rotation: a fixed shuffled order of the pool, advanced one step per
+ * day, so every recipe appears once before any repeats and the pick is stable all day.
+ */
+function rotate<T extends { slug: string }>(pool: readonly T[], dateKey: string, salt: string): T | undefined {
+  if (pool.length === 0) return undefined;
+  const order = [...pool].sort((a, b) => hash(salt + a.slug) - hash(salt + b.slug) || a.slug.localeCompare(b.slug));
+  const day = Math.floor(Date.parse(`${dateKey}T00:00:00Z`) / 86_400_000);
+  return order[((day % order.length) + order.length) % order.length];
+}
+
+export interface DailyPicks {
+  veg?: Recipe;
+  /** Absent when the user does not eat non-vegetarian food. */
+  nonVeg?: Recipe;
+  breakfast?: Recipe;
+}
+
+/** Today's featured recipes (blueprint §6). Personal scoring arrives in Phase 5. */
+export function dailyPicks(all: readonly Recipe[], dateKey: string, user: UserConstraints | null): DailyPicks {
+  const ok = user ? all.filter((r) => checkSuitability(r, user).ok) : [...all];
+  const mains = ok.filter((r) => r.mealTypes.includes('lunch') || r.mealTypes.includes('dinner'));
+  return {
+    veg: rotate(mains.filter((r) => isVegDiet(r.diet)), dateKey, 'veg'),
+    nonVeg: rotate(mains.filter((r) => !isVegDiet(r.diet)), dateKey, 'nonveg'),
+    breakfast: rotate(ok.filter((r) => r.mealTypes.includes('breakfast')), dateKey, 'breakfast'),
+  };
+}

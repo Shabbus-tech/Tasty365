@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'curd-rice',
+  emoji: '🍚',
+  title: 'Curd Rice',
+  hindiTitle: 'दही चावल / தயிர் சாதம்',
+  description: 'Soft rice mixed with cool curd and a tempering of mustard seeds, ginger and chilli. Gentle, cooling Tamil comfort food.',
+  cuisine: 'tamil',
+  mealTypes: ['lunch', 'dinner'],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['tiffin'],
+  ingredients: [
+    { ingredient: 'rice', quantity: 150, unit: 'g' },
+    { ingredient: 'water', quantity: 500, unit: 'ml' },
+    { ingredient: 'curd', quantity: 300, unit: 'g' },
+    { ingredient: 'milk', quantity: 60, unit: 'ml', note: 'keeps it from turning sour' },
+    { ingredient: 'salt', quantity: 0.75, unit: 'tsp' },
+    { ingredient: 'cooking_oil', quantity: 2, unit: 'tsp' },
+    { ingredient: 'mustard_seeds', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'ginger', quantity: 1, unit: 'tsp', note: 'finely chopped' },
+    { ingredient: 'green_chili', quantity: 1, unit: 'piece', note: 'chopped' },
+    { ingredient: 'coriander_leaves', quantity: 2, unit: 'tbsp' },
+  ],
+  steps: [
+    { text: 'Cook the rice with the water until very soft. Mash lightly and let it cool to room temperature.', minutes: 20 },
+    { text: 'Mix in the curd, milk and salt.' },
+    { text: 'Heat the oil, add mustard seeds and let them splutter. Add ginger and green chilli and sauté for 30 seconds.', minutes: 1 },
+    { text: 'Pour the tempering over the rice, add coriander and mix well. Serve at room temperature.' },
+  ],
+  tips: ['Add grated cucumber or pomegranate seeds for crunch.'],
+  substitutions: [],
+  review: DRAFT,
+});

@@ -20,6 +20,11 @@ jobs:
       - name: Database migrations and RLS tests (local PostgreSQL)
         run: pnpm test:db
       - run: pnpm --filter web build
+      - name: Install Playwright browser
+        working-directory: apps/web
+        run: npx playwright install --with-deps chromium
+      - name: Web end-to-end tests (simulated Supabase)
+        run: pnpm --filter web e2e
       - name: Bundle mobile app (Android + iOS)
         working-directory: apps/mobile
         run: npx expo export --platform android --platform ios --output-dir /tmp/mobile-export

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { SavedList } from "@/components/recipe/saved-list";
 
-export const metadata: Metadata = { title: "Saved Recipes" };
+export const metadata: Metadata = { title: "Saved recipes", robots: { index: false } };
 
-export default function Page() {
+export default function SavedPage() {
   return (
-    <ComingSoon title="Saved Recipes" phase="Phase 3" description="Your favourite recipes in one place.">
-      Save any recipe with one tap and find it again here.
-    </ComingSoon>
+    <div className="space-y-6">
+      <h1 className="text-3xl font-bold tracking-tight">Saved recipes</h1>
+      <SavedList />
+    </div>
   );
 }

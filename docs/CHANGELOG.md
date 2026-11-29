@@ -1,5 +1,16 @@
 # Changelog
 
+## Phase 3 — Recipe library and nutrition
+
+- **Nutrition engine** (`@tasty365/core`): unit conversion (g, ml, tsp, tbsp, cup, katori, piece, pinch) using ingredient-specific USDA portion weights; per-serving totals; "partial data" flags; health tags from published thresholds; quantity scaling and kitchen-fraction formatting. Hand-calculated reference test.
+- **Ingredient catalogue** (51 ingredients) mapped to USDA FoodData Central SR Legacy records, with allergen, animal-source and Jain flags; `scripts/build-ingredient-data.py` regenerates the data from USDA's public-domain CSVs.
+- **15 draft recipes** across 8 regional cuisines (veg, egg, fish, chicken). Diet, allergens, Jain suitability, nutrition and health tags are derived automatically; all are marked not yet kitchen-tested or allergen-reviewed.
+- **Discovery** (`core`): search (English and Hindi names, ingredients), filters, deterministic daily veg/non-veg/breakfast picks in India time, always filtered through the safety check; shared personal warnings (diet, allergies, custom allergies, dislikes).
+- **Database**: `saved_recipes` and `cooked_log` (North Star) with RLS; tests.
+- **Web**: real daily picks on Home; Discover with URL-synced filters; static recipe pages with servings scaler, nutrition panel, allergen panel, personal warnings, schema.org Recipe data; cooking mode (wake lock, "I cooked this" with rating); Saved page; sitemap and robots.
+- **Mobile**: Home picks, Discover with search and filters, recipe screen, full-screen cooking mode (screen kept awake), Saved.
+- **Playwright e2e suite** committed (9 tests, simulated Supabase) and added to CI.
+
 ## Phase 2 — Accounts and onboarding
 
 - **Rebrand to white and royal blue** (primary `#2448C4`, secondary `#4169E1`); all text colours pass WCAG AA (contrast tests extended).

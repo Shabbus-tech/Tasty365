@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'besan-chilla',
+  emoji: '🥞',
+  title: 'Besan Chilla',
+  hindiTitle: 'बेसन चीला',
+  description: 'Quick gram-flour pancakes with onion, tomato and coriander. Ready in 15 minutes with pantry staples.',
+  cuisine: 'north_indian',
+  mealTypes: ['breakfast', 'snack'],
+  servings: 2,
+  prepMinutes: 5,
+  cookMinutes: 10,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['beginner_friendly'],
+  ingredients: [
+    { ingredient: 'besan', quantity: 1, unit: 'cup' },
+    { ingredient: 'onion', quantity: 0.5, unit: 'piece', note: 'finely chopped' },
+    { ingredient: 'tomato', quantity: 0.5, unit: 'piece', note: 'finely chopped' },
+    { ingredient: 'green_chili', quantity: 1, unit: 'piece', note: 'finely chopped' },
+    { ingredient: 'coriander_leaves', quantity: 2, unit: 'tbsp', note: 'chopped' },
+    { ingredient: 'turmeric', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'red_chili_powder', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'salt', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'cooking_oil', quantity: 2, unit: 'tsp' },
+    { ingredient: 'water', quantity: 150, unit: 'ml' },
+  ],
+  steps: [
+    { text: 'Whisk the besan with the water, turmeric, chilli powder and salt into a smooth batter with no lumps.' },
+    { text: 'Stir in the onion, tomato, green chilli and coriander. Rest for 5 minutes.', minutes: 5 },
+    { text: 'Heat a non-stick tawa, brush with oil and pour a ladle of batter. Spread gently.' },
+    { text: 'Cook on medium heat until set and golden underneath, then flip and cook the other side.', minutes: 3 },
+  ],
+  tips: ['Add grated carrot or chopped spinach for extra vegetables.'],
+  substitutions: [],
+  review: DRAFT,
+});

@@ -10,7 +10,8 @@ tasty365/
 ├─ packages/
 │  ├─ core/         @tasty365/core — brand config, vocabularies, diet/allergy rules, navigation
 │  ├─ design/       @tasty365/design — colour, spacing, radius, type tokens; contrast checks
-│  └─ api/          @tasty365/api — Supabase auth + profile functions shared by web and mobile
+│  ├─ api/          @tasty365/api — Supabase auth, profile, saved recipes, cooking log
+│  └─ content/      @tasty365/content — ingredient catalogue (USDA-mapped) and recipes, compiled at import
 ├─ supabase/        Migrations (schema + RLS) and SQL tests (`pnpm test:db`)
 ├─ docs/            Product and engineering documentation (this folder)
 └─ .github/         CI
@@ -50,6 +51,14 @@ tasty365/
 - Account deletion calls `delete_my_account()` (security definer, deletes the caller's `auth.users` row; data cascades). No service-role key in any app.
 - Missing Supabase config shows a "not configured" notice instead of crashing.
 - **Next.js gotcha:** with Cache Components, hidden routes stay mounted (`<Activity>`), so client state can be stale when a page reappears. Re-check live state before acting on it (see `onboarding-gate.tsx`).
+
+## Recipes and nutrition (Phase 3)
+
+- Recipes are TypeScript files in `packages/content/src/recipes/`, validated by `recipeSourceSchema` and compiled by `compileRecipe` when the package is imported. Compilation derives diet, allergens, Jain suitability, nutrition and health tags from the ingredient catalogue — so they cannot drift from the ingredients.
+- Ingredient nutrition comes from `usda.generated.ts`, produced by `scripts/build-ingredient-data.py` from USDA SR Legacy CSVs. The catalogue (`data/ingredients.json`) maps each ingredient to an FDC id and sets allergen/animal/Jain flags and any kitchen portion overrides (with a note why).
+- Web renders recipe pages statically (`generateStaticParams`); per-user parts (save button, warnings, daily picks) are client components.
+- Daily picks are computed on the client from the date in India time, so cached pages never show yesterday's pick.
+- The database holds only user data referencing recipes by slug (`saved_recipes`, `cooked_log`); a removed recipe is skipped quietly.
 
 ## Data flow
 

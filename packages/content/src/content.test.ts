@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { checkSuitability } from '@tasty365/core';
+import { INGREDIENTS, RECIPES, getRecipe } from './index';
+
+describe('ingredient catalogue', () => {
+  it('maps every ingredient with nutrition to a USDA record', () => {
+    for (const i of INGREDIENTS.values()) {
+      if (i.id === 'water') continue;
+      expect(i.source?.fdcId, i.id).toBeTypeOf('number');
+      expect(i.per100g, i.id).not.toBeNull();
+    }
+  });
+  it('uses plausible gram weights', () => {
+    for (const i of INGREDIENTS.values()) {
+      const { tsp, tbsp, cup } = i.gramsPer;
+      if (tsp !== undefined) expect(tsp, `${i.id} tsp`).toBeGreaterThan(0.5), expect(tsp).toBeLessThan(8);
+      if (tbsp !== undefined) expect(tbsp, `${i.id} tbsp`).toBeGreaterThan(0.5), expect(tbsp).toBeLessThan(25);
+      if (cup !== undefined) expect(cup, `${i.id} cup`).toBeGreaterThan(10), expect(cup).toBeLessThan(400);
+    }
+  });
+  it('tags known allergen sources', () => {
+    expect(INGREDIENTS.get('ghee')!.allergens).toContain('dairy');
+    expect(INGREDIENTS.get('sooji')!.allergens).toContain('gluten');
+    expect(INGREDIENTS.get('mackerel')!.allergens).toContain('fish');
+    expect(INGREDIENTS.get('egg')!.allergens).toContain('eggs');
+  });
+});
+
+describe('recipes', () => {
+  it('lists every recipe file in the index', () => {
+    const files = readdirSync(join(__dirname, 'recipes')).filter((f) => !f.startsWith('_')).map((f) => f.replace(/\.ts$/, ''));
+    expect(RECIPES.map((r) => r.slug).sort()).toEqual(files.sort());
+  });
+
+  it('has unique slugs', () => {
+    expect(new Set(RECIPES.map((r) => r.slug)).size).toBe(RECIPES.length);
+  });
+
+  it.each(RECIPES.map((r) => [r.slug, r] as const))('%s has sane nutrition', (_slug, r) => {
+    const n = r.nutrition.perServing;
+    expect(n.kcal).toBeGreaterThan(50);
+    expect(n.kcal).toBeLessThan(900);
+    // Energy from macros should be close to USDA's reported energy. Fibre counts 2 kcal/g
+    // (FAO); USDA uses food-specific factors, so allow 15% or 10 kcal.
+    const fromMacros = n.protein * 4 + (n.carbs - n.fibre) * 4 + n.fibre * 2 + n.fat * 9;
+    expect(Math.abs(fromMacros - n.kcal)).toBeLessThan(Math.max(10, n.kcal * 0.15));
+    expect(n.sodiumMg).toBeLessThan(1500);
+    expect(n.satFat).toBeLessThanOrEqual(n.fat);
+    expect(n.sugar).toBeLessThanOrEqual(n.carbs);
+  });
+
+  it('derives diet from ingredients correctly for known dishes', () => {
+    expect(getRecipe('chicken-curry')!.diet).toBe('non_vegetarian');
+    expect(getRecipe('kerala-fish-curry')!.diet).toBe('pescatarian');
+    expect(getRecipe('egg-bhurji')!.diet).toBe('egg');
+    expect(getRecipe('masoor-dal-tadka')!.diet).toBe('vegetarian'); // ghee
+    expect(getRecipe('chana-masala')!.diet).toBe('vegan');
+  });
+
+  it('only marks dishes without onion, garlic or root vegetables as Jain-friendly', () => {
+    expect(getRecipe('jeera-rice')!.jainFriendly).toBe(true);
+    expect(getRecipe('masoor-dal-tadka')!.jainFriendly).toBe(false);
+    for (const r of RECIPES.filter((x) => x.jainFriendly)) {
+      for (const id of r.ingredientIds) expect(INGREDIENTS.get(id)!.jainExcluded, `${r.slug}:${id}`).toBe(false);
+    }
+  });
+
+  it('derives allergens: upma has gluten, curd rice has dairy, fish curry has fish and coconut', () => {
+    expect(getRecipe('vegetable-upma')!.allergens).toContain('gluten');
+    expect(getRecipe('curd-rice')!.allergens).toContain('dairy');
+    expect(getRecipe('kerala-fish-curry')!.allergens).toEqual(expect.arrayContaining(['fish', 'tree_nuts']));
+  });
+
+  it('hides draft recipes from users with allergies (unreviewed allergens)', () => {
+    const user = { diet: 'no_preference' as const, allergies: ['peanuts' as const], dislikedIngredientIds: [] };
+    for (const r of RECIPES.filter((x) => !x.allergensReviewed)) expect(checkSuitability(r, user).ok).toBe(false);
+  });
+
+  it('has both vegetarian and non-vegetarian recipes for daily picks', () => {
+    expect(RECIPES.some((r) => r.diet === 'vegan' || r.diet === 'vegetarian')).toBe(true);
+    expect(RECIPES.some((r) => r.diet !== 'vegan' && r.diet !== 'vegetarian')).toBe(true);
+  });
+});

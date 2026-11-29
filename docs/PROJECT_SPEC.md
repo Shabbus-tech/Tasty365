@@ -27,6 +27,9 @@
 | D13 | Dark mode deferred (as in the blueprint); apps are light-only for now. | Blueprint §17. |
 | D14 | **Brand colours: white and royal blue** (primary `#2448C4`, secondary `#4169E1`), replacing green/cream/gold. | Founder decision. |
 | D15 | Phase 2 sign-in is **email one-time code**; Google and Sign in with Apple are added before store submission. Accounts are deleted in-app via a database function (no server secret needed). | Google/Apple need developer accounts; Apple requires in-app deletion. |
+| D17 | **Recipes are version-controlled content** (`packages/content`), compiled into the web and mobile apps. The database stores only user data (saved recipes, cooking log). Revisit when the admin dashboard is built. | Works offline, fully static SEO pages, reviewable in git, no backend needed to browse; mobile recipe updates ship via EAS Update. |
+| D18 | Nutrition data from **USDA FoodData Central (SR Legacy)**, public domain, until IFCT 2017 data is properly licensed from NIN. The open-source `ifct2017` package is AGPL and is **not** used. | Licence safety for a commercial app. |
+| D19 | Recipe **diet, allergens, Jain suitability and health tags are derived** from ingredients and calculated nutrition — never set by hand. Health tags use published per-serving thresholds (`HEALTH_TAG_RULES`). | Removes a whole class of human error. |
 | D16 | Seed recipes move to **Phase 3**, with the nutrition engine, so no recipe ever ships with uncalculated nutrition. | AI_RULES §1. |
 
 ---

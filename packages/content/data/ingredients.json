@@ -1,0 +1,578 @@
+{
+  "source": "USDA FoodData Central, SR Legacy (April 2018), public domain",
+  "ingredients": [
+    {
+      "id": "moong_dal",
+      "name": "Moong dal (split yellow mung)",
+      "hindi": "मूंग दाल",
+      "fdcId": 174256,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "cup": 207
+      }
+    },
+    {
+      "id": "masoor_dal",
+      "name": "Masoor dal (red lentils)",
+      "hindi": "मसूर दाल",
+      "fdcId": 174284,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "toor_dal",
+      "name": "Toor dal (pigeon peas)",
+      "hindi": "तूर दाल",
+      "fdcId": 172436,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "chickpeas",
+      "name": "Kabuli chana (chickpeas, dry)",
+      "hindi": "काबुली चना",
+      "fdcId": 173756,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "rajma",
+      "name": "Rajma (red kidney beans, dry)",
+      "hindi": "राजमा",
+      "fdcId": 173744,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "besan",
+      "name": "Besan (gram flour)",
+      "hindi": "बेसन",
+      "fdcId": 174288,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "cup": 92,
+        "tbsp": 6
+      },
+      "note": "Volume weights: sifted gram flour, typical kitchen measure."
+    },
+    {
+      "id": "rice",
+      "name": "Rice (white, raw)",
+      "hindi": "चावल",
+      "fdcId": 168877,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "sooji",
+      "name": "Sooji / rava (semolina)",
+      "hindi": "सूजी",
+      "fdcId": 169715,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false
+    },
+    {
+      "id": "oats",
+      "name": "Rolled oats",
+      "hindi": "ओट्स",
+      "fdcId": 169705,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "note": "Oats are often cross-contaminated with wheat, so treated as containing gluten."
+    },
+    {
+      "id": "moong_sprouts",
+      "name": "Moong sprouts",
+      "hindi": "अंकुरित मूंग",
+      "fdcId": 169957,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "note": "Jain practice generally excludes sprouts."
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "hindi": "प्याज",
+      "fdcId": 170000,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "piece": "medium (2-1/2\" dia)",
+      "pieceName": "medium"
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "hindi": "टमाटर",
+      "fdcId": 170457,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "piece": "medium whole (2-3/5\" dia)",
+      "pieceName": "medium"
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "hindi": "लहसुन",
+      "fdcId": 169230,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "piece": "clove",
+      "pieceName": "clove"
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger (fresh)",
+      "hindi": "अदरक",
+      "fdcId": 169231,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "piece": 10,
+      "pieceName": "1-inch piece",
+      "overrides": {
+        "tsp": 2,
+        "tbsp": 6
+      },
+      "note": "1-inch piece ≈ 10 g; grated ginger tsp ≈ 2 g (kitchen measure)."
+    },
+    {
+      "id": "green_chili",
+      "name": "Green chilli",
+      "hindi": "हरी मिर्च",
+      "fdcId": 170497,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "piece": 5,
+      "pieceName": "",
+      "note": "Indian green chillies weigh ~5 g, much lighter than the USDA reference pepper (45 g)."
+    },
+    {
+      "id": "coriander_leaves",
+      "name": "Coriander leaves",
+      "hindi": "हरा धनिया",
+      "fdcId": 169997,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tbsp": 1,
+        "cup": 16
+      },
+      "note": "Chopped, loosely packed."
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach",
+      "hindi": "पालक",
+      "fdcId": 168462,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "hindi": "आलू",
+      "fdcId": 170026,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "piece": 170,
+      "pieceName": "medium",
+      "note": "Medium Indian potato ≈ 170 g."
+    },
+    {
+      "id": "carrot",
+      "name": "Carrot",
+      "hindi": "गाजर",
+      "fdcId": 170393,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "piece": 60,
+      "pieceName": "medium"
+    },
+    {
+      "id": "green_peas",
+      "name": "Green peas",
+      "hindi": "मटर",
+      "fdcId": 170419,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "cauliflower",
+      "name": "Cauliflower",
+      "hindi": "फूलगोभी",
+      "fdcId": 169986,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "capsicum",
+      "name": "Capsicum (green)",
+      "hindi": "शिमला मिर्च",
+      "fdcId": 170427,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "piece": 120,
+      "pieceName": "medium"
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "hindi": "खीरा",
+      "fdcId": 168409,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "piece": 200,
+      "pieceName": "medium"
+    },
+    {
+      "id": "lemon_juice",
+      "name": "Lemon juice",
+      "hindi": "नींबू का रस",
+      "fdcId": 167747,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "tamarind",
+      "name": "Tamarind pulp",
+      "hindi": "इमली",
+      "fdcId": 167763,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tbsp": 15,
+        "tsp": 5
+      }
+    },
+    {
+      "id": "ghee",
+      "name": "Ghee",
+      "hindi": "घी",
+      "fdcId": 171314,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 4.7,
+        "tbsp": 14
+      }
+    },
+    {
+      "id": "curd",
+      "name": "Curd (plain whole-milk yogurt)",
+      "hindi": "दही",
+      "fdcId": 171284,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "overrides": {
+        "cup": 245
+      }
+    },
+    {
+      "id": "milk",
+      "name": "Milk (whole)",
+      "hindi": "दूध",
+      "fdcId": 171265,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false
+    },
+    {
+      "id": "egg",
+      "name": "Egg",
+      "hindi": "अंडा",
+      "fdcId": 171287,
+      "animal": "egg",
+      "allergens": [
+        "eggs"
+      ],
+      "jainExcluded": false,
+      "piece": "medium",
+      "pieceName": "",
+      "note": "Indian eggs are typically medium (≈44 g)."
+    },
+    {
+      "id": "chicken_thigh",
+      "name": "Chicken thigh (boneless, skinless)",
+      "hindi": "चिकन",
+      "fdcId": 173627,
+      "animal": "meat",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "chicken_breast",
+      "name": "Chicken breast (boneless, skinless)",
+      "hindi": "चिकन ब्रेस्ट",
+      "fdcId": 171077,
+      "animal": "meat",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "mackerel",
+      "name": "Fish (mackerel / bangda)",
+      "hindi": "बांगड़ा",
+      "fdcId": 173672,
+      "animal": "fish",
+      "allergens": [
+        "fish"
+      ],
+      "jainExcluded": false
+    },
+    {
+      "id": "prawns",
+      "name": "Prawns",
+      "hindi": "झींगा",
+      "fdcId": 175179,
+      "animal": "shellfish",
+      "allergens": [
+        "shellfish"
+      ],
+      "jainExcluded": false
+    },
+    {
+      "id": "cooking_oil",
+      "name": "Cooking oil (sunflower)",
+      "hindi": "तेल",
+      "fdcId": 171025,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 4.5,
+        "tbsp": 13.6
+      },
+      "note": "Refined sunflower oil; most neutral Indian cooking oils are nutritionally similar."
+    },
+    {
+      "id": "coconut_oil",
+      "name": "Coconut oil",
+      "hindi": "नारियल तेल",
+      "fdcId": 171412,
+      "animal": "none",
+      "allergens": [
+        "tree_nuts"
+      ],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 4.5,
+        "tbsp": 13.6
+      },
+      "note": "Coconut is tagged as a tree nut as a precaution (US FDA lists it as one)."
+    },
+    {
+      "id": "mustard_oil",
+      "name": "Mustard oil",
+      "hindi": "सरसों का तेल",
+      "fdcId": 172337,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 4.5,
+        "tbsp": 13.6
+      }
+    },
+    {
+      "id": "coconut_milk",
+      "name": "Coconut milk",
+      "hindi": "नारियल का दूध",
+      "fdcId": 170172,
+      "animal": "none",
+      "allergens": [
+        "tree_nuts"
+      ],
+      "jainExcluded": false
+    },
+    {
+      "id": "peanuts",
+      "name": "Peanuts",
+      "hindi": "मूंगफली",
+      "fdcId": 172430,
+      "animal": "none",
+      "allergens": [
+        "peanuts"
+      ],
+      "jainExcluded": false
+    },
+    {
+      "id": "cashews",
+      "name": "Cashews",
+      "hindi": "काजू",
+      "fdcId": 170162,
+      "animal": "none",
+      "allergens": [
+        "tree_nuts"
+      ],
+      "jainExcluded": false
+    },
+    {
+      "id": "salt",
+      "name": "Salt",
+      "hindi": "नमक",
+      "fdcId": 173468,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "cumin_seeds",
+      "name": "Cumin seeds (jeera)",
+      "hindi": "जीरा",
+      "fdcId": 170923,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "mustard_seeds",
+      "name": "Mustard seeds (rai)",
+      "hindi": "राई",
+      "fdcId": 170929,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 3.3
+      },
+      "note": "Mustard is a common allergen not yet in our allergen list; users can add it as a custom allergy."
+    },
+    {
+      "id": "turmeric",
+      "name": "Turmeric powder (haldi)",
+      "hindi": "हल्दी",
+      "fdcId": 172231,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "red_chili_powder",
+      "name": "Red chilli powder",
+      "hindi": "लाल मिर्च पाउडर",
+      "fdcId": 170932,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 2.5
+      }
+    },
+    {
+      "id": "coriander_powder",
+      "name": "Coriander powder (dhania)",
+      "hindi": "धनिया पाउडर",
+      "fdcId": 170922,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 1.8
+      }
+    },
+    {
+      "id": "garam_masala",
+      "name": "Garam masala",
+      "hindi": "गरम मसाला",
+      "fdcId": 171320,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 2.6
+      },
+      "note": "No USDA entry for garam masala; ground cinnamon used as the closest reference. Amounts are tiny, so the effect on nutrition is negligible."
+    },
+    {
+      "id": "black_pepper",
+      "name": "Black pepper",
+      "hindi": "काली मिर्च",
+      "fdcId": 170931,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "bay_leaf",
+      "name": "Bay leaf (tej patta)",
+      "hindi": "तेज पत्ता",
+      "fdcId": 170917,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "piece": 0.2,
+      "pieceName": ""
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "hindi": "चीनी",
+      "fdcId": 169655,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false
+    },
+    {
+      "id": "jaggery",
+      "name": "Jaggery",
+      "hindi": "गुड़",
+      "fdcId": 168833,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 4.6,
+        "tbsp": 13.8
+      },
+      "note": "No USDA entry for jaggery; brown sugar used as the closest reference."
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "hindi": "पानी",
+      "fdcId": null,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "note": "No nutritional contribution."
+    }
+  ]
+}

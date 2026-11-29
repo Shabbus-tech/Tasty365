@@ -7,7 +7,7 @@ Run everything: `pnpm check` (lint + typecheck + unit tests across the monorepo)
 | Shared logic | Vitest | `packages/*/src/**/*.test.ts` |
 | Web build | `next build` | CI |
 | Mobile bundle | `expo export` for Android + iOS | CI |
-| Web end-to-end | Playwright (from Phase 2) | `apps/web/e2e` |
+| Web end-to-end | `pnpm --filter web e2e` — Playwright against a simulated Supabase (desktop + phone) | `apps/web/e2e` |
 | Mobile end-to-end | Maestro (from Phase 3) | `apps/mobile/.maestro` |
 | Database | `pnpm test:db`: migrations + RLS on real PostgreSQL with Supabase auth stand-in | `supabase/tests` |
 
@@ -24,6 +24,12 @@ Run everything: `pnpm check` (lint + typecheck + unit tests across the monorepo)
 - Unit: 31 core + 10 api + 12 design tests.
 - Database: every RLS rule, constraint, consent rule and account deletion asserted on PostgreSQL 16.
 - Web: browser run-through against a simulated Supabase (network interception): sign-in with wrong and right code, all onboarding steps incl. consent enforcement, exact saved payload, profile summary, typed-confirmation deletion. (Scripted ad hoc; a committed Playwright suite comes in Phase 3.)
+
+## Phase 3 verification
+
+- Unit: 68 core (incl. nutrition hand-calculation, unit conversion, health-tag thresholds, search/filter/daily picks, personal warnings), 26 content (every recipe compiles; energy sanity check vs macros; derived diet/allergens/Jain for known dishes; unreviewed recipes hidden from allergy users), 15 api, 12 design.
+- Database: saved recipes and cooking log RLS, constraints and cascade on account deletion.
+- Browser: 9 Playwright tests — daily picks, discover filters/search, recipe page scaling and structured data, cooking mode, save → Saved → cooked with rating, allergy/diet warnings and hiding, sitemap.
 
 ## Not yet verified
 

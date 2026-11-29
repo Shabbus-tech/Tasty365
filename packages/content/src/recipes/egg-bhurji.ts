@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'egg-bhurji',
+  emoji: '🍳',
+  title: 'Egg Bhurji',
+  hindiTitle: 'अंडा भुर्जी',
+  description: 'Indian-style scrambled eggs with onion, tomato and green chilli. A 15-minute high-protein breakfast or dinner.',
+  cuisine: 'north_indian',
+  mealTypes: ['breakfast', 'dinner'],
+  servings: 2,
+  prepMinutes: 5,
+  cookMinutes: 10,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['beginner_friendly'],
+  ingredients: [
+    { ingredient: 'egg', quantity: 4, unit: 'piece' },
+    { ingredient: 'cooking_oil', quantity: 2, unit: 'tsp' },
+    { ingredient: 'onion', quantity: 1, unit: 'piece', note: 'finely chopped' },
+    { ingredient: 'tomato', quantity: 1, unit: 'piece', note: 'finely chopped' },
+    { ingredient: 'green_chili', quantity: 1, unit: 'piece', note: 'finely chopped' },
+    { ingredient: 'turmeric', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'red_chili_powder', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'salt', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'coriander_leaves', quantity: 2, unit: 'tbsp', note: 'chopped' },
+  ],
+  steps: [
+    { text: 'Heat the oil in a pan and sauté the onion and green chilli until soft.', minutes: 3 },
+    { text: 'Add the tomato, turmeric, chilli powder and salt and cook until the tomato softens.', minutes: 3 },
+    { text: 'Beat the eggs and pour them in. Stir gently on low heat until just set.', minutes: 3 },
+    { text: 'Finish with coriander and serve with roti or toast.' },
+  ],
+  tips: ['Take the pan off the heat while the eggs are still slightly soft; they keep cooking.'],
+  substitutions: [],
+  review: DRAFT,
+});

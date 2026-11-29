@@ -1,0 +1,199 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import {
+  ALLERGEN_LABELS,
+  BUDGET_LABELS,
+  DIET_LABELS,
+  HEALTH_TAG_RULES,
+  NUTRIENT_KEYS,
+  NUTRIENT_LABELS,
+  brand,
+  formatAmount,
+  personalWarnings,
+  profileFromRow,
+} from '@tasty365/core';
+import { getRecipe } from '@tasty365/content';
+import { VegMark } from '@/components/recipe/veg-mark';
+import { Screen } from '@/components/screen';
+import { Button, Card, Notice } from '@/components/ui';
+import { useAccount } from '@/lib/account';
+import { useSaved } from '@/lib/saved';
+import { colors, radius, spacing, type } from '@/theme';
+
+export default function RecipeScreen() {
+  const { slug } = useLocalSearchParams<{ slug: string }>();
+  const recipe = getRecipe(slug);
+  const { state } = useAccount();
+  const { signedIn, saved, toggle, error } = useSaved();
+  const [servings, setServings] = useState(recipe?.servings ?? 1);
+
+  if (!recipe) {
+    return (
+      <Screen hasHeader>
+        <Notice tone="error">This recipe is no longer available.</Notice>
+      </Screen>
+    );
+  }
+  const n = recipe.nutrition;
+  const personal =
+    state.status === 'signed_in' && state.profile?.onboarding_completed_at
+      ? personalWarnings(recipe, profileFromRow(state.profile))
+      : { warnings: [], notes: [] };
+  const isSaved = saved.includes(recipe.slug);
+
+  return (
+    <Screen hasHeader>
+      <Stack.Screen options={{ title: '' }} />
+      <View style={styles.art}>
+        <Text style={{ fontSize: 72 }} accessibilityLabel={`${recipe.title} (photo coming soon)`}>
+          {recipe.emoji}
+        </Text>
+      </View>
+
+      <View style={{ gap: spacing.sm }}>
+        <View style={styles.titleRow}>
+          <VegMark diet={recipe.diet} size={20} />
+          <Text style={[type.display, { flex: 1 }]}>{recipe.title}</Text>
+        </View>
+        {recipe.hindiTitle ? <Text style={type.muted}>{recipe.hindiTitle}</Text> : null}
+        <Text style={type.muted}>{recipe.description}</Text>
+        <View style={styles.tags}>
+          <Text style={styles.tagPlain}>{DIET_LABELS[recipe.diet]}</Text>
+          {recipe.jainFriendly && <Text style={styles.tagPlain}>Jain-friendly</Text>}
+          {recipe.healthTags.map((t) => (
+            <Text key={t} style={styles.tag}>
+              {HEALTH_TAG_RULES[t].label}
+            </Text>
+          ))}
+        </View>
+        <Text style={type.small}>
+          {recipe.totalMinutes} min{recipe.soakHours ? ` + ${recipe.soakHours} h soaking` : ''} · serves {recipe.servings} · {n.perServing.kcal} kcal per serving ·{' '}
+          {BUDGET_LABELS[recipe.costBand].label}
+        </Text>
+      </View>
+
+      <View style={styles.actions}>
+        <View style={{ flex: 2 }}>
+          <Button title="Start cooking" onPress={() => router.push(`/cook/${recipe.slug}`)} />
+        </View>
+        <View style={{ flex: 1 }}>
+          {signedIn ? (
+            <Button title={isSaved ? 'Saved ♥' : 'Save'} variant="secondary" onPress={() => toggle(recipe.slug)} />
+          ) : (
+            <Button title="Save" variant="secondary" onPress={() => router.push('/login')} />
+          )}
+        </View>
+      </View>
+      {error ? <Notice tone="error">{error}</Notice> : null}
+
+      {!recipe.review.kitchenTested && (
+        <Notice>Draft recipe: not yet kitchen-tested by the {brand.name} team. Quantities and timings may change.</Notice>
+      )}
+      {personal.warnings.map((w) => (
+        <Notice key={w} tone="error">
+          {w}
+        </Notice>
+      ))}
+      {personal.notes.map((w) => (
+        <Notice key={w}>{w}</Notice>
+      ))}
+
+      <View style={{ gap: spacing.md }}>
+        <View style={styles.between}>
+          <Text style={type.title}>Ingredients</Text>
+          <View style={styles.stepper}>
+            <Button title="−" variant="secondary" disabled={servings <= 1} onPress={() => setServings(servings - 1)} />
+            <Text style={type.label} accessibilityLiveRegion="polite">
+              {servings} {servings === 1 ? 'serving' : 'servings'}
+            </Text>
+            <Button title="+" variant="secondary" disabled={servings >= 12} onPress={() => setServings(servings + 1)} />
+          </View>
+        </View>
+        <Card>
+          {recipe.ingredients.map((l, i) => (
+            <View key={i} style={styles.ingredient}>
+              <Text style={[type.label, styles.amount]}>{formatAmount(l, recipe.servings, servings)}</Text>
+              <Text style={[type.body, { flex: 1 }]}>
+                {l.name}
+                {l.note ? <Text style={type.muted}>, {l.note}</Text> : null}
+                {l.optional ? <Text style={type.small}> (optional)</Text> : null}
+              </Text>
+            </View>
+          ))}
+        </Card>
+      </View>
+
+      <View style={{ gap: spacing.md }}>
+        <Text style={type.title}>Method</Text>
+        {recipe.steps.map((s, i) => (
+          <View key={i} style={styles.step}>
+            <Text style={styles.stepNo}>{i + 1}</Text>
+            <Text style={[type.body, { flex: 1 }]}>
+              {s.text}
+              {s.minutes ? <Text style={type.small}> ({s.minutes} min)</Text> : null}
+            </Text>
+          </View>
+        ))}
+      </View>
+
+      {recipe.tips.length + recipe.substitutions.length > 0 && (
+        <View style={{ gap: spacing.sm }}>
+          <Text style={type.title}>Tips & swaps</Text>
+          {recipe.tips.map((t) => (
+            <Text key={t} style={type.body}>
+              • {t}
+            </Text>
+          ))}
+          {recipe.substitutions.map((s) => (
+            <Text key={s.ingredient + s.with} style={type.body}>
+              • Swap {recipe.ingredients.find((i) => i.ingredient === s.ingredient)?.name ?? s.ingredient} for {s.with}
+              {s.note ? `. ${s.note}` : ''}
+            </Text>
+          ))}
+        </View>
+      )}
+
+      <Card>
+        <Text style={type.title}>Nutrition per serving</Text>
+        {NUTRIENT_KEYS.map((k) => (
+          <View key={k} style={styles.between}>
+            <Text style={k === 'kcal' ? type.label : type.muted}>{NUTRIENT_LABELS[k].label}</Text>
+            <Text style={k === 'kcal' ? type.label : type.body}>
+              {n.perServing[k]} {NUTRIENT_LABELS[k].unit}
+              {n.incomplete.includes(k) ? ' (partial)' : ''}
+            </Text>
+          </View>
+        ))}
+        <Text style={type.small}>
+          Estimated from raw ingredient weights using {n.sources.join(', ')}. Cooking losses not included. Calculation {n.calculationVersion}.
+        </Text>
+      </Card>
+
+      <Card>
+        <Text style={type.title}>Allergens</Text>
+        <Text style={type.body}>
+          {recipe.allergens.length ? `Contains: ${recipe.allergens.map((a) => ALLERGEN_LABELS[a]).join(', ')}.` : 'None of the 9 common allergens we track.'}
+        </Text>
+        <Text style={type.small}>
+          {recipe.allergensReviewed ? 'Reviewed by our team.' : 'Worked out automatically from the ingredients; not yet reviewed by our team.'} Always check packaged ingredient labels.
+        </Text>
+      </Card>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  art: { aspectRatio: 16 / 9, borderRadius: radius.xl, backgroundColor: colors.secondarySoft, alignItems: 'center', justifyContent: 'center' },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  tag: { backgroundColor: colors.secondarySoft, color: colors.primary, fontWeight: '600', fontSize: 13, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },
+  tagPlain: { backgroundColor: colors.surfaceMuted, color: colors.text, fontSize: 13, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },
+  actions: { flexDirection: 'row', gap: spacing.md },
+  between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md },
+  stepper: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  ingredient: { flexDirection: 'row', gap: spacing.md },
+  amount: { width: 96 },
+  step: { flexDirection: 'row', gap: spacing.md },
+  stepNo: { width: 28, height: 28, borderRadius: 14, backgroundColor: colors.primary, color: colors.onPrimary, textAlign: 'center', lineHeight: 28, fontWeight: '700', overflow: 'hidden' },
+});

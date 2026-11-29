@@ -1,0 +1,99 @@
+import { expect, test } from "@playwright/test";
+import { ONBOARDED, mockSupabase, signIn } from "./mock-supabase";
+
+test.describe("signed out", () => {
+  test.beforeEach(async ({ page }) => {
+    await mockSupabase(page);
+  });
+
+  test("home shows today's picks that open recipe pages @phone", async ({ page }) => {
+    await page.goto("/");
+    const picks = page.getByRole("heading", { name: "Today’s picks" }).locator("xpath=ancestor::section").getByRole("link").filter({ hasText: "min" });
+    await expect(picks).toHaveCount(3);
+    await picks.first().click();
+    await expect(page).toHaveURL(/\/recipes\//);
+    await expect(page.getByRole("heading", { name: /Nutrition/ })).toBeVisible();
+  });
+
+  test("discover filters and search, kept in the URL", async ({ page }) => {
+    await page.goto("/discover");
+    await expect(page.getByText(/^16 recipes/)).toBeVisible();
+    await page.getByRole("button", { name: "Non-veg" }).click();
+    await expect(page).toHaveURL(/diet=non_veg/);
+    await expect(page.getByText(/^3 recipes/)).toBeVisible();
+    await page.getByRole("button", { name: "All", exact: true }).click();
+    await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
+    await expect(page.getByText(/^1 recipe$/)).toBeVisible();
+    await page.goto("/discover?tag=high_protein&diet=veg");
+    await expect(page.getByRole("link", { name: /Moong Dal Chilla/ })).toBeVisible();
+  });
+
+  test("recipe page: nutrition, scaling, allergens, structured data", async ({ page }) => {
+    await page.goto("/recipes/masoor-dal-tadka");
+    await expect(page.getByRole("heading", { level: 1, name: "Masoor Dal Tadka" })).toBeVisible();
+    await expect(page.getByText("Draft recipe:")).toBeVisible();
+    await expect(page.getByText("Contains: Dairy.")).toBeVisible();
+    const dal = page.getByRole("listitem").filter({ hasText: "Masoor dal (red lentils)" });
+    await expect(dal).toContainText("150 g");
+    await page.getByRole("button", { name: "More servings" }).click();
+    await expect(page.getByText("5 servings")).toBeVisible();
+    await expect(dal).toContainText("190 g");
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(ld["@type"]).toBe("Recipe");
+    expect(ld.nutrition.calories).toMatch(/kcal$/);
+    await expect(page.getByRole("link", { name: "Sign in to save" })).toBeVisible();
+  });
+
+  test("cooking mode walks through steps", async ({ page }) => {
+    await page.goto("/recipes/jeera-rice/cook");
+    await page.getByRole("button", { name: "Start" }).click();
+    await expect(page.getByText("Step 1 of 4")).toBeVisible();
+    for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next step" }).click();
+    await page.getByRole("button", { name: "Finish" }).click();
+    await expect(page.getByRole("heading", { name: "Enjoy your meal!" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
+  });
+
+  test("sitemap lists recipes", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("https://tasty365.example/recipes/rajma");
+  });
+});
+
+test.describe("signed in", () => {
+  test("save a recipe, see it in Saved, log it as cooked", async ({ page }) => {
+    const sb = await mockSupabase(page, { profile: { onboarding_completed_at: "2026-01-01T00:00:00Z", diet: "no_preference" } });
+    await signIn(page, "/recipes/rajma");
+    await expect(page).toHaveURL("/recipes/rajma");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Saved" })).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => sb.saved).toEqual(["rajma"]);
+
+    await page.goto("/saved");
+    await expect(page.getByRole("link", { name: /Rajma/ })).toBeVisible();
+
+    await page.goto("/recipes/rajma/cook");
+    await page.getByRole("button", { name: "Start" }).click();
+    while (await page.getByRole("button", { name: "Next step" }).isVisible()) await page.getByRole("button", { name: "Next step" }).click();
+    await page.getByRole("button", { name: "Finish" }).click();
+    await page.getByRole("radio", { name: "4 stars" }).click();
+    await page.getByRole("button", { name: "I cooked this" }).click();
+    await expect(page.getByText("Added to your cooking history")).toBeVisible();
+    await expect.poll(() => sb.cooked).toEqual([expect.objectContaining({ recipe_slug: "rajma", rating: 4 })]);
+  });
+
+  test("vegetarian with dairy and mustard allergies gets safe results and warnings", async ({ page }) => {
+    await mockSupabase(page, { profile: ONBOARDED });
+    await signIn(page, "/discover");
+    await expect(page).toHaveURL("/discover");
+    // Draft recipes have unreviewed allergens, so nothing is shown to a user with allergies.
+    await expect(page.getByText(/0 recipes · 16 hidden based on your diet and allergies/)).toBeVisible();
+
+    await page.goto("/recipes/vegetable-upma");
+    await expect(page.getByText(/hasn’t been checked by our team yet/)).toBeVisible();
+    await expect(page.getByText("Contains mustard, which you listed as an allergy.")).toBeVisible();
+
+    await page.goto("/recipes/chicken-curry");
+    await expect(page.getByText(/doesn’t match your diet \(Vegetarian\)/)).toBeVisible();
+  });
+});

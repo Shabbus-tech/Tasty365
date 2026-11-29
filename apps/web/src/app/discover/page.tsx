@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { Suspense } from "react";
+import { DiscoverClient } from "@/components/recipe/discover-client";
+import { Spinner } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Discover" };
+export const metadata: Metadata = {
+  title: "Discover healthy Indian recipes",
+  description: "Search and filter healthy Indian recipes by diet, meal, cooking time, cuisine and nutrition.",
+};
 
-export default function Page() {
+export default function DiscoverPage() {
   return (
-    <ComingSoon title="Discover" phase="Phase 3" description="Browse and search healthy Indian recipes by diet, cuisine, meal, cooking time and health goal.">
-      Search, filters and recipe pages with a full nutrition panel.
-    </ComingSoon>
+    <Suspense fallback={<Spinner label="Loading recipes" />}>
+      <DiscoverClient />
+    </Suspense>
   );
 }

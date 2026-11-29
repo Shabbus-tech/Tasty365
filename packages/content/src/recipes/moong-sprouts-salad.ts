@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'moong-sprouts-salad',
+  emoji: '🥗',
+  title: 'Moong Sprouts Salad',
+  hindiTitle: 'अंकुरित मूंग सलाद',
+  description: 'Crunchy sprouted moong with cucumber, tomato, onion, lemon and green chilli. A no-cook, high-fibre snack.',
+  cuisine: 'maharashtrian',
+  mealTypes: ['snack', 'breakfast'],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 0,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['beginner_friendly', 'tiffin'],
+  ingredients: [
+    { ingredient: 'moong_sprouts', quantity: 200, unit: 'g' },
+    { ingredient: 'cucumber', quantity: 0.5, unit: 'piece', note: 'diced' },
+    { ingredient: 'tomato', quantity: 1, unit: 'piece', note: 'diced' },
+    { ingredient: 'onion', quantity: 0.5, unit: 'piece', note: 'finely chopped' },
+    { ingredient: 'green_chili', quantity: 1, unit: 'piece', note: 'finely chopped' },
+    { ingredient: 'lemon_juice', quantity: 15, unit: 'ml' },
+    { ingredient: 'salt', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'cumin_seeds', quantity: 0.5, unit: 'tsp', note: 'roasted and crushed' },
+    { ingredient: 'coriander_leaves', quantity: 2, unit: 'tbsp' },
+  ],
+  steps: [
+    { text: 'Steam or blanch the sprouts for 2–3 minutes if you prefer them softer, then cool.', minutes: 3 },
+    { text: 'Mix the sprouts with cucumber, tomato, onion and green chilli.' },
+    { text: 'Just before serving, add lemon juice, salt, roasted cumin and coriander and toss.' },
+  ],
+  tips: ['Add salt and lemon only when serving so the salad stays crunchy.'],
+  substitutions: [{ ingredient: 'moong_sprouts', with: 'Boiled chickpeas', note: 'For a Jain-friendly version, also skip the onion.' }],
+  review: DRAFT,
+});

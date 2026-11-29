@@ -17,6 +17,8 @@ export default function RootLayout() {
         <Stack.Screen name="saved" options={{ title: 'Saved recipes' }} />
         <Stack.Screen name="login" options={{ title: 'Sign in', presentation: 'modal' }} />
         <Stack.Screen name="onboarding" options={{ title: 'Your preferences', gestureEnabled: false }} />
+        <Stack.Screen name="recipe/[slug]" options={{ title: '', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="cook/[slug]" options={{ presentation: 'fullScreenModal' }} />
       </Stack>
     </AccountProvider>
   );

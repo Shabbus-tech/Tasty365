@@ -13,6 +13,8 @@ Health-first Indian recipe and meal-planning app: web (Next.js) + Android/iOS (E
 - `pnpm dev:mobile` — Expo dev server
 - `pnpm --filter web build` — production web build
 - `pnpm test:db` — apply migrations + run RLS tests on a throwaway local PostgreSQL
+- `pnpm --filter web e2e` — Playwright browser tests against a simulated Supabase (builds the app first)
+- Adding recipes or ingredients: see `docs/CONTENT.md`
 - Env: `apps/web/.env.local` (`NEXT_PUBLIC_SUPABASE_*`), `apps/mobile/.env` (`EXPO_PUBLIC_SUPABASE_*`); see `.env.example` files
 
 ## Rules
@@ -23,4 +25,5 @@ Health-first Indian recipe and meal-planning app: web (Next.js) + Android/iOS (E
 - Unbuilt features use the ComingSoon placeholder; never fake data or claim completeness.
 - Update `docs/CHANGELOG.md`, `docs/ROADMAP.md` and other docs when decisions or features change.
 - Secrets never committed or bundled into clients. Apps only ever get the Supabase anon key.
+- Nutrition, diet, allergens, Jain suitability and health tags are always **derived** by `compileRecipe`; never hand-write them.
 - Every schema change: new migration in `supabase/migrations`, RLS on every table, tests in `supabase/tests`, vocabulary sync test must pass.

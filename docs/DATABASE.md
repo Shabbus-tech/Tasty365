@@ -9,7 +9,9 @@ All tables get primary keys, foreign keys, indexes on lookup columns, `created_a
 | Table | Key columns | Notes |
 |---|---|---|
 | ✅ `profiles` | id (= auth user), display_name, diet, cuisines[], goals[], allergies[], custom_allergies[], disliked_ingredients[] (free text until the ingredient table exists), cooking_time, budget, household_size, allergy_data_consent_at, onboarding_completed_at | Created by sign-up trigger. Owner-only RLS (select/update; column-level grants). Allergies require consent timestamp. |
-| `recipes` | id, slug, title, description, image_url, diet, jain_friendly, cuisine, meal_types[], prep/cook/total_time, difficulty, servings, cost_band, status, source, review_status | Public read when `status = 'published'`. |
+| ✅ `saved_recipes` | user_id, recipe_slug | Own rows only (select/insert/delete). |
+| ✅ `cooked_log` | user_id, recipe_slug, cooked_on, rating | North Star. One entry per recipe per day; rating editable. Own rows only. |
+| `recipes` *(deferred, D17)* | id, slug, title, description, image_url, diet, jain_friendly, cuisine, meal_types[], prep/cook/total_time, difficulty, servings, cost_band, status, source, review_status | Public read when `status = 'published'`. |
 | `ingredients` | id, name, canonical_name, category, food_composition_ref, allergen_tags[], is_root_vegetable | `is_root_vegetable` supports the Jain flag. |
 | `recipe_ingredients` | recipe_id, ingredient_id, quantity, unit, grams, preparation_note, optional | `grams` is the normalised quantity used by the nutrition engine. |
 | `recipe_nutrition` | recipe_id, serving_size_g, calories, protein, carbohydrates, fat, fibre, sugar, sodium, saturated_fat, data_source, calculation_version, is_estimate | Calculated, never AI-generated. |

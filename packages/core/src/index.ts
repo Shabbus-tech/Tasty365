@@ -4,3 +4,7 @@ export * from './labels';
 export * from './diet';
 export * from './profile';
 export * from './navigation';
+export * from './nutrition';
+export * from './recipe';
+export * from './discover';
+export * from './warnings';

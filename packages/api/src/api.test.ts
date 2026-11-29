@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { friendlyAuthError, readSupabaseConfig, sendEmailCode, verifyEmailCode, deleteMyAccount } from './index';
+import { friendlyAuthError, readSupabaseConfig, sendEmailCode, verifyEmailCode, deleteMyAccount, setRecipeSaved, logCooked } from './index';
 
 const fakeClient = (overrides: Record<string, unknown> = {}) => {
   const auth = {
@@ -72,5 +72,44 @@ describe('friendlyAuthError', () => {
   it('never leaks raw messages', () => {
     expect(friendlyAuthError('Database error: relation xyz')).toBe('Something went wrong. Please try again.');
     expect(friendlyAuthError('Token has expired or is invalid')).toMatch(/expired/);
+  });
+});
+
+describe('recipes api', () => {
+  const chain = (result: unknown) => {
+    const c: Record<string, unknown> = {};
+    for (const m of ['select', 'order', 'upsert', 'delete', 'eq', 'insert', 'update']) c[m] = vi.fn(() => c);
+    (c as { then: unknown }).then = (res: (v: unknown) => unknown) => Promise.resolve(result).then(res);
+    return c;
+  };
+  const client = (result: unknown, user: { id: string } | null = { id: 'u1' }) => {
+    const q = chain(result);
+    return { q, c: { auth: { getUser: vi.fn().mockResolvedValue({ data: { user } }) }, from: vi.fn(() => q) } as unknown as SupabaseClient };
+  };
+
+  it('rejects malformed slugs without a request', async () => {
+    const { c } = client({ error: null });
+    expect((await setRecipeSaved(c, 'DROP TABLE', true)).ok).toBe(false);
+    expect(c.from).not.toHaveBeenCalled();
+  });
+  it('requires sign-in to save', async () => {
+    const { c } = client({ error: null }, null);
+    expect(await setRecipeSaved(c, 'rajma', true)).toEqual({ ok: false, error: 'Please sign in to save recipes.' });
+  });
+  it('saves and unsaves for the current user', async () => {
+    const { c, q } = client({ error: null });
+    expect(await setRecipeSaved(c, 'rajma', true)).toEqual({ ok: true });
+    expect(q.upsert).toHaveBeenCalledWith({ user_id: 'u1', recipe_slug: 'rajma' }, expect.anything());
+    expect(await setRecipeSaved(c, 'rajma', false)).toEqual({ ok: true });
+    expect(q.eq).toHaveBeenCalledWith('user_id', 'u1');
+  });
+  it('treats a second "cooked" on the same day as success', async () => {
+    const { c } = client({ error: { code: '23505' } });
+    expect(await logCooked(c, 'rajma')).toEqual({ ok: true });
+  });
+  it('validates ratings', async () => {
+    const { c } = client({ error: null });
+    expect((await logCooked(c, 'rajma', 6)).ok).toBe(false);
+    expect(await logCooked(c, 'rajma', 5)).toEqual({ ok: true });
   });
 });
