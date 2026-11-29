@@ -101,9 +101,10 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
 export async function signIn(page: Page, next = "/") {
   await page.goto(`/login?next=${encodeURIComponent(next)}`);
   await page.getByLabel("Email address").fill("asha@example.com");
-  await page.getByRole("button", { name: "Email me a code" }).click();
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await page.getByText("Have a code instead?").click();
   await page.getByLabel("One-time code").fill("123456");
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in with code" }).click();
 }
 
 export const ONBOARDED = {

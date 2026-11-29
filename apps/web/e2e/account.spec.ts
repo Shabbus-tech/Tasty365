@@ -10,14 +10,16 @@ test("sign in, onboard, view profile and delete account", async ({ page }) => {
   await expect(page).toHaveURL(/\/login\?next=\/onboarding/);
 
   await page.getByLabel("Email address").fill("  Asha@Example.com ");
-  await page.getByRole("button", { name: "Email me a code" }).click();
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  await page.getByText("Have a code instead?").click();
   await page.getByLabel("One-time code").fill("000000");
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in with code" }).click();
   await expect(page.getByText("That code is incorrect or has expired")).toBeVisible();
   expect(sb.otpEmail).toBe("asha@example.com");
 
   await page.getByLabel("One-time code").fill("123456");
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in with code" }).click();
   await expect(page.getByRole("heading", { name: "How do you eat?" })).toBeVisible();
   await page.getByRole("radio", { name: /Jain/ }).click();
   await page.getByRole("button", { name: "Continue" }).click();
@@ -55,8 +57,9 @@ test("sign in by tapping the email link on the same browser", async ({ page }) =
   const sb = await mockSupabase(page);
   await page.goto("/login");
   await page.getByLabel("Email address").fill("asha@example.com");
-  await page.getByRole("button", { name: "Email me a code" }).click();
-  await expect(page.getByText(/Tap the sign-in link/)).toBeVisible();
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await expect(page.getByText(/We sent a sign-in link to/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Send again in \d+s/ })).toBeDisabled();
   expect(sb.otpRedirect).toBe("http://localhost:3101/auth/callback?next=%2F");
   expect(sb.otpChallenge, "PKCE challenge sent with the request").toBeTruthy();
 
@@ -77,4 +80,21 @@ test("an expired link says so", async ({ page }) => {
   await mockSupabase(page);
   await page.goto("/auth/callback?error=access_denied&error_description=Email+link+is+invalid+or+has+expired");
   await expect(page.getByText(/expired or was already used/)).toBeVisible();
+});
+
+test("the waiting tab moves on by itself after the link is tapped in another tab", async ({ page, context }) => {
+  await mockSupabase(page);
+  await page.goto("/login");
+  await page.getByLabel("Email address").fill("asha@example.com");
+  await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+
+  // The email client opens the link in a new tab of the same browser.
+  const tab = await context.newPage();
+  await mockSupabase(tab);
+  await tab.goto("/auth/callback?code=link-code-123");
+  await expect(tab).toHaveURL(/\/onboarding$/);
+
+  await page.bringToFront();
+  await expect(page).toHaveURL(/\/onboarding$/, { timeout: 10_000 });
 });
