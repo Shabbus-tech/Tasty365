@@ -5,7 +5,7 @@
 | 1 | Monorepo, tooling, CI, design system, docs, app shells with navigation (web, Android, iOS) | ✅ Done |
 | 2 | Schema + RLS for profiles/roles; email one-time-code sign-in; onboarding; profile editing; in-app account deletion; draft privacy policy and terms; white + royal blue rebrand | ✅ Built — waiting on Supabase project to go live |
 | 2b | Google sign-in and Sign in with Apple (need developer accounts) | Before store submission |
-| 3 | Nutrition engine (USDA data), 15 draft recipes as content, home daily picks, discover with search/filters, recipe pages (nutrition, scaling, personal warnings, SEO), saved recipes, cooking mode with "I cooked this", on web and mobile | ✅ Built — recipes await kitchen testing and allergen review |
+| 3 | Nutrition engine (USDA data), 16 draft recipes as content, home daily picks, discover with search/filters, recipe pages (nutrition, scaling, personal warnings, SEO), saved recipes, cooking mode with "I cooked this", on web and mobile | ✅ Built — recipes await kitchen testing and allergen review |
 | 3b | Admin dashboard for recipes; server-side session refresh (`proxy.ts`) once server components read user data | Later |
 | 4 | Meal planner and grocery list; share plan with cook via WhatsApp | Next |
 | 5 | Deterministic daily recommendation engine | |
@@ -16,7 +16,7 @@
 
 ## Content tasks (owner)
 
-- [ ] **Kitchen-test the 15 draft recipes**, adjust quantities, then set `review.kitchenTested: true`.
+- [ ] **Kitchen-test the 16 draft recipes**, adjust quantities, then set `review.kitchenTested: true`.
 - [ ] **Review allergens** of each recipe and set `review.allergensReviewed: true` — until then, users with any allergy see no recipes (fail-closed).
 - [ ] Food photography to replace the emoji placeholders.
 - [ ] Grow the library (target 50–100 at launch); paneer and poha need non-USDA composition data.
