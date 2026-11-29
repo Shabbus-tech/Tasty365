@@ -126,3 +126,17 @@ test("asking twice for the same address explains the wait instead of failing", a
   await expect(page.getByRole("button", { name: /Send again in (5[0-2]|4\d)s/ })).toBeDisabled();
   await expect(page.getByText(/Too many attempts/)).toHaveCount(0);
 });
+
+test("links from the Supabase dashboard (tokens in the #fragment) also sign in, and the tokens are removed from the address", async ({ page }) => {
+  const sb = await mockSupabase(page);
+  await page.goto(`/auth/callback#access_token=${sb.jwt}&refresh_token=${sb.refreshToken}&expires_in=3600&token_type=bearer&type=magiclink`);
+  await expect(page).toHaveURL(/\/onboarding$/);
+  const history = await page.evaluate(() => window.location.hash);
+  expect(history).toBe("");
+});
+
+test("an expired dashboard link explains what happened", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/auth/callback#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired");
+  await expect(page.getByText(/expired or was already used/)).toBeVisible();
+});

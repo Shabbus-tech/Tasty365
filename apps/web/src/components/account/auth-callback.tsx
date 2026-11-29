@@ -14,13 +14,24 @@ export function AuthCallback() {
   const [error, setError] = useState<string | null>(null);
   // Read before the Supabase client strips ?code= from the address bar.
   const [params] = useState(() => (typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams()));
-  const linkError = params.get("error_description") ?? params.get("error");
+  const [hashParams] = useState(() => (typeof window !== "undefined" ? new URLSearchParams(window.location.hash.replace(/^#/, "")) : new URLSearchParams()));
+  const linkError = params.get("error_description") ?? params.get("error") ?? hashParams.get("error_description") ?? hashParams.get("error");
   const method = params.get("method") === "google" ? "google" : "email";
 
   useEffect(() => {
     if (!supabase) return;
     let live = true;
     (async () => {
+      // Links created outside the app (e.g. "Send magic link" / "Invite user" in the
+      // Supabase dashboard) return tokens in the #fragment instead of a ?code=.
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const accessToken = hash.get("access_token");
+      const refreshToken = hash.get("refresh_token");
+      if (accessToken && refreshToken) {
+        // Remove the tokens from the address bar and browser history straight away.
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+      }
       // The browser client exchanges ?code= itself on start-up (detectSessionInUrl);
       // getSession() waits for that to finish.
       const { data } = await supabase.auth.getSession();

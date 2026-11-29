@@ -60,7 +60,10 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
       return body.auth_code === "link-code-123" && body.code_verifier ? json(200, session) : json(400, { msg: "invalid code" });
     }
     if (p === "/auth/v1/verify") return req.postDataJSON().token === "123456" ? json(200, session) : json(403, { code: 403, error_code: "otp_expired", msg: "Token has expired or is invalid" });
-    if (p === "/auth/v1/user") return json(200, user);
+    if (p === "/auth/v1/user") {
+      const auth = req.headers()["authorization"] ?? "";
+      return auth.includes("expired") ? json(401, { msg: "invalid JWT" }) : json(200, user);
+    }
     if (p === "/auth/v1/settings") return json(200, { external: { email: true, google: !!opts.google, apple: false }, disable_signup: false });
     if (p === "/auth/v1/authorize") {
       // Pretend Google approved and Supabase sent the user back with a code.
@@ -106,7 +109,7 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     }
     return json(404, { message: `unmocked ${m} ${p}` });
   });
-  return state;
+  return Object.assign(state, { jwt, refreshToken: "r1" });
 }
 
 /** Signs in through the real UI with the fake backend. */
