@@ -1,0 +1,264 @@
+import { isVegDiet } from './discover';
+import { checkSuitability, type UserConstraints } from './diet';
+import { CUISINE_LABELS } from './labels';
+import { HEALTH_TAG_RULES } from './nutrition';
+import { addDays, weekDates, type PlanEntryInput } from './planner';
+import { toUserConstraints, type Profile } from './profile';
+import type { Recipe } from './recipe';
+import type { Goal, HealthTag, MealType } from './vocabulary';
+
+/**
+ * Personal recommendation engine (blueprint §6). Deterministic and explainable:
+ * every point comes from a named rule, and the top reasons are shown to the user.
+ * Safety (diet, allergies) is a hard filter applied before any scoring.
+ */
+export const RECOMMENDER_VERSION = 'rec-v1';
+
+export interface CookedRecord {
+  slug: string;
+  cookedOn: string; // YYYY-MM-DD
+  rating: number | null;
+}
+
+export interface RecommendationContext {
+  profile: Profile;
+  /** Cooking history, most recent first is not required. */
+  history: readonly CookedRecord[];
+  saved: ReadonlySet<string>;
+  /** Meals already planned (any dates). */
+  planned: readonly PlanEntryInput[];
+}
+
+export interface Scored {
+  recipe: Recipe;
+  score: number;
+  /** Positive reasons, strongest first (for display). */
+  reasons: string[];
+}
+
+export const PICK_SLOTS = ['veg', 'nonVeg', 'breakfast'] as const;
+export type PickSlot = (typeof PICK_SLOTS)[number];
+
+const GOAL_TAGS: Partial<Record<Goal, { tag: HealthTag; weight: number }>> = {
+  higher_protein: { tag: 'high_protein', weight: 3 },
+  balanced_eating: { tag: 'balanced', weight: 2 },
+  general_wellness: { tag: 'balanced', weight: 1 },
+  portion_awareness: { tag: 'lighter_portion', weight: 2 },
+  more_vegetables: { tag: 'high_fibre', weight: 1.5 },
+};
+
+const TIME_LIMIT = { under_15: 15, under_30: 30, under_60: 60, any: Infinity } as const;
+
+function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+}
+
+function hash01(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0) / 2 ** 32;
+}
+
+/** Scores one recipe for one user on one date. Higher is better. */
+export function scoreRecipe(recipe: Recipe, ctx: RecommendationContext, dateKey: string): Scored {
+  const p = ctx.profile;
+  let score = 0;
+  const reasons: { text: string; weight: number }[] = [];
+  const add = (weight: number, text?: string) => {
+    score += weight;
+    if (text && weight > 0) reasons.push({ text, weight });
+  };
+
+  if (p.cuisines.length && p.cuisines.includes(recipe.cuisine)) add(3, `You like ${CUISINE_LABELS[recipe.cuisine]} food`);
+
+  for (const g of p.goals) {
+    const m = GOAL_TAGS[g];
+    if (m && recipe.healthTags.includes(m.tag)) add(m.weight, `${HEALTH_TAG_RULES[m.tag].label}, for your goal`);
+  }
+
+  const limit = TIME_LIMIT[p.cookingTime];
+  if (limit !== Infinity) {
+    if (recipe.totalMinutes <= limit) add(2, `Ready in ${recipe.totalMinutes} min`);
+    else add(recipe.totalMinutes > limit * 2 ? -3 : -1.5);
+    if (recipe.soakHours && limit <= 30) add(-1);
+  }
+
+  if (p.budget === 'low') add(recipe.costBand === 'low' ? 1 : recipe.costBand === 'high' ? -2 : -0.5, recipe.costBand === 'low' ? 'Budget-friendly' : undefined);
+  if (p.budget === 'medium' && recipe.costBand === 'high') add(-1);
+
+  const names = recipe.ingredients.map((i) => `${i.name} ${i.hindi ?? ''}`.toLowerCase());
+  if (p.dislikedIngredients.some((d) => names.some((n) => n.includes(d.toLowerCase())))) add(-10);
+
+  if (ctx.saved.has(recipe.slug)) add(1.5, 'You saved this');
+
+  const mine = ctx.history.filter((h) => h.slug === recipe.slug);
+  const ratings = mine.map((h) => h.rating).filter((r): r is number => r !== null);
+  if (ratings.length) {
+    const avg = ratings.reduce((a, b) => a + b, 0) / ratings.length;
+    add(avg - 3, avg >= 4 ? `You rated it ${Math.round(avg)}★` : undefined);
+  }
+  const lastCooked = mine.map((h) => daysBetween(h.cookedOn, dateKey)).filter((d) => d >= 0).sort((a, b) => a - b)[0];
+  if (lastCooked !== undefined) add(lastCooked <= 3 ? -6 : lastCooked <= 7 ? -3 : 0);
+
+  // Already planned within 3 days either side: offer something different.
+  if (ctx.planned.some((e) => e.recipeSlug === recipe.slug && Math.abs(daysBetween(e.date, dateKey)) <= 3)) add(-2);
+
+  // Tiny date-salted tie-breaker so equal scores rotate day to day.
+  score += hash01(`${dateKey}:${recipe.slug}`) * 0.5;
+
+  return { recipe, score, reasons: reasons.sort((a, b) => b.weight - a.weight).map((r) => r.text) };
+}
+
+function slotPool(recipes: readonly Recipe[], slot: PickSlot | MealType, user: UserConstraints): Recipe[] {
+  const safe = recipes.filter((r) => checkSuitability(r, user).ok);
+  switch (slot) {
+    case 'veg':
+      return safe.filter((r) => isVegDiet(r.diet) && (r.mealTypes.includes('lunch') || r.mealTypes.includes('dinner')));
+    case 'nonVeg':
+      return safe.filter((r) => !isVegDiet(r.diet) && (r.mealTypes.includes('lunch') || r.mealTypes.includes('dinner')));
+    default:
+      return safe.filter((r) => r.mealTypes.includes(slot));
+  }
+}
+
+/** Safe recipes for a slot, best first. */
+export function rankRecipes(recipes: readonly Recipe[], slot: PickSlot | MealType, ctx: RecommendationContext, dateKey: string): Scored[] {
+  const user = toUserConstraints(ctx.profile);
+  return slotPool(recipes, slot, user)
+    .map((r) => scoreRecipe(r, ctx, dateKey))
+    .sort((a, b) => b.score - a.score || a.recipe.slug.localeCompare(b.recipe.slug));
+}
+
+export type PersonalPicks = Partial<Record<PickSlot, Scored>>;
+
+/**
+ * Today's personal picks. `skip[slot]` = how many times the user tapped "Show me
+ * something else" for that slot today; it moves down the ranking. Yesterday's
+ * picks are nudged down so the home screen changes day to day.
+ */
+export function personalPicks(
+  recipes: readonly Recipe[],
+  ctx: RecommendationContext,
+  dateKey: string,
+  skip: Partial<Record<PickSlot, number>> = {},
+  avoid: ReadonlySet<string> = yesterdaysPicks(recipes, ctx, dateKey),
+): PersonalPicks {
+  const out: PersonalPicks = {};
+  const used = new Set<string>();
+  for (const slot of PICK_SLOTS) {
+    const ranked = rankRecipes(recipes, slot, ctx, dateKey)
+      .map((s) => (avoid.has(s.recipe.slug) ? { ...s, score: s.score - 2 } : s))
+      .sort((a, b) => b.score - a.score || a.recipe.slug.localeCompare(b.recipe.slug))
+      .filter((s) => !used.has(s.recipe.slug));
+    if (!ranked.length) continue;
+    const pick = ranked[(skip[slot] ?? 0) % ranked.length]!;
+    out[slot] = pick;
+    used.add(pick.recipe.slug);
+  }
+  return out;
+}
+
+function yesterdaysPicks(recipes: readonly Recipe[], ctx: RecommendationContext, dateKey: string): Set<string> {
+  const y = personalPicks(recipes, ctx, addDays(dateKey, -1), {}, new Set());
+  return new Set(Object.values(y).map((s) => s!.recipe.slug));
+}
+
+/**
+ * Personalised "fill empty slots" for the planner: best-ranked safe recipe per
+ * empty breakfast/lunch/dinner, avoiding repeats within the day and, where the
+ * pool allows, within the week.
+ */
+export function planSuggestions(
+  existing: readonly PlanEntryInput[],
+  recipes: readonly Recipe[],
+  start: string,
+  fromDate: string,
+  ctx: RecommendationContext,
+  servings: number,
+): PlanEntryInput[] {
+  const taken = new Set(existing.map((e) => `${e.date}|${e.mealType}`));
+  const weekUse = new Map<string, number>();
+  for (const e of existing) weekUse.set(e.recipeSlug, (weekUse.get(e.recipeSlug) ?? 0) + 1);
+  const out: PlanEntryInput[] = [];
+  const planned = [...existing];
+  for (const date of weekDates(start)) {
+    if (date < fromDate) continue;
+    const dayUsed = new Set(planned.filter((e) => e.date === date).map((e) => e.recipeSlug));
+    for (const mealType of ['breakfast', 'lunch', 'dinner'] as const) {
+      if (taken.has(`${date}|${mealType}`)) continue;
+      const ranked = rankRecipes(recipes, mealType, { ...ctx, planned }, date).filter((s) => !dayUsed.has(s.recipe.slug));
+      // Each earlier use this week costs 4 points, so variety wins unless a dish is far better.
+      const adjusted = (s: Scored) => s.score - 4 * (weekUse.get(s.recipe.slug) ?? 0);
+      const best = ranked.sort((a, b) => adjusted(b) - adjusted(a) || a.recipe.slug.localeCompare(b.recipe.slug))[0];
+      if (!best) continue;
+      const entry = { date, mealType, recipeSlug: best.recipe.slug, servings };
+      out.push(entry);
+      planned.push(entry);
+      dayUsed.add(best.recipe.slug);
+      weekUse.set(best.recipe.slug, (weekUse.get(best.recipe.slug) ?? 0) + 1);
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Pinning: keep today's picks stable; "show me something else" per slot.
+// Apps store `PinnedPicks` (per user, per day) on the device.
+// ---------------------------------------------------------------------------
+
+/** For each slot, slugs shown today in order; the last one is the current pick. */
+export type PinnedPicks = Partial<Record<PickSlot, string[]>>;
+
+function bestFor(recipes: readonly Recipe[], ctx: RecommendationContext, dateKey: string, slot: PickSlot, exclude: ReadonlySet<string>): Scored | undefined {
+  const avoid = yesterdaysPicks(recipes, ctx, dateKey);
+  return rankRecipes(recipes, slot, ctx, dateKey)
+    .map((s) => (avoid.has(s.recipe.slug) ? { ...s, score: s.score - 2 } : s))
+    .sort((a, b) => b.score - a.score || a.recipe.slug.localeCompare(b.recipe.slug))
+    .find((s) => !exclude.has(s.recipe.slug));
+}
+
+/**
+ * Today's picks honouring what was already shown. A pinned pick is kept only while
+ * it is still safe for the user; otherwise a new one is chosen.
+ */
+export function resolvePicks(
+  recipes: readonly Recipe[],
+  ctx: RecommendationContext,
+  dateKey: string,
+  pinned: PinnedPicks,
+): { picks: PersonalPicks; pinned: PinnedPicks } {
+  const fresh = personalPicks(recipes, ctx, dateKey);
+  const picks: PersonalPicks = {};
+  const next: PinnedPicks = {};
+  const used = new Set<string>();
+  for (const slot of PICK_SLOTS) {
+    const ranking = rankRecipes(recipes, slot, ctx, dateKey);
+    const current = pinned[slot]?.at(-1);
+    let chosen = current ? ranking.find((s) => s.recipe.slug === current && !used.has(current)) : undefined;
+    chosen ??= fresh[slot] && !used.has(fresh[slot]!.recipe.slug) ? fresh[slot] : bestFor(recipes, ctx, dateKey, slot, used);
+    if (!chosen) continue;
+    picks[slot] = chosen;
+    used.add(chosen.recipe.slug);
+    const history = (pinned[slot] ?? []).filter((s) => s !== chosen!.recipe.slug);
+    next[slot] = [...history, chosen.recipe.slug];
+  }
+  return { picks, pinned: next };
+}
+
+/** "Show me something else" for one slot: the best recipe not yet shown today. */
+export function refreshPick(
+  recipes: readonly Recipe[],
+  ctx: RecommendationContext,
+  dateKey: string,
+  pinned: PinnedPicks,
+  slot: PickSlot,
+): PinnedPicks {
+  const others = new Set(PICK_SLOTS.filter((s) => s !== slot).map((s) => pinned[s]?.at(-1)).filter((s): s is string => !!s));
+  const shown = new Set(pinned[slot] ?? []);
+  let pick = bestFor(recipes, ctx, dateKey, slot, new Set([...others, ...shown]));
+  // Everything has been shown once: start the cycle again.
+  if (!pick) pick = bestFor(recipes, ctx, dateKey, slot, new Set([...others, ...(pinned[slot]?.slice(-1) ?? [])]));
+  if (!pick) return pinned;
+  const history = pick && shown.has(pick.recipe.slug) ? [] : [...(pinned[slot] ?? [])];
+  return { ...pinned, [slot]: [...history, pick.recipe.slug] };
+}

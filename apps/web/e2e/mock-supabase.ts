@@ -64,6 +64,7 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     if (p === "/rest/v1/saved_recipes" && m === "GET") return json(200, state.saved.map((s) => ({ recipe_slug: s })));
     if (p === "/rest/v1/saved_recipes" && m === "POST") { const b = req.postDataJSON(); state.saved.unshift((Array.isArray(b) ? b[0] : b).recipe_slug); return json(201); }
     if (p === "/rest/v1/saved_recipes" && m === "DELETE") { const slug = url.searchParams.get("recipe_slug")?.replace(/^eq\./, ""); state.saved = state.saved.filter((s) => s !== slug); return json(204); }
+    if (p === "/rest/v1/cooked_log" && m === "GET") return json(200, state.cooked.map((c) => ({ cooked_on: "2026-11-20", ...c })));
     if (p === "/rest/v1/cooked_log" && m === "POST") { const b = req.postDataJSON(); state.cooked.push(Array.isArray(b) ? b[0] : b); return json(201); }
     const idEq = () => Number(url.searchParams.get("id")?.replace(/^eq\./, ""));
     const keyEq = () => url.searchParams.get("item_key")?.replace(/^eq\./, "");

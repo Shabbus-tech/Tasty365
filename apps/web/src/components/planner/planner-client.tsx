@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AlertTriangle, Minus, Plus, ShoppingBasket, Sparkles, X } from "lucide-react";
-import { addPlanEntries, listPlan, removePlanEntry, setPlanServings } from "@tasty365/api";
+import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntry, setPlanServings } from "@tasty365/api";
 import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
   brand,
   checkSuitability,
   fillWithPicks,
+  planSuggestions,
   formatDay,
   menuShareText,
   profileFromRow,
@@ -87,7 +88,16 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
   };
 
   if (!entries) return error ? <Notice tone="error">{error}</Notice> : <Spinner label="Loading your plan" />;
+  // Quick check for the button; the personalised version is computed on click.
   const fill = fillWithPicks(entries, RECIPES, week.start, week.today, user, household);
+  const fillWeek = async () => {
+    const onboarded = state.status === "signed_in" && !!state.profile?.onboarding_completed_at;
+    if (!profile || !onboarded) return run(addPlanEntries(supabase, fill));
+    setBusy(true);
+    const inputs = await loadRecommendationInputs(supabase, week.today).catch(() => ({ history: [], saved: new Set<string>(), planned: [] }));
+    const suggestions = planSuggestions(entries, RECIPES, week.start, week.today, { profile, ...inputs, planned: [...inputs.planned, ...entries] }, household);
+    await run(addPlanEntries(supabase, suggestions));
+  };
 
   return (
     <div className="space-y-6">
@@ -97,7 +107,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
           <WeekNav week={week} />
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" disabled={busy || fill.length === 0} onClick={() => run(addPlanEntries(supabase, fill))}>
+          <Button variant="secondary" disabled={busy || fill.length === 0} onClick={fillWeek}>
             <Sparkles size={18} aria-hidden /> Fill empty slots
           </Button>
           <Link href={`/grocery${week.query}`} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">

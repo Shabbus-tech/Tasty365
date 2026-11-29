@@ -1,13 +1,14 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
-import { addPlanEntries, listPlan, removePlanEntry, setPlanServings } from '@tasty365/api';
+import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntry, setPlanServings } from '@tasty365/api';
 import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
   brand,
   checkSuitability,
   fillWithPicks,
+  planSuggestions,
   formatDay,
   menuShareText,
   profileFromRow,
@@ -47,7 +48,9 @@ function Planner() {
   const client = supabase!;
   const week = useWeek();
   const user = constraintsFor(state);
-  const household = state.status === 'signed_in' && state.profile ? profileFromRow(state.profile).householdSize : 2;
+  const profile = state.status === 'signed_in' && state.profile ? profileFromRow(state.profile) : null;
+  const onboarded = state.status === 'signed_in' && !!state.profile?.onboarding_completed_at;
+  const household = profile?.householdSize ?? 2;
   const [day, setDay] = useState(week.today);
   const [entries, setEntries] = useState<PlanEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -80,6 +83,14 @@ function Planner() {
   };
 
   const fill = entries ? fillWithPicks(entries, RECIPES, week.start, week.today, user, household) : [];
+  // Personalised suggestions for onboarded users; the shared rotation otherwise.
+  const fillWeek = async () => {
+    if (!entries) return;
+    if (!profile || !onboarded) return run(addPlanEntries(client, fill));
+    setBusy(true);
+    const inputs = await loadRecommendationInputs(client, week.today).catch(() => ({ history: [], saved: new Set<string>(), planned: [] }));
+    await run(addPlanEntries(client, planSuggestions(entries, RECIPES, week.start, week.today, { profile, ...inputs, planned: [...inputs.planned, ...entries] }, household)));
+  };
 
   return (
     <Screen>
@@ -136,7 +147,7 @@ function Planner() {
                 })}
             </Card>
           ))}
-          <Button title="✨ Fill empty slots" variant="secondary" disabled={busy || fill.length === 0} onPress={() => run(addPlanEntries(client, fill))} />
+          <Button title="✨ Fill empty slots" variant="secondary" disabled={busy || fill.length === 0} onPress={fillWeek} />
           <Button title="🛒 Grocery list" variant="secondary" onPress={() => router.navigate('/grocery')} />
           <Button
             title="Share menu with my cook"

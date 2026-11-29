@@ -1,5 +1,13 @@
 # Changelog
 
+## Phase 5 — Personal recommendations
+
+- **core** `recommend.ts` (rec-v1): explainable scoring from profile (cuisines, goals → health tags, cooking time, budget, disliked ingredients), saved recipes, ratings, recency of cooking and nearby plans; safety filter first. `personalPicks`, `resolvePicks`/`refreshPick` (picks pinned per day; "show me something else" cycles through every option; unsafe pins dropped), `planSuggestions` (personalised fill with week-level variety).
+- **api**: `listCookedHistory`, `loadRecommendationInputs`.
+- **Web**: personal picks on Home with "Why: …" reasons and an "Other" button, pinned in the browser; generic picks plus a nudge for visitors; planner fill personalised. Fixed: reading the date during prerender (Next.js 16).
+- **Mobile**: same behaviour, pinned with AsyncStorage; planner fill personalised.
+- Tests: 17 new core tests, 2 on real recipes, 2 api, 3 e2e (20 total).
+
 ## Phase 4 — Meal planner and grocery list
 
 - **core**: Monday-start weeks in India time, plan entry validation, grocery list builder (scales to planned servings, combines across recipes, rounds whole pieces up, converts mixed units to grams and large spoon totals to tbsp/cups/grams, groups by aisle with pantry last), WhatsApp share text for the menu (Hindi names, servings) and the list (unticked only), "fill empty slots" from daily picks (safe recipes only, no same-day repeats).

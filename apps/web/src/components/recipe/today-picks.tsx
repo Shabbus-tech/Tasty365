@@ -1,36 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { dailyPicks, localDateKey, type DailyPicks } from "@tasty365/core";
-import { RECIPES } from "@tasty365/content";
-import { constraintsFor } from "@/lib/account-hooks";
-import { useAccount } from "@/lib/use-account";
+import { RefreshCw } from "lucide-react";
+import type { PickSlot, Recipe } from "@tasty365/core";
+import { useTodayPicks } from "@/lib/recommendations";
 import { RecipeCard } from "./recipe-card";
 
-/** Computed in the browser so the pick follows the visitor's current day (India time). */
+const LABELS: Record<PickSlot, string> = { veg: "Veg pick of the day", nonVeg: "Non-veg pick of the day", breakfast: "Breakfast idea" };
+const SLOTS: PickSlot[] = ["veg", "nonVeg", "breakfast"];
+
+/** Computed in the browser so picks follow the visitor's current day (India time). */
 export function TodayPicks() {
-  const { state } = useAccount();
-  const [picks, setPicks] = useState<DailyPicks | null>(null);
-  const user = constraintsFor(state);
-  const settled = state.status !== "loading";
+  const today = useTodayPicks();
 
-  useEffect(() => {
-    if (settled) setPicks(dailyPicks(RECIPES, localDateKey(new Date()), user)); // eslint-disable-line react-hooks/set-state-in-effect
-  }, [settled, state]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (!picks) {
+  if (today.mode === "loading") {
     return (
       <div className="grid gap-4 sm:grid-cols-3" aria-busy="true">
         {[0, 1, 2].map((i) => <div key={i} className="aspect-[4/3] animate-pulse rounded-lg bg-surface-muted" />)}
       </div>
     );
   }
-  const items = [
-    picks.veg && { r: picks.veg, label: "Veg pick of the day" },
-    picks.nonVeg && { r: picks.nonVeg, label: "Non-veg pick of the day" },
-    picks.breakfast && { r: picks.breakfast, label: "Breakfast idea" },
-  ].filter(Boolean) as { r: NonNullable<DailyPicks["veg"]>; label: string }[];
+
+  const items = SLOTS.flatMap((slot) => {
+    const p = today.picks[slot];
+    if (!p) return [];
+    const recipe: Recipe = "recipe" in p ? p.recipe : p;
+    const reasons = "reasons" in p ? p.reasons : [];
+    return [{ slot, recipe, reasons }];
+  });
 
   if (!items.length) {
     return (
@@ -40,8 +37,31 @@ export function TodayPicks() {
     );
   }
   return (
-    <ul className="grid gap-4 sm:grid-cols-3">
-      {items.map(({ r, label }) => <li key={label}><RecipeCard recipe={r} eyebrow={label} /></li>)}
-    </ul>
+    <div className="space-y-2">
+      <ul className="grid gap-4 sm:grid-cols-3">
+        {items.map(({ slot, recipe, reasons }) => (
+          <li key={slot} className="flex flex-col gap-2">
+            <RecipeCard recipe={recipe} eyebrow={LABELS[slot]} />
+            {today.mode === "personal" && (
+              <div className="flex items-start justify-between gap-2 px-1 text-sm">
+                <p className="text-text-muted">{reasons.length ? `Why: ${reasons.slice(0, 2).join(" · ")}` : "Something different for today"}</p>
+                <button
+                  onClick={() => today.refresh(slot)}
+                  aria-label={`Show something else instead of ${recipe.title}`}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-semibold text-primary hover:bg-surface-muted"
+                >
+                  <RefreshCw size={14} aria-hidden /> Other
+                </button>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+      {today.mode === "generic" && (
+        <p className="text-sm text-text-muted">
+          <Link href="/profile" className="font-semibold text-primary">Set your preferences</Link> for picks chosen for you.
+        </p>
+      )}
+    </div>
   );
 }

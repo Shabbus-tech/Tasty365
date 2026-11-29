@@ -37,6 +37,11 @@ Run everything: `pnpm check` (lint + typecheck + unit tests across the monorepo)
 - Database: planner and grocery RLS, constraints, column grants and cascade.
 - Browser: 17 Playwright tests incl. planning, servings, removal, fill week, WhatsApp text, picker safety, grocery amounts, ticks, custom items.
 
+## Phase 5 verification
+
+- Unit: every scoring rule, safety as a hard filter even for saved/high-scoring recipes, stability, refresh cycling, pin invalidation, day-to-day variety, personalised week fill (core 101); real-library checks (content 30); api 28.
+- Browser: 20 Playwright tests incl. reasons shown, refresh persists across reload, vegetarian week stays vegetarian.
+
 ## Not yet verified
 
 - **Against a real Supabase project** — needs the founder's project URL and key.

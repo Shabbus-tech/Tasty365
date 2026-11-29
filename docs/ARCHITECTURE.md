@@ -67,6 +67,12 @@ tasty365/
 - Sharing uses plain text: web opens `wa.me` links (plus copy), mobile uses the system share sheet.
 - The web week lives in `?week=` so planner and grocery pages stay in step.
 
+## Recommendations (Phase 5)
+
+- `rankRecipes` = safety filter (`checkSuitability`) → `scoreRecipe` (named rules, reasons) → sort. Signed-out or not-onboarded users get the shared `dailyPicks` rotation.
+- Inputs: profile + `loadRecommendationInputs` (90 days of cooking log, saved recipes, plans from 3 days ago to 10 days ahead).
+- Pinning: apps store `PinnedPicks` per user per day (web `localStorage`, mobile `AsyncStorage`); `resolvePicks` keeps a pin only while it's still safe. Dates are read in the browser, never during prerender.
+
 ## Data flow
 
 ```

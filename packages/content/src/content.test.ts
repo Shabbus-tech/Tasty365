@@ -98,3 +98,25 @@ describe('grocery list from real recipes', () => {
     expect(list.find((i) => i.key === 'ginger')!.amount).toMatch(/^about \d+ g$/);
   });
 });
+
+import { DEFAULT_PROFILE, personalPicks, planSuggestions } from '@tasty365/core';
+describe('recommendations with real recipes', () => {
+  const ctx = {
+    profile: { ...DEFAULT_PROFILE, diet: 'vegetarian' as const, cuisines: ['gujarati' as const], goals: ['higher_protein' as const], cookingTime: 'under_30' as const },
+    history: [],
+    saved: new Set<string>(),
+    planned: [],
+  };
+  it('gives a vegetarian user veg picks with reasons and no non-veg slot', () => {
+    const p = personalPicks(RECIPES, ctx, '2026-12-02');
+    expect(p.nonVeg).toBeUndefined();
+    expect(['vegan', 'vegetarian']).toContain(p.veg!.recipe.diet);
+    expect(p.veg!.reasons.length).toBeGreaterThan(0);
+    expect(p.breakfast!.recipe.mealTypes).toContain('breakfast');
+  });
+  it('fills a whole week for a vegetarian without any non-veg dish', () => {
+    const out = planSuggestions([], RECIPES, '2026-11-30', '2026-11-30', ctx, 2);
+    expect(out).toHaveLength(21);
+    for (const e of out) expect(['vegan', 'vegetarian']).toContain(getRecipe(e.recipeSlug)!.diet);
+  });
+});

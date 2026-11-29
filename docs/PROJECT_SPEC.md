@@ -32,6 +32,7 @@
 | D19 | Recipe **diet, allergens, Jain suitability and health tags are derived** from ingredients and calculated nutrition — never set by hand. Health tags use published per-serving thresholds (`HEALTH_TAG_RULES`). | Removes a whole class of human error. |
 | D20 | Sign-in accepts **either the email link or the typed code** (secure PKCE flow; the link works on the same device/browser). Typed codes need custom SMTP to edit email templates, which in turn needs a domain. | Founder has no domain yet; Supabase free plan locks templates without SMTP. |
 | D21 | The **grocery list is computed** from the week's plan every time; only ticks and custom items are stored. Weeks run Monday–Sunday in India time. Planner is free for now; which parts become Premium is decided in Phase 6. | Always consistent with the plan; less data to keep in sync. |
+| D22 | Recommendations are a **deterministic, explainable score** (`rec-v1` in `core/recommend.ts`) applied only after the safety filter. Today's picks are **pinned on the device** (per user, per day) rather than in a `daily_recommendations` table. | Explainability; no extra table or server job; works offline. Revisit if picks must sync across devices. |
 | D16 | Seed recipes move to **Phase 3**, with the nutrition engine, so no recipe ever ships with uncalculated nutrition. | AI_RULES §1. |
 
 ---
@@ -117,6 +118,8 @@ Hero image and title · description and health tags · times, difficulty, servin
 Not a static list. Each day: one featured vegetarian and one featured non-vegetarian recipe, optional breakfast/snack highlights, and personalised alternatives.
 
 **Inputs:** dietary preference and allergies · cuisine and disliked ingredients · cooking time and budget · goals and serving size · recipe history and recency · feedback and ratings · seasonal ingredients (when reliable data exists).
+
+**Implemented (rec-v1):** +3 favourite cuisine; +1–3 recipe health tag matching a goal; +2 within cooking-time preference (−1.5/−3 when over; −1 if soaking needed for quick cooks); budget fit ±; −10 disliked ingredient; +1.5 saved; ±(rating − 3); −6 cooked ≤3 days ago, −3 ≤7 days; −2 planned within 3 days; −2 yesterday's pick; tiny date-based tie-breaker. Top positive reasons are shown to the user.
 
 **Rules:** start with a deterministic, explainable scoring system. Hard-exclude recipes that conflict with allergies or diet (`checkSuitability` in `packages/core`). Avoid repetition. Keep picks stable for the day unless the user refreshes.
 

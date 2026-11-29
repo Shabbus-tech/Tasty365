@@ -8,8 +8,8 @@
 | 3 | Nutrition engine (USDA data), 16 draft recipes as content, home daily picks, discover with search/filters, recipe pages (nutrition, scaling, personal warnings, SEO), saved recipes, cooking mode with "I cooked this", on web and mobile | ✅ Built — recipes await kitchen testing and allergen review |
 | 3b | Admin dashboard for recipes; server-side session refresh (`proxy.ts`) once server components read user data | Later |
 | 4 | Weekly meal planner (web + mobile), automatic grocery list by aisle with ticks and custom items, "fill empty slots", WhatsApp sharing of menu (with Hindi names) and list | ✅ Built — run migration 3 in Supabase |
-| 5 | Deterministic daily recommendation engine | Next |
-| 6 | Premium: RevenueCat, server-verified entitlements, paywall; store listings and first submission | |
+| 5 | Personal, explainable recommendations (cuisines, goals, time, budget, dislikes, saved, ratings, recency, plan); picks pinned for the day with "show me something else"; personalised "fill empty slots" (web + mobile) | ✅ Built |
+| 6 | Premium: RevenueCat, server-verified entitlements, paywall; store listings and first submission | Next |
 | 7 | AI features (ingredient-to-recipe, substitutions, meal-plan generator) | |
 | 8 | Launch audit: security, accessibility, performance, SEO | |
 | Later | Regional languages, quick-commerce links, fasting modes, household sharing, community, videos | |
