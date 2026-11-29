@@ -5,7 +5,7 @@ Database schema, security rules (RLS) and tests for Tasty365.
 ## Apply to your Supabase project
 
 Either:
-- **Dashboard:** open SQL Editor, paste each file in `migrations/` in order, run.
+- **Dashboard:** open SQL Editor, paste each file in `migrations/` in order (oldest first), run. Each new phase may add a file; run only the new ones.
 - **CLI:** `npx supabase link --project-ref <ref>` then `npx supabase db push`.
 
 ## Auth settings (Dashboard → Authentication)

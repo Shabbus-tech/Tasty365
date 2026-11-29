@@ -31,6 +31,12 @@ Run everything: `pnpm check` (lint + typecheck + unit tests across the monorepo)
 - Database: saved recipes and cooking log RLS, constraints and cascade on account deletion.
 - Browser: 9 Playwright tests — daily picks, discover filters/search, recipe page scaling and structured data, cooking mode, save → Saved → cooked with rating, allergy/diet warnings and hiding, sitemap.
 
+## Phase 4 verification
+
+- Unit: planner/grocery/share/fill logic (core 84 tests), grocery list across all real recipes (content 28), planner and grocery api (api 26).
+- Database: planner and grocery RLS, constraints, column grants and cascade.
+- Browser: 17 Playwright tests incl. planning, servings, removal, fill week, WhatsApp text, picker safety, grocery amounts, ticks, custom items.
+
 ## Not yet verified
 
 - **Against a real Supabase project** — needs the founder's project URL and key.

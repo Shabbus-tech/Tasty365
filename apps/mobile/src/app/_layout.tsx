@@ -20,6 +20,7 @@ export default function RootLayout() {
         <Stack.Screen name="recipe/[slug]" options={{ title: '', headerBackTitle: 'Back' }} />
         <Stack.Screen name="cook/[slug]" options={{ presentation: 'fullScreenModal' }} />
         <Stack.Screen name="auth/callback" options={{ title: 'Signing in' }} />
+        <Stack.Screen name="plan-add" options={{ presentation: 'modal', title: 'Add a meal' }} />
       </Stack>
     </AccountProvider>
   );

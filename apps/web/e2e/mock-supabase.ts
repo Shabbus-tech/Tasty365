@@ -10,8 +10,8 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
   const uid = "11111111-1111-1111-1111-111111111111";
   const now = Math.floor(Date.now() / 1000);
   const user = { id: uid, aud: "authenticated", role: "authenticated", email: "asha@example.com", app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() };
-  const jwt = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: uid, role: "authenticated", aud: "authenticated", exp: now + 3600, iat: now, email: user.email, session_id: "s1" })}.sig`;
-  const session = { access_token: jwt, token_type: "bearer", expires_in: 3600, expires_at: now + 3600, refresh_token: "r1", user };
+  const jwt = `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: uid, role: "authenticated", aud: "authenticated", exp: now + 60 * 86400, iat: now, email: user.email, session_id: "s1" })}.sig`;
+  const session = { access_token: jwt, token_type: "bearer", expires_in: 60 * 86400, expires_at: now + 60 * 86400, refresh_token: "r1", user };
   const state = {
     profile: {
       id: uid, display_name: null, diet: null, cuisines: [], goals: [], allergies: [], custom_allergies: [], disliked_ingredients: [],
@@ -20,6 +20,8 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     } as ProfileRow,
     saved: [] as string[],
     cooked: [] as { recipe_slug: string; rating: number | null }[],
+    plan: [] as { id: number; plan_date: string; meal_type: string; recipe_slug: string; servings: number }[],
+    grocery: [] as { item_key: string; custom_label: string | null; checked: boolean }[],
     calls: [] as string[],
     otpEmail: "",
     otpRedirect: "" as string | null,
@@ -63,6 +65,32 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     if (p === "/rest/v1/saved_recipes" && m === "POST") { const b = req.postDataJSON(); state.saved.unshift((Array.isArray(b) ? b[0] : b).recipe_slug); return json(201); }
     if (p === "/rest/v1/saved_recipes" && m === "DELETE") { const slug = url.searchParams.get("recipe_slug")?.replace(/^eq\./, ""); state.saved = state.saved.filter((s) => s !== slug); return json(204); }
     if (p === "/rest/v1/cooked_log" && m === "POST") { const b = req.postDataJSON(); state.cooked.push(Array.isArray(b) ? b[0] : b); return json(201); }
+    const idEq = () => Number(url.searchParams.get("id")?.replace(/^eq\./, ""));
+    const keyEq = () => url.searchParams.get("item_key")?.replace(/^eq\./, "");
+    if (p === "/rest/v1/meal_plan_entries") {
+      if (m === "GET") return json(200, state.plan);
+      if (m === "POST") {
+        for (const r of [req.postDataJSON()].flat()) {
+          if (!state.plan.some((e) => e.plan_date === r.plan_date && e.meal_type === r.meal_type && e.recipe_slug === r.recipe_slug))
+            state.plan.push({ id: state.plan.length + 1 + Math.floor(Math.random() * 1e6), ...r });
+        }
+        return json(201);
+      }
+      if (m === "PATCH") { const e = state.plan.find((x) => x.id === idEq()); if (e) Object.assign(e, req.postDataJSON()); return json(204); }
+      if (m === "DELETE") { state.plan = state.plan.filter((x) => x.id !== idEq()); return json(204); }
+    }
+    if (p === "/rest/v1/grocery_items") {
+      if (m === "GET") return json(200, state.grocery);
+      if (m === "POST") {
+        const r = req.postDataJSON();
+        const existing = state.grocery.find((g) => g.item_key === r.item_key);
+        if (existing) Object.assign(existing, r);
+        else state.grocery.push({ custom_label: null, checked: false, ...r });
+        return json(201);
+      }
+      if (m === "PATCH") { const g = state.grocery.find((x) => x.item_key === keyEq()); if (g) Object.assign(g, req.postDataJSON()); return json(204); }
+      if (m === "DELETE") { state.grocery = state.grocery.filter((x) => x.item_key !== keyEq()); return json(204); }
+    }
     return json(404, { message: `unmocked ${m} ${p}` });
   });
   return state;

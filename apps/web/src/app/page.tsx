@@ -79,9 +79,11 @@ export default function HomePage() {
         <div className="flex items-start gap-3">
           <Leaf aria-hidden className="mt-1 shrink-0 text-on-primary" />
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold">Plan your week in minutes</h2>
+            <h2 className="text-lg font-semibold">
+              <Link href="/planner" className="hover:underline">Plan your week in minutes →</Link>
+            </h2>
             <p className="text-sm opacity-90">
-              Weekly meal plans with an automatic grocery list, shareable with your cook on WhatsApp. Coming in Phase 4.
+              Weekly meal plans with an automatic grocery list, shareable with your cook on WhatsApp.
             </p>
           </div>
         </div>

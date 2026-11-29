@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 4 — Meal planner and grocery list
+
+- **core**: Monday-start weeks in India time, plan entry validation, grocery list builder (scales to planned servings, combines across recipes, rounds whole pieces up, converts mixed units to grams and large spoon totals to tbsp/cups/grams, groups by aisle with pantry last), WhatsApp share text for the menu (Hindi names, servings) and the list (unticked only), "fill empty slots" from daily picks (safe recipes only, no same-day repeats).
+- **Ingredient catalogue**: shop aisle per ingredient.
+- **Database** (migration 3): `meal_plan_entries` and `grocery_items` with owner-only RLS, column-level grants, Monday-only weeks, key/label constraints; tests. Vocabulary sync test covers meal types.
+- **api**: plan list/add/servings/remove; grocery ticks and custom items.
+- **Web**: `/planner` week view with recipe picker (safe recipes only), servings, remove, warnings for meals that no longer fit, fill empty slots, share with cook; `/grocery` by aisle with ticks, progress, custom items, share. 5 new e2e tests (17 total).
+- **Mobile**: Planner tab (day chips, meal sections, add-meal picker, servings, fill, share sheet) and Grocery tab (aisles, ticks, custom items, share).
+
 ## Sign-in by email link (between Phase 3 and 4)
 
 - Sign-in now also works by tapping the link in Supabase's default email, so testing doesn't need custom SMTP or a domain. Web: `/auth/callback`; mobile: `tasty365://auth/callback` deep link with PKCE (`completeEmailLink`). Friendly errors for links opened on another device or expired links.

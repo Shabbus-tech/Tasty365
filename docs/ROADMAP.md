@@ -7,8 +7,8 @@
 | 2b | Google sign-in and Sign in with Apple (need developer accounts) | Before store submission |
 | 3 | Nutrition engine (USDA data), 16 draft recipes as content, home daily picks, discover with search/filters, recipe pages (nutrition, scaling, personal warnings, SEO), saved recipes, cooking mode with "I cooked this", on web and mobile | ✅ Built — recipes await kitchen testing and allergen review |
 | 3b | Admin dashboard for recipes; server-side session refresh (`proxy.ts`) once server components read user data | Later |
-| 4 | Meal planner and grocery list; share plan with cook via WhatsApp | Next |
-| 5 | Deterministic daily recommendation engine | |
+| 4 | Weekly meal planner (web + mobile), automatic grocery list by aisle with ticks and custom items, "fill empty slots", WhatsApp sharing of menu (with Hindi names) and list | ✅ Built — run migration 3 in Supabase |
+| 5 | Deterministic daily recommendation engine | Next |
 | 6 | Premium: RevenueCat, server-verified entitlements, paywall; store listings and first submission | |
 | 7 | AI features (ingredient-to-recipe, substitutions, meal-plan generator) | |
 | 8 | Launch audit: security, accessibility, performance, SEO | |

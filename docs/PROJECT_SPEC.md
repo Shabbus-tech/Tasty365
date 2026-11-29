@@ -31,6 +31,7 @@
 | D18 | Nutrition data from **USDA FoodData Central (SR Legacy)**, public domain, until IFCT 2017 data is properly licensed from NIN. The open-source `ifct2017` package is AGPL and is **not** used. | Licence safety for a commercial app. |
 | D19 | Recipe **diet, allergens, Jain suitability and health tags are derived** from ingredients and calculated nutrition — never set by hand. Health tags use published per-serving thresholds (`HEALTH_TAG_RULES`). | Removes a whole class of human error. |
 | D20 | Sign-in accepts **either the email link or the typed code** (secure PKCE flow; the link works on the same device/browser). Typed codes need custom SMTP to edit email templates, which in turn needs a domain. | Founder has no domain yet; Supabase free plan locks templates without SMTP. |
+| D21 | The **grocery list is computed** from the week's plan every time; only ticks and custom items are stored. Weeks run Monday–Sunday in India time. Planner is free for now; which parts become Premium is decided in Phase 6. | Always consistent with the plan; less data to keep in sync. |
 | D16 | Seed recipes move to **Phase 3**, with the nutrition engine, so no recipe ever ships with uncalculated nutrition. | AI_RULES §1. |
 
 ---

@@ -13,7 +13,7 @@ const per = (o: Partial<Record<keyof Nutrients, number | null>>) => ({
   kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0, sugar: 0, sodiumMg: 0, satFat: 0, ...o,
 });
 const ing = (id: string, o: Partial<IngredientInfo> = {}): IngredientInfo => ({
-  id, name: id, per100g: per({}), source: { dataset: 'TEST', fdcId: 1, description: id }, gramsPer: {}, animal: 'none', allergens: [], jainExcluded: false, ...o,
+  id, name: id, per100g: per({}), source: { dataset: 'TEST', fdcId: 1, description: id }, gramsPer: {}, animal: 'none', aisle: 'vegetables', allergens: [], jainExcluded: false, ...o,
 });
 
 const catalogue = new Map<string, IngredientInfo>([

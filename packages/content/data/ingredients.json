@@ -11,7 +11,8 @@
       "jainExcluded": false,
       "overrides": {
         "cup": 207
-      }
+      },
+      "aisle": "grains_pulses"
     },
     {
       "id": "masoor_dal",
@@ -20,7 +21,8 @@
       "fdcId": 174284,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
     },
     {
       "id": "toor_dal",
@@ -29,7 +31,8 @@
       "fdcId": 172436,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
     },
     {
       "id": "chickpeas",
@@ -38,7 +41,8 @@
       "fdcId": 173756,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
     },
     {
       "id": "rajma",
@@ -47,7 +51,8 @@
       "fdcId": 173744,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
     },
     {
       "id": "besan",
@@ -61,7 +66,8 @@
         "cup": 92,
         "tbsp": 6
       },
-      "note": "Volume weights: sifted gram flour, typical kitchen measure."
+      "note": "Volume weights: sifted gram flour, typical kitchen measure.",
+      "aisle": "grains_pulses"
     },
     {
       "id": "rice",
@@ -70,7 +76,8 @@
       "fdcId": 168877,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
     },
     {
       "id": "sooji",
@@ -81,7 +88,8 @@
       "allergens": [
         "gluten"
       ],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
     },
     {
       "id": "oats",
@@ -93,7 +101,8 @@
         "gluten"
       ],
       "jainExcluded": false,
-      "note": "Oats are often cross-contaminated with wheat, so treated as containing gluten."
+      "note": "Oats are often cross-contaminated with wheat, so treated as containing gluten.",
+      "aisle": "grains_pulses"
     },
     {
       "id": "moong_sprouts",
@@ -103,7 +112,8 @@
       "animal": "none",
       "allergens": [],
       "jainExcluded": true,
-      "note": "Jain practice generally excludes sprouts."
+      "note": "Jain practice generally excludes sprouts.",
+      "aisle": "vegetables"
     },
     {
       "id": "onion",
@@ -114,7 +124,8 @@
       "allergens": [],
       "jainExcluded": true,
       "piece": "medium (2-1/2\" dia)",
-      "pieceName": "medium"
+      "pieceName": "medium",
+      "aisle": "vegetables"
     },
     {
       "id": "tomato",
@@ -125,7 +136,8 @@
       "allergens": [],
       "jainExcluded": false,
       "piece": "medium whole (2-3/5\" dia)",
-      "pieceName": "medium"
+      "pieceName": "medium",
+      "aisle": "vegetables"
     },
     {
       "id": "garlic",
@@ -136,7 +148,8 @@
       "allergens": [],
       "jainExcluded": true,
       "piece": "clove",
-      "pieceName": "clove"
+      "pieceName": "clove",
+      "aisle": "vegetables"
     },
     {
       "id": "ginger",
@@ -152,7 +165,8 @@
         "tsp": 2,
         "tbsp": 6
       },
-      "note": "1-inch piece ≈ 10 g; grated ginger tsp ≈ 2 g (kitchen measure)."
+      "note": "1-inch piece ≈ 10 g; grated ginger tsp ≈ 2 g (kitchen measure).",
+      "aisle": "vegetables"
     },
     {
       "id": "green_chili",
@@ -164,7 +178,8 @@
       "jainExcluded": false,
       "piece": 5,
       "pieceName": "",
-      "note": "Indian green chillies weigh ~5 g, much lighter than the USDA reference pepper (45 g)."
+      "note": "Indian green chillies weigh ~5 g, much lighter than the USDA reference pepper (45 g).",
+      "aisle": "vegetables"
     },
     {
       "id": "coriander_leaves",
@@ -178,7 +193,8 @@
         "tbsp": 1,
         "cup": 16
       },
-      "note": "Chopped, loosely packed."
+      "note": "Chopped, loosely packed.",
+      "aisle": "vegetables"
     },
     {
       "id": "spinach",
@@ -187,7 +203,8 @@
       "fdcId": 168462,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "vegetables"
     },
     {
       "id": "potato",
@@ -199,7 +216,8 @@
       "jainExcluded": true,
       "piece": 170,
       "pieceName": "medium",
-      "note": "Medium Indian potato ≈ 170 g."
+      "note": "Medium Indian potato ≈ 170 g.",
+      "aisle": "vegetables"
     },
     {
       "id": "carrot",
@@ -210,7 +228,8 @@
       "allergens": [],
       "jainExcluded": true,
       "piece": 60,
-      "pieceName": "medium"
+      "pieceName": "medium",
+      "aisle": "vegetables"
     },
     {
       "id": "green_peas",
@@ -219,7 +238,8 @@
       "fdcId": 170419,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "vegetables"
     },
     {
       "id": "cauliflower",
@@ -228,7 +248,8 @@
       "fdcId": 169986,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "vegetables"
     },
     {
       "id": "capsicum",
@@ -239,7 +260,8 @@
       "allergens": [],
       "jainExcluded": false,
       "piece": 120,
-      "pieceName": "medium"
+      "pieceName": "medium",
+      "aisle": "vegetables"
     },
     {
       "id": "cucumber",
@@ -250,7 +272,8 @@
       "allergens": [],
       "jainExcluded": false,
       "piece": 200,
-      "pieceName": "medium"
+      "pieceName": "medium",
+      "aisle": "vegetables"
     },
     {
       "id": "lemon_juice",
@@ -259,7 +282,8 @@
       "fdcId": 167747,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "vegetables"
     },
     {
       "id": "tamarind",
@@ -272,7 +296,8 @@
       "overrides": {
         "tbsp": 15,
         "tsp": 5
-      }
+      },
+      "aisle": "spices_pantry"
     },
     {
       "id": "ghee",
@@ -287,7 +312,8 @@
       "overrides": {
         "tsp": 4.7,
         "tbsp": 14
-      }
+      },
+      "aisle": "dairy_eggs"
     },
     {
       "id": "curd",
@@ -301,7 +327,8 @@
       "jainExcluded": false,
       "overrides": {
         "cup": 245
-      }
+      },
+      "aisle": "dairy_eggs"
     },
     {
       "id": "milk",
@@ -312,7 +339,8 @@
       "allergens": [
         "dairy"
       ],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "dairy_eggs"
     },
     {
       "id": "egg",
@@ -326,7 +354,8 @@
       "jainExcluded": false,
       "piece": "medium",
       "pieceName": "",
-      "note": "Indian eggs are typically medium (≈44 g)."
+      "note": "Indian eggs are typically medium (≈44 g).",
+      "aisle": "dairy_eggs"
     },
     {
       "id": "chicken_thigh",
@@ -335,7 +364,8 @@
       "fdcId": 173627,
       "animal": "meat",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "meat_fish"
     },
     {
       "id": "chicken_breast",
@@ -344,7 +374,8 @@
       "fdcId": 171077,
       "animal": "meat",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "meat_fish"
     },
     {
       "id": "mackerel",
@@ -355,7 +386,8 @@
       "allergens": [
         "fish"
       ],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "meat_fish"
     },
     {
       "id": "prawns",
@@ -366,7 +398,8 @@
       "allergens": [
         "shellfish"
       ],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "meat_fish"
     },
     {
       "id": "cooking_oil",
@@ -380,7 +413,8 @@
         "tsp": 4.5,
         "tbsp": 13.6
       },
-      "note": "Refined sunflower oil; most neutral Indian cooking oils are nutritionally similar."
+      "note": "Refined sunflower oil; most neutral Indian cooking oils are nutritionally similar.",
+      "aisle": "oils_nuts"
     },
     {
       "id": "coconut_oil",
@@ -396,7 +430,8 @@
         "tsp": 4.5,
         "tbsp": 13.6
       },
-      "note": "Coconut is tagged as a tree nut as a precaution (US FDA lists it as one)."
+      "note": "Coconut is tagged as a tree nut as a precaution (US FDA lists it as one).",
+      "aisle": "oils_nuts"
     },
     {
       "id": "mustard_oil",
@@ -409,7 +444,8 @@
       "overrides": {
         "tsp": 4.5,
         "tbsp": 13.6
-      }
+      },
+      "aisle": "oils_nuts"
     },
     {
       "id": "coconut_milk",
@@ -420,7 +456,8 @@
       "allergens": [
         "tree_nuts"
       ],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "oils_nuts"
     },
     {
       "id": "peanuts",
@@ -431,7 +468,8 @@
       "allergens": [
         "peanuts"
       ],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "oils_nuts"
     },
     {
       "id": "cashews",
@@ -442,7 +480,8 @@
       "allergens": [
         "tree_nuts"
       ],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "oils_nuts"
     },
     {
       "id": "salt",
@@ -451,7 +490,8 @@
       "fdcId": 173468,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
     },
     {
       "id": "cumin_seeds",
@@ -460,7 +500,8 @@
       "fdcId": 170923,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
     },
     {
       "id": "mustard_seeds",
@@ -473,7 +514,8 @@
       "overrides": {
         "tsp": 3.3
       },
-      "note": "Mustard is a common allergen not yet in our allergen list; users can add it as a custom allergy."
+      "note": "Mustard is a common allergen not yet in our allergen list; users can add it as a custom allergy.",
+      "aisle": "spices_pantry"
     },
     {
       "id": "turmeric",
@@ -482,7 +524,8 @@
       "fdcId": 172231,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
     },
     {
       "id": "red_chili_powder",
@@ -494,7 +537,8 @@
       "jainExcluded": false,
       "overrides": {
         "tsp": 2.5
-      }
+      },
+      "aisle": "spices_pantry"
     },
     {
       "id": "coriander_powder",
@@ -506,7 +550,8 @@
       "jainExcluded": false,
       "overrides": {
         "tsp": 1.8
-      }
+      },
+      "aisle": "spices_pantry"
     },
     {
       "id": "garam_masala",
@@ -519,7 +564,8 @@
       "overrides": {
         "tsp": 2.6
       },
-      "note": "No USDA entry for garam masala; ground cinnamon used as the closest reference. Amounts are tiny, so the effect on nutrition is negligible."
+      "note": "No USDA entry for garam masala; ground cinnamon used as the closest reference. Amounts are tiny, so the effect on nutrition is negligible.",
+      "aisle": "spices_pantry"
     },
     {
       "id": "black_pepper",
@@ -528,7 +574,8 @@
       "fdcId": 170931,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
     },
     {
       "id": "bay_leaf",
@@ -539,7 +586,8 @@
       "allergens": [],
       "jainExcluded": false,
       "piece": 0.2,
-      "pieceName": ""
+      "pieceName": "",
+      "aisle": "spices_pantry"
     },
     {
       "id": "sugar",
@@ -548,7 +596,8 @@
       "fdcId": 169655,
       "animal": "none",
       "allergens": [],
-      "jainExcluded": false
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
     },
     {
       "id": "jaggery",
@@ -562,7 +611,8 @@
         "tsp": 4.6,
         "tbsp": 13.8
       },
-      "note": "No USDA entry for jaggery; brown sugar used as the closest reference."
+      "note": "No USDA entry for jaggery; brown sugar used as the closest reference.",
+      "aisle": "spices_pantry"
     },
     {
       "id": "water",
@@ -572,7 +622,8 @@
       "animal": "none",
       "allergens": [],
       "jainExcluded": false,
-      "note": "No nutritional contribution."
+      "note": "No nutritional contribution.",
+      "aisle": "none"
     }
   ]
 }

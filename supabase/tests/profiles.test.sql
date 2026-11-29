@@ -7,7 +7,8 @@ insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000b', 'b@example.com');
 
 do $$ begin
-  assert (select count(*) from public.profiles) = 2, 'sign-up trigger should create a profile per user';
+  assert (select count(*) from public.profiles where id in ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000b')) = 2,
+    'sign-up trigger should create a profile per user';
 end $$;
 
 -- ---------- as user A ----------

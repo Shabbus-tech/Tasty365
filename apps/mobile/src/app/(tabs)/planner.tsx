@@ -1,15 +1,160 @@
-import { Text, View } from 'react-native';
-import { ComingSoon } from '@/components/coming-soon';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { addPlanEntries, listPlan, removePlanEntry, setPlanServings } from '@tasty365/api';
+import {
+  MEAL_TYPE_LABELS,
+  MEAL_TYPES,
+  brand,
+  checkSuitability,
+  fillWithPicks,
+  formatDay,
+  menuShareText,
+  profileFromRow,
+  weekDates,
+  type PlanEntry,
+} from '@tasty365/core';
+import { RECIPES, getRecipe } from '@tasty365/content';
+import { Chip } from '@/components/chip';
 import { Screen } from '@/components/screen';
-import { spacing, type } from '@/theme';
+import { Button, Card, NotConfigured, Notice } from '@/components/ui';
+import { WeekNav } from '@/components/week-nav';
+import { useAccount } from '@/lib/account';
+import { constraintsFor } from '@/lib/saved';
+import { supabase } from '@/lib/supabase';
+import { useWeek } from '@/lib/week';
+import { colors, radius, spacing, type } from '@/theme';
 
-export default function TabScreen() {
+export default function PlannerScreen() {
+  const { state } = useAccount();
+  if (state.status === 'unconfigured') return <Screen><NotConfigured /></Screen>;
+  if (state.status === 'loading') return <Screen><ActivityIndicator color={colors.primary} /></Screen>;
+  if (state.status !== 'signed_in')
+    return (
+      <Screen>
+        <Text style={type.display}>Meal Planner</Text>
+        <Card>
+          <Text style={type.muted}>Sign in to plan your week, get an automatic grocery list and share the menu with your cook.</Text>
+          <Button title="Sign in" onPress={() => router.push('/login')} />
+        </Card>
+      </Screen>
+    );
+  return <Planner />;
+}
+
+function Planner() {
+  const { state } = useAccount();
+  const client = supabase!;
+  const week = useWeek();
+  const user = constraintsFor(state);
+  const household = state.status === 'signed_in' && state.profile ? profileFromRow(state.profile).householdSize : 2;
+  const [day, setDay] = useState(week.today);
+  const [entries, setEntries] = useState<PlanEntry[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const dates = weekDates(week.start);
+  const selected = dates.includes(day) ? day : dates[0]!;
+
+  const load = useCallback(() => {
+    let live = true;
+    listPlan(client, week.start, week.end)
+      .then((e) => live && setEntries(e))
+      .catch((e: Error) => live && setError(e.message));
+    return () => {
+      live = false;
+    };
+  }, [client, week.start, week.end]);
+  // Reload whenever the tab regains focus (e.g. after adding a recipe).
+  useFocusEffect(load);
+
+  const run = async (p: Promise<{ ok: boolean; error?: string }>) => {
+    setBusy(true);
+    const r = await p;
+    if (!r.ok) setError(r.error ?? 'Something went wrong.');
+    try {
+      setEntries(await listPlan(client, week.start, week.end));
+    } catch (e) {
+      setError((e as Error).message);
+    }
+    setBusy(false);
+  };
+
+  const fill = entries ? fillWithPicks(entries, RECIPES, week.start, week.today, user, household) : [];
+
   return (
     <Screen>
-      <View style={{ gap: spacing.sm }}>
-        <Text style={type.display}>Meal Planner</Text>
-      </View>
-      <ComingSoon phase="Phase 4">Plan breakfast, lunch, dinner and snacks for the week, adjust servings for your household, and share the plan with your cook.</ComingSoon>
+      <Text style={type.display}>Meal Planner</Text>
+      <WeekNav start={week.start} onPrev={week.prev} onNext={week.next} onToday={week.thisWeek} isCurrent={week.isCurrent} />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
+        {dates.map((d) => (
+          <Chip key={d} label={d === week.today ? `Today · ${formatDay(d).split(' ').slice(1).join(' ')}` : formatDay(d)} active={d === selected} onPress={() => setDay(d)} />
+        ))}
+      </ScrollView>
+      {error ? <Notice tone="error">{error}</Notice> : null}
+      {!entries ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : (
+        <>
+          {MEAL_TYPES.map((meal) => (
+            <Card key={meal}>
+              <View style={styles.between}>
+                <Text style={styles.meal}>{MEAL_TYPE_LABELS[meal].toUpperCase()}</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Add ${MEAL_TYPE_LABELS[meal].toLowerCase()} on ${formatDay(selected)}`}
+                  onPress={() => router.push({ pathname: '/plan-add', params: { date: selected, meal } })}
+                  hitSlop={8}>
+                  <Text style={styles.add}>+ Add</Text>
+                </Pressable>
+              </View>
+              {entries
+                .filter((e) => e.date === selected && e.mealType === meal)
+                .map((e) => {
+                  const r = getRecipe(e.recipeSlug);
+                  const unsafe = r && user ? !checkSuitability(r, user).ok : false;
+                  return (
+                    <View key={e.id} style={styles.entry}>
+                      <Pressable style={{ flex: 1 }} onPress={() => r && router.push(`/recipe/${r.slug}`)} accessibilityRole="link">
+                        <Text style={type.body} numberOfLines={1}>
+                          {r ? `${r.emoji} ${r.title}` : 'Recipe no longer available'}
+                          {unsafe ? '  ⚠️' : ''}
+                        </Text>
+                        {unsafe ? <Text style={styles.warn}>No longer matches your diet or allergies</Text> : null}
+                      </Pressable>
+                      <Pressable accessibilityLabel="Fewer servings" disabled={busy || e.servings <= 1} onPress={() => run(setPlanServings(client, e.id, e.servings - 1))} hitSlop={6}>
+                        <Text style={styles.step}>−</Text>
+                      </Pressable>
+                      <Text style={type.label} accessibilityLabel={`${e.servings} servings`}>{e.servings}</Text>
+                      <Pressable accessibilityLabel="More servings" disabled={busy || e.servings >= 20} onPress={() => run(setPlanServings(client, e.id, e.servings + 1))} hitSlop={6}>
+                        <Text style={styles.step}>+</Text>
+                      </Pressable>
+                      <Pressable accessibilityLabel={`Remove ${r?.title ?? 'meal'}`} disabled={busy} onPress={() => run(removePlanEntry(client, e.id))} hitSlop={6}>
+                        <Text style={styles.remove}>✕</Text>
+                      </Pressable>
+                    </View>
+                  );
+                })}
+            </Card>
+          ))}
+          <Button title="✨ Fill empty slots" variant="secondary" disabled={busy || fill.length === 0} onPress={() => run(addPlanEntries(client, fill))} />
+          <Button title="🛒 Grocery list" variant="secondary" onPress={() => router.navigate('/grocery')} />
+          <Button
+            title="Share menu with my cook"
+            onPress={() => Share.share({ message: menuShareText(entries, getRecipe, week.start, brand.name) })}
+          />
+          <Text style={type.small}>Opens your share sheet — pick WhatsApp. Dish names include Hindi.</Text>
+        </>
+      )}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  meal: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, color: colors.textMuted },
+  add: { color: colors.primary, fontWeight: '600' },
+  entry: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surfaceMuted, borderRadius: radius.md, padding: spacing.md },
+  step: { fontSize: 20, color: colors.primary, paddingHorizontal: 4 },
+  remove: { fontSize: 16, color: colors.textMuted, paddingHorizontal: 4 },
+  warn: { fontSize: 12, color: colors.danger },
+});

@@ -60,6 +60,13 @@ tasty365/
 - Daily picks are computed on the client from the date in India time, so cached pages never show yesterday's pick.
 - The database holds only user data referencing recipes by slug (`saved_recipes`, `cooked_log`); a removed recipe is skipped quietly.
 
+## Planner and grocery list (Phase 4)
+
+- Plan entries reference recipes by slug; the grocery list is rebuilt from the plan with `buildGroceryList` (core) whenever it is shown, so it can never disagree with the plan. Only ticks and custom items are stored, keyed by week.
+- Weeks are Monday–Sunday calendar dates (`YYYY-MM-DD`) computed in India time; date arithmetic is done in UTC to avoid time-zone drift.
+- Sharing uses plain text: web opens `wa.me` links (plus copy), mobile uses the system share sheet.
+- The web week lives in `?week=` so planner and grocery pages stay in step.
+
 ## Data flow
 
 ```

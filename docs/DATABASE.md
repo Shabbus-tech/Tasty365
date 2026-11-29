@@ -19,8 +19,8 @@ All tables get primary keys, foreign keys, indexes on lookup columns, `created_a
 | `recipe_steps` | recipe_id, step_number, instruction, image_url, estimated_duration | |
 | `tags`, `recipe_tags` | | Health and lifestyle tags. |
 | `saved_recipes` | user_id, recipe_id | Owner-only. |
-| `meal_plans` | user_id, plan_date, meal_type, recipe_id, servings | Owner-only (household sharing later). |
-| `grocery_lists`, `grocery_list_items` | list: user_id, name; item: ingredient_id, quantity, unit, checked, source_recipe_id | Owner-only. |
+| ✅ `meal_plan_entries` | user_id, plan_date, meal_type, recipe_slug, servings | Owner-only; one row per recipe per slot; only servings editable. Household sharing later. |
+| ✅ `grocery_items` | user_id, week_start (Monday), item_key (ingredient id or `custom-…`), custom_label, checked | Stores ticks and custom items only; the list is computed from the plan (D21). Owner-only. |
 | `recipe_feedback` | user_id, recipe_id, rating, cooked_at, feedback | Feeds the "recipes cooked" North Star. |
 | `subscriptions` | user_id, plan, status, provider, store, period_start, period_end | Written only by the RevenueCat webhook (service role). |
 | `daily_recommendations` | user_id (nullable for global picks), date, recipe_id, slot, algorithm_version | Keeps picks stable for the day. |

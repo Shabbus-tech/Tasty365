@@ -2,3 +2,4 @@ export * from './config';
 export * from './auth';
 export * from './profile';
 export * from './recipes';
+export * from './planner';

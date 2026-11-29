@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { brand, dailyPicks, localDateKey, MEAL_TYPE_LABELS, MEAL_TYPES } from '@tasty365/core';
 import { RECIPES } from '@tasty365/content';
 import { Chip } from '@/components/chip';
@@ -47,12 +47,12 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      <View style={styles.banner}>
+      <Pressable style={({ pressed }) => [styles.banner, pressed && { opacity: 0.9 }]} onPress={() => router.navigate('/planner')} accessibilityRole="button">
         <Text style={styles.bannerTitle}>Plan your week in minutes</Text>
         <Text style={styles.bannerBody}>
-          Weekly meal plans with an automatic grocery list, shareable with your cook on WhatsApp. Coming in Phase 4.
+          Weekly meal plans with an automatic grocery list, shareable with your cook on WhatsApp. Tap to start.
         </Text>
-      </View>
+      </Pressable>
     </Screen>
   );
 }

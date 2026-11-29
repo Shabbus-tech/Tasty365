@@ -1,0 +1,191 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { AlertTriangle, Minus, Plus, ShoppingBasket, Sparkles, X } from "lucide-react";
+import { addPlanEntries, listPlan, removePlanEntry, setPlanServings } from "@tasty365/api";
+import {
+  MEAL_TYPE_LABELS,
+  MEAL_TYPES,
+  brand,
+  checkSuitability,
+  fillWithPicks,
+  formatDay,
+  menuShareText,
+  profileFromRow,
+  weekDates,
+  type MealType,
+  type PlanEntry,
+} from "@tasty365/core";
+import { RECIPES, getRecipe } from "@tasty365/content";
+import { Button, NotConfigured, Notice, Spinner } from "@/components/ui";
+import { constraintsFor } from "@/lib/account-hooks";
+import { getSupabase } from "@/lib/supabase";
+import { useAccount } from "@/lib/use-account";
+import { useWeek } from "@/lib/use-week";
+import { RecipePicker } from "./recipe-picker";
+import { ShareButtons } from "./share-buttons";
+import { WeekNav } from "./week-nav";
+
+export function PlannerClient() {
+  const { state } = useAccount();
+  const week = useWeek();
+
+  if (state.status === "unconfigured") return <NotConfigured />;
+  if (state.status === "loading") return <Spinner />;
+  if (state.status === "error") return <Notice tone="error">{state.message}</Notice>;
+  if (state.status === "signed_out")
+    return (
+      <div className="space-y-4">
+        <h1 className="text-3xl font-bold tracking-tight">Meal Planner</h1>
+        <div className="space-y-3 rounded-xl bg-surface p-6 ring-1 ring-border">
+          <p className="text-text-muted">Sign in to plan your week, get an automatic grocery list and share the menu with your cook.</p>
+          <Link href="/login?next=/planner" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary">
+            Sign in
+          </Link>
+        </div>
+      </div>
+    );
+  return <Planner week={week} />;
+}
+
+function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
+  const { state } = useAccount();
+  const supabase = getSupabase()!;
+  const user = constraintsFor(state);
+  const profile = state.status === "signed_in" && state.profile ? profileFromRow(state.profile) : null;
+  const household = profile?.householdSize ?? 2;
+  const [entries, setEntries] = useState<PlanEntry[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [picker, setPicker] = useState<{ date: string; mealType: MealType } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const reload = useCallback(async () => {
+    try {
+      setEntries(await listPlan(supabase, week.start, week.end));
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }, [supabase, week.start, week.end]);
+
+  useEffect(() => {
+    let live = true;
+    listPlan(supabase, week.start, week.end)
+      .then((e) => live && setEntries(e))
+      .catch((e: Error) => live && setError(e.message));
+    return () => {
+      live = false;
+    };
+  }, [supabase, week.start, week.end]);
+
+  const run = async (p: Promise<{ ok: boolean; error?: string }>) => {
+    setBusy(true);
+    const r = await p;
+    if (!r.ok) setError(r.error ?? "Something went wrong.");
+    await reload();
+    setBusy(false);
+  };
+
+  if (!entries) return error ? <Notice tone="error">{error}</Notice> : <Spinner label="Loading your plan" />;
+  const fill = fillWithPicks(entries, RECIPES, week.start, week.today, user, household);
+
+  return (
+    <div className="space-y-6">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold tracking-tight">Meal Planner</h1>
+          <WeekNav week={week} />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" disabled={busy || fill.length === 0} onClick={() => run(addPlanEntries(supabase, fill))}>
+            <Sparkles size={18} aria-hidden /> Fill empty slots
+          </Button>
+          <Link href={`/grocery${week.query}`} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
+            <ShoppingBasket size={18} aria-hidden /> Grocery list
+          </Link>
+        </div>
+      </header>
+
+      {error && <Notice tone="error">{error}</Notice>}
+      {!profile?.householdSize && <Notice>Tip: set your household size in your profile so servings match your family.</Notice>}
+
+      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {weekDates(week.start).map((date) => (
+          <li key={date} className={`rounded-xl bg-surface p-4 ring-1 ${date === week.today ? "ring-2 ring-primary" : "ring-border"}`}>
+            <h2 className="mb-3 flex items-center gap-2 font-semibold">
+              {formatDay(date, { weekday: "long" })}
+              {date === week.today && <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-on-primary">Today</span>}
+            </h2>
+            <div className="space-y-3">
+              {MEAL_TYPES.map((meal) => {
+                const slot = entries.filter((e) => e.date === date && e.mealType === meal);
+                return (
+                  <section key={meal} aria-label={`${MEAL_TYPE_LABELS[meal]}, ${formatDay(date)}`}>
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{MEAL_TYPE_LABELS[meal]}</h3>
+                      <button
+                        onClick={() => setPicker({ date, mealType: meal })}
+                        aria-label={`Add ${MEAL_TYPE_LABELS[meal].toLowerCase()} on ${formatDay(date)}`}
+                        className="rounded-md px-2 py-1 text-sm font-semibold text-primary hover:bg-surface-muted"
+                      >
+                        + Add
+                      </button>
+                    </div>
+                    <ul className="mt-1 space-y-1">
+                      {slot.map((e) => {
+                        const r = getRecipe(e.recipeSlug);
+                        const unsafe = r && user ? !checkSuitability(r, user).ok : false;
+                        return (
+                          <li key={e.id} className="flex items-center gap-2 rounded-md bg-surface-muted px-2 py-1.5 text-sm">
+                            <span aria-hidden>{r?.emoji ?? "🍽️"}</span>
+                            {r ? (
+                              <Link href={`/recipes/${r.slug}`} className="flex-1 truncate font-medium hover:text-primary">{r.title}</Link>
+                            ) : (
+                              <span className="flex-1 text-text-muted">Recipe no longer available</span>
+                            )}
+                            {unsafe && (
+                              <span title="No longer matches your diet or allergies" className="text-danger">
+                                <AlertTriangle size={16} aria-label="No longer matches your diet or allergies" />
+                              </span>
+                            )}
+                            <span className="flex items-center gap-0.5" role="group" aria-label="Servings">
+                              <button aria-label="Fewer servings" disabled={busy || e.servings <= 1} onClick={() => run(setPlanServings(supabase, e.id, e.servings - 1))} className="rounded p-1 hover:bg-surface disabled:opacity-40">
+                                <Minus size={14} aria-hidden />
+                              </button>
+                              <span className="w-5 text-center tabular-nums" aria-label={`${e.servings} servings`}>{e.servings}</span>
+                              <button aria-label="More servings" disabled={busy || e.servings >= 20} onClick={() => run(setPlanServings(supabase, e.id, e.servings + 1))} className="rounded p-1 hover:bg-surface disabled:opacity-40">
+                                <Plus size={14} aria-hidden />
+                              </button>
+                            </span>
+                            <button aria-label={`Remove ${r?.title ?? "meal"}`} disabled={busy} onClick={() => run(removePlanEntry(supabase, e.id))} className="rounded p-1 text-text-muted hover:bg-surface hover:text-danger">
+                              <X size={16} aria-hidden />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <section className="space-y-3 rounded-xl bg-secondary-soft p-5">
+        <h2 className="font-semibold text-primary">Share this week’s menu with your cook</h2>
+        <p className="text-sm text-text-muted">Sends the menu on WhatsApp with Hindi dish names and servings for each meal.</p>
+        <ShareButtons text={menuShareText(entries, getRecipe, week.start, brand.name)} label="Share on WhatsApp" />
+      </section>
+
+      {picker && (
+        <RecipePicker
+          {...picker}
+          user={user}
+          onClose={() => setPicker(null)}
+          onPick={(r) => run(addPlanEntries(supabase, [{ date: picker.date, mealType: picker.mealType, recipeSlug: r.slug, servings: household }]))}
+        />
+      )}
+    </div>
+  );
+}

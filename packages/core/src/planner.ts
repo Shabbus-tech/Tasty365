@@ -1,0 +1,238 @@
+import { z } from 'zod';
+import { dailyPicks } from './discover';
+import type { UserConstraints } from './diet';
+import { MEAL_TYPE_LABELS } from './labels';
+import { formatAmount, toGrams, type Aisle, type IngredientInfo, type Unit } from './nutrition';
+import type { Recipe } from './recipe';
+import { MEAL_TYPES, type MealType } from './vocabulary';
+
+/** Planner and grocery list (blueprint §4 weekly planning, §5 grocery lists). */
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export const planEntrySchema = z.object({
+  date: z.string().regex(DATE),
+  mealType: z.enum(MEAL_TYPES),
+  recipeSlug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  servings: z.number().int().min(1).max(20),
+});
+export type PlanEntryInput = z.infer<typeof planEntrySchema>;
+export interface PlanEntry extends PlanEntryInput {
+  id: number;
+}
+
+// ---------------------------------------------------------------------------
+// Dates. Keys are calendar dates ("YYYY-MM-DD"); arithmetic is done in UTC so
+// it never shifts across time zones.
+// ---------------------------------------------------------------------------
+
+const toUtc = (key: string) => new Date(`${key}T00:00:00Z`);
+const toKey = (d: Date) => d.toISOString().slice(0, 10);
+
+export function addDays(key: string, days: number): string {
+  const d = toUtc(key);
+  d.setUTCDate(d.getUTCDate() + days);
+  return toKey(d);
+}
+
+/** Monday of the week containing `key` (weeks run Monday–Sunday, as in India). */
+export function weekStart(key: string): string {
+  const dow = toUtc(key).getUTCDay(); // 0 = Sunday
+  return addDays(key, -((dow + 6) % 7));
+}
+
+export const weekDates = (start: string) => Array.from({ length: 7 }, (_, i) => addDays(start, i));
+
+/** "Mon 1 Dec" */
+export function formatDay(key: string, opts: { weekday?: 'short' | 'long' } = {}): string {
+  return new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', weekday: opts.weekday ?? 'short', day: 'numeric', month: 'short' })
+    .format(toUtc(key))
+    .replace(',', '');
+}
+
+/** "1–7 Dec" or "29 Dec – 4 Jan" */
+export function formatWeek(start: string): string {
+  const end = addDays(start, 6);
+  const f = (k: string, month: boolean) =>
+    new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: 'numeric', ...(month ? { month: 'short' } : {}) }).format(toUtc(k));
+  return start.slice(5, 7) === end.slice(5, 7) ? `${f(start, false)}–${f(end, true)}` : `${f(start, true)} – ${f(end, true)}`;
+}
+
+// ---------------------------------------------------------------------------
+// Grocery list
+// ---------------------------------------------------------------------------
+
+export const AISLE_LABELS: Record<Exclude<Aisle, 'none'>, string> = {
+  vegetables: 'Vegetables & fruit',
+  grains_pulses: 'Grains, dals & flours',
+  dairy_eggs: 'Dairy & eggs',
+  meat_fish: 'Meat & fish',
+  oils_nuts: 'Oils, nuts & coconut',
+  spices_pantry: 'Spices & pantry (check before buying)',
+};
+export const AISLE_ORDER = Object.keys(AISLE_LABELS) as Exclude<Aisle, 'none'>[];
+
+export interface GroceryItem {
+  /** Ingredient id — stable key for ticking items off. */
+  key: string;
+  name: string;
+  hindi?: string;
+  aisle: Exclude<Aisle, 'none'>;
+  amount: string;
+  /** Recipes (titles) that need this ingredient. */
+  forRecipes: string[];
+  /** True when only optional garnishes use it. */
+  optional: boolean;
+}
+
+/**
+ * Combines the ingredients of every planned recipe, scaled to the planned servings.
+ * Amounts in a single shared unit stay in that unit (whole pieces rounded up);
+ * mixed units are converted to grams.
+ */
+export function buildGroceryList(
+  entries: readonly PlanEntryInput[],
+  getRecipe: (slug: string) => Recipe | undefined,
+  catalogue: ReadonlyMap<string, IngredientInfo>,
+): GroceryItem[] {
+  const acc = new Map<string, { info: IngredientInfo; lines: { q: number; unit: Unit }[]; recipes: Set<string>; optional: boolean }>();
+  for (const e of entries) {
+    const recipe = getRecipe(e.recipeSlug);
+    if (!recipe) continue;
+    for (const line of recipe.ingredients) {
+      const info = catalogue.get(line.ingredient);
+      if (!info || info.aisle === 'none') continue;
+      const a = acc.get(info.id) ?? { info, lines: [], recipes: new Set<string>(), optional: true };
+      a.lines.push({ q: (line.quantity * e.servings) / recipe.servings, unit: line.unit });
+      a.recipes.add(recipe.title);
+      a.optional &&= !!line.optional;
+      acc.set(info.id, a);
+    }
+  }
+  const items: GroceryItem[] = [];
+  for (const { info, lines, recipes, optional } of acc.values()) {
+    const units = new Set(lines.map((l) => l.unit));
+    let amount: string;
+    const unit = lines[0]!.unit;
+    const total = lines.reduce((s, l) => s + l.q, 0);
+    const spoons = unit === 'tsp' || unit === 'tbsp';
+    const tbspTotal = unit === 'tsp' ? total / 3 : total;
+    // Spoons: under 4 tsp stay in tsp, up to 6 tbsp show tbsp, more becomes cups or grams.
+    if (units.size === 1 && spoons && tbspTotal < 6 && !(unit === 'tsp' && total < 4)) {
+      amount = formatAmount({ quantity: tbspTotal, unit: 'tbsp' }, 1, 1);
+    } else if (units.size === 1 && !(spoons && tbspTotal >= 6)) {
+      const q = unit === 'piece' ? Math.ceil(total - 0.05) : total;
+      amount = formatAmount({ quantity: q, unit, pieceName: info.pieceName }, 1, 1);
+    } else {
+      const grams = lines.reduce((s, l) => s + toGrams({ ingredient: info.id, quantity: l.q, unit: l.unit }, info), 0);
+      const cup = info.gramsPer.cup;
+      amount =
+        spoons && units.size === 1 && cup && grams / cup >= 0.5
+          ? `about ${formatAmount({ quantity: grams / cup, unit: 'cup' }, 1, 1)}`
+          : `about ${formatAmount({ quantity: grams, unit: 'g' }, 1, 1)}`;
+    }
+    items.push({ key: info.id, name: info.name, hindi: info.hindi, aisle: info.aisle as GroceryItem['aisle'], amount, forRecipes: [...recipes], optional });
+  }
+  return items.sort((a, b) => AISLE_ORDER.indexOf(a.aisle) - AISLE_ORDER.indexOf(b.aisle) || a.name.localeCompare(b.name));
+}
+
+// ---------------------------------------------------------------------------
+// Sharing (WhatsApp)
+// ---------------------------------------------------------------------------
+
+const MEAL_ORDER = MEAL_TYPES;
+
+/** Week menu for the household cook. Hindi names help cooks who read Hindi. */
+export function menuShareText(
+  entries: readonly PlanEntryInput[],
+  getRecipe: (slug: string) => Recipe | undefined,
+  start: string,
+  brandName: string,
+): string {
+  const lines = [`🍽️ *${brandName} menu: ${formatWeek(start)}*`];
+  for (const date of weekDates(start)) {
+    const day = entries
+      .filter((e) => e.date === date)
+      .sort((a, b) => MEAL_ORDER.indexOf(a.mealType) - MEAL_ORDER.indexOf(b.mealType));
+    if (!day.length) continue;
+    lines.push('', `*${formatDay(date, { weekday: 'long' })}*`);
+    for (const e of day) {
+      const r = getRecipe(e.recipeSlug);
+      if (!r) continue;
+      const name = r.hindiTitle ? `${r.title} (${r.hindiTitle})` : r.title;
+      lines.push(`${MEAL_TYPE_LABELS[e.mealType]}: ${name} — for ${e.servings}`);
+    }
+  }
+  if (lines.length === 1) lines.push('', 'Nothing planned yet.');
+  return lines.join('\n');
+}
+
+export interface CustomGroceryItem {
+  key: string;
+  label: string;
+}
+
+/** Items still to buy, grouped by aisle. */
+export function groceryShareText(
+  items: readonly GroceryItem[],
+  custom: readonly CustomGroceryItem[],
+  checked: ReadonlySet<string>,
+  start: string,
+): string {
+  const lines = [`🛒 *Grocery list: ${formatWeek(start)}*`];
+  for (const aisle of AISLE_ORDER) {
+    const todo = items.filter((i) => i.aisle === aisle && !checked.has(i.key));
+    if (!todo.length) continue;
+    lines.push('', `*${AISLE_LABELS[aisle]}*`);
+    for (const i of todo) lines.push(`• ${i.name}${i.hindi ? ` (${i.hindi})` : ''} — ${i.amount}${i.optional ? ' (optional)' : ''}`);
+  }
+  const extra = custom.filter((c) => !checked.has(c.key));
+  if (extra.length) lines.push('', '*Also*', ...extra.map((c) => `• ${c.label}`));
+  if (lines.length === 1) lines.push('', 'Everything is ticked off. 🎉');
+  return lines.join('\n');
+}
+
+export const whatsappShareUrl = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+// ---------------------------------------------------------------------------
+// Quick start: fill empty slots with the daily picks
+// ---------------------------------------------------------------------------
+
+/**
+ * Suggestions for empty breakfast/lunch/dinner slots from `fromDate` to the end of
+ * the week, using the daily picks (always filtered by the user's safety constraints).
+ */
+export function fillWithPicks(
+  existing: readonly PlanEntryInput[],
+  recipes: readonly Recipe[],
+  start: string,
+  fromDate: string,
+  user: UserConstraints | null,
+  servings: number,
+): PlanEntryInput[] {
+  const taken = new Set(existing.map((e) => `${e.date}|${e.mealType}`));
+  const out: PlanEntryInput[] = [];
+  for (const date of weekDates(start)) {
+    if (date < fromDate) continue;
+    const today = dailyPicks(recipes, date, user);
+    const tomorrow = dailyPicks(recipes, addDays(date, 1), user);
+    const dayAfter = dailyPicks(recipes, addDays(date, 2), user);
+    // Never the same dish twice in one day (planned or suggested).
+    const used = new Set(existing.filter((e) => e.date === date).map((e) => e.recipeSlug));
+    const pick = (...options: (Recipe | undefined)[]) => options.find((r) => r && !used.has(r.slug));
+    const slots: [MealType, () => Recipe | undefined][] = [
+      ['breakfast', () => pick(today.breakfast, tomorrow.breakfast)],
+      ['lunch', () => pick(today.veg, tomorrow.veg)],
+      // Vegetarian households get a second veg dish at dinner.
+      ['dinner', () => pick(today.nonVeg, tomorrow.nonVeg, tomorrow.veg, dayAfter.veg)],
+    ];
+    for (const [mealType, choose] of slots) {
+      if (taken.has(`${date}|${mealType}`)) continue;
+      const r = choose();
+      if (!r) continue;
+      used.add(r.slug);
+      out.push({ date, mealType, recipeSlug: r.slug, servings });
+    }
+  }
+  return out;
+}

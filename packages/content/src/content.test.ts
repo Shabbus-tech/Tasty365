@@ -83,3 +83,18 @@ describe('recipes', () => {
     expect(RECIPES.some((r) => r.diet !== 'vegan' && r.diet !== 'vegetarian')).toBe(true);
   });
 });
+
+import { buildGroceryList } from '@tasty365/core';
+describe('grocery list from real recipes', () => {
+  const entries = RECIPES.map((r, i) => ({ date: '2026-12-01', mealType: 'lunch' as const, recipeSlug: r.slug, servings: (i % 4) + 1 }));
+  const list = buildGroceryList(entries, getRecipe, INGREDIENTS);
+  it('combines every ingredient across all recipes without errors', () => {
+    const ids = new Set(RECIPES.flatMap((r) => r.ingredientIds).filter((id) => id !== 'water'));
+    expect(new Set(list.map((i) => i.key))).toEqual(ids);
+    expect(list.find((i) => i.key === 'water')).toBeUndefined();
+  });
+  it('shows readable amounts', () => {
+    for (const i of list) expect(i.amount, i.key).toMatch(/^(about )?[\d¼⅓½⅔¾.]+( |$)/);
+    expect(list.find((i) => i.key === 'ginger')!.amount).toMatch(/^about \d+ g$/);
+  });
+});

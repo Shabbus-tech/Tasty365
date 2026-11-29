@@ -31,6 +31,10 @@ const PINCH_GRAMS = 0.3;
 
 export type Animal = 'none' | 'dairy' | 'egg' | 'fish' | 'shellfish' | 'meat';
 
+/** Shop section, used to group the grocery list. 'none' = never bought (water). */
+export const AISLES = ['vegetables', 'grains_pulses', 'dairy_eggs', 'meat_fish', 'oils_nuts', 'spices_pantry', 'none'] as const;
+export type Aisle = (typeof AISLES)[number];
+
 export interface IngredientInfo {
   id: string;
   name: string;
@@ -41,6 +45,7 @@ export interface IngredientInfo {
   gramsPer: Partial<Record<'tsp' | 'tbsp' | 'cup' | 'piece', number>>;
   pieceName?: string;
   animal: Animal;
+  aisle: Aisle;
   allergens: Allergen[];
   jainExcluded: boolean;
   note?: string;

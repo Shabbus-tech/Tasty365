@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { Suspense } from "react";
+import { PlannerClient } from "@/components/planner/planner-client";
+import { Spinner } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Meal Planner" };
+export const metadata: Metadata = { title: "Meal Planner", robots: { index: false } };
 
-export default function Page() {
+export default function PlannerPage() {
   return (
-    <ComingSoon title="Meal Planner" phase="Phase 4" description="Plan breakfast, lunch, dinner and snacks for the week.">
-      Drag recipes into your week, adjust servings for your household, and share the plan with your cook.
-    </ComingSoon>
+    <Suspense fallback={<Spinner />}>
+      <PlannerClient />
+    </Suspense>
   );
 }

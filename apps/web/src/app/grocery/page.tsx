@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { Suspense } from "react";
+import { GroceryClient } from "@/components/planner/grocery-client";
+import { Spinner } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Grocery List" };
+export const metadata: Metadata = { title: "Grocery List", robots: { index: false } };
 
-export default function Page() {
+export default function GroceryPage() {
   return (
-    <ComingSoon title="Grocery List" phase="Phase 4" description="Your shopping list, built automatically from your meal plan.">
-      Combined quantities across recipes, grouped by aisle, with tick-off as you shop.
-    </ComingSoon>
+    <Suspense fallback={<Spinner />}>
+      <GroceryClient />
+    </Suspense>
   );
 }

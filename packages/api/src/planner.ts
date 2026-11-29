@@ -1,0 +1,103 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { planEntrySchema, type PlanEntry, type PlanEntryInput } from '@tasty365/core';
+import type { Result } from './auth';
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+interface PlanRow {
+  id: number;
+  plan_date: string;
+  meal_type: PlanEntry['mealType'];
+  recipe_slug: string;
+  servings: number;
+}
+
+/** Plan entries between two dates (inclusive). */
+export async function listPlan(client: SupabaseClient, from: string, to: string): Promise<PlanEntry[]> {
+  if (!DATE.test(from) || !DATE.test(to)) throw new Error('Invalid dates.');
+  const { data, error } = await client
+    .from('meal_plan_entries')
+    .select('id, plan_date, meal_type, recipe_slug, servings')
+    .gte('plan_date', from)
+    .lte('plan_date', to)
+    .order('plan_date')
+    .order('created_at');
+  if (error) throw new Error('Could not load your meal plan.');
+  return ((data ?? []) as PlanRow[]).map((r) => ({ id: r.id, date: r.plan_date, mealType: r.meal_type, recipeSlug: r.recipe_slug, servings: r.servings }));
+}
+
+/** Adds entries; ones already in the same slot are skipped. */
+export async function addPlanEntries(client: SupabaseClient, entries: PlanEntryInput[]): Promise<Result> {
+  if (entries.length === 0) return { ok: true };
+  const rows = [];
+  for (const e of entries) {
+    const p = planEntrySchema.safeParse(e);
+    if (!p.success) return { ok: false, error: 'That meal could not be added.' };
+    rows.push({ plan_date: p.data.date, meal_type: p.data.mealType, recipe_slug: p.data.recipeSlug, servings: p.data.servings });
+  }
+  const { error } = await client
+    .from('meal_plan_entries')
+    .upsert(rows, { onConflict: 'user_id,plan_date,meal_type,recipe_slug', ignoreDuplicates: true });
+  return error ? { ok: false, error: 'Could not update your plan. Please try again.' } : { ok: true };
+}
+
+export async function setPlanServings(client: SupabaseClient, id: number, servings: number): Promise<Result> {
+  if (!Number.isInteger(servings) || servings < 1 || servings > 20) return { ok: false, error: 'Servings must be 1–20.' };
+  const { error } = await client.from('meal_plan_entries').update({ servings }).eq('id', id);
+  return error ? { ok: false, error: 'Could not change servings.' } : { ok: true };
+}
+
+export async function removePlanEntry(client: SupabaseClient, id: number): Promise<Result> {
+  const { error } = await client.from('meal_plan_entries').delete().eq('id', id);
+  return error ? { ok: false, error: 'Could not remove that meal.' } : { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Grocery list state (ticks and custom items) for a week
+// ---------------------------------------------------------------------------
+
+export interface GroceryState {
+  checked: Set<string>;
+  custom: { key: string; label: string }[];
+}
+
+const KEY = /^([a-z0-9_]+|custom-[a-z0-9-]+)$/;
+
+export async function getGroceryState(client: SupabaseClient, weekStart: string): Promise<GroceryState> {
+  if (!DATE.test(weekStart)) throw new Error('Invalid week.');
+  const { data, error } = await client.from('grocery_items').select('item_key, custom_label, checked').eq('week_start', weekStart).order('created_at');
+  if (error) throw new Error('Could not load your grocery list.');
+  const rows = (data ?? []) as { item_key: string; custom_label: string | null; checked: boolean }[];
+  return {
+    checked: new Set(rows.filter((r) => r.checked).map((r) => r.item_key)),
+    custom: rows.filter((r) => r.custom_label).map((r) => ({ key: r.item_key, label: r.custom_label! })),
+  };
+}
+
+export async function setGroceryChecked(client: SupabaseClient, weekStart: string, key: string, checked: boolean): Promise<Result> {
+  if (!DATE.test(weekStart) || !KEY.test(key)) return { ok: false, error: 'Unknown item.' };
+  const { error } = key.startsWith('custom-')
+    ? await client.from('grocery_items').update({ checked }).eq('week_start', weekStart).eq('item_key', key)
+    : await client.from('grocery_items').upsert({ week_start: weekStart, item_key: key, checked }, { onConflict: 'user_id,week_start,item_key' });
+  return error ? { ok: false, error: 'Could not update the list.' } : { ok: true };
+}
+
+/** Adds a typed item ("Bread"). Returns its key. */
+export async function addCustomGroceryItem(
+  client: SupabaseClient,
+  weekStart: string,
+  label: string,
+): Promise<Result & { key?: string }> {
+  const text = label.trim().replace(/\s+/g, ' ');
+  if (!text || text.length > 80) return { ok: false, error: 'Item names must be 1–80 characters.' };
+  if (!DATE.test(weekStart)) return { ok: false, error: 'Invalid week.' };
+  const key = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const { error } = await client.from('grocery_items').insert({ week_start: weekStart, item_key: key, custom_label: text });
+  return error ? { ok: false, error: 'Could not add that item.' } : { ok: true, key };
+}
+
+export async function removeCustomGroceryItem(client: SupabaseClient, weekStart: string, key: string): Promise<Result> {
+  if (!key.startsWith('custom-') || !KEY.test(key)) return { ok: false, error: 'Unknown item.' };
+  const { error } = await client.from('grocery_items').delete().eq('week_start', weekStart).eq('item_key', key);
+  return error ? { ok: false, error: 'Could not remove that item.' } : { ok: true };
+}
