@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "tuna-bean-salad",
+  emoji: "🥫",
+  title: "Tuna & Chickpea Salad",
+  description: "Canned tuna with chickpeas, cucumber, tomato and red onion in a lemon–olive oil dressing. High in protein, no cooking needed.",
+  cuisine: "mediterranean",
+  dishType: "salad",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 0,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["beginner_friendly", "tiffin"],
+  ingredients: [
+    {"ingredient": "tuna_canned", "quantity": 1, "unit": "piece", "note": "drained"},
+    {"ingredient": "canned_chickpeas", "quantity": 120, "unit": "g", "note": "drained"},
+    {"ingredient": "cucumber", "quantity": 0.5, "unit": "piece", "note": "diced"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "onion", "quantity": 0.25, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "parsley", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1, "unit": "pinch"},
+  ],
+  steps: [
+    {"text": "Flake the tuna into a bowl with the chickpeas and vegetables."},
+    {"text": "Whisk the oil, lemon, pepper and salt and toss everything together."},
+    {"text": "Serve straight away or chill for a packed lunch."},
+  ],
+  tips: ["Canned tuna is already salty — taste before adding salt."],
+  substitutions: [],
+  review: DRAFT,
+});

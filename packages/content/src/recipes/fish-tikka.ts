@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "fish-tikka",
+  emoji: "🍢",
+  title: "Fish Tikka",
+  hindiTitle: "फिश टिक्का",
+  description: "Chunks of seer fish in a hung-curd tikka marinade, grilled with onion and capsicum. Smoky, high-protein and low in oil.",
+  cuisine: "punjabi",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner", "snack"],
+  servings: 3,
+  prepMinutes: 40,
+  cookMinutes: 12,
+  difficulty: "medium",
+  costBand: "high",
+  lifestyle: [],
+  ingredients: [
+    {"ingredient": "surmai", "quantity": 400, "unit": "g", "note": "boneless, in 4 cm cubes"},
+    {"ingredient": "hung_curd", "quantity": 80, "unit": "g"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "grated"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+    {"ingredient": "red_chili_powder", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "garam_masala", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "cooking_oil", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "in petals"},
+    {"ingredient": "capsicum", "quantity": 1, "unit": "piece", "note": "in squares"},
+  ],
+  steps: [
+    {"text": "Mix the curd, ginger, garlic, lemon, spices, salt and half the oil. Fold in the fish gently and marinate 30 minutes."},
+    {"text": "Thread onto skewers with the onion and capsicum."},
+    {"text": "Grill, air-fry at 200 °C or cook in a hot pan, brushing with the remaining oil, for 8–10 minutes until just cooked.", "minutes": 10},
+  ],
+  tips: ["Fish cooks faster than chicken — check after 8 minutes."],
+  substitutions: [
+    {"ingredient": "surmai", "with": "Basa or salmon cubes"},
+  ],
+  review: DRAFT,
+});

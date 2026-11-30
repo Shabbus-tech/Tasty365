@@ -1,5 +1,14 @@
 # Changelog
 
+## 25 non-veg recipes (88 total), all with photos
+
+- **Mutton**: Home-Style Mutton Curry, Keema Matar, Chettinad Mutton Pepper Fry, Mutton Shorba, Kashmiri Rogan Josh.
+- **Fish**: Bengali Machher Jhol, Konkan Surmai Curry, Kerala Fish Fry, Lemon Garlic Baked Fish, Sheet-Pan Salmon & Vegetables, Tuna & Chickpea Salad, Fish Tikka.
+- **Chicken**: Oven Tandoori Chicken, Palak Chicken, Chicken & Vegetable Soup, Chicken Shawarma Bowl, Chicken Fajita Wraps, Hyderabadi Chicken Biryani, Lemon Pepper Chicken.
+- **Egg**: Anda Curry, Spinach & Mushroom Frittata, Egg Fried Rice.
+- **Prawn**: Garlic Chilli Prawns, Chingri Malai Curry, Prawn & Vegetable Stir-Fry.
+- New USDA ingredients: mutton (goat), rohu (carp reference, shown as approximate), surmai (king mackerel), salmon, tilapia, canned tuna, whole-wheat tortilla. The Mutton filter is now active. All drafts.
+
 ## Non-veg types on Discover
 
 - Choosing **Non-veg** on Discover (web and mobile) shows **Egg, Chicken, Mutton, Fish, Prawn**. The group is derived from ingredients (`protein` in `ingredients.json`), never typed per recipe; tests require every egg, meat, fish and shellfish ingredient to declare its group.

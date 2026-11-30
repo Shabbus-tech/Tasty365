@@ -37,6 +37,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baigan_Bharta_from_Nagpur.JPG"
     },
+    "baked-salmon-vegetables": {
+      "author": "Gerda Arendt",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steckenroth,_salmon_on_baked_vegetables.jpg"
+    },
     "banana-oat-pancakes": {
       "author": "Brandon Martin-Anderson",
       "license": "CC BY-SA 2.0",
@@ -73,6 +79,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Simple_chana_masala.jpg"
     },
+    "chicken-biryani": {
+      "author": "Garrett Ziegler from New York, United States",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg"
+    },
     "chicken-broccoli-stir-fry": {
       "author": "Ginny",
       "license": "CC BY-SA 2.0",
@@ -91,11 +103,35 @@
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_curry_Trivandrum.jpg"
     },
+    "chicken-fajitas": {
+      "author": "Miansari66",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fajitas_Wraps.JPG"
+    },
+    "chicken-shawarma-bowl": {
+      "author": "CrunchySkies",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Shwarama_plate.jpeg"
+    },
+    "chicken-soup": {
+      "author": "Cajsa Lilliehook from Portland",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Vegetable_Soup_(8731954951).jpg"
+    },
     "chicken-tikka": {
       "author": "Satdeep Gill",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_in_Araku_Valley,_Andhra_Pradesh_01.jpg"
+    },
+    "chingri-malai-curry": {
+      "author": "Prads2189",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawn_Malai_Curry.jpg"
     },
     "coleslaw": {
       "author": "Stanistani",
@@ -121,11 +157,29 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spicy_egg_bhurji_@_the_eggfactory.jpg"
     },
+    "egg-curry": {
+      "author": "Ekabhishek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egg_curry_pic.jpg"
+    },
+    "egg-fried-rice": {
+      "author": "ProjectManhattan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fried_rice_with_egg.jpg"
+    },
     "fattoush": {
       "author": "Arousing Appetites",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fattoush_mixed-salad.jpg"
+    },
+    "fish-tikka": {
+      "author": "Miansari66",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish_Tikka.JPG"
     },
     "fruit-salad": {
       "author": "dnm",
@@ -138,6 +192,12 @@
       "license": "Public domain",
       "licenseUrl": "",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salad_(4).jpg"
+    },
+    "garlic-prawns": {
+      "author": "Gerda Arendt",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawns_and_garlic,_El_Remo,_La_Palma.jpg"
     },
     "greek-salad": {
       "author": "zone41 (Flickr)",
@@ -175,11 +235,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeera_Rice_Recipe_-_A_Main_Course_Recipe_From_Indian_Cuisine_By_Sonia_Goyal.jpg"
     },
+    "keema-matar": {
+      "author": "Fatimahope",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keema_Matar_Salan.jpg"
+    },
     "kerala-fish-curry": {
       "author": "Kalakki at Malayalam Wikipedia",
       "license": "CC BY-SA 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meen_curry_2.JPG"
+    },
+    "kerala-fish-fry": {
+      "author": "Connie Ma from Chicago, United States of America",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masala_fish_fry_with_onions_in_Alappuzha.jpg"
     },
     "keto-salad": {
       "author": "Daderot",
@@ -187,17 +259,41 @@
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avocado_and_hard-boiled_egg_on_mixed_greens,_with_vinegar,_garlic_olive_oil,_and_black_pepper_-_Massachusetts.jpg"
     },
+    "konkan-surmai-curry": {
+      "author": "Joegoaukfishcurry2",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish_Curry_Rice_Thali_(27457738073).jpg"
+    },
     "lauki-sabzi": {
       "author": "Miansari66",
       "license": "CC0",
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lauki_Ki_Bhujia.JPG"
     },
+    "lemon-garlic-baked-fish": {
+      "author": "MOs810",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baked_salmon_with_dill_and_lemon.jpg"
+    },
+    "lemon-pepper-chicken": {
+      "author": "Daderot",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_sauteed_in_olive_oil_and_soy_sauce_atop_rotini_mixed_with_lemon-garlic_hummus,_with_black_pepper_and_curry_powder_-_Massachusetts.jpg"
+    },
     "lentil-soup": {
       "author": "E4024",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercimek_%C3%A7orbasi.jpg"
+    },
+    "machher-jhol": {
+      "author": "Atudu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alu_diye_bhola_machher_jhol.jpg"
     },
     "masala-oats": {
       "author": "Dr. Raju Kasambe",
@@ -253,11 +349,35 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mushroom_Masala_by_Dr._Raju_Kasambe_IMG_20190701_(9).jpg"
     },
+    "mutton-curry": {
+      "author": "Satwik Cuttack",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odia_Mutton_Curry_(Mansha_Tarkari).jpg"
+    },
+    "mutton-pepper-fry": {
+      "author": "CHEFTB2",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patvelia13-Bhatia_Residence,Mumbai-Maharashtra.jpg"
+    },
+    "mutton-shorba": {
+      "author": "Brücke-Osteuropa",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mutton_soup_with_bansh.JPG"
+    },
     "overnight-oats": {
       "author": "Nervy8924",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg"
+    },
+    "palak-chicken": {
+      "author": "Sharnab neogi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palak_Chicken.jpg"
     },
     "palak-dal": {
       "author": "Yummy O Yummy",
@@ -289,6 +409,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawn_masala.jpeg"
     },
+    "prawn-vegetable-stir-fry": {
+      "author": "jeffreyw",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Noodle_stir_fry_with_chicken,_shrimp,_and_broccoli_(18471621051).jpg"
+    },
     "protein-power-salad": {
       "author": "Cajsa Lilliehook from Portland",
       "license": "CC BY-SA 2.0",
@@ -313,6 +439,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rajmamasala.jpg"
     },
+    "rogan-josh": {
+      "author": "Spice Eats",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rogan_Josh_Kashmiri.jpg"
+    },
     "russian-salad": {
       "author": "Carlosdisogra",
       "license": "CC BY-SA 4.0",
@@ -324,6 +456,12 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
+    },
+    "spinach-mushroom-frittata": {
+      "author": "Deodora333",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A4%D1%80%D0%B8%D1%82%D0%B0%D1%82%D0%B0_%D1%81%D0%BE_%D1%81%D0%BF%D0%B0%D0%BD%D0%B0%D1%9C_(02).jpg"
     },
     "sweet-potato-chaat": {
       "author": "Ranganm2021",
@@ -337,11 +475,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg"
     },
+    "tandoori-chicken": {
+      "author": "pelican",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tandoori_chicken_Indian.jpg"
+    },
     "tomato-basil-pasta": {
       "author": "Georges Seguin",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penne_with_tomato_20100915.jpg"
+    },
+    "tuna-bean-salad": {
+      "author": "Adesolive",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tuna_Salad_with_sweet_corn.jpg"
     },
     "veg-fried-rice": {
       "author": "Vyacheslav Argenberg",

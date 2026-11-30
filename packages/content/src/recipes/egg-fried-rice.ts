@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "egg-fried-rice",
+  emoji: "🍳",
+  title: "Egg Fried Rice",
+  description: "Brown rice stir-fried with scrambled egg, carrot, peas and spring onion in a light soy-garlic seasoning.",
+  cuisine: "asian",
+  dishType: "rice",
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 35,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin", "family"],
+  ingredients: [
+    {"ingredient": "brown_rice", "quantity": 180, "unit": "g"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml"},
+    {"ingredient": "egg", "quantity": 3, "unit": "piece", "note": "beaten"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "minced"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "finely diced"},
+    {"ingredient": "green_peas", "quantity": 75, "unit": "g"},
+    {"ingredient": "spring_onion", "quantity": 3, "unit": "piece", "note": "sliced"},
+    {"ingredient": "soy_sauce", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "black_pepper", "quantity": 0.5, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Cook the rice in the water until tender, then spread out to cool (day-old rice is best).", "minutes": 30},
+    {"text": "Scramble the eggs in half the oil until just set. Remove.", "minutes": 2},
+    {"text": "Stir-fry the garlic, carrot and peas in the remaining oil on high for 2 minutes.", "minutes": 2},
+    {"text": "Add the rice, soy sauce and pepper; toss until hot. Fold in the egg and spring onion.", "minutes": 3},
+  ],
+  tips: [],
+  substitutions: [],
+  review: DRAFT,
+});

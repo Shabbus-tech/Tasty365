@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "spinach-mushroom-frittata",
+  emoji: "🍳",
+  title: "Spinach & Mushroom Frittata",
+  description: "An Italian-style baked omelette with spinach, mushrooms and onion, finished with a little parmesan. Slice it for breakfast or lunch boxes.",
+  cuisine: "italian",
+  dishType: "breakfast",
+  mealTypes: ["breakfast", "lunch"],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["meal_prep", "tiffin"],
+  ingredients: [
+    {"ingredient": "egg", "quantity": 6, "unit": "piece"},
+    {"ingredient": "milk", "quantity": 60, "unit": "ml"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "sliced"},
+    {"ingredient": "mushrooms", "quantity": 150, "unit": "g", "note": "sliced"},
+    {"ingredient": "spinach", "quantity": 100, "unit": "g"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "parmesan", "quantity": 20, "unit": "g", "note": "grated"},
+  ],
+  steps: [
+    {"text": "Heat the oven to 190 °C. Cook the onion and mushrooms in the oil in an ovenproof pan until golden, then wilt in the spinach.", "minutes": 8},
+    {"text": "Beat the eggs with milk, salt and pepper and pour over the vegetables. Scatter the parmesan."},
+    {"text": "Cook on the hob 2 minutes until the edges set, then bake until puffed and set in the centre.", "minutes": 12},
+  ],
+  tips: ["Keeps 3 days in the fridge; eat cold or warm."],
+  substitutions: [],
+  review: DRAFT,
+});

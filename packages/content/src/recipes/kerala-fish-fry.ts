@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "kerala-fish-fry",
+  emoji: "🐠",
+  title: "Kerala Fish Fry",
+  hindiTitle: "मीन वरुथथु",
+  description: "Seer fish steaks rubbed with a fiery chilli, ginger and garlic paste and pan-fried in a little coconut oil until crisp-edged.",
+  cuisine: "kerala",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner", "snack"],
+  servings: 3,
+  prepMinutes: 40,
+  cookMinutes: 12,
+  difficulty: "easy",
+  costBand: "high",
+  lifestyle: [],
+  ingredients: [
+    {"ingredient": "surmai", "quantity": 400, "unit": "g", "note": "steaks, 1.5 cm thick"},
+    {"ingredient": "red_chili_powder", "quantity": 1.5, "unit": "tsp"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "garlic", "quantity": 4, "unit": "piece", "note": "grated"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "coconut_oil", "quantity": 1.5, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Mix the spices, ginger, garlic, lemon juice and salt into a thick paste. Coat the fish and rest 30 minutes."},
+    {"text": "Heat the coconut oil in a heavy pan on medium. Fry the fish 4–5 minutes a side until crisp and cooked through.", "minutes": 10},
+    {"text": "Serve with onion rings and lemon."},
+  ],
+  tips: ["Fish is done when it flakes easily and is opaque in the centre."],
+  substitutions: [],
+  review: DRAFT,
+});

@@ -63,6 +63,31 @@ import veg_fried_rice from './recipes/veg-fried-rice';
 import vegetable_khichdi from './recipes/vegetable-khichdi';
 import vegetable_sambar from './recipes/vegetable-sambar';
 import whole_wheat_roti from './recipes/whole-wheat-roti';
+import baked_salmon_vegetables from './recipes/baked-salmon-vegetables';
+import chicken_biryani from './recipes/chicken-biryani';
+import chicken_fajitas from './recipes/chicken-fajitas';
+import chicken_shawarma_bowl from './recipes/chicken-shawarma-bowl';
+import chicken_soup from './recipes/chicken-soup';
+import chingri_malai_curry from './recipes/chingri-malai-curry';
+import egg_curry from './recipes/egg-curry';
+import egg_fried_rice from './recipes/egg-fried-rice';
+import fish_tikka from './recipes/fish-tikka';
+import garlic_prawns from './recipes/garlic-prawns';
+import keema_matar from './recipes/keema-matar';
+import kerala_fish_fry from './recipes/kerala-fish-fry';
+import konkan_surmai_curry from './recipes/konkan-surmai-curry';
+import lemon_garlic_baked_fish from './recipes/lemon-garlic-baked-fish';
+import lemon_pepper_chicken from './recipes/lemon-pepper-chicken';
+import machher_jhol from './recipes/machher-jhol';
+import mutton_curry from './recipes/mutton-curry';
+import mutton_pepper_fry from './recipes/mutton-pepper-fry';
+import mutton_shorba from './recipes/mutton-shorba';
+import palak_chicken from './recipes/palak-chicken';
+import prawn_vegetable_stir_fry from './recipes/prawn-vegetable-stir-fry';
+import rogan_josh from './recipes/rogan-josh';
+import spinach_mushroom_frittata from './recipes/spinach-mushroom-frittata';
+import tandoori_chicken from './recipes/tandoori-chicken';
+import tuna_bean_salad from './recipes/tuna-bean-salad';
 
 /** To add a recipe: create src/recipes/<slug>.ts and list it here. */
 const SOURCES = [
@@ -129,6 +154,31 @@ const SOURCES = [
   vegetable_khichdi,
   vegetable_sambar,
   whole_wheat_roti,
+  baked_salmon_vegetables,
+  chicken_biryani,
+  chicken_fajitas,
+  chicken_shawarma_bowl,
+  chicken_soup,
+  chingri_malai_curry,
+  egg_curry,
+  egg_fried_rice,
+  fish_tikka,
+  garlic_prawns,
+  keema_matar,
+  kerala_fish_fry,
+  konkan_surmai_curry,
+  lemon_garlic_baked_fish,
+  lemon_pepper_chicken,
+  machher_jhol,
+  mutton_curry,
+  mutton_pepper_fry,
+  mutton_shorba,
+  palak_chicken,
+  prawn_vegetable_stir_fry,
+  rogan_josh,
+  spinach_mushroom_frittata,
+  tandoori_chicken,
+  tuna_bean_salad,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

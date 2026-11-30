@@ -1394,6 +1394,100 @@
       "allergens": [],
       "jainExcluded": false,
       "aisle": "spices_pantry"
+    },
+    {
+      "id": "mutton",
+      "name": "Mutton (goat meat)",
+      "hindi": "मटन",
+      "fdcId": 175303,
+      "animal": "meat",
+      "protein": "mutton",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "meat_fish",
+      "note": "Weigh boneless meat, or about 1.3× the weight for bone-in pieces."
+    },
+    {
+      "id": "rohu",
+      "name": "Rohu fish",
+      "hindi": "रोहू",
+      "fdcId": 171952,
+      "animal": "fish",
+      "protein": "fish",
+      "allergens": [
+        "fish"
+      ],
+      "jainExcluded": false,
+      "aisle": "meat_fish",
+      "approximate": true,
+      "note": "Rohu is an Indian carp; USDA common carp is used as the closest reference."
+    },
+    {
+      "id": "surmai",
+      "name": "Surmai (king mackerel / seer fish)",
+      "hindi": "सुरमई",
+      "fdcId": 175122,
+      "animal": "fish",
+      "protein": "fish",
+      "allergens": [
+        "fish"
+      ],
+      "jainExcluded": false,
+      "aisle": "meat_fish"
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "hindi": "सैल्मन",
+      "fdcId": 175167,
+      "animal": "fish",
+      "protein": "fish",
+      "allergens": [
+        "fish"
+      ],
+      "jainExcluded": false,
+      "aisle": "meat_fish"
+    },
+    {
+      "id": "tilapia",
+      "name": "Tilapia (or basa) fillet",
+      "fdcId": 175176,
+      "animal": "fish",
+      "protein": "fish",
+      "allergens": [
+        "fish"
+      ],
+      "jainExcluded": false,
+      "aisle": "meat_fish",
+      "piece": 116,
+      "pieceName": "fillet"
+    },
+    {
+      "id": "tuna_canned",
+      "name": "Tuna, canned in water (drained)",
+      "fdcId": 173709,
+      "animal": "fish",
+      "protein": "fish",
+      "allergens": [
+        "fish"
+      ],
+      "jainExcluded": false,
+      "aisle": "meat_fish",
+      "piece": 165,
+      "pieceName": "can"
+    },
+    {
+      "id": "wholewheat_tortilla",
+      "name": "Whole-wheat tortilla / roti wrap",
+      "fdcId": 174081,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "piece": 41,
+      "pieceName": "wrap"
     }
   ]
 }

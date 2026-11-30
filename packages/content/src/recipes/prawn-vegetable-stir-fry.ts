@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "prawn-vegetable-stir-fry",
+  emoji: "🥢",
+  title: "Prawn & Vegetable Stir-Fry",
+  description: "Prawns tossed on high heat with broccoli, capsicum, cabbage and spring onion in a garlic-ginger soy sauce.",
+  cuisine: "asian",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 15,
+  cookMinutes: 8,
+  difficulty: "easy",
+  costBand: "high",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "prawns", "quantity": 300, "unit": "g", "note": "peeled and deveined"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "minced"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tbsp", "note": "grated"},
+    {"ingredient": "broccoli", "quantity": 1.5, "unit": "cup", "note": "small florets"},
+    {"ingredient": "red_capsicum", "quantity": 1, "unit": "piece", "note": "sliced"},
+    {"ingredient": "green_cabbage", "quantity": 1, "unit": "cup", "note": "shredded"},
+    {"ingredient": "soy_sauce", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "vinegar", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "sesame_oil", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "spring_onion", "quantity": 2, "unit": "piece", "note": "sliced"},
+  ],
+  steps: [
+    {"text": "Heat the oil in a wok until smoking. Stir-fry the prawns until just pink; remove.", "minutes": 3},
+    {"text": "Stir-fry garlic, ginger and vegetables for 3 minutes, adding a splash of water if needed.", "minutes": 3},
+    {"text": "Return the prawns, add soy sauce, vinegar and sesame oil and toss for a minute. Top with spring onion.", "minutes": 1},
+  ],
+  tips: ["Serve with brown rice for a fuller meal."],
+  substitutions: [],
+  review: DRAFT,
+});

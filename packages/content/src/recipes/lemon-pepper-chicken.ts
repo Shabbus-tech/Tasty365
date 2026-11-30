@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "lemon-pepper-chicken",
+  emoji: "🍋",
+  title: "Lemon Pepper Chicken",
+  description: "Pan-seared chicken breast in a bright lemon, garlic and cracked pepper glaze, served with sautéed broccoli.",
+  cuisine: "continental",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 15,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["beginner_friendly"],
+  ingredients: [
+    {"ingredient": "chicken_breast", "quantity": 350, "unit": "g", "note": "2 breasts, flattened"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "minced"},
+    {"ingredient": "lemon_juice", "quantity": 30, "unit": "ml"},
+    {"ingredient": "black_pepper", "quantity": 1, "unit": "tsp", "note": "coarsely cracked"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "honey", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 60, "unit": "ml"},
+    {"ingredient": "broccoli", "quantity": 2, "unit": "cup", "note": "florets"},
+    {"ingredient": "parsley", "quantity": 1, "unit": "tbsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Season the chicken with salt and half the pepper. Sear in half the oil over medium-high, 5–6 minutes a side, until cooked through. Rest.", "minutes": 12},
+    {"text": "In the same pan add garlic, lemon, honey, water and the remaining pepper; reduce to a glaze.", "minutes": 2},
+    {"text": "Meanwhile sauté the broccoli in the remaining oil with a splash of water until bright green.", "minutes": 4},
+    {"text": "Slice the chicken, spoon over the glaze and serve with broccoli."},
+  ],
+  tips: [],
+  substitutions: [],
+  review: DRAFT,
+});

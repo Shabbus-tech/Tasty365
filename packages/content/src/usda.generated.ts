@@ -1497,6 +1497,23 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "NLEA Serving": 50.0
     }
   },
+  "171952": {
+    "description": "Fish, carp, raw",
+    "per100g": {
+      "kcal": 127.0,
+      "protein": 17.83,
+      "carbs": 0.0,
+      "fat": 5.6,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 49.0,
+      "satFat": 1.083
+    },
+    "portions": {
+      "oz": 28.33,
+      "fillet": 218.0
+    }
+  },
   "172223": {
     "description": "Cheese, fresh, queso fresco",
     "per100g": {
@@ -1758,6 +1775,25 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "fillet": 225.0
     }
   },
+  "173709": {
+    "description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "kcal": 86.0,
+      "protein": 19.44,
+      "carbs": 0.0,
+      "fat": 0.96,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 247.0,
+      "satFat": 0.211
+    },
+    "portions": {
+      "oz": 28.35,
+      "can": 165.0,
+      "cup, solid or chunks": 154.0,
+      "can (12.5 oz), drained": 315.0
+    }
+  },
   "173735": {
     "description": "Beans, black, mature seeds, cooked, boiled, without salt",
     "per100g": {
@@ -1845,6 +1881,22 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "large (8\" to 8-7/8\" long)": 136.0,
       "extra large (9\" or longer)": 152.0,
       "NLEA serving": 126.0
+    }
+  },
+  "174081": {
+    "description": "Tortillas, ready-to-bake or -fry, whole wheat",
+    "per100g": {
+      "kcal": 310.0,
+      "protein": 9.76,
+      "carbs": 45.89,
+      "fat": 9.76,
+      "fibre": 9.8,
+      "sugar": 2.44,
+      "sodiumMg": 617.0,
+      "satFat": 4.878
+    },
+    "portions": {
+      "tortilla 1 serving": 41.0
     }
   },
   "174256": {
@@ -1950,6 +2002,56 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "pita, small  (4\" dia)": 28.0
     }
   },
+  "175122": {
+    "description": "Fish, mackerel, king, raw",
+    "per100g": {
+      "kcal": 105.0,
+      "protein": 20.28,
+      "carbs": 0.0,
+      "fat": 2.0,
+      "fibre": 0.0,
+      "sugar": null,
+      "sodiumMg": 158.0,
+      "satFat": 0.363
+    },
+    "portions": {
+      "oz": 28.33,
+      "fillet": 396.0
+    }
+  },
+  "175167": {
+    "description": "Fish, salmon, Atlantic, farmed, raw",
+    "per100g": {
+      "kcal": 208.0,
+      "protein": 20.42,
+      "carbs": 0.0,
+      "fat": 13.42,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 59.0,
+      "satFat": 3.05
+    },
+    "portions": {
+      "oz": 28.33,
+      "fillet": 396.0
+    }
+  },
+  "175176": {
+    "description": "Fish, tilapia, raw",
+    "per100g": {
+      "kcal": 96.0,
+      "protein": 20.08,
+      "carbs": 0.0,
+      "fat": 1.7,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 52.0,
+      "satFat": 0.585
+    },
+    "portions": {
+      "fillet": 116.0
+    }
+  },
   "175179": {
     "description": "Crustaceans, shrimp, raw",
     "per100g": {
@@ -1964,6 +2066,23 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     },
     "portions": {
       "oz": 28.33
+    }
+  },
+  "175303": {
+    "description": "Game meat, goat, raw",
+    "per100g": {
+      "kcal": 109.0,
+      "protein": 20.6,
+      "carbs": 0.0,
+      "fat": 2.31,
+      "fibre": 0.0,
+      "sugar": null,
+      "sodiumMg": 82.0,
+      "satFat": 0.71
+    },
+    "portions": {
+      "oz": 28.35,
+      "lb": 453.6
     }
   }
 };

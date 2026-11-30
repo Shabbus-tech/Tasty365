@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "garlic-prawns",
+  emoji: "🦐",
+  title: "Garlic Chilli Prawns",
+  description: "Prawns sizzled in olive oil with lots of garlic, chilli flakes, lemon and parsley. Ten minutes in the pan.",
+  cuisine: "mediterranean",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner", "snack"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 6,
+  difficulty: "easy",
+  costBand: "high",
+  lifestyle: ["beginner_friendly"],
+  ingredients: [
+    {"ingredient": "prawns", "quantity": 300, "unit": "g", "note": "peeled and deveined"},
+    {"ingredient": "olive_oil", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "garlic", "quantity": 6, "unit": "piece", "note": "sliced"},
+    {"ingredient": "red_chili_flakes", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "paprika", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+    {"ingredient": "parsley", "quantity": 3, "unit": "tbsp", "note": "chopped"},
+  ],
+  steps: [
+    {"text": "Warm the oil with garlic and chilli flakes over medium heat until the garlic is pale gold.", "minutes": 2},
+    {"text": "Add the prawns, paprika and salt; cook 2 minutes a side until pink and curled.", "minutes": 4},
+    {"text": "Off the heat, add lemon juice and parsley. Serve with toast or a salad."},
+  ],
+  tips: ["Pat the prawns dry so they sear rather than steam."],
+  substitutions: [],
+  review: DRAFT,
+});
