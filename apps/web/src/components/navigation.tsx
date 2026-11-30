@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { CalendarDays, Heart, Home, LogIn, Search, ShoppingBasket, User, type LucideIcon } from "lucide-react";
 import { MAIN_SECTIONS, brand, type SectionKey } from "@tasty365/core";
 import { useAccount } from "@/lib/use-account";
-import { Wordmark } from "./wordmark";
 
 const ICONS: Record<SectionKey, LucideIcon> = {
   home: Home,
@@ -45,9 +44,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-6 px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2 text-2xl" aria-label={`${brand.name} home`}>
-          <Image src="/brand/mark.png" alt="" width={40} height={40} priority className="h-10 w-10" />
-          <Wordmark />
+        <Link href="/" className="flex items-center" aria-label={`${brand.name} home`}>
+          {/* The brand logo exactly as designed (tagline omitted at this size). */}
+          <Image src="/brand/logo-header.png" alt={brand.name} width={206} height={128} priority className="h-12 w-auto" />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden md:block">
           <ul className="flex items-center gap-1">
@@ -93,11 +92,14 @@ export function MobileTabBar() {
               <Link
                 href={s.path}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 py-2 text-xs font-medium ${
-                  active ? "text-primary" : "text-text-muted"
+                className={`flex flex-col items-center gap-0.5 py-1.5 text-xs font-medium ${
+                  active ? "text-primary font-semibold" : "text-text-muted"
                 }`}
               >
-                <Icon size={22} aria-hidden strokeWidth={active ? 2.4 : 1.8} />
+                {/* Same total height as before (58px), which sticky bars above the tab bar rely on. */}
+                <span className={`flex h-7 w-12 items-center justify-center rounded-full ${active ? "bg-accent-light text-on-accent" : ""}`}>
+                  <Icon size={20} aria-hidden strokeWidth={active ? 2.4 : 1.8} />
+                </span>
                 {s.key === "planner" ? "Planner" : s.label}
               </Link>
             </li>

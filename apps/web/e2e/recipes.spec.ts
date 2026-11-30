@@ -8,7 +8,7 @@ test.describe("signed out", () => {
 
   test("home shows today's picks that open recipe pages @phone", async ({ page }) => {
     await page.goto("/");
-    const picks = page.getByRole("heading", { name: "Today’s picks" }).locator("xpath=ancestor::section").getByRole("link").filter({ hasText: "min" });
+    const picks = page.getByRole("heading", { name: "Recommended for you" }).locator("xpath=ancestor::section").getByRole("link").filter({ hasText: "min" });
     await expect(picks).toHaveCount(3);
     await picks.first().click();
     await expect(page).toHaveURL(/\/recipes\//);

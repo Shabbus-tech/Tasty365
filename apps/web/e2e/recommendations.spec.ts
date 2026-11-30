@@ -18,7 +18,7 @@ const vegGujarati = {
 test("signed-out visitors get the shared daily picks and a nudge to personalise", async ({ page }) => {
   await mockSupabase(page);
   await page.goto("/");
-  await expect(page.getByText("Non-veg pick of the day")).toBeVisible();
+  await expect(page.getByText("Non-veg pick", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Set your preferences" })).toBeVisible();
   await expect(page.getByText(/^Why:/)).toHaveCount(0);
 });
@@ -27,18 +27,18 @@ test("personal picks explain themselves, refresh, and stay pinned for the day", 
   await mockSupabase(page, { profile: vegGujarati });
   await signIn(page, "/");
   await expect(page).toHaveURL("/");
-  await expect(page.getByText("Veg pick of the day")).toBeVisible();
-  await expect(page.getByText("Non-veg pick of the day")).toHaveCount(0);
+  await expect(page.getByText("Veg pick", { exact: true })).toBeVisible();
+  await expect(page.getByText("Non-veg pick", { exact: true })).toHaveCount(0);
   await expect(page.getByText(/^Why: /).first()).toBeVisible();
 
-  const vegCard = page.getByRole("listitem").filter({ hasText: "Veg pick of the day" });
+  const vegCard = page.getByRole("listitem").filter({ has: page.getByText("Veg pick", { exact: true }) });
   const first = (await vegCard.getByRole("heading").textContent())!;
   await vegCard.getByRole("button", { name: /Show something else/ }).click();
   await expect(vegCard.getByRole("heading")).not.toHaveText(first);
   const second = (await vegCard.getByRole("heading").textContent())!;
 
   await page.reload();
-  await expect(page.getByRole("listitem").filter({ hasText: "Veg pick of the day" }).getByRole("heading")).toHaveText(second);
+  await expect(page.getByRole("listitem").filter({ has: page.getByText("Veg pick", { exact: true }) }).getByRole("heading")).toHaveText(second);
 });
 
 test("personalised fill keeps a vegetarian week vegetarian", async ({ page }) => {

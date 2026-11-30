@@ -139,6 +139,12 @@ def main():
     word = word.crop(word.getbbox())
     for path, height in ((WEB / "public/brand/wordmark.png", 96), (MOBILE / "wordmark.png", 144)):
         word.resize((round(word.width * height / word.height), height), Image.LANCZOS).save(path, optimize=True)
+    # Header logo: the exact logo artwork (bowl above the lettering) without the tagline,
+    # which would be unreadably small at header size.
+    head = full.crop((0, 0, full.width, round(742 * k)))
+    head = head.crop(head.getbbox())
+    head.resize((round(head.width * 128 / head.height), 128), Image.LANCZOS).save(WEB / "public/brand/logo-header.png", optimize=True)
+    head.resize((round(head.width * 192 / head.height), 192), Image.LANCZOS).save(MOBILE / "logo-header.png", optimize=True)
     print("logo", full.size, "mark", mark.size)
 
 
