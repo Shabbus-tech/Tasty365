@@ -31,14 +31,15 @@ export function useSaved() {
 
   const toggle = useCallback(
     async (slug: string) => {
-      if (!supabase) return;
+      if (!supabase) return undefined;
       const next = !saved.includes(slug);
       setSaved((s) => (next ? [slug, ...s] : s.filter((x) => x !== slug)));
       const r = await setRecipeSaved(supabase, slug, next);
       if (!r.ok) {
-        setError(r.error);
+        if (!r.limit) setError(r.error);
         setSaved((s) => (next ? s.filter((x) => x !== slug) : [slug, ...s]));
       }
+      return r;
     },
     [saved],
   );

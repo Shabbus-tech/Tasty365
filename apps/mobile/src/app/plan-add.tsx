@@ -27,6 +27,7 @@ export default function PlanAddScreen() {
     if (!supabase) return;
     const r = await addPlanEntries(supabase, [{ date, mealType, recipeSlug: slug, servings: household }]);
     if (r.ok) router.back();
+    else if (r.limit) router.replace('/premium?from=plan_ahead');
     else setError(r.error);
   };
 

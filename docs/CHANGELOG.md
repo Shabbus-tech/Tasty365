@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase 6 — Premium
+
+- **core** `premium.ts`: plans (₹99 / ₹249 / ₹799), free limits, feature gates, per-month value and savings, paywall headlines.
+- **Database** (migration 4): `subscriptions` (read-own, server-written), `subscription_events` (audit), `is_premium()`, `apply_revenuecat_event()` (idempotent, ignores stale/out-of-order and unknown users), free-plan limits as RLS policies on saved recipes (10) and plan dates (today + 2, India time), `premium_waitlist`. SQL tests for every rule; sync test that limits match the app.
+- **api**: entitlement (mirrors `is_premium`), waitlist, limit-aware errors, `handleRevenueCatWebhook` (shared-secret auth, retries on failure).
+- **Web**: `/premium` (plans, comparison, waitlist / Premium status), paywall dialog; gates on the 11th save, planning beyond the window, "Fill empty slots" and nutrition filters; plan card in Profile; `/api/webhooks/revenuecat`. Fixed another Discover filter race (pending URL tracked in memory).
+- **Mobile**: Premium screen (paywall/waitlist), same gates, plan card in Profile.
+- **Store prep**: `docs/STORE_LISTING.md` (listing copy, keywords, data-safety and App Privacy answers, checklist); app version 1.0.0, no-encryption declaration, no extra Android permissions.
+
 ## Logo in the apps
 
 - Original logo files moved to `docs/brand/`; `scripts/build-brand-assets.py` extracts the bowl artwork (removing the baked-in tile and shadow), makes the background transparent while keeping the white smile, and generates every size.

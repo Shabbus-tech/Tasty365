@@ -7,7 +7,7 @@ export { friendlyAuthError } from './errors';
 export const emailSchema = z.string().trim().toLowerCase().pipe(z.email({ message: 'Please enter a valid email address.' }));
 export const otpSchema = z.string().trim().regex(/^\d{6,10}$/, 'Enter the code from your email.');
 
-export type Result = { ok: true } | { ok: false; error: string; retryAfterSeconds?: number };
+export type Result = { ok: true } | { ok: false; error: string; retryAfterSeconds?: number; limit?: 'saves' | 'plan_ahead' };
 
 const fail = (error: string): Result => ({ ok: false, error });
 

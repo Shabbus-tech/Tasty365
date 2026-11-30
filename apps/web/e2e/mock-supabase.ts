@@ -6,7 +6,10 @@ const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
 export type ProfileRow = Record<string, unknown>;
 
 /** In-memory fake of the Supabase endpoints the app uses. */
-export async function mockSupabase(page: Page, opts: { profile?: Partial<ProfileRow>; google?: boolean; userCreatedAt?: string } = {}) {
+export async function mockSupabase(
+  page: Page,
+  opts: { profile?: Partial<ProfileRow>; google?: boolean; userCreatedAt?: string; premium?: boolean; today?: string } = {},
+) {
   const uid = "11111111-1111-1111-1111-111111111111";
   const now = Math.floor(Date.now() / 1000);
   const user = { id: uid, aud: "authenticated", role: "authenticated", email: "asha@example.com", app_metadata: {}, user_metadata: {}, created_at: opts.userCreatedAt ?? new Date().toISOString() };
@@ -21,6 +24,7 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     saved: [] as string[],
     cooked: [] as { recipe_slug: string; rating: number | null }[],
     plan: [] as { id: number; plan_date: string; meal_type: string; recipe_slug: string; servings: number }[],
+    waitlist: null as { plan: string; source: string } | null,
     grocery: [] as { item_key: string; custom_label: string | null; checked: boolean }[],
     calls: [] as string[],
     otpEmail: "",
@@ -77,6 +81,17 @@ export async function mockSupabase(page: Page, opts: { profile?: Partial<Profile
     if (p === "/rest/v1/profiles" && m === "PATCH") { state.patch = req.postDataJSON(); state.profile = { ...state.profile, ...state.patch }; return json(204); }
     if (p === "/rest/v1/rpc/delete_my_account") { state.deleted = true; return json(204); }
     if (p === "/rest/v1/saved_recipes" && m === "GET") return json(200, state.saved.map((s) => ({ recipe_slug: s })));
+    const denied = () => json(401, { code: "42501", message: "new row violates row-level security policy" });
+    if (p === "/rest/v1/subscriptions" && m === "GET")
+      return json(200, opts.premium ? [{ plan: "annual", status: "active", store: "play_store", expires_at: "2099-01-01T00:00:00Z", will_renew: true }] : []);
+    if (p === "/rest/v1/premium_waitlist" && m === "GET") return json(200, state.waitlist ? [state.waitlist] : []);
+    if (p === "/rest/v1/premium_waitlist" && m === "POST") { state.waitlist = req.postDataJSON(); return json(201); }
+    // Free-plan limits, as enforced by the database policies.
+    if (p === "/rest/v1/saved_recipes" && m === "POST" && !opts.premium && state.saved.length >= 10) return denied();
+    if (p === "/rest/v1/meal_plan_entries" && m === "POST" && !opts.premium && opts.today) {
+      const last = new Date(`${opts.today}T00:00:00Z`); last.setUTCDate(last.getUTCDate() + 2);
+      if ([req.postDataJSON()].flat().some((r: { plan_date: string }) => r.plan_date > last.toISOString().slice(0, 10))) return denied();
+    }
     if (p === "/rest/v1/saved_recipes" && m === "POST") { const b = req.postDataJSON(); state.saved.unshift((Array.isArray(b) ? b[0] : b).recipe_slug); return json(201); }
     if (p === "/rest/v1/saved_recipes" && m === "DELETE") { const slug = url.searchParams.get("recipe_slug")?.replace(/^eq\./, ""); state.saved = state.saved.filter((s) => s !== slug); return json(204); }
     if (p === "/rest/v1/cooked_log" && m === "GET") return json(200, state.cooked.map((c) => ({ cooked_on: "2026-11-20", ...c })));

@@ -26,3 +26,17 @@ describe('vocabulary matches database constraints', () => {
     expect(listFor(column)).toEqual([...values].sort());
   });
 });
+
+import { FREE_LIMITS, PLANS } from './premium';
+describe('free-plan limits match the database policies', () => {
+  it('saved recipes', () => {
+    expect(Number(sql.match(/saved_recipe_count\(\(select auth\.uid\(\)\)\) < (\d+)/)?.[1])).toBe(FREE_LIMITS.savedRecipes);
+  });
+  it('days ahead', () => {
+    expect(Number(sql.match(/plan_date <= \(now\(\) at time zone 'Asia\/Kolkata'\)::date \+ (\d+)/)?.[1])).toBe(FREE_LIMITS.planDaysAhead);
+  });
+  it('plan ids', () => {
+    const m = sql.match(/plan text check \(plan in \(([^)]+)\)\)/)!;
+    expect([...m[1]!.matchAll(/'([^']+)'/g)].map((x) => x[1])).toEqual(PLANS.map((p) => p.id));
+  });
+});

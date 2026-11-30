@@ -2,6 +2,7 @@ import { friendlyDataError } from './errors';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { planEntrySchema, type PlanEntry, type PlanEntryInput } from '@tasty365/core';
 import type { Result } from './auth';
+import { LIMIT_MESSAGES } from './premium';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -39,6 +40,8 @@ export async function addPlanEntries(client: SupabaseClient, entries: PlanEntryI
   const { error } = await client
     .from('meal_plan_entries')
     .upsert(rows, { onConflict: 'user_id,plan_date,meal_type,recipe_slug', ignoreDuplicates: true });
+  // The database refuses dates beyond the free planning window (row-level security).
+  if (error?.code === '42501') return { ok: false, error: LIMIT_MESSAGES.plan_ahead, limit: 'plan_ahead' };
   return error ? { ok: false, error: friendlyDataError(error, 'Could not update your plan. Please try again.') } : { ok: true };
 }
 

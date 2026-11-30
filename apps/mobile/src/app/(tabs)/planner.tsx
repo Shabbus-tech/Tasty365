@@ -7,7 +7,9 @@ import {
   MEAL_TYPES,
   brand,
   checkSuitability,
+  canPlanDate,
   fillWithPicks,
+  hasFeature,
   planSuggestions,
   formatDay,
   menuShareText,
@@ -23,6 +25,7 @@ import { WeekNav } from '@/components/week-nav';
 import { useAccount } from '@/lib/account';
 import { constraintsFor } from '@/lib/saved';
 import { supabase } from '@/lib/supabase';
+import { useEntitlement } from '@/lib/entitlement';
 import { useWeek } from '@/lib/week';
 import { colors, radius, spacing, type } from '@/theme';
 
@@ -55,6 +58,7 @@ function Planner() {
   const [entries, setEntries] = useState<PlanEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const { entitlement } = useEntitlement();
   const dates = weekDates(week.start);
   const selected = dates.includes(day) ? day : dates[0]!;
 
@@ -70,10 +74,11 @@ function Planner() {
   // Reload whenever the tab regains focus (e.g. after adding a recipe).
   useFocusEffect(load);
 
-  const run = async (p: Promise<{ ok: boolean; error?: string }>) => {
+  const run = async (p: Promise<{ ok: boolean; error?: string; limit?: string }>) => {
     setBusy(true);
     const r = await p;
-    if (!r.ok) setError(r.error ?? 'Something went wrong.');
+    if (!r.ok && r.limit === 'plan_ahead') router.push('/premium?from=plan_ahead');
+    else if (!r.ok) setError(r.error ?? 'Something went wrong.');
     try {
       setEntries(await listPlan(client, week.start, week.end));
     } catch (e) {
@@ -86,6 +91,7 @@ function Planner() {
   // Personalised suggestions for onboarded users; the shared rotation otherwise.
   const fillWeek = async () => {
     if (!entries) return;
+    if (!hasFeature('fill_week', entitlement)) return router.push('/premium?from=fill_week');
     if (!profile || !onboarded) return run(addPlanEntries(client, fill));
     setBusy(true);
     const inputs = await loadRecommendationInputs(client, week.today).catch(() => ({ history: [], saved: new Set<string>(), planned: [] }));
@@ -110,13 +116,19 @@ function Planner() {
             <Card key={meal}>
               <View style={styles.between}>
                 <Text style={styles.meal}>{MEAL_TYPE_LABELS[meal].toUpperCase()}</Text>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`Add ${MEAL_TYPE_LABELS[meal].toLowerCase()} on ${formatDay(selected)}`}
-                  onPress={() => router.push({ pathname: '/plan-add', params: { date: selected, meal } })}
-                  hitSlop={8}>
-                  <Text style={styles.add}>+ Add</Text>
-                </Pressable>
+                {canPlanDate(selected, week.today, entitlement) ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Add ${MEAL_TYPE_LABELS[meal].toLowerCase()} on ${formatDay(selected)}`}
+                    onPress={() => router.push({ pathname: '/plan-add', params: { date: selected, meal } })}
+                    hitSlop={8}>
+                    <Text style={styles.add}>+ Add</Text>
+                  </Pressable>
+                ) : (
+                  <Pressable accessibilityRole="button" accessibilityLabel={`Planning ${formatDay(selected)} needs Premium`} onPress={() => router.push('/premium?from=plan_ahead')} hitSlop={8}>
+                    <Text style={styles.locked}>🔒 Premium</Text>
+                  </Pressable>
+                )}
               </View>
               {entries
                 .filter((e) => e.date === selected && e.mealType === meal)
@@ -164,6 +176,7 @@ const styles = StyleSheet.create({
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   meal: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, color: colors.textMuted },
   add: { color: colors.primary, fontWeight: '600' },
+  locked: { color: colors.accentText, fontWeight: '600', fontSize: 13 },
   entry: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surfaceMuted, borderRadius: radius.md, padding: spacing.md },
   step: { fontSize: 20, color: colors.primary, paddingHorizontal: 4 },
   remove: { fontSize: 16, color: colors.textMuted, paddingHorizontal: 4 },

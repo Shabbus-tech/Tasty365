@@ -18,6 +18,7 @@ export default function PrivacyPage() {
         <li><strong>Name (optional):</strong> the first name you give us, used to greet you.</li>
         <li><strong>Food preferences:</strong> diet, cuisines, goals, household size, cooking time, budget and ingredients you dislike.</li>
         <li><strong>Allergy information</strong> — only with your explicit consent, and only to hide recipes that may not be safe for you.</li>
+        <li><strong>Subscriptions:</strong> if you buy Premium, the app store (Apple or Google) processes the payment and our subscription provider, RevenueCat, tells us your plan and renewal date. We never see your card or UPI details.</li>
         <li><strong>Usage:</strong> recipes you view, save or cook, to improve recommendations (from a later release).</li>
       </ul>
       <p>We do not collect medical records, and we do not sell your personal data.</p>

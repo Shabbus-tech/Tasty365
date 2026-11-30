@@ -42,6 +42,12 @@ Run everything: `pnpm check` (lint + typecheck + unit tests across the monorepo)
 - Unit: every scoring rule, safety as a hard filter even for saved/high-scoring recipes, stability, refresh cycling, pin invalidation, day-to-day variety, personalised week fill (core 101); real-library checks (content 30); api 28.
 - Browser: 20 Playwright tests incl. reasons shown, refresh persists across reload, vegetarian week stays vegetarian.
 
+## Phase 6 verification
+
+- Database: free limits (10 saves, today + 2), Premium bypass, users can't grant themselves Premium or call the webhook function, event idempotency, out-of-order events, cancellation keeps Premium until expiry, expiry/past-dated rows, anonymous/unknown users ignored, cascade.
+- Unit: plans and limits (core), entitlement mirroring, limit-aware errors, waitlist, webhook auth/validation/retry (api).
+- Browser: 35 Playwright tests incl. Premium page and waitlist, 11th-save paywall, locked planner days and fill, nutrition-filter lock, Premium user without locks.
+
 ## Not yet verified
 
 - **Against a real Supabase project** — needs the founder's project URL and key.

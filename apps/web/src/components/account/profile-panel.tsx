@@ -17,6 +17,7 @@ import {
 import { Button, NotConfigured, Notice, Spinner } from "@/components/ui";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
+import { useEntitlement } from "@/lib/use-entitlement";
 
 export function ProfilePanel() {
   const { state } = useAccount();
@@ -78,6 +79,8 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
           </Button>
         </div>
       </section>
+
+      <PlanCard />
 
       <section className="space-y-4 rounded-xl bg-surface p-6 ring-1 ring-border">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -159,5 +162,21 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
         )}
       </section>
     </>
+  );
+}
+
+function PlanCard() {
+  const { loading, entitlement } = useEntitlement();
+  if (loading) return null;
+  return (
+    <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface p-6 ring-1 ring-border">
+      <div>
+        <p className="text-sm text-text-muted">Your plan</p>
+        <p className="font-semibold">{entitlement.premium ? "Premium 👑" : "Free"}</p>
+      </div>
+      <Link href="/premium" className="inline-flex min-h-11 items-center rounded-md px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
+        {entitlement.premium ? "Manage" : "See Premium"}
+      </Link>
+    </section>
   );
 }

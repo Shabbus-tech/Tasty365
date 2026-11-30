@@ -15,6 +15,7 @@ import {
 import { Screen } from '@/components/screen';
 import { Button, Card, NotConfigured, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
+import { useEntitlement } from '@/lib/entitlement';
 import { supabase } from '@/lib/supabase';
 import { colors, radius, spacing, type } from '@/theme';
 
@@ -82,6 +83,8 @@ function SignedIn({ email, row }: { email: string; row: ProfileRow | null }) {
         <Button title="Sign out" variant="secondary" onPress={() => signOut(client)} />
       </Card>
 
+      <PlanCard />
+
       <Card>
         <Text style={type.title}>Your preferences</Text>
         {p && onboarded ? (
@@ -130,3 +133,15 @@ const styles = StyleSheet.create({
   k: { width: 110 },
   v: { flex: 1 },
 });
+
+function PlanCard() {
+  const { loading, entitlement } = useEntitlement();
+  if (loading) return null;
+  return (
+    <Card>
+      <Text style={type.small}>Your plan</Text>
+      <Text style={type.title}>{entitlement.premium ? 'Premium 👑' : 'Free'}</Text>
+      <Button title={entitlement.premium ? 'Manage' : 'See Premium'} variant="secondary" onPress={() => router.push('/premium')} />
+    </Card>
+  );
+}

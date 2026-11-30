@@ -36,7 +36,7 @@ export function useSaved() {
   const toggle = useCallback(
     async (slug: string) => {
       const supabase = getSupabase();
-      if (!supabase) return;
+      if (!supabase) return undefined;
       const next = !saved.has(slug);
       setSaved((s) => {
         const c = new Set(s);
@@ -46,7 +46,7 @@ export function useSaved() {
       });
       const r = await setRecipeSaved(supabase, slug, next);
       if (!r.ok) {
-        setError(r.error);
+        if (!r.limit) setError(r.error);
         setSaved((s) => {
           const c = new Set(s);
           if (next) c.delete(slug);
@@ -54,6 +54,7 @@ export function useSaved() {
           return c;
         });
       }
+      return r;
     },
     [saved],
   );

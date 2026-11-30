@@ -10,7 +10,8 @@
 | 3b | Admin dashboard for recipes; server-side session refresh (`proxy.ts`) once server components read user data | Later |
 | 4 | Weekly meal planner (web + mobile), automatic grocery list by aisle with ticks and custom items, "fill empty slots", WhatsApp sharing of menu (with Hindi names) and list | ✅ Built — run migration 3 in Supabase |
 | 5 | Personal, explainable recommendations (cuisines, goals, time, budget, dislikes, saved, ratings, recency, plan); picks pinned for the day with "show me something else"; personalised "fill empty slots" (web + mobile) | ✅ Built |
-| 6 | Premium: RevenueCat, server-verified entitlements, paywall; store listings and first submission | Next |
+| 6 | Free vs Premium rules enforced in the database; subscriptions table + RevenueCat webhook (server-verified); Premium page, paywalls and waitlist (web + mobile); store listing and privacy answers | ✅ Built — payments need store/RevenueCat accounts |
+| 6b | In-app purchases: RevenueCat SDK in a development build, store products, sandbox testing, first store submission; Sign in with Apple | Next (needs your accounts) |
 | 7 | AI features (ingredient-to-recipe, substitutions, meal-plan generator) | |
 | 8 | Launch audit: security, accessibility, performance, SEO | |
 | Later | Regional languages, quick-commerce links, fasting modes, household sharing, community, videos | |

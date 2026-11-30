@@ -9,7 +9,10 @@ import {
   MEAL_TYPES,
   brand,
   checkSuitability,
+  canPlanDate,
   fillWithPicks,
+  hasFeature,
+  type PaywallReason,
   planSuggestions,
   formatDay,
   menuShareText,
@@ -24,6 +27,8 @@ import { constraintsFor } from "@/lib/account-hooks";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
 import { useWeek } from "@/lib/use-week";
+import { Paywall } from "@/components/premium/paywall";
+import { useEntitlement } from "@/lib/use-entitlement";
 import { RecipePicker } from "./recipe-picker";
 import { ShareButtons } from "./share-buttons";
 import { WeekNav } from "./week-nav";
@@ -60,6 +65,8 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
   const [error, setError] = useState<string | null>(null);
   const [picker, setPicker] = useState<{ date: string; mealType: MealType } | null>(null);
   const [busy, setBusy] = useState(false);
+  const { entitlement } = useEntitlement();
+  const [paywall, setPaywall] = useState<PaywallReason | null>(null);
 
   const reload = useCallback(async () => {
     try {
@@ -79,10 +86,11 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
     };
   }, [supabase, week.start, week.end]);
 
-  const run = async (p: Promise<{ ok: boolean; error?: string }>) => {
+  const run = async (p: Promise<{ ok: boolean; error?: string; limit?: string }>) => {
     setBusy(true);
     const r = await p;
-    if (!r.ok) setError(r.error ?? "Something went wrong.");
+    if (!r.ok && r.limit === "plan_ahead") setPaywall("plan_ahead");
+    else if (!r.ok) setError(r.error ?? "Something went wrong.");
     await reload();
     setBusy(false);
   };
@@ -91,6 +99,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
   // Quick check for the button; the personalised version is computed on click.
   const fill = fillWithPicks(entries, RECIPES, week.start, week.today, user, household);
   const fillWeek = async () => {
+    if (!hasFeature("fill_week", entitlement)) return setPaywall("fill_week");
     const onboarded = state.status === "signed_in" && !!state.profile?.onboarding_completed_at;
     if (!profile || !onboarded) return run(addPlanEntries(supabase, fill));
     setBusy(true);
@@ -133,13 +142,23 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
                   <section key={meal} aria-label={`${MEAL_TYPE_LABELS[meal]}, ${formatDay(date)}`}>
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{MEAL_TYPE_LABELS[meal]}</h3>
-                      <button
-                        onClick={() => setPicker({ date, mealType: meal })}
-                        aria-label={`Add ${MEAL_TYPE_LABELS[meal].toLowerCase()} on ${formatDay(date)}`}
-                        className="rounded-md px-2 py-1 text-sm font-semibold text-primary hover:bg-surface-muted"
-                      >
-                        + Add
-                      </button>
+                      {canPlanDate(date, week.today, entitlement) ? (
+                        <button
+                          onClick={() => setPicker({ date, mealType: meal })}
+                          aria-label={`Add ${MEAL_TYPE_LABELS[meal].toLowerCase()} on ${formatDay(date)}`}
+                          className="rounded-md px-2 py-1 text-sm font-semibold text-primary hover:bg-surface-muted"
+                        >
+                          + Add
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => setPaywall("plan_ahead")}
+                          aria-label={`Planning ${formatDay(date)} needs Premium`}
+                          className="rounded-md px-2 py-1 text-xs font-semibold text-accent-text hover:bg-accent-soft"
+                        >
+                          🔒 Premium
+                        </button>
+                      )}
                     </div>
                     <ul className="mt-1 space-y-1">
                       {slot.map((e) => {
@@ -188,6 +207,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
         <ShareButtons text={menuShareText(entries, getRecipe, week.start, brand.name)} label="Share on WhatsApp" />
       </section>
 
+      {paywall && <Paywall reason={paywall} onClose={() => setPaywall(null)} />}
       {picker && (
         <RecipePicker
           {...picker}

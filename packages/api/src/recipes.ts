@@ -1,6 +1,7 @@
 import { friendlyDataError } from './errors';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Result } from './auth';
+import { LIMIT_MESSAGES } from './premium';
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -23,6 +24,8 @@ export async function setRecipeSaved(client: SupabaseClient, slug: string, saved
   const { error } = saved
     ? await client.from('saved_recipes').upsert({ user_id: id, recipe_slug: slug }, { onConflict: 'user_id,recipe_slug', ignoreDuplicates: true })
     : await client.from('saved_recipes').delete().eq('user_id', id).eq('recipe_slug', slug);
+  // The database refuses saves beyond the free limit (row-level security).
+  if (error && saved && error.code === '42501') return { ok: false, error: LIMIT_MESSAGES.saves, limit: 'saves' };
   return error ? { ok: false, error: friendlyDataError(error, 'Could not update saved recipes. Please try again.') } : { ok: true };
 }
 

@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo } from "react";
-import { Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Lock, Search } from "lucide-react";
 import {
   CUISINE_LABELS,
   CUISINES,
@@ -11,6 +11,7 @@ import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
   discoverRecipes,
+  hasFeature,
   type Cuisine,
   type HealthTag,
   type MealType,
@@ -19,6 +20,8 @@ import {
 import { RECIPES } from "@tasty365/content";
 import { constraintsFor } from "@/lib/account-hooks";
 import { useAccount } from "@/lib/use-account";
+import { Paywall } from "@/components/premium/paywall";
+import { useEntitlement } from "@/lib/use-entitlement";
 import { RecipeCard } from "./recipe-card";
 
 const TIMES = [15, 30, 60] as const;
@@ -44,16 +47,27 @@ export function DiscoverClient() {
   const router = useRouter();
   const pathname = usePathname();
   const { state } = useAccount();
-  const filters = readFilters(new URLSearchParams(params.toString()));
+  const { loading: entLoading, entitlement } = useEntitlement();
+  const nutritionFilters = hasFeature("nutrition_filters", entitlement);
+  const [paywall, setPaywall] = useState(false);
+  const requested = readFilters(new URLSearchParams(params.toString()));
+  // Nutrition-goal filters are Premium; for free users the tag is ignored (and explained).
+  const filters = nutritionFilters ? requested : { ...requested, healthTag: undefined };
+  const lockedTag = !entLoading && !nutritionFilters && requested.healthTag;
   const user = constraintsFor(state);
-  const { recipes, hiddenForUser } = useMemo(() => discoverRecipes(RECIPES, filters, user), [params, state]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { recipes, hiddenForUser } = useMemo(() => discoverRecipes(RECIPES, filters, user), [params, state, nutritionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // The address bar updates a moment after router.replace, so remember the newest
+  // filters ourselves: quick taps and typing would otherwise overwrite each other.
+  const pending = useRef<string | null>(null);
+  useEffect(() => {
+    pending.current = null;
+  }, [params]);
   const set = (key: string, value: string | undefined) => {
-    // Build from the live address, not the last render: quick taps and typing would
-    // otherwise overwrite each other's filters.
-    const p = new URLSearchParams(window.location.search);
+    const p = new URLSearchParams(pending.current ?? window.location.search);
     if (value) p.set(key, value);
     else p.delete(key);
+    pending.current = p.toString();
     router.replace(`${pathname}${p.size ? `?${p}` : ""}`, { scroll: false });
   };
   const chip = (active: boolean) =>
@@ -102,7 +116,14 @@ export function DiscoverClient() {
         </div>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Health">
           {HEALTH_TAGS.map((t) => (
-            <button key={t} className={chip(filters.healthTag === t)} aria-pressed={filters.healthTag === t} title={HEALTH_TAG_RULES[t].rule} onClick={() => set("tag", filters.healthTag === t ? undefined : t)}>
+            <button
+              key={t}
+              className={chip(filters.healthTag === t)}
+              aria-pressed={filters.healthTag === t}
+              title={HEALTH_TAG_RULES[t].rule}
+              onClick={() => (nutritionFilters ? set("tag", filters.healthTag === t ? undefined : t) : setPaywall(true))}
+            >
+              {!nutritionFilters && <Lock size={12} aria-label="Premium" className="mr-1 inline" />}
               {HEALTH_TAG_RULES[t].label}
             </button>
           ))}
@@ -118,12 +139,30 @@ export function DiscoverClient() {
         </div>
       </div>
 
+      {lockedTag && (
+        <p className="rounded-md bg-accent-soft px-4 py-3 text-sm text-accent-text">
+          Filtering by “{HEALTH_TAG_RULES[lockedTag].label}” is a Premium feature — showing all recipes instead.{" "}
+          <button className="font-semibold underline" onClick={() => setPaywall(true)}>See Premium</button>
+        </p>
+      )}
+      {paywall && <Paywall reason="nutrition_filters" onClose={() => setPaywall(false)} />}
+
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted">
         <p aria-live="polite">
           {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
           {hiddenForUser > 0 && ` · ${hiddenForUser} hidden based on your diet and allergies`}
         </p>
-        {anyFilter && <button className="font-semibold text-primary" onClick={() => router.replace(pathname, { scroll: false })}>Clear filters</button>}
+        {anyFilter && (
+          <button
+            className="font-semibold text-primary"
+            onClick={() => {
+              pending.current = "";
+              router.replace(pathname, { scroll: false });
+            }}
+          >
+            Clear filters
+          </button>
+        )}
       </div>
 
       {recipes.length ? (

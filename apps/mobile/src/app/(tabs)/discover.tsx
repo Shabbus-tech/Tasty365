@@ -7,6 +7,7 @@ import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
   discoverRecipes,
+  hasFeature,
   type HealthTag,
   type MealType,
   type RecipeFilters,
@@ -15,6 +16,7 @@ import { RECIPES } from '@tasty365/content';
 import { Chip } from '@/components/chip';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { useAccount } from '@/lib/account';
+import { useEntitlement } from '@/lib/entitlement';
 import { constraintsFor } from '@/lib/saved';
 import { colors, radius, spacing, type } from '@/theme';
 
@@ -29,12 +31,14 @@ export default function DiscoverScreen() {
   const [veg, setVeg] = useState<RecipeFilters['veg']>();
   const [time, setTime] = useState<number | undefined>();
   const [tag, setTag] = useState<HealthTag | undefined>();
+  const { entitlement } = useEntitlement();
+  const nutritionFilters = hasFeature('nutrition_filters', entitlement);
   const meal = (MEAL_TYPES as readonly string[]).includes(params.meal ?? '') ? (params.meal as MealType) : undefined;
   const setMeal = (m: MealType | undefined) => router.setParams({ meal: m });
 
   const { recipes, hiddenForUser } = useMemo(
-    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: tag }, user),
-    [query, veg, meal, time, tag, state], // eslint-disable-line react-hooks/exhaustive-deps
+    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined }, user),
+    [query, veg, meal, time, tag, state, nutritionFilters], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const header = (
@@ -62,7 +66,12 @@ export default function DiscoverScreen() {
           <Chip key={t} label={`≤ ${t} min`} active={time === t} onPress={() => setTime(time === t ? undefined : t)} />
         ))}
         {TAGS.map((t) => (
-          <Chip key={t} label={HEALTH_TAG_RULES[t].label} active={tag === t} onPress={() => setTag(tag === t ? undefined : t)} />
+          <Chip
+            key={t}
+            label={nutritionFilters ? HEALTH_TAG_RULES[t].label : `🔒 ${HEALTH_TAG_RULES[t].label}`}
+            active={tag === t}
+            onPress={() => (nutritionFilters ? setTag(tag === t ? undefined : t) : router.push('/premium?from=nutrition_filters'))}
+          />
         ))}
       </ScrollView>
       <Text style={type.small} accessibilityLiveRegion="polite">

@@ -87,6 +87,13 @@ Payments ─► RevenueCat ─► webhook ─► subscriptions table (server-ver
 
 The working name lives in: `packages/core/src/config.ts` (all UI text), `apps/mobile/app.json` (`name`, `slug`, `scheme`, `ios.bundleIdentifier`, `android.package`), and `package.json` names. Bundle IDs become permanent after the first store upload.
 
+## Premium (Phase 6)
+
+- Entitlement source of truth: `public.is_premium()` over `subscriptions`. Apps read it via `getMyEntitlement` only to explain limits; the database enforces them.
+- RevenueCat → `POST /api/webhooks/revenuecat` (Vercel, server-only) → `apply_revenuecat_event(event)` with the service-role key. Requires `SUPABASE_SERVICE_ROLE_KEY` and `REVENUECAT_WEBHOOK_SECRET` in Vercel (never `NEXT_PUBLIC_`).
+- RevenueCat app user id must be the Supabase user id (`Purchases.logIn(user.id)`), otherwise events are ignored.
+- `NEXT_PUBLIC_PAYMENTS_LIVE=true` switches the web paywall from waitlist to "buy in the app".
+
 ## Deployment
 
 - **Web** is deployed on Vercel (`tasty365.vercel.app`, root directory `apps/web`). Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_SITE_URL` in Vercel → Settings → Environment Variables and **redeploy** — `NEXT_PUBLIC_*` values are compiled into the build.

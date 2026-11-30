@@ -7,6 +7,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 const onboarded = { onboarding_completed_at: "2026-01-01T00:00:00Z", diet: "no_preference", household_size: 4 };
+// "Fill empty slots" and planning beyond 2 days are Premium.
+const premium = { premium: true, today: "2026-12-02" };
 
 test("signed-out visitors are asked to sign in", async ({ page }) => {
   await mockSupabase(page);
@@ -15,7 +17,7 @@ test("signed-out visitors are asked to sign in", async ({ page }) => {
 });
 
 test("plan meals, change servings, remove, fill the week and share with the cook", async ({ page }) => {
-  const sb = await mockSupabase(page, { profile: onboarded });
+  const sb = await mockSupabase(page, { profile: onboarded, ...premium });
   await signIn(page, "/planner");
   await expect(page).toHaveURL("/planner");
   await expect(page.getByText("30 Nov – 6 Dec")).toBeVisible();
@@ -48,7 +50,7 @@ test("plan meals, change servings, remove, fill the week and share with the cook
 });
 
 test("the recipe picker never offers unsuitable recipes", async ({ page }) => {
-  await mockSupabase(page, { profile: { ...onboarded, diet: "vegetarian" } });
+  await mockSupabase(page, { profile: { ...onboarded, diet: "vegetarian" }, ...premium });
   await signIn(page, "/planner");
   await page.getByRole("button", { name: "Add dinner on Fri 4 Dec" }).click();
   const dialog = page.getByRole("dialog");

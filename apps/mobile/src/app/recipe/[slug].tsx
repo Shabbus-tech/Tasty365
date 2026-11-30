@@ -9,6 +9,7 @@ import {
   NUTRIENT_KEYS,
   NUTRIENT_LABELS,
   brand,
+  canSaveMore,
   formatAmount,
   personalWarnings,
   profileFromRow,
@@ -18,6 +19,7 @@ import { VegMark } from '@/components/recipe/veg-mark';
 import { Screen } from '@/components/screen';
 import { Button, Card, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
+import { useEntitlement } from '@/lib/entitlement';
 import { useSaved } from '@/lib/saved';
 import { colors, radius, spacing, type } from '@/theme';
 
@@ -27,6 +29,7 @@ export default function RecipeScreen() {
   const { state } = useAccount();
   const { signedIn, saved, toggle, error } = useSaved();
   const [servings, setServings] = useState(recipe?.servings ?? 1);
+  const { entitlement } = useEntitlement();
 
   if (!recipe) {
     return (
@@ -79,7 +82,15 @@ export default function RecipeScreen() {
         </View>
         <View style={{ flex: 1 }}>
           {signedIn ? (
-            <Button title={isSaved ? 'Saved ♥' : 'Save'} variant="secondary" onPress={() => toggle(recipe.slug)} />
+            <Button
+              title={isSaved ? 'Saved ♥' : 'Save'}
+              variant="secondary"
+              onPress={async () => {
+                if (!isSaved && !canSaveMore(saved.length, entitlement)) return router.push('/premium?from=saves');
+                const r = await toggle(recipe.slug);
+                if (r && !r.ok && r.limit) router.push('/premium?from=saves');
+              }}
+            />
           ) : (
             <Button title="Save" variant="secondary" onPress={() => router.push('/login')} />
           )}
