@@ -29,10 +29,13 @@ export default function HomeScreen() {
     <Screen>
       <View style={styles.brandRow}>
       <Image source={require('@/assets/images/mark.png')} style={styles.mark} accessibilityIgnoresInvertColors />
-      <Text style={styles.wordmark} accessibilityRole="header" accessibilityLabel={brand.name}>
-        <Text style={{ color: colors.primary }}>{brand.name.replace(/\d+$/, '')}</Text>
-        <Text style={{ color: colors.accent }}>{brand.name.match(/\d+$/)?.[0] ?? ''}</Text>
-      </Text>
+      <Image
+        source={require('@/assets/images/wordmark.png')}
+        style={styles.wordmark}
+        resizeMode="contain"
+        accessibilityRole="header"
+        accessibilityLabel={brand.name}
+      />
       </View>
       <View style={styles.hero}>
         <Text style={styles.greeting}>{greeting}</Text>
@@ -90,7 +93,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   hero: { gap: spacing.sm },
-  wordmark: { fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
+  wordmark: { width: 141, height: 36 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   mark: { width: 40, height: 40 },
   greeting: { color: colors.accentText, fontWeight: '500' },

@@ -5,7 +5,7 @@ Usage: python3 -I scripts/build-brand-assets.py
 """
 import pathlib
 from collections import deque
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC_ICON = ROOT / "docs/brand/tasty365-icon-original.png"
@@ -127,6 +127,18 @@ def main():
     app_logo = full.copy()
     app_logo.thumbnail((800, 800), Image.LANCZOS)
     app_logo.save(MOBILE / "logo.png", optimize=True)
+
+    # Wordmark: the logo's "Tasty365" lettering for headers. Proportions are relative to
+    # the 1200 px-wide logo above; the bowl's swoosh and leaf overlapping the top are erased.
+    k = full.width / 1200
+    word = full.crop((0, round(440 * k), full.width, round(742 * k)))
+    draw = ImageDraw.Draw(word)
+    draw.rectangle((round(300 * k), 0, round(745 * k), round(56 * k)), fill=(0, 0, 0, 0))  # swoosh (stops before the "3")
+    draw.rectangle((round(745 * k), 0, round(1000 * k), round(38 * k)), fill=(0, 0, 0, 0))  # leaf tip, above the "3"
+    draw.rectangle((round(575 * k), 0, round(745 * k), round(80 * k)), fill=(0, 0, 0, 0))  # swoosh tail, above the "y"
+    word = word.crop(word.getbbox())
+    for path, height in ((WEB / "public/brand/wordmark.png", 96), (MOBILE / "wordmark.png", 144)):
+        word.resize((round(word.width * height / word.height), height), Image.LANCZOS).save(path, optimize=True)
     print("logo", full.size, "mark", mark.size)
 
 
