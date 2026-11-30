@@ -47,6 +47,25 @@ export function planValue(id: PlanId): { perMonth: number; savingPct: number } {
   return { perMonth, savingPct: Math.round((1 - plan.priceInr / (monthly * plan.months)) * 100) };
 }
 
+/**
+ * Honest price wording: a per-month figure for a longer plan always says how it is billed,
+ * and teasers show the real amounts someone pays (consumer-protection and store rules).
+ */
+export function planBillingNote(id: PlanId): string {
+  const plan = PLANS.find((p) => p.id === id)!;
+  if (plan.months === 1) return 'per month';
+  const v = planValue(id);
+  const every = plan.months === 12 ? 'billed yearly' : `billed every ${plan.months} months`;
+  return `₹${v.perMonth}/month, ${every} · save ${v.savingPct}%`;
+}
+
+/** Short price line for upgrade prompts, e.g. "₹99/month or ₹799/year". */
+export function priceSummary(): string {
+  const monthly = PLANS.find((p) => p.id === 'monthly')!;
+  const annual = PLANS.find((p) => p.id === 'annual')!;
+  return `₹${monthly.priceInr}/month or ₹${annual.priceInr}/year`;
+}
+
 export const canSaveMore = (savedCount: number, e: Entitlement) => e.premium || savedCount < FREE_LIMITS.savedRecipes;
 
 /** Free users may plan from the past up to today + planDaysAhead. */

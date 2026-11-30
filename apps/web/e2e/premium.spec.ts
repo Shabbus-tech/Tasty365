@@ -9,7 +9,7 @@ const onboarded = { onboarding_completed_at: "2026-01-01T00:00:00Z", diet: "no_p
 test("Premium page: plans with prices, comparison, and the waitlist", async ({ page }) => {
   const sb = await mockSupabase(page, { profile: onboarded });
   await page.goto("/premium");
-  await expect(page.getByRole("radio", { name: /Annual.*₹799.*₹67\/month · save 33%/ })).toBeVisible();
+  await expect(page.getByRole("radio", { name: /Annual.*₹799.*₹67\/month, billed yearly · save 33%/ })).toBeVisible();
   await expect(page.getByRole("radio", { name: /Monthly.*₹99/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "Sign in to join the Premium waitlist" })).toBeVisible();
   await expect(page.getByRole("row", { name: /Save unlimited recipes Up to 10/ })).toBeVisible();
@@ -28,7 +28,7 @@ test("free plan: the 11th save opens the paywall instead of an error", async ({ 
   await signIn(page, "/recipes/rajma");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { name: /saved 10 recipes — the free limit/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /See Premium — from ₹67\/month/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /See Premium — ₹99\/month or ₹799\/year/ })).toBeVisible();
   expect(sb.saved).not.toContain("rajma");
 });
 

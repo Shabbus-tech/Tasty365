@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Crown, X } from "lucide-react";
-import { PAYWALL_HEADLINES, PREMIUM_BENEFITS, planValue, type PaywallReason } from "@tasty365/core";
+import { PAYWALL_HEADLINES, PREMIUM_BENEFITS, priceSummary, type PaywallReason } from "@tasty365/core";
 
 /** Upgrade prompt shown when a free user reaches a Premium feature or limit. */
 export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: () => void }) {
@@ -44,7 +44,7 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
           href={`/premium?from=${reason}`}
           className="flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed"
         >
-          See Premium — from ₹{planValue("annual").perMonth}/month
+          See Premium — {priceSummary()}
         </Link>
         <button onClick={() => ref.current?.close()} className="w-full text-sm font-semibold text-text-muted hover:text-text">
           Not now

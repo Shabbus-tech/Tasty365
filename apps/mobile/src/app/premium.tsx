@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { getWaitlistPlan, joinPremiumWaitlist } from '@tasty365/api';
-import { PAYWALL_HEADLINES, PLANS, PREMIUM_BENEFITS, brand, planValue, type PaywallReason, type PlanId } from '@tasty365/core';
+import { PAYWALL_HEADLINES, PLANS, PREMIUM_BENEFITS, brand, planBillingNote, type PaywallReason, type PlanId } from '@tasty365/core';
 import { Screen } from '@/components/screen';
 import { Button, Card, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
@@ -65,7 +65,6 @@ export default function PremiumScreen() {
         <>
           <View style={{ gap: spacing.sm }} accessibilityRole="radiogroup">
             {PLANS.map((p) => {
-              const v = planValue(p.id);
               const selected = plan === p.id;
               return (
                 <Pressable
@@ -79,7 +78,7 @@ export default function PremiumScreen() {
                       {p.label}
                       {p.id === 'annual' ? '  · Best value' : ''}
                     </Text>
-                    <Text style={type.small}>{p.months === 1 ? 'per month' : `₹${v.perMonth}/month · save ${v.savingPct}%`}</Text>
+                    <Text style={type.small}>{planBillingNote(p.id)}</Text>
                   </View>
                   <Text style={styles.price}>₹{p.priceInr}</Text>
                 </Pressable>

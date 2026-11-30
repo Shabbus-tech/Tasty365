@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FREE, FREE_LIMITS, PLANS, canPlanDate, canSaveMore, hasFeature, lastPlannableDate, planValue } from './premium';
+import { FREE, FREE_LIMITS, PLANS, canPlanDate, canSaveMore, hasFeature, lastPlannableDate, planBillingNote, planValue, priceSummary } from './premium';
 
 const PREMIUM = { premium: true };
 
@@ -9,6 +9,10 @@ describe('plans', () => {
   });
   it('computes per-month value and savings', () => {
     expect(planValue('monthly')).toEqual({ perMonth: 99, savingPct: 0 });
+    expect(planBillingNote('monthly')).toBe('per month');
+    expect(planBillingNote('quarterly')).toBe('₹83/month, billed every 3 months · save 16%');
+    expect(planBillingNote('annual')).toBe('₹67/month, billed yearly · save 33%');
+    expect(priceSummary()).toBe('₹99/month or ₹799/year');
     expect(planValue('quarterly')).toEqual({ perMonth: 83, savingPct: 16 });
     expect(planValue('annual')).toEqual({ perMonth: 67, savingPct: 33 });
   });

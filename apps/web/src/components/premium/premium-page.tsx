@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Crown } from "lucide-react";
 import { getWaitlistPlan, joinPremiumWaitlist } from "@tasty365/api";
-import { PLANS, PREMIUM_BENEFITS, brand, planValue, type PlanId } from "@tasty365/core";
+import { PLANS, PREMIUM_BENEFITS, brand, planBillingNote, type PlanId } from "@tasty365/core";
 import { Button, Notice } from "@/components/ui";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
@@ -78,7 +78,6 @@ export function PremiumPage() {
             </h2>
             <div role="radiogroup" aria-label="Choose a plan" className="grid gap-3 sm:grid-cols-3">
               {PLANS.map((p) => {
-                const v = planValue(p.id);
                 const selected = plan === p.id;
                 return (
                   <button
@@ -94,7 +93,7 @@ export function PremiumPage() {
                     <span className="block font-semibold">{p.label}</span>
                     <span className="mt-1 block text-2xl font-bold">₹{p.priceInr}</span>
                     <span className="block text-sm text-text-muted">
-                      {p.months === 1 ? "per month" : `₹${v.perMonth}/month · save ${v.savingPct}%`}
+                      {planBillingNote(p.id)}
                     </span>
                   </button>
                 );
