@@ -46,6 +46,12 @@ export default function ProfileScreen() {
             <Text style={styles.chevron}>›</Text>
           </Pressable>
         </Link>
+        <Link href="/journey" asChild>
+          <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
+            <Text style={type.body}>My 365 Journey</Text>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
+        </Link>
       </View>
     </Screen>
   );

@@ -70,7 +70,10 @@ export default function CookScreen() {
             <Text style={type.display}>Enjoy your meal!</Text>
             {state.status === 'signed_in' ? (
               status === 'saved' ? (
-                <Notice>Added to your cooking history. Nice work!</Notice>
+                <>
+                  <Notice>Added to your cooking history. Nice work!</Notice>
+                  <Button title="See my 365 Journey" variant="secondary" onPress={() => router.replace('/journey')} />
+                </>
               ) : (
                 <>
                   <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel="Rate this recipe">

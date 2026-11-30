@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
-import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntry, setPlanServings } from '@tasty365/api';
+import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntry, replacePlanEntry, setPlanServings } from '@tasty365/api';
 import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
@@ -15,6 +15,7 @@ import {
   menuShareText,
   profileFromRow,
   weekDates,
+  type MealType,
   type PlanEntry,
 } from '@tasty365/core';
 import { RECIPES, getRecipe } from '@tasty365/content';
@@ -58,6 +59,7 @@ function Planner() {
   const [entries, setEntries] = useState<PlanEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [moving, setMoving] = useState<{ entry: PlanEntry; date: string; meal: MealType } | null>(null);
   const { entitlement } = useEntitlement();
   const dates = weekDates(week.start);
   const selected = dates.includes(day) ? day : dates[0]!;
@@ -135,8 +137,8 @@ function Planner() {
                 .map((e) => {
                   const r = getRecipe(e.recipeSlug);
                   const unsafe = r && user ? !checkSuitability(r, user).ok : false;
-                  return (
-                    <View key={e.id} style={styles.entry}>
+                  const row = (
+                    <View style={styles.entry}>
                       <Pressable style={{ flex: 1 }} onPress={() => r && router.push(`/recipe/${r.slug}`)} accessibilityRole="link">
                         <Text style={type.body} numberOfLines={1}>
                           {r ? `${r.emoji} ${r.title}` : 'Recipe no longer available'}
@@ -154,6 +156,53 @@ function Planner() {
                       <Pressable accessibilityLabel={`Remove ${r?.title ?? 'meal'}`} disabled={busy} onPress={() => run(removePlanEntry(client, e.id))} hitSlop={6}>
                         <Text style={styles.remove}>✕</Text>
                       </Pressable>
+                    </View>
+                  );
+                  return (
+                    <View key={e.id} style={{ gap: spacing.xs }}>
+                      {row}
+                      <View style={styles.actions}>
+                        <Pressable
+                          accessibilityRole="button"
+                          accessibilityLabel={`Swap ${r?.title ?? 'meal'} for another recipe`}
+                          disabled={busy}
+                          hitSlop={6}
+                          onPress={() => router.push({ pathname: '/plan-add', params: { date: e.date, meal: e.mealType, replace: String(e.id), slug: e.recipeSlug, servings: String(e.servings) } })}>
+                          <Text style={styles.action}>⇄ Swap</Text>
+                        </Pressable>
+                        <Pressable
+                          accessibilityRole="button"
+                          accessibilityLabel={`Move ${r?.title ?? 'meal'} to another day or meal`}
+                          disabled={busy}
+                          hitSlop={6}
+                          onPress={() => setMoving(moving?.entry.id === e.id ? null : { entry: e, date: e.date, meal: e.mealType })}>
+                          <Text style={styles.action}>📅 Move</Text>
+                        </Pressable>
+                      </View>
+                      {moving?.entry.id === e.id ? (
+                        <View style={styles.movePanel}>
+                          <Text style={type.label}>Move to</Text>
+                          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
+                            {dates.filter((d) => canPlanDate(d, week.today, entitlement)).map((d) => (
+                              <Chip key={d} label={formatDay(d)} active={d === moving.date} onPress={() => setMoving({ ...moving, date: d })} />
+                            ))}
+                          </ScrollView>
+                          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+                            {MEAL_TYPES.map((m) => (
+                              <Chip key={m} label={MEAL_TYPE_LABELS[m]} active={m === moving.meal} onPress={() => setMoving({ ...moving, meal: m })} />
+                            ))}
+                          </View>
+                          <Button
+                            title="Move"
+                            disabled={busy || (moving.date === e.date && moving.meal === e.mealType)}
+                            onPress={() => {
+                              const to = { date: moving.date, mealType: moving.meal };
+                              setMoving(null);
+                              void run(replacePlanEntry(client, e, to));
+                            }}
+                          />
+                        </View>
+                      ) : null}
                     </View>
                   );
                 })}
@@ -181,4 +230,7 @@ const styles = StyleSheet.create({
   step: { fontSize: 20, color: colors.primary, paddingHorizontal: 4 },
   remove: { fontSize: 16, color: colors.textMuted, paddingHorizontal: 4 },
   warn: { fontSize: 12, color: colors.danger },
+  actions: { flexDirection: 'row', gap: spacing.lg, paddingHorizontal: spacing.sm },
+  action: { color: colors.primary, fontWeight: '600', fontSize: 13 },
+  movePanel: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border },
 });

@@ -1,5 +1,11 @@
 # Changelog
 
+## My 365 Journey, swap and move in the planner, filters in "What can I cook?" (brief step 2)
+
+- **My 365 Journey** (`/journey` on web, Profile → My 365 Journey in the app): meals logged this year towards 365, current and best cooking streak, different recipes cooked, vegetables and fruit used, share of meat-free meals, average Balance score, cuisines explored, a 12-week cooking calendar, 8 milestones with progress (First dish → 365 club) and recently cooked meals. Built only from what the user logs with "I cooked this" — nothing estimated. Logic in `core/journey.ts` (`journeySummary`, `streaks`), tested. Linked after "I cooked this" on the recipe page and in cooking mode.
+- **Planner**: **Swap** a planned meal for another recipe (keeps the day, meal and servings) and **Move** it to another day or meal (web and app). Done as add-then-remove (`replacePlanEntry` in the api package), so free-plan limits and duplicate rules still apply and the old meal stays if the new slot is refused. No database change.
+- **What can I cook?**: **Ready in** (20 / 30 / 45 min or less) and **Meal** filters, kept in the URL (`time`, `meal`). Web only — the app doesn't have "What can I cook?" yet.
+
 ## Today's plate, planner shortcuts, skip onboarding, smart collections (brief step 1)
 
 - **Today's plate** (home): one hero recipe — photo, diet/Jain/health chips, time, servings, difficulty, calories, protein, Balance score — with **"Why this recipe?"** (from the recommender's reasons) and Start cooking / View recipe / Something else; two alternatives below. Breakfast leads before 11 am India time; non-veg leads for non-vegetarian and pescatarian profiles (`plateOrder` in core).

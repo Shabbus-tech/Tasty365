@@ -61,6 +61,7 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
         {cooked ? (
           <span className="inline-flex min-h-11 items-center gap-2 rounded-md bg-fresh/10 px-4 text-sm font-semibold text-fresh">
             <CheckCircle2 size={18} aria-hidden /> Cooked today
+            <Link href="/journey" className="font-semibold underline">See your journey</Link>
           </span>
         ) : (
           <Button variant="secondary" onClick={markCooked} disabled={busy}>

@@ -113,7 +113,7 @@ function Finished({ slug }: { slug: string }) {
       <h2 className="text-2xl font-bold">Enjoy your meal!</h2>
       {state.status === "signed_in" ? (
         status === "saved" ? (
-          <Notice>Added to your cooking history. Nice work!</Notice>
+          <Notice>Added to your cooking history. Nice work! <Link href="/journey" className="font-semibold underline">See your journey</Link></Notice>
         ) : (
           <div className="space-y-4">
             <div className="flex justify-center gap-1" role="radiogroup" aria-label="Rate this recipe">

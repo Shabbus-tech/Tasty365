@@ -1,6 +1,15 @@
 import { checkSuitability, type UserConstraints } from './diet';
 import type { Aisle } from './nutrition';
 import type { Recipe } from './recipe';
+import type { MealType } from './vocabulary';
+
+export interface CookWithOptions {
+  /** Ready in this many minutes or less (prep + cook). */
+  maxMinutes?: number;
+  mealType?: MealType;
+}
+
+export const COOK_WITH_TIMES = [20, 30, 45] as const;
 
 /** Things nearly every kitchen has, so they never count as "missing". */
 const PANTRY_AISLES: readonly Aisle[] = ['spices_pantry', 'oils_nuts', 'none'];
@@ -21,11 +30,17 @@ export interface CookWithMatch {
  * "What can I cook?" — recipes ranked by how many of their main ingredients you have.
  * Safety filter first (diet, allergies); at least one of your ingredients must be used.
  */
-export function cookWith(recipes: readonly Recipe[], haveIds: readonly string[], user: UserConstraints | null): CookWithMatch[] {
+export function cookWith(
+  recipes: readonly Recipe[],
+  haveIds: readonly string[],
+  user: UserConstraints | null,
+  opts: CookWithOptions = {},
+): CookWithMatch[] {
   const have = new Set(haveIds);
   if (!have.size) return [];
   return recipes
     .filter((r) => !user || checkSuitability(r, user).ok)
+    .filter((r) => (!opts.maxMinutes || r.totalMinutes <= opts.maxMinutes) && (!opts.mealType || r.mealTypes.includes(opts.mealType)))
     .map((recipe) => {
       const main = [...new Map(recipe.ingredients.filter((l) => !l.optional && !isPantryStaple(l)).map((l) => [l.ingredient, l.name])).entries()];
       const yes = main.filter(([id]) => have.has(id)).map(([, name]) => name);

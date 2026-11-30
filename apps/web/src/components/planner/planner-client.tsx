@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, Minus, Plus, ShoppingBasket, Sparkles, X } from "lucide-react";
-import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntry, setPlanServings } from "@tasty365/api";
+import { AlertTriangle, ArrowRightLeft, CalendarDays, Minus, Plus, ShoppingBasket, Sparkles, X } from "lucide-react";
+import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntry, replacePlanEntry, setPlanServings } from "@tasty365/api";
 import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
@@ -29,6 +29,7 @@ import { useAccount } from "@/lib/use-account";
 import { useWeek } from "@/lib/use-week";
 import { Paywall } from "@/components/premium/paywall";
 import { useEntitlement } from "@/lib/use-entitlement";
+import { MoveDialog } from "./move-dialog";
 import { RecipePicker } from "./recipe-picker";
 import { ShareButtons } from "./share-buttons";
 import { WeekNav } from "./week-nav";
@@ -63,7 +64,8 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
   const household = profile?.householdSize ?? 2;
   const [entries, setEntries] = useState<PlanEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [picker, setPicker] = useState<{ date: string; mealType: MealType } | null>(null);
+  const [picker, setPicker] = useState<{ date: string; mealType: MealType; replace?: PlanEntry } | null>(null);
+  const [moving, setMoving] = useState<PlanEntry | null>(null);
   const [busy, setBusy] = useState(false);
   const { entitlement } = useEntitlement();
   const [paywall, setPaywall] = useState<PaywallReason | null>(null);
@@ -186,6 +188,12 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
                                 <Plus size={14} aria-hidden />
                               </button>
                             </span>
+                            <button aria-label={`Swap ${r?.title ?? "meal"} for another recipe`} title="Swap recipe" disabled={busy} onClick={() => setPicker({ date, mealType: meal, replace: e })} className="rounded p-1 text-text-muted hover:bg-surface hover:text-primary">
+                              <ArrowRightLeft size={15} aria-hidden />
+                            </button>
+                            <button aria-label={`Move ${r?.title ?? "meal"} to another day or meal`} title="Move" disabled={busy} onClick={() => setMoving(e)} className="rounded p-1 text-text-muted hover:bg-surface hover:text-primary">
+                              <CalendarDays size={15} aria-hidden />
+                            </button>
                             <button aria-label={`Remove ${r?.title ?? "meal"}`} disabled={busy} onClick={() => run(removePlanEntry(supabase, e.id))} className="rounded p-1 text-text-muted hover:bg-surface hover:text-danger">
                               <X size={16} aria-hidden />
                             </button>
@@ -213,7 +221,24 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
           {...picker}
           user={user}
           onClose={() => setPicker(null)}
-          onPick={(r) => run(addPlanEntries(supabase, [{ date: picker.date, mealType: picker.mealType, recipeSlug: r.slug, servings: household }]))}
+          heading={picker.replace ? `Swap ${getRecipe(picker.replace.recipeSlug)?.title ?? "meal"} for…` : undefined}
+          onPick={(r) =>
+            run(
+              picker.replace
+                ? replacePlanEntry(supabase, picker.replace, { recipeSlug: r.slug })
+                : addPlanEntries(supabase, [{ date: picker.date, mealType: picker.mealType, recipeSlug: r.slug, servings: household }]),
+            )
+          }
+        />
+      )}
+      {moving && (
+        <MoveDialog
+          entry={moving}
+          title={getRecipe(moving.recipeSlug)?.title ?? "meal"}
+          dates={weekDates(week.start)}
+          canPlan={(d) => canPlanDate(d, week.today, entitlement)}
+          onClose={() => setMoving(null)}
+          onMove={(to) => run(replacePlanEntry(supabase, moving, to))}
         />
       )}
     </div>

@@ -11,9 +11,11 @@ export function RecipePicker({
   date,
   mealType,
   user,
+  heading,
   onPick,
   onClose,
 }: {
+  heading?: string;
   date: string;
   mealType: MealType;
   user: UserConstraints | null;
@@ -37,7 +39,7 @@ export function RecipePicker({
     >
       <div className="flex items-center justify-between border-b border-border p-4">
         <h2 id="picker-title" className="font-semibold">
-          {MEAL_TYPE_LABELS[mealType]} · {formatDay(date)}
+          {heading ?? `${MEAL_TYPE_LABELS[mealType]} · ${formatDay(date)}`}
         </h2>
         <button onClick={() => ref.current?.close()} aria-label="Close" className="rounded-md p-1 hover:bg-surface-muted">
           <X size={20} aria-hidden />

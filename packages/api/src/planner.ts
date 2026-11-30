@@ -105,3 +105,18 @@ export async function removeCustomGroceryItem(client: SupabaseClient, weekStart:
   const { error } = await client.from('grocery_items').delete().eq('week_start', weekStart).eq('item_key', key);
   return error ? { ok: false, error: friendlyDataError(error, 'Could not remove that item.') } : { ok: true };
 }
+
+/**
+ * Moves a planned meal to another day or meal, or swaps its recipe: adds the new entry,
+ * then removes the old one (so the free planning window and duplicate rules still apply).
+ */
+export async function replacePlanEntry(
+  client: SupabaseClient,
+  entry: PlanEntry,
+  to: Partial<Pick<PlanEntryInput, 'date' | 'mealType' | 'recipeSlug'>>,
+): Promise<Result> {
+  const next = { date: to.date ?? entry.date, mealType: to.mealType ?? entry.mealType, recipeSlug: to.recipeSlug ?? entry.recipeSlug, servings: entry.servings };
+  if (next.date === entry.date && next.mealType === entry.mealType && next.recipeSlug === entry.recipeSlug) return { ok: true };
+  const added = await addPlanEntries(client, [next]);
+  return added.ok ? removePlanEntry(client, entry.id) : added;
+}

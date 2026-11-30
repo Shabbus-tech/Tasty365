@@ -3,7 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import { AISLE_LABELS, cookWith, isPantryStaple, type Aisle } from "@tasty365/core";
+import { AISLE_LABELS, COOK_WITH_TIMES, MEAL_TYPES, MEAL_TYPE_LABELS, cookWith, isPantryStaple, type Aisle, type MealType } from "@tasty365/core";
 import { INGREDIENTS, RECIPES } from "@tasty365/content";
 import { constraintsFor } from "@/lib/account-hooks";
 import { useAccount } from "@/lib/use-account";
@@ -23,11 +23,24 @@ export function CookWithClient() {
   const { state } = useAccount();
   const [q, setQ] = useState("");
   const have = useMemo(() => (params.get("have") ?? "").split(",").filter((id) => INGREDIENTS.has(id)), [params]);
-  const setHave = (ids: string[]) => router.replace(`${pathname}${ids.length ? `?have=${ids.join(",")}` : ""}`, { scroll: false });
+  const time = Number(params.get("time")) || undefined;
+  const maxMinutes = COOK_WITH_TIMES.find((t) => t === time);
+  const mealParam = params.get("meal");
+  const mealType = MEAL_TYPES.find((m) => m === mealParam);
+  /** Keeps ingredients and filters in the URL so the search can be shared or revisited. */
+  const go = (next: { have?: string[]; time?: number; meal?: MealType }) => {
+    const q = new URLSearchParams();
+    if (next.have?.length) q.set("have", next.have.join(","));
+    if (next.time) q.set("time", String(next.time));
+    if (next.meal) q.set("meal", next.meal);
+    const qs = q.toString().replaceAll("%2C", ",");
+    router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
+  };
+  const setHave = (ids: string[]) => go({ have: ids, time: maxMinutes, meal: mealType });
   const toggle = (id: string) => setHave(have.includes(id) ? have.filter((x) => x !== id) : [...have, id]);
 
   const user = constraintsFor(state);
-  const matches = useMemo(() => cookWith(RECIPES, have, user), [have, state]); // eslint-disable-line react-hooks/exhaustive-deps
+  const matches = useMemo(() => cookWith(RECIPES, have, user, { maxMinutes, mealType }), [have, state, maxMinutes, mealType]); // eslint-disable-line react-hooks/exhaustive-deps
   const query = q.trim().toLowerCase();
   const shown = query
     ? PICKABLE.filter((i) => `${i.name} ${i.hindi ?? ""} ${(i.aliases ?? []).join(" ")}`.toLowerCase().includes(query))
@@ -94,6 +107,29 @@ export function CookWithClient() {
         <h2 id="results" className="text-lg font-semibold" aria-live="polite">
           {have.length ? `${matches.length} ${matches.length === 1 ? "recipe" : "recipes"} you can make` : "Pick a few ingredients to start"}
         </h2>
+        <div className="flex flex-wrap gap-3">
+          <label className="text-sm font-medium">
+            <span className="mr-2">Ready in</span>
+            <select value={maxMinutes ?? ""} onChange={(e) => go({ have, time: Number(e.target.value) || undefined, meal: mealType })} className="rounded-full border border-border bg-surface px-3 py-1.5">
+              <option value="">Any time</option>
+              {COOK_WITH_TIMES.map((t) => (
+                <option key={t} value={t}>{t} min or less</option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm font-medium">
+            <span className="mr-2">Meal</span>
+            <select value={mealType ?? ""} onChange={(e) => go({ have, time: maxMinutes, meal: (e.target.value || undefined) as MealType | undefined })} className="rounded-full border border-border bg-surface px-3 py-1.5">
+              <option value="">Any meal</option>
+              {MEAL_TYPES.map((m) => (
+                <option key={m} value={m}>{MEAL_TYPE_LABELS[m]}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {have.length > 0 && !matches.length && (maxMinutes || mealType) && (
+          <p className="text-sm text-text-muted">Nothing matches these filters — try “Any time” or “Any meal”.</p>
+        )}
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {matches.slice(0, 30).map((m) => (
             <li key={m.recipe.slug}>

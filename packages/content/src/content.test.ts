@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkSuitability, cookWith, discoverRecipes, isVegDiet } from '@tasty365/core';
+import { checkSuitability, cookWith, discoverRecipes, isVegDiet, journeySummary } from '@tasty365/core';
 import { ALLOWED_PHOTO_LICENSES, INGREDIENTS, PHOTO_SLUGS, RECIPES, getRecipe, photoCredit, photoFor } from './index';
 
 describe('ingredient catalogue', () => {
@@ -244,5 +244,44 @@ describe('what can I cook?', () => {
     const veg = cookWith(RECIPES, ['chicken_breast', 'onion'], { diet: 'vegetarian', allergies: [], dislikedIngredientIds: [] });
     expect(veg.every((x) => x.recipe.diet === 'vegan' || x.recipe.diet === 'vegetarian')).toBe(true);
     expect(cookWith(RECIPES, [], null)).toEqual([]);
+  });
+  it('filters by time and meal', () => {
+    const all = cookWith(RECIPES, ['onion', 'tomato'], null);
+    const quick = cookWith(RECIPES, ['onion', 'tomato'], null, { maxMinutes: 20 });
+    const breakfast = cookWith(RECIPES, ['onion', 'tomato'], null, { mealType: 'breakfast' });
+    expect(quick.length).toBeGreaterThan(0);
+    expect(quick.length).toBeLessThan(all.length);
+    expect(quick.every((m) => m.recipe.totalMinutes <= 20)).toBe(true);
+    expect(breakfast.length).toBeGreaterThan(0);
+    expect(breakfast.every((m) => m.recipe.mealTypes.includes('breakfast'))).toBe(true);
+  });
+});
+
+describe('my 365 journey', () => {
+  const log = [
+    { slug: 'rajma', cookedOn: '2026-12-01', rating: 5 },
+    { slug: 'vegetable-upma', cookedOn: '2026-12-02', rating: null },
+    { slug: 'egg-bhurji', cookedOn: '2026-12-02', rating: null },
+    { slug: 'rajma', cookedOn: '2026-12-03', rating: 4 },
+    { slug: 'removed-recipe', cookedOn: '2025-12-30', rating: null },
+    { slug: 'vegetable-upma', cookedOn: '2026-12-09', rating: null }, // future: ignored
+  ];
+  const s = journeySummary(log, getRecipe, '2026-12-04');
+  it('counts meals, recipes, the year and streaks from the log', () => {
+    expect(s).toMatchObject({ year: 2026, yearCount: 4, total: 5, distinctRecipes: 4, currentStreak: 3, longestStreak: 3 });
+  });
+  it('derives cuisines, plants, meat-free share and balance from the recipes', () => {
+    expect(s.cuisines.length).toBeGreaterThan(0);
+    expect(s.plants).toContain('onion');
+    expect(s.meatFreeShare).toBe(0.75);
+    expect(s.avgBalance).toBeGreaterThan(0);
+    expect(s.days).toHaveLength(84);
+    expect(s.days.at(-1)).toEqual({ date: '2026-12-04', count: 0 });
+    expect(s.days.at(-3)).toEqual({ date: '2026-12-02', count: 2 });
+  });
+  it('tracks milestones with capped progress', () => {
+    expect(s.milestones.find((m) => m.id === 'first')).toMatchObject({ done: true, progress: 1 });
+    expect(s.milestones.find((m) => m.id === 'week')).toMatchObject({ done: false, progress: 5, target: 7 });
+    expect(journeySummary([], getRecipe, '2026-12-04')).toMatchObject({ total: 0, meatFreeShare: null, avgBalance: null, currentStreak: 0 });
   });
 });

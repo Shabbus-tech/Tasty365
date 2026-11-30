@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { addCustomGroceryItem, addPlanEntries, getGroceryState, listPlan, removeCustomGroceryItem, setGroceryChecked, setPlanServings } from './planner';
+import { addCustomGroceryItem, addPlanEntries, getGroceryState, listPlan, removeCustomGroceryItem, replacePlanEntry, setGroceryChecked, setPlanServings } from './planner';
 
 const fake = (result: unknown) => {
   const q: Record<string, unknown> = {};
@@ -23,6 +23,22 @@ describe('planner api', () => {
     const { c, q } = fake({ error: null });
     expect(await addPlanEntries(c, [{ date: '2026-12-01', mealType: 'lunch', recipeSlug: 'rajma', servings: 4 }])).toEqual({ ok: true });
     expect(q.upsert).toHaveBeenCalledWith([{ plan_date: '2026-12-01', meal_type: 'lunch', recipe_slug: 'rajma', servings: 4 }], expect.objectContaining({ ignoreDuplicates: true }));
+  });
+  it('moves or swaps a meal by adding the new entry then removing the old one', async () => {
+    const { c, q } = fake({ error: null });
+    const entry = { id: 7, date: '2026-12-01', mealType: 'lunch' as const, recipeSlug: 'rajma', servings: 3 };
+    expect(await replacePlanEntry(c, entry, { date: '2026-12-02', mealType: 'dinner' })).toEqual({ ok: true });
+    expect(q.upsert).toHaveBeenCalledWith([{ plan_date: '2026-12-02', meal_type: 'dinner', recipe_slug: 'rajma', servings: 3 }], expect.anything());
+    expect(q.eq).toHaveBeenCalledWith('id', 7);
+    const same = fake({ error: null });
+    expect(await replacePlanEntry(same.c, entry, { date: '2026-12-01' })).toEqual({ ok: true });
+    expect(same.c.from).not.toHaveBeenCalled();
+  });
+  it('keeps the old meal when the new slot is refused', async () => {
+    const { c, q } = fake({ error: { code: '42501', message: 'rls' } });
+    const r = await replacePlanEntry(c, { id: 7, date: '2026-12-01', mealType: 'lunch', recipeSlug: 'rajma', servings: 3 }, { recipeSlug: 'poha-x' });
+    expect(r).toMatchObject({ ok: false, limit: 'plan_ahead' });
+    expect(q.delete).not.toHaveBeenCalled();
   });
   it('bounds servings', async () => {
     const { c } = fake({ error: null });

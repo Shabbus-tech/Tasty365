@@ -1,9 +1,9 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import { addPlanEntries } from '@tasty365/api';
+import { addPlanEntries, replacePlanEntry } from '@tasty365/api';
 import { MEAL_TYPE_LABELS, MEAL_TYPES, discoverRecipes, formatDay, profileFromRow, type MealType } from '@tasty365/core';
-import { RECIPES } from '@tasty365/content';
+import { RECIPES, getRecipe } from '@tasty365/content';
 import { VegMark } from '@/components/recipe/veg-mark';
 import { Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
@@ -13,7 +13,7 @@ import { colors, radius, spacing, type } from '@/theme';
 
 /** Pick a recipe for a planner slot. Only recipes safe for the user are offered. */
 export default function PlanAddScreen() {
-  const { date, meal } = useLocalSearchParams<{ date: string; meal: string }>();
+  const { date, meal, replace, slug, servings } = useLocalSearchParams<{ date: string; meal: string; replace?: string; slug?: string; servings?: string }>();
   const mealType = ((MEAL_TYPES as readonly string[]).includes(meal) ? meal : 'lunch') as MealType;
   const { state } = useAccount();
   const user = constraintsFor(state);
@@ -23,9 +23,13 @@ export default function PlanAddScreen() {
   const [error, setError] = useState<string | null>(null);
   const { recipes, hiddenForUser } = discoverRecipes(RECIPES, { query, mealType: allMeals ? undefined : mealType }, user);
 
-  const pick = async (slug: string) => {
+  // Swapping an existing meal keeps its day, meal and servings.
+  const replacing = replace && slug ? { id: Number(replace), date, mealType, recipeSlug: slug, servings: Number(servings) || household } : null;
+  const pick = async (pick: string) => {
     if (!supabase) return;
-    const r = await addPlanEntries(supabase, [{ date, mealType, recipeSlug: slug, servings: household }]);
+    const r = replacing
+      ? await replacePlanEntry(supabase, replacing, { recipeSlug: pick })
+      : await addPlanEntries(supabase, [{ date, mealType, recipeSlug: pick, servings: household }]);
     if (r.ok) router.back();
     else if (r.limit) router.replace('/premium?from=plan_ahead');
     else setError(r.error);
@@ -33,7 +37,7 @@ export default function PlanAddScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <Stack.Screen options={{ title: `${MEAL_TYPE_LABELS[mealType]} · ${formatDay(date)}`, presentation: 'modal' }} />
+      <Stack.Screen options={{ title: replacing ? `Swap ${getRecipe(replacing.recipeSlug)?.title ?? 'meal'}` : `${MEAL_TYPE_LABELS[mealType]} · ${formatDay(date)}`, presentation: 'modal' }} />
       <FlatList
         contentContainerStyle={{ padding: spacing.lg, gap: spacing.sm }}
         keyboardShouldPersistTaps="handled"

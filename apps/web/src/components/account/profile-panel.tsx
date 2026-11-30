@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Heart } from "lucide-react";
+import { Heart, Trophy } from "lucide-react";
 import { deleteMyAccount, signOut } from "@tasty365/api";
 import {
   ALLERGEN_LABELS,
@@ -45,6 +45,9 @@ export function ProfilePanel() {
       <nav aria-label="More" className="divide-y divide-border rounded-lg bg-surface ring-1 ring-border">
         <Link href="/saved" className="flex items-center gap-3 p-4 font-medium hover:bg-surface-muted">
           <Heart size={20} className="text-primary" aria-hidden /> Saved recipes
+        </Link>
+        <Link href="/journey" className="flex items-center gap-3 p-4 font-medium hover:bg-surface-muted">
+          <Trophy size={20} className="text-primary" aria-hidden /> My 365 Journey
         </Link>
         <Link href="/privacy" className="block p-4 text-sm text-text-muted hover:bg-surface-muted">
           Privacy policy

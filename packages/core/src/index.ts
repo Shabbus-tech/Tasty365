@@ -16,3 +16,4 @@ export * from './kitchen';
 export * from './contact';
 export * from './balance';
 export * from './cook-with';
+export * from './journey';
