@@ -90,6 +90,10 @@ export type Goal = (typeof GOALS)[number];
 export const DISH_TYPES = ['salad', 'soup', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry'] as const;
 export type DishType = (typeof DISH_TYPES)[number];
 
+/** Non-veg sub-filters; derived from ingredients (see ingredients.json "protein"). */
+export const NON_VEG_PROTEINS = ['egg', 'chicken', 'mutton', 'fish', 'prawn'] as const;
+export type NonVegProtein = (typeof NON_VEG_PROTEINS)[number];
+
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 

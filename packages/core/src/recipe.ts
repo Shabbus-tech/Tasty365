@@ -14,8 +14,10 @@ import {
   DISH_TYPES,
   LIFESTYLE_TAGS,
   MEAL_TYPES,
+  NON_VEG_PROTEINS,
   type Allergen,
   type HealthTag,
+  type NonVegProtein,
   type RecipeDiet,
 } from './vocabulary';
 
@@ -72,6 +74,8 @@ export interface Recipe extends Omit<z.output<typeof recipeSourceSchema>, 'ingre
   healthTags: HealthTag[];
   nutrition: NutritionResult;
   ingredientIds: string[];
+  /** Egg / chicken / mutton / fish / prawn, derived from ingredients (non-veg sub-filters). */
+  proteins: NonVegProtein[];
 }
 
 const DIET_ORDER: RecipeDiet[] = ['vegan', 'vegetarian', 'egg', 'pescatarian', 'non_vegetarian'];
@@ -107,6 +111,7 @@ export function compileRecipe(source: RecipeSource, catalogue: ReadonlyMap<strin
     healthTags: deriveHealthTags(nutrition.perServing, nutrition.incomplete),
     nutrition,
     ingredientIds: [...new Set(r.ingredients.map((l) => l.ingredient))],
+    proteins: NON_VEG_PROTEINS.filter((p) => infos.some((i) => i.protein === p)),
   };
 }
 

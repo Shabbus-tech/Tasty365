@@ -7,6 +7,7 @@ import type {
   Goal,
   MealType,
   UserDiet,
+  NonVegProtein,
 } from './vocabulary';
 
 /** User-facing labels for controlled vocabularies (English; i18n later). */
@@ -82,6 +83,14 @@ export const MEAL_TYPE_LABELS: Record<MealType, string> = {
   lunch: 'Lunch',
   dinner: 'Dinner',
   snack: 'Snacks',
+};
+
+export const NON_VEG_PROTEIN_LABELS: Record<NonVegProtein, string> = {
+  egg: 'Egg',
+  chicken: 'Chicken',
+  mutton: 'Mutton',
+  fish: 'Fish',
+  prawn: 'Prawn',
 };
 
 export const DISH_TYPE_LABELS: Record<DishType, string> = {

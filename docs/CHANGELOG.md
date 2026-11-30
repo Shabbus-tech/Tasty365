@@ -1,5 +1,10 @@
 # Changelog
 
+## Non-veg types on Discover
+
+- Choosing **Non-veg** on Discover (web and mobile) shows **Egg, Chicken, Mutton, Fish, Prawn**. The group is derived from ingredients (`protein` in `ingredients.json`), never typed per recipe; tests require every egg, meat, fish and shellfish ingredient to declare its group.
+- Groups without recipes yet (currently Mutton) are shown as "soon" instead of an empty list. Web keeps the choice in the URL (`?diet=non_veg&meat=chicken`).
+
 ## Real recipe photos
 
 - All recipes now show **real food photos** from Wikimedia Commons instead of emoji, on web and mobile. Only licences that allow commercial use are accepted (CC0, public domain, CC BY, CC BY-SA); each recipe page credits the photographer and licence with links, and labels the photo as illustrative.

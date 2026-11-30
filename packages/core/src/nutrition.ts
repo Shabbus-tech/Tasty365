@@ -1,4 +1,4 @@
-import type { Allergen, HealthTag } from './vocabulary';
+import type { Allergen, HealthTag, NonVegProtein } from './vocabulary';
 
 /**
  * Nutrition engine (blueprint §12, docs/AI_RULES.md). Nutrition is always calculated
@@ -45,6 +45,8 @@ export interface IngredientInfo {
   gramsPer: Partial<Record<'tsp' | 'tbsp' | 'cup' | 'piece', number>>;
   pieceName?: string;
   animal: Animal;
+  /** Which non-veg sub-filter this ingredient puts a recipe in (eggs, meat, fish, shellfish). */
+  protein?: NonVegProtein;
   aisle: Aisle;
   allergens: Allergen[];
   jainExcluded: boolean;

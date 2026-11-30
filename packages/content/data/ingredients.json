@@ -348,6 +348,7 @@
       "hindi": "अंडा",
       "fdcId": 171287,
       "animal": "egg",
+      "protein": "egg",
       "allergens": [
         "eggs"
       ],
@@ -363,6 +364,7 @@
       "hindi": "चिकन",
       "fdcId": 173627,
       "animal": "meat",
+      "protein": "chicken",
       "allergens": [],
       "jainExcluded": false,
       "aisle": "meat_fish"
@@ -373,6 +375,7 @@
       "hindi": "चिकन ब्रेस्ट",
       "fdcId": 171077,
       "animal": "meat",
+      "protein": "chicken",
       "allergens": [],
       "jainExcluded": false,
       "aisle": "meat_fish"
@@ -383,6 +386,7 @@
       "hindi": "बांगड़ा",
       "fdcId": 173672,
       "animal": "fish",
+      "protein": "fish",
       "allergens": [
         "fish"
       ],
@@ -395,6 +399,7 @@
       "hindi": "झींगा",
       "fdcId": 175179,
       "animal": "shellfish",
+      "protein": "prawn",
       "allergens": [
         "shellfish"
       ],

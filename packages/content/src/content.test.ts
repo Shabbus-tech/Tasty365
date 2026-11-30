@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkSuitability } from '@tasty365/core';
+import { checkSuitability, discoverRecipes, isVegDiet } from '@tasty365/core';
 import { ALLOWED_PHOTO_LICENSES, INGREDIENTS, PHOTO_SLUGS, RECIPES, getRecipe, photoCredit, photoFor } from './index';
 
 describe('ingredient catalogue', () => {
@@ -172,5 +172,27 @@ describe('recipe photos', () => {
       expect(p.sourceUrl, slug).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       expect(photoCredit(p)).toContain(p.author);
     }
+  });
+});
+
+describe('non-veg sub-filters (egg, chicken, mutton, fish, prawn)', () => {
+  it('every egg, meat, fish and shellfish ingredient says which group it belongs to', () => {
+    for (const i of INGREDIENTS.values()) {
+      if (['egg', 'meat', 'fish', 'shellfish'].includes(i.animal)) expect(i.protein, i.id).toBeDefined();
+      else expect(i.protein, i.id).toBeUndefined();
+    }
+  });
+  it('derives the group from ingredients', () => {
+    expect(getRecipe('chicken-tikka')!.proteins).toEqual(['chicken']);
+    expect(getRecipe('kerala-fish-curry')!.proteins).toEqual(['fish']);
+    expect(getRecipe('prawn-masala')!.proteins).toEqual(['prawn']);
+    expect(getRecipe('egg-bhurji')!.proteins).toEqual(['egg']);
+    expect(getRecipe('chana-masala')!.proteins).toEqual([]);
+  });
+  it('every non-veg recipe is in at least one group, and filters find them', () => {
+    for (const r of RECIPES.filter((x) => !isVegDiet(x.diet))) expect(r.proteins.length, r.slug).toBeGreaterThan(0);
+    const chicken = discoverRecipes(RECIPES, { veg: 'non_veg', protein: 'chicken' }, null).recipes;
+    expect(chicken.length).toBeGreaterThan(0);
+    expect(chicken.every((r) => r.proteins.includes('chicken'))).toBe(true);
   });
 });

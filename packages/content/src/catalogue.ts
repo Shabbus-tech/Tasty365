@@ -1,4 +1,4 @@
-import type { Aisle, Allergen, Animal, IngredientInfo } from '@tasty365/core';
+import type { Aisle, Allergen, Animal, IngredientInfo, NonVegProtein } from '@tasty365/core';
 import raw from '../data/ingredients.json';
 import { USDA_DATASET, USDA_FOODS } from './usda.generated';
 
@@ -8,6 +8,7 @@ interface CatalogueEntry {
   hindi?: string;
   fdcId: number | null;
   animal: Animal;
+  protein?: NonVegProtein;
   aisle: Aisle;
   allergens: Allergen[];
   jainExcluded: boolean;
@@ -48,6 +49,7 @@ function toInfo(e: CatalogueEntry): IngredientInfo {
     gramsPer,
     pieceName: e.pieceName,
     animal: e.animal,
+    protein: e.protein,
     aisle: e.aisle,
     allergens: e.allergens,
     jainExcluded: e.jainExcluded,

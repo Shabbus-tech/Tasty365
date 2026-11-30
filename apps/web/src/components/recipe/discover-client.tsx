@@ -10,6 +10,9 @@ import {
   HEALTH_TAGS,
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
+  NON_VEG_PROTEINS,
+  NON_VEG_PROTEIN_LABELS,
+  type NonVegProtein,
   discoverRecipes,
   DISH_TYPES,
   type DishType,
@@ -42,9 +45,14 @@ function readFilters(p: URLSearchParams): RecipeFilters {
     healthTag: oneOf<HealthTag>(HEALTH_TAGS, p.get("tag")),
     jainOnly: p.get("jain") === "1" || undefined,
     dishType: oneOf<DishType>(DISH_TYPES, p.get("type")),
+    // The egg/chicken/… sub-filter only applies under Non-veg.
+    protein: p.get("diet") === "non_veg" ? oneOf<NonVegProtein>(NON_VEG_PROTEINS, p.get("meat")) : undefined,
   };
 }
 
+
+/** How many recipes each non-veg group has (groups with none yet are shown as coming soon). */
+const PROTEIN_COUNTS = Object.fromEntries(NON_VEG_PROTEINS.map((p) => [p, RECIPES.filter((r) => r.proteins.includes(p)).length])) as Record<NonVegProtein, number>;
 
 /** Dish-type collections offered as quick chips. */
 const COLLECTIONS: [DishType, string][] = [
@@ -104,8 +112,8 @@ export function DiscoverClient() {
 
       <div className="space-y-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Veg or non-veg">
-          <button className={chip(!filters.veg)} aria-pressed={!filters.veg} onClick={() => set("diet", undefined)}>All</button>
-          <button className={chip(filters.veg === "veg")} aria-pressed={filters.veg === "veg"} onClick={() => set("diet", "veg")}>Veg</button>
+          <button className={chip(!filters.veg)} aria-pressed={!filters.veg} onClick={() => { set("meat", undefined); set("diet", undefined); }}>All</button>
+          <button className={chip(filters.veg === "veg")} aria-pressed={filters.veg === "veg"} onClick={() => { set("meat", undefined); set("diet", "veg"); }}>Veg</button>
           <button className={chip(filters.veg === "non_veg")} aria-pressed={filters.veg === "non_veg"} onClick={() => set("diet", "non_veg")}>Non-veg</button>
           <span className="mx-1 w-px bg-border" aria-hidden />
           <button className={chip(!!filters.jainOnly)} aria-pressed={!!filters.jainOnly} onClick={() => set("jain", filters.jainOnly ? undefined : "1")}>Jain</button>
@@ -116,6 +124,24 @@ export function DiscoverClient() {
             </button>
           ))}
         </div>
+        {filters.veg === "non_veg" && (
+          <div className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-muted p-2" role="group" aria-label="Non-veg type">
+            <button className={chip(!filters.protein)} aria-pressed={!filters.protein} onClick={() => set("meat", undefined)}>
+              All non-veg
+            </button>
+            {NON_VEG_PROTEINS.map((p) =>
+              PROTEIN_COUNTS[p] > 0 ? (
+                <button key={p} className={chip(filters.protein === p)} aria-pressed={filters.protein === p} onClick={() => set("meat", filters.protein === p ? undefined : p)}>
+                  {NON_VEG_PROTEIN_LABELS[p]}
+                </button>
+              ) : (
+                <span key={p} className="rounded-full px-3 py-1.5 text-sm text-text-subtle ring-1 ring-border" title={`${NON_VEG_PROTEIN_LABELS[p]} recipes are coming soon`}>
+                  {NON_VEG_PROTEIN_LABELS[p]} · soon
+                </span>
+              ),
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap gap-2" role="group" aria-label="Meal">
           {MEAL_TYPES.map((m) => (
             <button key={m} className={chip(filters.mealType === m)} aria-pressed={filters.mealType === m} onClick={() => set("meal", filters.mealType === m ? undefined : m)}>

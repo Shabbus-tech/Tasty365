@@ -123,3 +123,20 @@ test("soups collection and a new international recipe", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Chicken Burrito Bowl" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Nutrition/ })).toBeVisible();
 });
+
+test("non-veg shows egg / chicken / fish / prawn choices; mutton is marked coming soon", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/discover");
+  await expect(page.getByRole("group", { name: "Non-veg type" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Non-veg" }).click();
+  const types = page.getByRole("group", { name: "Non-veg type" });
+  for (const t of ["Egg", "Chicken", "Fish", "Prawn"]) await expect(types.getByRole("button", { name: t, exact: true })).toBeVisible();
+  await expect(types.getByText("Mutton · soon")).toBeVisible();
+  await types.getByRole("button", { name: "Chicken", exact: true }).click();
+  await expect(page).toHaveURL(/meat=chicken/);
+  await expect(page.getByRole("link", { name: /Grilled Chicken Tikka/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Kerala Fish Curry/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Veg", exact: true }).click();
+  await expect(page).not.toHaveURL(/meat=/);
+  await expect(page.getByRole("group", { name: "Non-veg type" })).toHaveCount(0);
+});

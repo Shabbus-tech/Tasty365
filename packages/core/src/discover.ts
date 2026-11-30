@@ -1,7 +1,7 @@
 import { checkSuitability, type UserConstraints } from './diet';
 import { CUISINE_LABELS, DISH_TYPE_LABELS, MEAL_TYPE_LABELS } from './labels';
 import type { Recipe } from './recipe';
-import type { Cuisine, DishType, HealthTag, MealType, RecipeDiet } from './vocabulary';
+import type { Cuisine, DishType, HealthTag, MealType, NonVegProtein, RecipeDiet } from './vocabulary';
 
 export const isVegDiet = (d: RecipeDiet) => d === 'vegan' || d === 'vegetarian';
 
@@ -14,6 +14,8 @@ export interface RecipeFilters {
   healthTag?: HealthTag;
   jainOnly?: boolean;
   dishType?: DishType;
+  /** Non-veg sub-filter: egg, chicken, mutton, fish or prawn. */
+  protein?: NonVegProtein;
 }
 
 const normalise = (s: string) =>
@@ -55,6 +57,7 @@ export function matchesFilters(r: Recipe, f: RecipeFilters): boolean {
   if (f.healthTag && !r.healthTags.includes(f.healthTag)) return false;
   if (f.jainOnly && !r.jainFriendly) return false;
   if (f.dishType && r.dishType !== f.dishType) return false;
+  if (f.protein && !r.proteins.includes(f.protein)) return false;
   return f.query ? matchesQuery(r, f.query) : true;
 }
 
