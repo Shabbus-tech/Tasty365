@@ -8,7 +8,7 @@ export type ProfileRow = Record<string, unknown>;
 /** In-memory fake of the Supabase endpoints the app uses. */
 export async function mockSupabase(
   page: Page,
-  opts: { profile?: Partial<ProfileRow>; google?: boolean; userCreatedAt?: string; premium?: boolean; today?: string } = {},
+  opts: { profile?: Partial<ProfileRow>; google?: boolean; userCreatedAt?: string; premium?: boolean; today?: string; testingPeriod?: boolean } = {},
 ) {
   const uid = "11111111-1111-1111-1111-111111111111";
   const now = Math.floor(Date.now() / 1000);
@@ -68,6 +68,7 @@ export async function mockSupabase(
       const auth = req.headers()["authorization"] ?? "";
       return auth.includes("expired") ? json(401, { msg: "invalid JWT" }) : json(200, user);
     }
+    if (p === "/rest/v1/app_settings" && m === "GET") return json(200, opts.testingPeriod ? [{ everyone_premium: true }] : []);
     if (p === "/auth/v1/settings") return json(200, { external: { email: true, google: !!opts.google, apple: false }, disable_signup: false });
     if (p === "/auth/v1/authorize") {
       // Pretend Google approved and Supabase sent the user back with a code.
@@ -93,8 +94,8 @@ export async function mockSupabase(
       return json(201);
     }
     // Free-plan limits, as enforced by the database policies.
-    if (p === "/rest/v1/saved_recipes" && m === "POST" && !opts.premium && state.saved.length >= 10) return denied();
-    if (p === "/rest/v1/meal_plan_entries" && m === "POST" && !opts.premium && opts.today) {
+    if (p === "/rest/v1/saved_recipes" && m === "POST" && !opts.premium && !opts.testingPeriod && state.saved.length >= 10) return denied();
+    if (p === "/rest/v1/meal_plan_entries" && m === "POST" && !opts.premium && !opts.testingPeriod && opts.today) {
       const last = new Date(`${opts.today}T00:00:00Z`); last.setUTCDate(last.getUTCDate() + 2);
       if ([req.postDataJSON()].flat().some((r: { plan_date: string }) => r.plan_date > last.toISOString().slice(0, 10))) return denied();
     }

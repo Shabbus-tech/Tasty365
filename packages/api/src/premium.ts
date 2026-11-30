@@ -20,6 +20,15 @@ export function entitlementFromRow(row: SubscriptionRow | null, now = Date.now()
   return { premium: true, plan: row.plan, expiresAt: row.expires_at, willRenew: row.will_renew, store: row.store };
 }
 
+/**
+ * Whether the free testing period is on (everyone gets Premium). Readable while signed out.
+ * Any error (e.g. the setting doesn't exist yet) counts as off, so nothing is unlocked by accident.
+ */
+export async function isFreeTestingPeriod(client: SupabaseClient): Promise<boolean> {
+  const { data, error } = await client.from('app_settings').select('everyone_premium').maybeSingle();
+  return !error && (data as { everyone_premium?: boolean } | null)?.everyone_premium === true;
+}
+
 /** The signed-in user's plan. Falls back to Free if it can't be read (limits are enforced server-side anyway). */
 export async function getMyEntitlement(client: SupabaseClient): Promise<Entitlement> {
   const { data, error } = await client.from('subscriptions').select('plan, status, store, expires_at, will_renew').maybeSingle();

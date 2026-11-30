@@ -60,7 +60,16 @@ export function PremiumPage() {
         <p className="text-text-muted">Personal weekly meal plans, unlimited saved recipes and nutrition filters — for less than a cup of chai a week.</p>
       </header>
 
-      {loading ? null : entitlement.premium ? (
+      {entitlement.freeDuringTesting && (
+        <section className="space-y-2 rounded-xl bg-secondary-soft p-6 text-center" aria-label="Free during testing">
+          <p className="text-lg font-semibold text-primary">Everything is free while {brand.name} is in testing 🎉</p>
+          <p className="text-sm text-text-muted">
+            All Premium features are unlocked for everyone — no payment or card needed. The prices below will apply only after launch, and we’ll tell you well before anything changes.
+          </p>
+        </section>
+      )}
+
+      {loading ? null : entitlement.premium && !entitlement.freeDuringTesting ? (
         <section className="space-y-2 rounded-xl bg-secondary-soft p-6 text-center">
           <p className="text-lg font-semibold text-primary">You’re on Premium 🎉</p>
           <p className="text-sm text-text-muted">

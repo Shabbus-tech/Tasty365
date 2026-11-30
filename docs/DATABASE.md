@@ -30,3 +30,9 @@ Free-plan limits are RLS insert policies: `saved_recipes` (≤ 10 unless premium
 | `daily_recommendations` | user_id (nullable for global picks), date, recipe_id, slot, algorithm_version | Keeps picks stable for the day. |
 | `user_activity` | user_id, event_type, recipe_id, metadata | Or delegate to PostHog. |
 | ✅ `user_roles` | user_id, role (admin/editor) | Read-own only; written by operators. `has_role()` for server-side checks. |
+
+## app_settings (free testing period)
+
+Single-row table (`id = true`). `everyone_premium` makes `is_premium()` true for every user, lifting
+the free-plan limits during the testing period. Readable by `anon` and `authenticated` (the apps use
+it to unlock features); no write grants, so it can only be changed from the dashboard / SQL Editor.

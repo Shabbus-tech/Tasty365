@@ -5,6 +5,9 @@ insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000e1', 'free@example.com'),
   ('00000000-0000-0000-0000-0000000000e2', 'paid@example.com');
 
+-- These tests cover normal (paid) operation; the free testing period is tested separately.
+update public.app_settings set everyone_premium = false;
+
 -- ---------- free user: limits ----------
 begin;
 set local role authenticated;

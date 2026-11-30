@@ -1,5 +1,11 @@
 # Changelog
 
+## Free testing period and honest prices
+
+- **Everything free while testing**: new `app_settings` table (migration `20261201000000_free_testing_period.sql`, readable by everyone, changeable only from the dashboard). While `everyone_premium` is on, `is_premium()` is true for every user, so the database lifts the 10-save and plan-ahead limits; web and mobile read the same flag and unlock every feature, even signed out. Premium page and profile say "free during testing". Switch off at launch: `update public.app_settings set everyone_premium = false;`
+- **Prices**: upgrade prompts show "₹99/month or ₹799/year"; plan cards say how longer plans are billed ("₹67/month, billed yearly").
+- Tests: SQL (limits lifted when on, restored when off, users can't change the flag), API (errors count as off), e2e.
+
 ## 25 non-veg recipes (88 total), all with photos
 
 - **Mutton**: Home-Style Mutton Curry, Keema Matar, Chettinad Mutton Pepper Fry, Mutton Shorba, Kashmiri Rogan Josh.

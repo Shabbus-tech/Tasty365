@@ -172,10 +172,10 @@ function PlanCard() {
     <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface p-6 ring-1 ring-border">
       <div>
         <p className="text-sm text-text-muted">Your plan</p>
-        <p className="font-semibold">{entitlement.premium ? "Premium 👑" : "Free"}</p>
+        <p className="font-semibold">{entitlement.freeDuringTesting ? "Premium — free during testing 🎉" : entitlement.premium ? "Premium 👑" : "Free"}</p>
       </div>
       <Link href="/premium" className="inline-flex min-h-11 items-center rounded-md px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
-        {entitlement.premium ? "Manage" : "See Premium"}
+        {entitlement.premium && !entitlement.freeDuringTesting ? "Manage" : "See Premium"}
       </Link>
     </section>
   );

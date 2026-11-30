@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { addPlanEntries } from './planner';
-import { entitlementFromRow, handleRevenueCatWebhook, joinPremiumWaitlist } from './premium';
+import { entitlementFromRow, handleRevenueCatWebhook, isFreeTestingPeriod, joinPremiumWaitlist } from './premium';
 import { setRecipeSaved } from './recipes';
 
 const now = Date.parse('2026-12-01T00:00:00Z');
@@ -64,5 +64,13 @@ describe('RevenueCat webhook', () => {
     expect(apply).toHaveBeenCalledWith(event.event);
     const failing = vi.fn().mockResolvedValue({ error: 'db down' });
     expect((await handleRevenueCatWebhook({ authorization: 'Bearer s3cret', body: event, secret: 's3cret', applyEvent: failing })).status).toBe(500);
+  });
+});
+
+describe('free testing period', () => {
+  it('is on only when the setting says so; errors count as off', async () => {
+    expect(await isFreeTestingPeriod(fake({ data: { everyone_premium: true }, error: null }).c)).toBe(true);
+    expect(await isFreeTestingPeriod(fake({ data: { everyone_premium: false }, error: null }).c)).toBe(false);
+    expect(await isFreeTestingPeriod(fake({ data: null, error: { code: '42P01', message: 'relation does not exist' } }).c)).toBe(false);
   });
 });

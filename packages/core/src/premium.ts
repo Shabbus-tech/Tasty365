@@ -36,8 +36,12 @@ export interface Entitlement {
   expiresAt?: string | null;
   willRenew?: boolean;
   store?: string | null;
+  /** Premium features unlocked for everyone during the free testing period (not a purchase). */
+  freeDuringTesting?: boolean;
 }
 export const FREE: Entitlement = { premium: false };
+/** Everyone's entitlement while the free testing period is switched on (app_settings.everyone_premium). */
+export const TESTING_PERIOD: Entitlement = { premium: true, freeDuringTesting: true };
 
 /** Monthly equivalent and saving vs paying monthly, for the paywall. */
 export function planValue(id: PlanId): { perMonth: number; savingPct: number } {

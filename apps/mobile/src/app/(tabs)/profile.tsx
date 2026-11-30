@@ -140,8 +140,8 @@ function PlanCard() {
   return (
     <Card>
       <Text style={type.small}>Your plan</Text>
-      <Text style={type.title}>{entitlement.premium ? 'Premium 👑' : 'Free'}</Text>
-      <Button title={entitlement.premium ? 'Manage' : 'See Premium'} variant="secondary" onPress={() => router.push('/premium')} />
+      <Text style={type.title}>{entitlement.freeDuringTesting ? 'Premium — free during testing 🎉' : entitlement.premium ? 'Premium 👑' : 'Free'}</Text>
+      <Button title={entitlement.premium && !entitlement.freeDuringTesting ? 'Manage' : 'See Premium'} variant="secondary" onPress={() => router.push('/premium')} />
     </Card>
   );
 }

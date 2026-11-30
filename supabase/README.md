@@ -65,3 +65,13 @@ pnpm test:db
 Spins up a throwaway PostgreSQL (needs PostgreSQL 15+ server binaries), installs a
 stand-in for Supabase's `auth` schema and default grants (`tests/auth_stub.sql`),
 applies every migration and runs `tests/*.test.sql`.
+
+## Free testing period
+
+`20261201000000_free_testing_period.sql` adds `public.app_settings`. While `everyone_premium` is
+`true` (the default after the migration), every user is Premium: no saved-recipe or plan-ahead
+limits, and the apps unlock all features. At launch, run in the SQL Editor:
+
+```sql
+update public.app_settings set everyone_premium = false;
+```

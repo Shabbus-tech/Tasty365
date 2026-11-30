@@ -59,7 +59,11 @@ export default function PremiumScreen() {
         <Text style={[type.display, { textAlign: 'center' }]}>{PAYWALL_HEADLINES[reason]}</Text>
       </View>
 
-      {loading ? null : entitlement.premium ? (
+      {entitlement.freeDuringTesting ? (
+        <Notice>Everything is free while {brand.name} is in testing 🎉 All Premium features are unlocked for everyone — no payment needed. The prices below apply only after launch.</Notice>
+      ) : null}
+
+      {loading ? null : entitlement.premium && !entitlement.freeDuringTesting ? (
         <Notice>You’re on Premium 🎉 Manage your subscription in your store account settings.</Notice>
       ) : (
         <>
