@@ -96,6 +96,7 @@ function SignedIn({ email, row }: { email: string; row: ProfileRow | null }) {
             <Row label="Diet" value={USER_DIET_LABELS[p.diet].label} />
             <Row label="Allergies" value={list([...p.allergies.map((a) => ALLERGEN_LABELS[a]), ...p.customAllergies])} />
             <Row label="Cuisines" value={list(p.cuisines.map((c) => CUISINE_LABELS[c]))} />
+            <Row label="Cuisines to skip" value={p.avoidCuisines.length ? list(p.avoidCuisines.map((c) => CUISINE_LABELS[c])) : 'None'} />
             <Row label="Goals" value={list(p.goals.map((g) => GOAL_LABELS[g]))} />
             <Row label="Household" value={`${p.householdSize} ${p.householdSize === 1 ? 'person' : 'people'}`} />
             <Row label="Cooking time" value={COOKING_TIME_LABELS[p.cookingTime]} />

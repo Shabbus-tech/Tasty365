@@ -9,6 +9,7 @@ import { BalanceCard } from "@/components/recipe/balance-card";
 import { NutritionPanel } from "@/components/recipe/nutrition-panel";
 import { PersonalNotice } from "@/components/recipe/personal-notice";
 import { RecipeArt } from "@/components/recipe/recipe-art";
+import { RecipeActions } from "@/components/recipe/recipe-actions";
 import { SaveButton } from "@/components/recipe/save-button";
 import { VegMark } from "@/components/recipe/veg-mark";
 import { SITE_URL } from "@/lib/site";
@@ -122,6 +123,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
               Start cooking
             </Link>
             <SaveButton slug={recipe.slug} />
+            <RecipeActions recipe={recipe} />
           </div>
         </div>
       </div>

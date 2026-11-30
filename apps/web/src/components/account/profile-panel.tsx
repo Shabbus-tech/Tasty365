@@ -106,6 +106,8 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
             <dd>{list([...p.allergies.map((a) => ALLERGEN_LABELS[a]), ...p.customAllergies])}</dd>
             <dt className="text-text-muted">Cuisines</dt>
             <dd>{list(p.cuisines.map((c) => CUISINE_LABELS[c]))}</dd>
+            <dt className="text-text-muted">Cuisines to skip</dt>
+            <dd>{p.avoidCuisines.length ? list(p.avoidCuisines.map((c) => CUISINE_LABELS[c])) : "None"}</dd>
             <dt className="text-text-muted">Goals</dt>
             <dd>{list(p.goals.map((g) => GOAL_LABELS[g]))}</dd>
             <dt className="text-text-muted">Household</dt>

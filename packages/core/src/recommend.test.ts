@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_PROFILE, type Profile } from './profile';
 import type { Recipe } from './recipe';
-import { personalPicks, planSuggestions, rankRecipes, scoreRecipe, type RecommendationContext } from './recommend';
+import { personalPicks, planSuggestions, plateOrder, rankRecipes, scoreRecipe, type RecommendationContext } from './recommend';
 
 const r = (slug: string, o: Partial<Recipe> = {}): Recipe =>
   ({
@@ -173,5 +173,18 @@ describe('onboarding preferences in ranking', () => {
     const brinjal = r('bharta', { ingredients: [{ name: 'Baingan (eggplant)', aliases: ['brinjal'] }] as Recipe['ingredients'] });
     expect(score(brinjal, { dislikedIngredients: ['brinjal'] })).toBeLessThan(score(r('x'), { dislikedIngredients: ['brinjal'] }) - 5);
     expect(score(brinjal, { dislikedIngredients: ['egg'] })).toBeGreaterThan(score(r('x'), { dislikedIngredients: ['egg'] }) - 1);
+  });
+});
+
+describe('cuisines to avoid and Today\'s Plate', () => {
+  it('avoided cuisines sink in the picks (but are not hidden)', () => {
+    const mex = r('tacos', { cuisine: 'mexican' });
+    expect(scoreRecipe(mex, ctx({ avoidCuisines: ['mexican'] }), '2026-12-01').score).toBeLessThan(scoreRecipe(r('x'), ctx({ avoidCuisines: ['mexican'] }), '2026-12-01').score - 3);
+  });
+  it('breakfast leads in the morning; the main matches the diet otherwise', () => {
+    expect(plateOrder(8, 'vegetarian')[0]).toBe('breakfast');
+    expect(plateOrder(13, 'vegetarian')[0]).toBe('veg');
+    expect(plateOrder(19, 'non_vegetarian')[0]).toBe('nonVeg');
+    expect(plateOrder(19, null)).toEqual(['veg', 'nonVeg', 'breakfast']);
   });
 });

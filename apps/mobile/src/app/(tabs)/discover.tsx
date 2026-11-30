@@ -7,6 +7,8 @@ import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
   NON_VEG_PROTEINS,
+  SMART_COLLECTIONS,
+  SMART_COLLECTION_KEYS,
   NON_VEG_PROTEIN_LABELS,
   discoverRecipes,
   hasFeature,
@@ -14,6 +16,7 @@ import {
   type HealthTag,
   type MealType,
   type NonVegProtein,
+  type SmartCollection,
   type RecipeFilters,
 } from '@tasty365/core';
 import { RECIPES } from '@tasty365/content';
@@ -45,6 +48,7 @@ export default function DiscoverScreen() {
   const [time, setTime] = useState<number | undefined>();
   const [tag, setTag] = useState<HealthTag | undefined>();
   const [protein, setProtein] = useState<NonVegProtein | undefined>();
+  const [collection, setCollection] = useState<SmartCollection | undefined>();
   const chooseVeg = (v: RecipeFilters['veg']) => {
     setVeg(v);
     if (v !== 'non_veg') setProtein(undefined);
@@ -56,8 +60,8 @@ export default function DiscoverScreen() {
   const dishType = COLLECTIONS.find(([t]) => t === params.type)?.[0];
 
   const { recipes, hiddenForUser } = useMemo(
-    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType, protein: veg === 'non_veg' ? protein : undefined }, user),
-    [query, veg, meal, time, tag, state, nutritionFilters, dishType, protein], // eslint-disable-line react-hooks/exhaustive-deps
+    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType, protein: veg === 'non_veg' ? protein : undefined, collection }, user),
+    [query, veg, meal, time, tag, state, nutritionFilters, dishType, protein, collection], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const header = (
@@ -98,6 +102,11 @@ export default function DiscoverScreen() {
           )}
         </ScrollView>
       ) : null}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityLabel="Collections">
+        {SMART_COLLECTION_KEYS.map((c) => (
+          <Chip key={c} label={SMART_COLLECTIONS[c].label} active={collection === c} onPress={() => setCollection(collection === c ? undefined : c)} />
+        ))}
+      </ScrollView>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
         {[15, 30].map((t) => (
           <Chip key={t} label={`≤ ${t} min`} active={time === t} onPress={() => setTime(time === t ? undefined : t)} />

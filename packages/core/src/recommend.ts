@@ -93,6 +93,7 @@ export function scoreRecipe(recipe: Recipe, ctx: RecommendationContext, dateKey:
 
   // Cuisines are a preference, not a filter: they lift a recipe without hiding others.
   if (p.cuisines.length && p.cuisines.includes(recipe.cuisine)) add(2.5, `You like ${CUISINE_LABELS[recipe.cuisine]} food`);
+  if (p.avoidCuisines.includes(recipe.cuisine)) add(-4);
 
   if (missingEquipment(recipe, p.kitchenEquipment).length > 0) add(-3);
 
@@ -282,4 +283,13 @@ export function refreshPick(
   if (!pick) return pinned;
   const history = pick && shown.has(pick.recipe.slug) ? [] : [...(pinned[slot] ?? [])];
   return { ...pinned, [slot]: [...history, pick.recipe.slug] };
+}
+
+/**
+ * Today's Plate: which pick is the hero. Breakfast before 11 am; otherwise the main
+ * matching the user's diet (non-veg first for non-vegetarians), then the rest.
+ */
+export function plateOrder(hour: number, diet?: Profile['diet'] | null): PickSlot[] {
+  const mains: PickSlot[] = diet === 'non_vegetarian' || diet === 'pescatarian' ? ['nonVeg', 'veg'] : ['veg', 'nonVeg'];
+  return hour < 11 ? ['breakfast', ...mains] : [...mains, 'breakfast'];
 }

@@ -1,9 +1,24 @@
 import { checkSuitability, type UserConstraints } from './diet';
 import { CUISINE_LABELS, DISH_TYPE_LABELS, MEAL_TYPE_LABELS } from './labels';
 import type { Recipe } from './recipe';
-import type { Cuisine, DishType, HealthTag, MealType, NonVegProtein, RecipeDiet } from './vocabulary';
+import type { Cuisine, Difficulty, DishType, HealthTag, MealType, NonVegProtein, RecipeDiet } from './vocabulary';
 
 export const isVegDiet = (d: RecipeDiet) => d === 'vegan' || d === 'vegetarian';
+
+/**
+ * Practical collections, defined only from recipe data (time, difficulty, tags, cost band).
+ * Shared by Discover, Explore and the apps.
+ */
+export const SMART_COLLECTIONS = {
+  quick_easy: { label: 'Quick & easy', hint: 'Easy recipes ready in 30 minutes or less', match: (r: Recipe) => r.difficulty === 'easy' && r.totalMinutes <= 30 },
+  one_pot: { label: 'One-pot', hint: 'Cooked in a single pot or pan', match: (r: Recipe) => r.lifestyle.includes('one_pot') },
+  budget: { label: 'Budget-friendly', hint: 'Everyday, affordable ingredients', match: (r: Recipe) => r.costBand === 'low' },
+  beginner: { label: 'Beginner-friendly', hint: 'Easy, few steps, short ingredient list', match: (r: Recipe) => r.difficulty === 'easy' && r.steps.length <= 4 && r.ingredients.filter((l) => !l.optional).length <= 10 },
+  meal_prep: { label: 'Meal prep', hint: 'Keeps well — cook once, eat twice', match: (r: Recipe) => r.lifestyle.includes('meal_prep') },
+  tiffin: { label: 'Tiffin-friendly', hint: 'Packs well for lunch boxes', match: (r: Recipe) => r.lifestyle.includes('tiffin') },
+} as const satisfies Record<string, { label: string; hint: string; match: (r: Recipe) => boolean }>;
+export type SmartCollection = keyof typeof SMART_COLLECTIONS;
+export const SMART_COLLECTION_KEYS = Object.keys(SMART_COLLECTIONS) as SmartCollection[];
 
 export interface RecipeFilters {
   query?: string;
@@ -15,6 +30,9 @@ export interface RecipeFilters {
   healthTag?: HealthTag;
   jainOnly?: boolean;
   dishType?: DishType;
+  /** Smart collection (see SMART_COLLECTIONS). */
+  collection?: SmartCollection;
+  difficulty?: Difficulty;
   /** Non-veg sub-filter: egg, chicken, mutton, fish or prawn. */
   protein?: NonVegProtein;
 }
@@ -60,6 +78,8 @@ export function matchesFilters(r: Recipe, f: RecipeFilters): boolean {
   if (f.jainOnly && !r.jainFriendly) return false;
   if (f.dishType && r.dishType !== f.dishType) return false;
   if (f.protein && !r.proteins.includes(f.protein)) return false;
+  if (f.collection && !SMART_COLLECTIONS[f.collection].match(r)) return false;
+  if (f.difficulty && r.difficulty !== f.difficulty) return false;
   return f.query ? matchesQuery(r, f.query) : true;
 }
 

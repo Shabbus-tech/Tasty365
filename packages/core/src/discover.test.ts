@@ -45,6 +45,7 @@ describe('discoverRecipes', () => {
     expect(slugs({ veg: 'non_veg' })).toEqual(['chicken', 'fish']);
     expect(slugs({ veg: 'veg', mealType: 'breakfast' })).toEqual(['poha']);
     expect(slugs({ veg: 'vegan' })).toEqual(['poha']); // vegetarian recipes (dairy) are excluded
+    expect(slugs({ difficulty: 'hard' })).toEqual([]);
     expect(slugs({ cuisine: 'kerala' })).toEqual(['fish']);
     expect(slugs({ maxMinutes: 20 })).toEqual(['rice', 'poha']);
     expect(slugs({ healthTag: 'high_fibre' })).toEqual(['dal']);

@@ -28,6 +28,8 @@ export const profileSchema = z
     displayName: z.string().trim().max(60).nullable(),
     diet: z.enum(USER_DIETS),
     cuisines: z.array(z.enum(CUISINES)).transform(unique),
+    /** Cuisines the user would rather not see in their picks (never hidden from search). */
+    avoidCuisines: z.array(z.enum(CUISINES)).transform(unique),
     goals: z.array(z.enum(GOALS)).transform(unique),
     allergies: z.array(z.enum(ALLERGENS)).transform(unique),
     customAllergies: freeTextList(20),
@@ -55,6 +57,7 @@ export const DEFAULT_PROFILE: Profile = {
   displayName: null,
   diet: 'no_preference',
   cuisines: [],
+  avoidCuisines: [],
   goals: [],
   allergies: [],
   customAllergies: [],
@@ -72,7 +75,7 @@ export const DEFAULT_PROFILE: Profile = {
 export const ONBOARDING_STEPS = [
   { key: 'diet', title: 'How do you eat?', fields: ['diet'] },
   { key: 'allergies', title: 'Any food allergies?', fields: ['allergies', 'customAllergies', 'allergyDataConsent'] },
-  { key: 'cuisines', title: 'Which cuisines do you love?', fields: ['cuisines'] },
+  { key: 'cuisines', title: 'Which cuisines do you love?', fields: ['cuisines', 'avoidCuisines'] },
   { key: 'goals', title: 'What would you like to focus on?', fields: ['goals'] },
   {
     key: 'household',
@@ -101,6 +104,7 @@ export interface ProfileRow {
   display_name: string | null;
   diet: string | null;
   cuisines: string[];
+  avoid_cuisines: string[];
   goals: string[];
   allergies: string[];
   custom_allergies: string[];
@@ -138,6 +142,7 @@ export function profileFromRow(row: ProfileRow): Profile {
     displayName: row.display_name,
     diet: pick(USER_DIETS, row.diet, DEFAULT_PROFILE.diet),
     cuisines: keep(CUISINES, row.cuisines),
+    avoidCuisines: keep(CUISINES, row.avoid_cuisines ?? []),
     goals: keep(GOALS, row.goals),
     allergies: keep(ALLERGENS, row.allergies),
     customAllergies: row.custom_allergies,
@@ -166,6 +171,7 @@ export function profileToUpdate(
     display_name: p.displayName || null,
     diet: p.diet,
     cuisines: p.cuisines,
+    avoid_cuisines: p.avoidCuisines.filter((c) => !p.cuisines.includes(c)),
     goals: p.goals,
     allergies: consentAt ? p.allergies : [],
     custom_allergies: consentAt ? p.customAllergies : [],

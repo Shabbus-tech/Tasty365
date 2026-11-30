@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CUISINE_LABELS, CUISINES, DISH_TYPE_LABELS, HEALTH_TAG_RULES, isVegDiet, type Recipe } from "@tasty365/core";
+import { CUISINE_LABELS, CUISINES, DISH_TYPE_LABELS, HEALTH_TAG_RULES, SMART_COLLECTION_KEYS, SMART_COLLECTIONS, isVegDiet, type Recipe } from "@tasty365/core";
 import { RECIPES, photoFor } from "@tasty365/content";
 
 export const metadata: Metadata = { title: "Explore categories", description: "Browse recipes by meal, diet, cuisine, health goal and time." };
@@ -22,6 +22,15 @@ const GROUPS = [
     { label: DISH_TYPE_LABELS.curry, href: "/discover?type=curry", match: (r) => r.dishType === "curry", photo: "chana-masala" },
     { label: DISH_TYPE_LABELS.rice, href: "/discover?type=rice", match: (r) => r.dishType === "rice", photo: "jeera-rice" },
   ]),
+  G(
+    "Smart collections",
+    SMART_COLLECTION_KEYS.map((c, i) => ({
+      label: SMART_COLLECTIONS[c].label,
+      href: `/discover?col=${c}`,
+      match: SMART_COLLECTIONS[c].match,
+      photo: ["masala-omelette", "vegetable-khichdi", "chana-masala", "egg-drop-soup", "rajma", "paneer-bhurji"][i],
+    })),
+  ),
   G("Meals", [
     { label: "Breakfast", href: "/discover?meal=breakfast", match: (r) => r.mealTypes.includes("breakfast"), photo: "masala-omelette" },
     { label: "Lunch", href: "/discover?meal=lunch", match: (r) => r.mealTypes.includes("lunch"), photo: "rajma" },

@@ -20,6 +20,7 @@ describe('vocabulary matches database constraints', () => {
   it.each([
     ['diet', USER_DIETS],
     ['cuisines', CUISINES],
+    ['avoid_cuisines', CUISINES],
     ['goals', GOALS],
     ['allergies', ALLERGENS],
     ['cooking_time', COOKING_TIME_PREFERENCES],

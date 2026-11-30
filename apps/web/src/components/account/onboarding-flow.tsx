@@ -16,6 +16,7 @@ import {
   COOKING_TIME_LABELS,
   COOKING_TIME_PREFERENCES,
   CUISINE_LABELS,
+  CUISINES,
   DEFAULT_PROFILE,
   EQUIPMENT_LABELS,
   GOAL_HINTS,
@@ -92,6 +93,21 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
     setDraft((d) => ({ ...d, ...patch }));
   };
 
+  /** Finish onboarding with what's answered so far; everything else keeps its defaults. */
+  async function skip() {
+    setBusy(true);
+    setError(null);
+    // Allergies are only kept with consent (DPDP); without it they're dropped, never stored.
+    const value = draft.allergyDataConsent ? draft : { ...draft, allergies: [], customAllergies: [] };
+    await progressSave.current;
+    const r = await saveMyProfile(getSupabase()!, value, { completeOnboarding: true });
+    setBusy(false);
+    if (!r.ok) return setError(r.error);
+    track({ name: "onboarding_completed" });
+    clearDraft(userId);
+    router.replace("/");
+  }
+
   async function next() {
     const problem = validateStep(step.key, draft);
     if (problem) return setError(problem);
@@ -126,7 +142,13 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
   );
   const hiddenInternational = INTERNATIONAL_CUISINES.length - international.length;
   const cuisineChoice = (c: Cuisine) => (
-    <Choice key={c} multi selected={draft.cuisines.includes(c)} onToggle={() => set({ cuisines: toggle(draft.cuisines, c) })} label={CUISINE_LABELS[c]} />
+    <Choice
+      key={c}
+      multi
+      selected={draft.cuisines.includes(c)}
+      onToggle={() => set({ cuisines: toggle(draft.cuisines, c), avoidCuisines: draft.avoidCuisines.filter((x) => x !== c) })}
+      label={CUISINE_LABELS[c]}
+    />
   );
 
   return (
@@ -245,6 +267,30 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
             </Button>
           )}
           {(!q || "other cuisines".includes(q)) && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{cuisineChoice("other")}</div>}
+          <details className="rounded-lg bg-surface-muted p-4" open={draft.avoidCuisines.length > 0}>
+            <summary className="cursor-pointer text-sm font-semibold text-primary">
+              Any cuisines you&rsquo;d rather skip? (optional){draft.avoidCuisines.length ? ` · ${draft.avoidCuisines.length} selected` : ""}
+            </summary>
+            <p className="mt-2 text-sm text-text-muted">We&rsquo;ll show these less often in your picks. You can still find them in Discover.</p>
+            <div role="group" aria-label="Cuisines to skip" className="mt-3 flex flex-wrap gap-2">
+              {CUISINES.filter((c) => c !== "other" && !draft.cuisines.includes(c)).map((c) => {
+                const on = draft.avoidCuisines.includes(c);
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={on}
+                    onClick={() => set({ avoidCuisines: toggle(draft.avoidCuisines, c) })}
+                    className={`rounded-full px-3 py-1.5 text-sm ring-1 ${on ? "bg-danger-soft font-semibold text-danger ring-danger/40" : "bg-surface ring-border hover:ring-secondary"}`}
+                  >
+                    {on ? "✕ " : ""}
+                    {CUISINE_LABELS[c]}
+                  </button>
+                );
+              })}
+            </div>
+          </details>
           {q && indian.length === 0 && international.length === 0 && (
             <p className="text-sm text-text-muted">No cuisine matches &ldquo;{cuisineQuery}&rdquo;. Try &ldquo;Other cuisines&rdquo;.</p>
           )}
@@ -360,9 +406,16 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
         >
           Back
         </Button>
-        <Button type="button" onClick={next} disabled={busy}>
-          {busy ? "Saving…" : isLast ? (mode === "edit" ? "Save preferences" : "Finish") : "Continue"}
-        </Button>
+        <div className="flex items-center gap-2">
+          {mode === "onboarding" && !isLast && (
+            <Button type="button" variant="ghost" onClick={skip} disabled={busy}>
+              Skip for now
+            </Button>
+          )}
+          <Button type="button" onClick={next} disabled={busy}>
+            {busy ? "Saving…" : isLast ? (mode === "edit" ? "Save preferences" : "Finish") : "Continue"}
+          </Button>
+        </div>
       </div>
       <p className="text-xs text-text-subtle">{brand.name} offers general cooking guidance, not medical or dietary advice.</p>
     </div>

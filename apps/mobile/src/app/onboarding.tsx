@@ -14,6 +14,7 @@ import {
   COOKING_TIME_LABELS,
   COOKING_TIME_PREFERENCES,
   CUISINE_LABELS,
+  CUISINES,
   DEFAULT_PROFILE,
   EQUIPMENT_LABELS,
   GOAL_HINTS,
@@ -52,6 +53,7 @@ export default function OnboardingScreen() {
   const [index, setIndex] = useState(0);
   const [cuisineQuery, setCuisineQuery] = useState('');
   const [moreCuisines, setMoreCuisines] = useState(false);
+  const [showAvoid, setShowAvoid] = useState(false);
   const progressSave = useRef<Promise<unknown>>(Promise.resolve());
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -81,9 +83,30 @@ export default function OnboardingScreen() {
   const hiddenInternational = INTERNATIONAL_CUISINES.length - international.length;
   const cuisineCell = (c: Cuisine) => (
     <View key={c} style={styles.cell}>
-      <Choice multi selected={draft.cuisines.includes(c)} onPress={() => set({ cuisines: toggle(draft.cuisines, c) })} label={CUISINE_LABELS[c]} />
+      <Choice
+        multi
+        selected={draft.cuisines.includes(c)}
+        onPress={() => set({ cuisines: toggle(draft.cuisines, c), avoidCuisines: draft.avoidCuisines.filter((x) => x !== c) })}
+        label={CUISINE_LABELS[c]}
+      />
     </View>
   );
+
+  /** Finish with what's answered so far; allergies are kept only with consent. */
+  async function skip() {
+    setBusy(true);
+    const value = draft.allergyDataConsent ? draft : { ...draft, allergies: [], customAllergies: [] };
+    await progressSave.current;
+    const r = await saveMyProfile(client, value, { completeOnboarding: true });
+    if (!r.ok) {
+      setBusy(false);
+      return setError(r.error);
+    }
+    track({ name: 'onboarding_completed' });
+    await reload();
+    setBusy(false);
+    router.back();
+  }
 
   async function next() {
     const problem = validateStep(step.key, draft);
@@ -208,6 +231,28 @@ export default function OnboardingScreen() {
             <Button title={`Explore more cuisines (${hiddenInternational})`} variant="ghost" onPress={() => setMoreCuisines(true)} />
           ) : null}
           {!q || 'other cuisines'.includes(q) ? <View style={styles.grid}>{cuisineCell('other')}</View> : null}
+          <Button
+            title={showAvoid ? 'Hide cuisines to skip' : `Any cuisines you’d rather skip?${draft.avoidCuisines.length ? ` (${draft.avoidCuisines.length})` : ''}`}
+            variant="ghost"
+            onPress={() => setShowAvoid(!showAvoid)}
+          />
+          {showAvoid ? (
+            <View style={{ gap: spacing.sm }}>
+              <Text style={type.small}>We’ll show these less often in your picks. You can still find them in Discover.</Text>
+              <View style={styles.grid}>
+                {CUISINES.filter((c) => c !== 'other' && !draft.cuisines.includes(c)).map((c) => (
+                  <View key={c} style={styles.cell}>
+                    <Choice
+                      multi
+                      selected={draft.avoidCuisines.includes(c)}
+                      onPress={() => set({ avoidCuisines: toggle(draft.avoidCuisines, c) })}
+                      label={draft.avoidCuisines.includes(c) ? `✕ ${CUISINE_LABELS[c]}` : CUISINE_LABELS[c]}
+                    />
+                  </View>
+                ))}
+              </View>
+            </View>
+          ) : null}
         </View>
       )}
 
@@ -298,6 +343,11 @@ export default function OnboardingScreen() {
             }}
           />
         </View>
+        {!editing && !isLast ? (
+          <View style={{ flex: 1 }}>
+            <Button title="Skip for now" variant="ghost" onPress={skip} disabled={busy} />
+          </View>
+        ) : null}
         <View style={{ flex: 1 }}>
           <Button title={isLast ? (editing ? 'Save' : 'Finish') : 'Continue'} onPress={next} busy={busy} />
         </View>

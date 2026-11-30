@@ -11,6 +11,11 @@ import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
   NON_VEG_PROTEINS,
+  SMART_COLLECTIONS,
+  SMART_COLLECTION_KEYS,
+  DIFFICULTIES,
+  type Difficulty,
+  type SmartCollection,
   NON_VEG_PROTEIN_LABELS,
   type NonVegProtein,
   discoverRecipes,
@@ -41,6 +46,8 @@ function readFilters(p: URLSearchParams): RecipeFilters {
     veg: oneOf(["veg", "vegan", "non_veg"] as const, p.get("diet")),
     mealType: oneOf<MealType>(MEAL_TYPES, p.get("meal")),
     cuisine: oneOf<Cuisine>(CUISINES, p.get("cuisine")),
+    collection: oneOf<SmartCollection>(SMART_COLLECTION_KEYS, p.get("col")),
+    difficulty: oneOf<Difficulty>(DIFFICULTIES, p.get("level")),
     maxMinutes: TIMES.includes(time as (typeof TIMES)[number]) ? time : undefined,
     healthTag: oneOf<HealthTag>(HEALTH_TAGS, p.get("tag")),
     jainOnly: p.get("jain") === "1" || undefined,
@@ -156,6 +163,19 @@ export function DiscoverClient() {
             </button>
           ))}
         </div>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Collections">
+          {SMART_COLLECTION_KEYS.map((c) => (
+            <button
+              key={c}
+              className={chip(filters.collection === c)}
+              aria-pressed={filters.collection === c}
+              title={SMART_COLLECTIONS[c].hint}
+              onClick={() => set("col", filters.collection === c ? undefined : c)}
+            >
+              {SMART_COLLECTIONS[c].label}
+            </button>
+          ))}
+        </div>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Health">
           {HEALTH_TAGS.map((t) => (
             <button
@@ -177,6 +197,15 @@ export function DiscoverClient() {
           >
             <option value="">All cuisines</option>
             {CUISINES.map((c) => <option key={c} value={c}>{CUISINE_LABELS[c]}</option>)}
+          </select>
+          <select
+            aria-label="Difficulty"
+            value={filters.difficulty ?? ""}
+            onChange={(e) => set("level", e.target.value || undefined)}
+            className="rounded-full bg-surface px-3 py-1.5 text-sm ring-1 ring-border"
+          >
+            <option value="">Any difficulty</option>
+            {DIFFICULTIES.map((d) => <option key={d} value={d}>{d[0]!.toUpperCase() + d.slice(1)}</option>)}
           </select>
         </div>
       </div>

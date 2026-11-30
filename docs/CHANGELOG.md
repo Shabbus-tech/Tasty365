@@ -1,5 +1,12 @@
 # Changelog
 
+## Today's plate, planner shortcuts, skip onboarding, smart collections (brief step 1)
+
+- **Today's plate** (home): one hero recipe — photo, diet/Jain/health chips, time, servings, difficulty, calories, protein, Balance score — with **"Why this recipe?"** (from the recommender's reasons) and Start cooking / View recipe / Something else; two alternatives below. Breakfast leads before 11 am India time; non-veg leads for non-vegetarian and pescatarian profiles (`plateOrder` in core).
+- **Recipe page**: **Add to planner** (pick a day in the next week and a meal; uses household servings) and **I cooked this** (logs to cooking history).
+- **Onboarding**: **Skip for now** keeps the answers given so far (allergies only with consent) and goes home; optional **cuisines you'd rather skip** — avoided cuisines are ranked lower in picks. Shown and editable on the profile (web and app). Needs migration `20261204000000_avoid_cuisines.sql`.
+- **Discover**: smart collections — Quick & easy, One-pot, Budget-friendly, Beginner, Meal prep, Tiffin — and a **Difficulty** filter (web and app; collections also on Explore). Rules in `core/discover.ts`, tested.
+
 ## Richer nutrition and cooking tools (inspired by best-in-class recipe apps)
 
 - **All nutrients**: 21 more per serving from USDA — cholesterol, fat breakdown, potassium, calcium, iron, magnesium, phosphorus, zinc, vitamins A, C, D, E, K and B-vitamins — with **% Daily Value** (US FDA, 2,000 kcal reference). "≥" marks values where an ingredient has no data.

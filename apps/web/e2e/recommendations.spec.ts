@@ -20,7 +20,7 @@ test("signed-out visitors get the shared daily picks and a nudge to personalise"
   await page.goto("/");
   await expect(page.getByText("Non-veg pick", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Set your preferences" })).toBeVisible();
-  await expect(page.getByText(/^Why:/)).toHaveCount(0);
+  await expect(page.getByText("Why this recipe?")).toHaveCount(0);
 });
 
 test("personal picks explain themselves, refresh, and stay pinned for the day", async ({ page }) => {
@@ -29,16 +29,16 @@ test("personal picks explain themselves, refresh, and stay pinned for the day", 
   await expect(page).toHaveURL("/");
   await expect(page.getByText("Veg pick", { exact: true })).toBeVisible();
   await expect(page.getByText("Non-veg pick", { exact: true })).toHaveCount(0);
-  await expect(page.getByText(/^Why: /).first()).toBeVisible();
+  await expect(page.getByText("Why this recipe?")).toBeVisible();
 
-  const vegCard = page.getByRole("listitem").filter({ has: page.getByText("Veg pick", { exact: true }) });
+  const vegCard = page.locator("article, li").filter({ has: page.getByText("Veg pick", { exact: true }) });
   const first = (await vegCard.getByRole("heading").textContent())!;
   await vegCard.getByRole("button", { name: /Show something else/ }).click();
   await expect(vegCard.getByRole("heading")).not.toHaveText(first);
   const second = (await vegCard.getByRole("heading").textContent())!;
 
   await page.reload();
-  await expect(page.getByRole("listitem").filter({ has: page.getByText("Veg pick", { exact: true }) }).getByRole("heading")).toHaveText(second);
+  await expect(page.locator("article, li").filter({ has: page.getByText("Veg pick", { exact: true }) }).getByRole("heading")).toHaveText(second);
 });
 
 test("personalised fill keeps a vegetarian week vegetarian", async ({ page }) => {

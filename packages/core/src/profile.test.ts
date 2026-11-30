@@ -56,6 +56,7 @@ describe('database mapping', () => {
     display_name: 'Asha',
     diet: 'jain',
     cuisines: ['gujarati', 'removed_cuisine'],
+    avoid_cuisines: ['mexican', 'gujarati'],
     goals: ['higher_protein'],
     allergies: ['peanuts'],
     custom_allergies: ['mustard'],
@@ -78,6 +79,9 @@ describe('database mapping', () => {
     expect(p.cuisines).toEqual(['gujarati']);
     expect(p.allergyDataConsent).toBe(true);
     expect(p.cookingSkill).toBe('beginner');
+    expect(p.avoidCuisines).toEqual(['mexican', 'gujarati']);
+    // A cuisine can't be both loved and avoided: loved wins when saving.
+    expect(profileToUpdate(p, { now: new Date(), existingConsentAt: null, completeOnboarding: false }).avoid_cuisines).toEqual(['mexican']);
     expect(p.kitchenEquipment).toEqual(['pressure_cooker']);
     expect(p.spiceLevel).toBe('mild');
   });

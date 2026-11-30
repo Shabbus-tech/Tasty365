@@ -84,6 +84,14 @@ do $$ begin
   assert (select kitchen_equipment from public.profiles) = array['pressure_cooker', 'air_fryer'], 'equipment saved';
 end $$;
 update public.profiles set cooking_skill = null, spice_level = null, kitchen_equipment = '{}';
+update public.profiles set avoid_cuisines = array['mexican', 'korean'];
+do $$ begin
+  assert (select avoid_cuisines from public.profiles) = array['mexican', 'korean'], 'cuisines to avoid saved';
+end $$;
+do $$ begin
+  update public.profiles set avoid_cuisines = array['martian'];
+  raise exception 'FAIL: unknown cuisine to avoid should be rejected';
+exception when check_violation then null; end $$;
 do $$ begin
   update public.profiles set kitchen_equipment = array['teleporter'];
   raise exception 'FAIL: unknown equipment should be rejected';
