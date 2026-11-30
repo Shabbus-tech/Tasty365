@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "thai-chicken-coconut-soup",
+  emoji: "🥥",
+  title: "Thai Chicken Coconut Soup",
+  description: "Tom kha–style soup: chicken and mushrooms in a lemongrass, ginger and coconut broth with lime.",
+  cuisine: "thai",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 18,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "lemongrass", "quantity": 2, "unit": "piece", "note": "bruised, in 5 cm pieces"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tbsp", "note": "sliced"},
+    {"ingredient": "water", "quantity": 400, "unit": "ml"},
+    {"ingredient": "coconut_milk", "quantity": 200, "unit": "ml"},
+    {"ingredient": "chicken_breast", "quantity": 200, "unit": "g", "note": "thin slices"},
+    {"ingredient": "mushrooms", "quantity": 100, "unit": "g", "note": "sliced"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "slit"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "sugar", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "lime_juice", "quantity": 20, "unit": "ml"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Simmer the lemongrass and ginger in the water for 5 minutes.", "minutes": 5},
+    {"text": "Add the coconut milk, chicken, mushrooms, chilli, salt and sugar; simmer gently until the chicken is cooked.", "minutes": 10},
+    {"text": "Off the heat, add lime juice and coriander. Remove the lemongrass before eating."},
+  ],
+  tips: ["Chicken is cooked when no pink remains and the thickest piece reaches 74 °C."],
+  substitutions: [],
+  review: DRAFT,
+});

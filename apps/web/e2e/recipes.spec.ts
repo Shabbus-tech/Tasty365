@@ -17,10 +17,10 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^116 recipes/)).toBeVisible();
+    await expect(page.getByText(/^131 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
-    await expect(page.getByText(/^38 recipes/)).toBeVisible();
+    await expect(page.getByText(/^49 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "All", exact: true }).click();
     await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
     await expect(page.getByText(/^1 recipe$/)).toBeVisible();
@@ -87,7 +87,7 @@ test.describe("signed in", () => {
     await signIn(page, "/discover");
     await expect(page).toHaveURL("/discover");
     // Draft recipes have unreviewed allergens, so nothing is shown to a user with allergies.
-    await expect(page.getByText(/0 recipes · 116 hidden based on your diet and allergies/)).toBeVisible();
+    await expect(page.getByText(/0 recipes · 131 hidden based on your diet and allergies/)).toBeVisible();
 
     await page.goto("/recipes/vegetable-upma");
     await expect(page.getByText(/hasn’t been checked by our team yet/)).toBeVisible();
@@ -117,9 +117,18 @@ test("soups collection and a new international recipe", async ({ page }) => {
   await page.goto("/discover");
   await page.getByRole("button", { name: "🍲 Soups" }).click();
   await expect(page).toHaveURL(/type=soup/);
-  await expect(page.getByText(/^33 recipes/)).toBeVisible();
+  await expect(page.getByText(/^48 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Miso Tofu Soup/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Minestrone Soup/ })).toBeVisible();
+  // Vegan narrows within the collection; Non-veg + Chicken finds the chicken soups.
+  await page.getByRole("button", { name: "Vegan", exact: true }).click();
+  await expect(page).toHaveURL(/diet=vegan/);
+  await expect(page.getByRole("link", { name: /Palak Paneer Soup/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Miso Tofu Soup/ })).toBeVisible();
+  await page.getByRole("button", { name: "Non-veg", exact: true }).click();
+  await page.getByRole("group", { name: "Non-veg type" }).getByRole("button", { name: "Chicken", exact: true }).click();
+  await expect(page.getByRole("link", { name: /Chicken Sweet Corn Soup/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Prawn Tom Yum/ })).toHaveCount(0);
   await page.goto("/recipes/chicken-burrito-bowl");
   await expect(page.getByRole("heading", { name: "Chicken Burrito Bowl" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /Nutrition/ })).toBeVisible();
@@ -133,7 +142,7 @@ test("non-veg shows egg / chicken / mutton / fish / prawn choices", async ({ pag
   const types = page.getByRole("group", { name: "Non-veg type" });
   for (const t of ["Egg", "Chicken", "Mutton", "Fish", "Prawn"]) await expect(types.getByRole("button", { name: t, exact: true })).toBeVisible();
   await types.getByRole("button", { name: "Mutton", exact: true }).click();
-  await expect(page.getByText(/^5 recipes/)).toBeVisible();
+  await expect(page.getByText(/^6 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Rogan Josh/ })).toBeVisible();
   await types.getByRole("button", { name: "Chicken", exact: true }).click();
   await expect(page).toHaveURL(/meat=chicken/);

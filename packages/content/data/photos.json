@@ -71,6 +71,12 @@
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
     },
+    "broccoli-cheddar-soup": {
+      "author": "Ken Hawkins from SC, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brocoli_and_cheddar_soup_with_focaccia.jpg"
+    },
     "broccoli-soup": {
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
@@ -149,6 +155,18 @@
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fajitas_Wraps.JPG"
     },
+    "chicken-kanji": {
+      "author": "Shoestring (Wikivoyage)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cantonese_rice_porridge.JPG"
+    },
+    "chicken-manchow-soup": {
+      "author": "Sarkar Sayantan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manchow_soup_-_Indo-Chinese_cuisine.jpg"
+    },
     "chicken-shawarma-bowl": {
       "author": "CrunchySkies",
       "license": "CC BY-SA 3.0",
@@ -160,6 +178,12 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Vegetable_Soup_(8731954951).jpg"
+    },
+    "chicken-sweet-corn-soup": {
+      "author": "Thamizhpparithi Maari",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_sweet_corn_soup.jpg"
     },
     "chicken-tikka": {
       "author": "Satdeep Gill",
@@ -206,6 +230,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curd_rice_in_ICH_Bhopal.jpg"
     },
+    "dahi-shorba": {
+      "author": "E4024",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yayla_or_yogurt_soup.jpg"
+    },
     "egg-bhurji": {
       "author": "Praveen from Bangalore, India",
       "license": "CC BY 2.0",
@@ -218,11 +248,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egg_curry_pic.jpg"
     },
+    "egg-drop-soup": {
+      "author": "Stu Spivack",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egg_drop_soup_(cropped).jpg"
+    },
     "egg-fried-rice": {
       "author": "ProjectManhattan",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fried_rice_with_egg.jpg"
+    },
+    "egg-lemon-rice-soup": {
+      "author": "Missvain",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avgolemono_-_Sarah_Stierch.jpg"
     },
     "fattoush": {
       "author": "Arousing Appetites",
@@ -318,6 +360,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masala_fish_fry_with_onions_in_Alappuzha.jpg"
     },
+    "kerala-fish-soup": {
+      "author": "Gerda Arendt",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish_soup,_Ibiza.jpg"
+    },
     "keto-salad": {
       "author": "Daderot",
       "license": "CC0",
@@ -336,6 +384,12 @@
       "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lauki_Ki_Bhujia.JPG"
     },
+    "lemon-coriander-chicken-soup": {
+      "author": "Harikrishnan N",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lemon_Chilli_Coriander_Soup_-_The_Asian_Curry_House,_Bangalore_-_Karnataka_-_PXL2005.jpg"
+    },
     "lemon-garlic-baked-fish": {
       "author": "MOs810",
       "license": "CC BY-SA 3.0",
@@ -353,6 +407,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercimek_%C3%A7orbasi.jpg"
+    },
+    "light-seafood-chowder": {
+      "author": "Benreis",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seafood_chowder_with_pieces_of_fish.JPG"
     },
     "machher-jhol": {
       "author": "Atudu",
@@ -441,6 +501,12 @@
       "licenseUrl": "",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mutton_soup_with_bansh.JPG"
     },
+    "mutton-vegetable-soup": {
+      "author": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shanxian_Mutton_Soup_in_Beijing_(20230224111441).jpg"
+    },
     "overnight-oats": {
       "author": "Nervy8924",
       "license": "CC BY-SA 4.0",
@@ -458,6 +524,12 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dal_Palak_Spinach_and_lentil_curry_(15914333462).jpg"
+    },
+    "palak-paneer-soup": {
+      "author": "Amelia Crook",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Watercress_and_spinach_soup_2.jpg"
     },
     "paneer-bhurji": {
       "author": "Maskaravivek",
@@ -487,6 +559,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawn_masala.jpeg"
+    },
+    "prawn-tom-yum": {
+      "author": "JIP",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tom_yum_goong_at_Thai_Orchid_Villa_Kamppi.jpg"
     },
     "prawn-vegetable-stir-fry": {
       "author": "jeffreyw",
@@ -584,6 +662,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tandoori_chicken_Indian.jpg"
     },
+    "thai-chicken-coconut-soup": {
+      "author": "lydiajoy1",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tom_kha_gai2.jpg"
+    },
     "thai-coconut-vegetable-soup": {
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
@@ -599,6 +683,12 @@
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "tomato-cheese-soup": {
+      "author": "E4024",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_soup_in_an_individual_pot.jpg"
     },
     "tuna-bean-salad": {
       "author": "Adesolive",

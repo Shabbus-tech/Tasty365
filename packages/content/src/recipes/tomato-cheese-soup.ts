@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "tomato-cheese-soup",
+  emoji: "🧀",
+  title: "Tomato & Cheddar Soup",
+  description: "Roasted-tasting tomato soup with a little milk, topped with melted cheddar. Comfort in a bowl.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 2, "unit": "piece"},
+    {"ingredient": "tomato", "quantity": 6, "unit": "piece", "note": "chopped"},
+    {"ingredient": "water", "quantity": 300, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "oregano", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "milk", "quantity": 100, "unit": "ml"},
+    {"ingredient": "cheddar", "quantity": 30, "unit": "g", "note": "grated"},
+  ],
+  steps: [
+    {"text": "Sauté the onion and garlic in the oil.", "minutes": 5},
+    {"text": "Add the tomatoes, water, salt and oregano; simmer 15 minutes.", "minutes": 15},
+    {"text": "Blend, stir in the milk and warm gently (don’t boil)."},
+    {"text": "Serve topped with grated cheddar."},
+  ],
+  tips: [],
+  substitutions: [],
+  review: DRAFT,
+});

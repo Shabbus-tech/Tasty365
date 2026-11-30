@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "egg-drop-soup",
+  emoji: "🥚",
+  title: "Egg Drop Soup",
+  description: "A quick Chinese soup of silky egg ribbons in a gingery broth with spring onion.",
+  cuisine: "chinese",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 8,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "soy_sauce", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "cornstarch", "quantity": 1, "unit": "tbsp", "note": "mixed with 2 tbsp water"},
+    {"ingredient": "egg", "quantity": 2, "unit": "piece", "note": "beaten"},
+    {"ingredient": "green_peas", "quantity": 40, "unit": "g"},
+    {"ingredient": "sesame_oil", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "spring_onion", "quantity": 2, "unit": "piece", "note": "sliced"},
+  ],
+  steps: [
+    {"text": "Bring the water to a simmer with the ginger, soy sauce, salt, pepper and peas.", "minutes": 4},
+    {"text": "Stir in the cornflour mixture to lightly thicken.", "minutes": 1},
+    {"text": "Slowly pour in the egg while stirring gently to form ribbons.", "minutes": 1},
+    {"text": "Finish with sesame oil and spring onion."},
+  ],
+  tips: [],
+  substitutions: [],
+  review: DRAFT,
+});

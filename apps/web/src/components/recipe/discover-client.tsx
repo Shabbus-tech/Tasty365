@@ -38,7 +38,7 @@ function readFilters(p: URLSearchParams): RecipeFilters {
   const time = Number(p.get("time"));
   return {
     query: p.get("q") ?? undefined,
-    veg: oneOf(["veg", "non_veg"] as const, p.get("diet")),
+    veg: oneOf(["veg", "vegan", "non_veg"] as const, p.get("diet")),
     mealType: oneOf<MealType>(MEAL_TYPES, p.get("meal")),
     cuisine: oneOf<Cuisine>(CUISINES, p.get("cuisine")),
     maxMinutes: TIMES.includes(time as (typeof TIMES)[number]) ? time : undefined,
@@ -114,6 +114,7 @@ export function DiscoverClient() {
         <div className="flex flex-wrap gap-2" role="group" aria-label="Veg or non-veg">
           <button className={chip(!filters.veg)} aria-pressed={!filters.veg} onClick={() => { set("meat", undefined); set("diet", undefined); }}>All</button>
           <button className={chip(filters.veg === "veg")} aria-pressed={filters.veg === "veg"} onClick={() => { set("meat", undefined); set("diet", "veg"); }}>Veg</button>
+          <button className={chip(filters.veg === "vegan")} aria-pressed={filters.veg === "vegan"} onClick={() => { set("meat", undefined); set("diet", "vegan"); }}>Vegan</button>
           <button className={chip(filters.veg === "non_veg")} aria-pressed={filters.veg === "non_veg"} onClick={() => set("diet", "non_veg")}>Non-veg</button>
           <span className="mx-1 w-px bg-border" aria-hidden />
           <button className={chip(!!filters.jainOnly)} aria-pressed={!!filters.jainOnly} onClick={() => set("jain", filters.jainOnly ? undefined : "1")}>Jain</button>

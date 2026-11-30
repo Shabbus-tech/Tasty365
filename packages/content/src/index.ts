@@ -116,6 +116,21 @@ import vegetable_noodle_soup from './recipes/vegetable-noodle-soup';
 import vegetable_rice_soup from './recipes/vegetable-rice-soup';
 import white_bean_rosemary_soup from './recipes/white-bean-rosemary-soup';
 import zucchini_mint_soup from './recipes/zucchini-mint-soup';
+import broccoli_cheddar_soup from './recipes/broccoli-cheddar-soup';
+import chicken_kanji from './recipes/chicken-kanji';
+import chicken_manchow_soup from './recipes/chicken-manchow-soup';
+import chicken_sweet_corn_soup from './recipes/chicken-sweet-corn-soup';
+import dahi_shorba from './recipes/dahi-shorba';
+import egg_drop_soup from './recipes/egg-drop-soup';
+import egg_lemon_rice_soup from './recipes/egg-lemon-rice-soup';
+import kerala_fish_soup from './recipes/kerala-fish-soup';
+import lemon_coriander_chicken_soup from './recipes/lemon-coriander-chicken-soup';
+import light_seafood_chowder from './recipes/light-seafood-chowder';
+import mutton_vegetable_soup from './recipes/mutton-vegetable-soup';
+import palak_paneer_soup from './recipes/palak-paneer-soup';
+import prawn_tom_yum from './recipes/prawn-tom-yum';
+import thai_chicken_coconut_soup from './recipes/thai-chicken-coconut-soup';
+import tomato_cheese_soup from './recipes/tomato-cheese-soup';
 
 /** To add a recipe: create src/recipes/<slug>.ts and list it here. */
 const SOURCES = [
@@ -235,6 +250,21 @@ const SOURCES = [
   vegetable_rice_soup,
   white_bean_rosemary_soup,
   zucchini_mint_soup,
+  broccoli_cheddar_soup,
+  chicken_kanji,
+  chicken_manchow_soup,
+  chicken_sweet_corn_soup,
+  dahi_shorba,
+  egg_drop_soup,
+  egg_lemon_rice_soup,
+  kerala_fish_soup,
+  lemon_coriander_chicken_soup,
+  light_seafood_chowder,
+  mutton_vegetable_soup,
+  palak_paneer_soup,
+  prawn_tom_yum,
+  thai_chicken_coconut_soup,
+  tomato_cheese_soup,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "broccoli-cheddar-soup",
+  emoji: "🥦",
+  title: "Broccoli Cheddar Soup",
+  description: "Broccoli and potato blended with milk and a modest amount of sharp cheddar.",
+  cuisine: "american",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "potato", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "broccoli", "quantity": 3, "unit": "cup", "note": "florets"},
+    {"ingredient": "water", "quantity": 400, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "milk", "quantity": 150, "unit": "ml"},
+    {"ingredient": "cheddar", "quantity": 40, "unit": "g", "note": "grated"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Sauté the onion in the oil.", "minutes": 4},
+    {"text": "Add the potato, broccoli, water and salt; simmer until tender.", "minutes": 15},
+    {"text": "Blend until smooth, then stir in the milk and warm gently."},
+    {"text": "Stir in the cheddar until melted; season with pepper."},
+  ],
+  tips: [],
+  substitutions: [],
+  review: DRAFT,
+});

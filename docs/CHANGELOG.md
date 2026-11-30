@@ -1,5 +1,12 @@
 # Changelog
 
+## More soups for every diet, a Vegan filter, and the logo lettering
+
+- **15 soups** beyond vegan: vegetarian (Palak Paneer, Tomato & Cheddar, Dahi Shorba, Broccoli Cheddar), chicken (Sweet Corn, Manchow, Lemon Coriander, Thai Coconut, Kanji), fish & prawn (Kerala Fish Pepper, Prawn Tom Yum, Light Seafood Chowder), egg (Egg Drop, Egg Lemon Rice) and mutton (Mutton Vegetable). 131 recipes; 48 soups. Credited Wikimedia Commons photos.
+- New ingredients: cheddar, cornflour, lemongrass.
+- **Vegan filter** on Discover (web `?diet=vegan`, mobile chip): only recipes with no animal products; "Veg" still includes vegetarian.
+- **Logo**: the header (web) and Home (mobile) now use the logo's own "Tasty365" lettering instead of typed text.
+
 ## Vegan soups from the Tasty365 cookbook (116 recipes)
 
 - **28 vegan soups** added from the *Tasty365 Vegan Soup Cookbook* (the cookbook's Roasted Pumpkin Soup and Minestrone already existed). Quantities were written for 2 servings; nutrition, allergens and tags are calculated by the app (the cookbook's nutrition figures were placeholders and were not used). "Stock" is water plus measured salt, with a tip to use low-salt stock.

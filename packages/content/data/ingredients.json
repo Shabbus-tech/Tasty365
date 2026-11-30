@@ -1959,6 +1959,57 @@
       "overrides": {
         "cup": 170
       }
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar cheese",
+      "aliases": [
+        "cheese"
+      ],
+      "fdcId": 173414,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs",
+      "overrides": {
+        "cup": 113
+      },
+      "note": "Cup = grated."
+    },
+    {
+      "id": "cornstarch",
+      "name": "Cornflour (cornstarch)",
+      "aliases": [
+        "cornflour",
+        "corn starch"
+      ],
+      "hindi": "कॉर्नफ्लोर",
+      "fdcId": 169698,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 2.7,
+        "tbsp": 8
+      }
+    },
+    {
+      "id": "lemongrass",
+      "name": "Lemongrass",
+      "hindi": "लेमनग्रास",
+      "fdcId": 168573,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 15,
+      "pieceName": "stalk",
+      "overrides": {
+        "tbsp": 4.8
+      }
     }
   ]
 }

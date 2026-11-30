@@ -78,6 +78,7 @@ export default function DiscoverScreen() {
           <Chip key={t} label={label} active={dishType === t} onPress={() => router.setParams({ type: dishType === t ? undefined : t })} />
         ))}
         <Chip label="Veg" active={veg === 'veg'} onPress={() => chooseVeg(veg === 'veg' ? undefined : 'veg')} />
+        <Chip label="Vegan" active={veg === 'vegan'} onPress={() => chooseVeg(veg === 'vegan' ? undefined : 'vegan')} />
         <Chip label="Non-veg" active={veg === 'non_veg'} onPress={() => chooseVeg(veg === 'non_veg' ? undefined : 'non_veg')} />
         {MEAL_TYPES.map((m) => (
           <Chip key={m} label={MEAL_TYPE_LABELS[m]} active={meal === m} onPress={() => setMeal(meal === m ? undefined : m)} />

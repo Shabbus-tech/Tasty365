@@ -150,6 +150,23 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "sweetpotato, 5\" long": 130.0
     }
   },
+  "168573": {
+    "description": "Lemon grass (citronella), raw",
+    "per100g": {
+      "kcal": 99.0,
+      "protein": 1.82,
+      "carbs": 25.31,
+      "fat": 0.49,
+      "fibre": null,
+      "sugar": null,
+      "sodiumMg": 6.0,
+      "satFat": 0.119
+    },
+    "portions": {
+      "cup": 67.0,
+      "tbsp": 4.8
+    }
+  },
   "168833": {
     "description": "Sugars, brown",
     "per100g": {
@@ -554,6 +571,22 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tsp": 4.2,
       "cup": 200.0,
       "serving 1 cube": 2.3
+    }
+  },
+  "169698": {
+    "description": "Cornstarch",
+    "per100g": {
+      "kcal": 381.0,
+      "protein": 0.26,
+      "carbs": 91.27,
+      "fat": 0.05,
+      "fibre": 0.9,
+      "sugar": 0.0,
+      "sodiumMg": 9.0,
+      "satFat": 0.009
+    },
+    "portions": {
+      "cup": 128.0
     }
   },
   "169703": {
@@ -1945,6 +1978,27 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "slice": 32.0,
       "oz": 28.35
+    }
+  },
+  "173414": {
+    "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "kcal": 403.0,
+      "protein": 22.87,
+      "carbs": 3.37,
+      "fat": 33.31,
+      "fibre": 0.0,
+      "sugar": 0.48,
+      "sodiumMg": 653.0,
+      "satFat": 18.867
+    },
+    "portions": {
+      "cup, diced": 132.0,
+      "cup, melted": 244.0,
+      "cup, shredded": 113.0,
+      "oz": 28.35,
+      "cubic inch": 17.0,
+      "slice (1 oz)": 28.0
     }
   },
   "173420": {

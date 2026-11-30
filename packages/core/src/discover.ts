@@ -7,7 +7,8 @@ export const isVegDiet = (d: RecipeDiet) => d === 'vegan' || d === 'vegetarian';
 
 export interface RecipeFilters {
   query?: string;
-  veg?: 'veg' | 'non_veg';
+  /** veg = vegetarian incl. vegan; vegan = no animal products at all. */
+  veg?: 'veg' | 'vegan' | 'non_veg';
   mealType?: MealType;
   cuisine?: Cuisine;
   maxMinutes?: number;
@@ -51,6 +52,7 @@ export function matchesQuery(r: Recipe, query: string): boolean {
 export function matchesFilters(r: Recipe, f: RecipeFilters): boolean {
   if (f.veg === 'veg' && !isVegDiet(r.diet)) return false;
   if (f.veg === 'non_veg' && isVegDiet(r.diet)) return false;
+  if (f.veg === 'vegan' && r.diet !== 'vegan') return false;
   if (f.mealType && !r.mealTypes.includes(f.mealType)) return false;
   if (f.cuisine && r.cuisine !== f.cuisine) return false;
   if (f.maxMinutes !== undefined && r.totalMinutes > f.maxMinutes) return false;

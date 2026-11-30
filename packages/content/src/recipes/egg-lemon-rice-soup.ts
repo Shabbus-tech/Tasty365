@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "egg-lemon-rice-soup",
+  emoji: "🍋",
+  title: "Egg Lemon Rice Soup",
+  description: "Greek avgolemono-style soup: rice simmered in a light vegetable broth, made silky with egg and lemon.",
+  cuisine: "greek",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "carrot", "quantity": 0.5, "unit": "piece", "note": "diced"},
+    {"ingredient": "rice", "quantity": 50, "unit": "g", "note": "rinsed"},
+    {"ingredient": "water", "quantity": 700, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "egg", "quantity": 2, "unit": "piece"},
+    {"ingredient": "lemon_juice", "quantity": 30, "unit": "ml"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "dill", "quantity": 1, "unit": "tbsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Sauté the onion and carrot in the oil.", "minutes": 3},
+    {"text": "Add the rice, water and salt and simmer until the rice is soft.", "minutes": 15},
+    {"text": "Whisk the eggs with the lemon juice, then slowly whisk in a ladle of hot broth."},
+    {"text": "Off the heat, stir the egg mixture into the soup until silky — don’t let it boil. Season and add dill."},
+  ],
+  tips: [],
+  substitutions: [],
+  review: DRAFT,
+});
