@@ -14,7 +14,8 @@ import {
   personalWarnings,
   profileFromRow,
 } from '@tasty365/core';
-import { getRecipe } from '@tasty365/content';
+import { getRecipe, photoCredit, photoFor } from '@tasty365/content';
+import { RecipePhoto } from '@/components/recipe/recipe-photo';
 import { VegMark } from '@/components/recipe/veg-mark';
 import { Screen } from '@/components/screen';
 import { Button, Card, Notice } from '@/components/ui';
@@ -44,14 +45,18 @@ export default function RecipeScreen() {
       ? personalWarnings(recipe, profileFromRow(state.profile))
       : { warnings: [], notes: [] };
   const isSaved = saved.includes(recipe.slug);
+  const photo = photoFor(recipe.slug);
 
   return (
     <Screen hasHeader>
       <Stack.Screen options={{ title: '' }} />
-      <View style={styles.art}>
-        <Text style={{ fontSize: 72 }} accessibilityLabel={`${recipe.title} (photo coming soon)`}>
-          {recipe.emoji}
-        </Text>
+      <View style={{ gap: spacing.xs }}>
+        <RecipePhoto recipe={recipe} emojiSize={72} style={styles.art} />
+        {photo ? (
+          <Text style={styles.credit}>
+            {photoCredit(photo)}. Illustrative; your dish may look different.
+          </Text>
+        ) : null}
       </View>
 
       <View style={{ gap: spacing.sm }}>
@@ -196,7 +201,8 @@ export default function RecipeScreen() {
 }
 
 const styles = StyleSheet.create({
-  art: { aspectRatio: 16 / 9, borderRadius: radius.xl, backgroundColor: colors.secondarySoft, alignItems: 'center', justifyContent: 'center' },
+  art: { aspectRatio: 16 / 9, borderRadius: radius.xl },
+  credit: { fontSize: 11, color: colors.textSubtle },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   tag: { backgroundColor: colors.secondarySoft, color: colors.primary, fontWeight: '600', fontSize: 13, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },

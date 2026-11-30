@@ -141,3 +141,4 @@ const BY_SLUG = new Map(RECIPES.map((r) => [r.slug, r]));
 export const getRecipe = (slug: string): Recipe | undefined => BY_SLUG.get(slug);
 
 export { INGREDIENTS, NUTRITION_SOURCE_NOTE } from './catalogue';
+export { ALLOWED_PHOTO_LICENSES, PHOTO_SLUGS, photoCredit, photoFor, type RecipePhoto } from './photos';

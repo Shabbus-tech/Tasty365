@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkSuitability } from '@tasty365/core';
-import { INGREDIENTS, RECIPES, getRecipe } from './index';
+import { ALLOWED_PHOTO_LICENSES, INGREDIENTS, PHOTO_SLUGS, RECIPES, getRecipe, photoCredit, photoFor } from './index';
 
 describe('ingredient catalogue', () => {
   it('maps every ingredient with nutrition to a USDA record', () => {
@@ -154,5 +154,23 @@ describe('salads and claims in titles', () => {
   });
   it('uses curd-based dressings, so classic egg salads are vegetarian here', () => {
     for (const slug of ['caesar-salad', 'coleslaw', 'russian-salad', 'waldorf-salad']) expect(getRecipe(slug)!.diet, slug).toBe('vegetarian');
+  });
+});
+
+describe('recipe photos', () => {
+  const dir = join(__dirname, '../../../apps/web/public/recipe-photos');
+  it('every photo has a file, a free licence, an author and a source', () => {
+    const files = readdirSync(dir).filter((f) => f.endsWith('.jpg')).map((f) => f.replace(/\.jpg$/, ''));
+    expect(files.sort()).toEqual([...PHOTO_SLUGS].sort());
+    for (const slug of PHOTO_SLUGS) {
+      expect(getRecipe(slug), `${slug} is a recipe`).toBeDefined();
+      const p = photoFor(slug)!;
+      expect(p.license, slug).toMatch(ALLOWED_PHOTO_LICENSES);
+      expect(p.license, `${slug}: no non-commercial or no-derivatives licences`).not.toMatch(/NC|ND/);
+      expect(p.author.length, `${slug} author`).toBeGreaterThan(1);
+      expect(p.author, `${slug}: no email addresses in credits`).not.toMatch(/@/);
+      expect(p.sourceUrl, slug).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(photoCredit(p)).toContain(p.author);
+    }
   });
 });

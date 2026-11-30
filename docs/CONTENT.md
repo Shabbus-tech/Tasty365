@@ -30,3 +30,17 @@ automatically. Never type these by hand.
    python3 -I scripts/build-ingredient-data.py /tmp/usda/FoodData_Central_sr_legacy_food_csv_2018-04
    ```
 4. Ingredients with no USDA match (paneer, poha) need another licensed source before use.
+
+## Add or replace a recipe photo
+
+Never use photos found through Google Images or other websites: they are copyrighted.
+Use your own photos, or freely licensed ones from Wikimedia Commons.
+
+1. Accepted licences: **CC0, public domain, CC BY, CC BY-SA** (any version). Never NC
+   (non-commercial) or ND (no derivatives). Avoid photos where people can be recognised.
+2. Crop to 4:3, resize to 800×600, save as JPEG without metadata to
+   `apps/web/public/recipe-photos/<slug>.jpg`.
+3. Add the credit to `packages/content/data/photos.json`: `author` (as named on the file page,
+   no email addresses), `license`, `licenseUrl`, and `sourceUrl` (the Commons file page).
+   Your own photos: use your name or the brand as author and `CC0` or your chosen licence.
+4. Run `pnpm check` — tests verify every photo has a file, an accepted licence and a credit.

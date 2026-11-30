@@ -11,7 +11,7 @@ export function RecipeCard({ recipe, eyebrow }: { recipe: Recipe; eyebrow?: stri
       href={`/recipes/${recipe.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-lg bg-surface ring-1 ring-border transition-shadow hover:shadow-md hover:ring-secondary"
     >
-      <RecipeArt emoji={recipe.emoji} title={recipe.title} className="aspect-[16/10]" />
+      <RecipeArt slug={recipe.slug} emoji={recipe.emoji} title={recipe.title} className="aspect-[16/10]" />
       <div className="flex flex-1 flex-col gap-2 p-4">
         {eyebrow && <span className="text-xs font-semibold uppercase tracking-wide text-accent-text">{eyebrow}</span>}
         <div className="flex items-start gap-2">

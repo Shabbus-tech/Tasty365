@@ -3,13 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChefHat, Clock, Flame, Users } from "lucide-react";
 import { ALLERGEN_LABELS, BUDGET_LABELS, CUISINE_LABELS, DIET_LABELS, HEALTH_TAG_RULES, brand } from "@tasty365/core";
-import { RECIPES, getRecipe } from "@tasty365/content";
+import { RECIPES, getRecipe, photoCredit, photoFor } from "@tasty365/content";
 import { IngredientsScaler } from "@/components/recipe/ingredients-scaler";
 import { NutritionPanel } from "@/components/recipe/nutrition-panel";
 import { PersonalNotice } from "@/components/recipe/personal-notice";
 import { RecipeArt } from "@/components/recipe/recipe-art";
 import { SaveButton } from "@/components/recipe/save-button";
 import { VegMark } from "@/components/recipe/veg-mark";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return RECIPES.map((r) => ({ slug: r.slug }));
@@ -18,10 +19,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/recipes/[slug]">): Promise<Metadata> {
   const r = getRecipe((await params).slug);
   if (!r) return {};
+  const photo = photoFor(r.slug);
   return {
     title: r.title,
     description: r.description,
-    openGraph: { title: `${r.title} · ${brand.name}`, description: r.description, type: "article" },
+    openGraph: { title: `${r.title} · ${brand.name}`, description: r.description, type: "article", ...(photo && { images: [{ url: photo.path, alt: r.title }] }) },
   };
 }
 
@@ -31,12 +33,14 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
   const recipe = getRecipe((await params).slug);
   if (!recipe) notFound();
   const n = recipe.nutrition.perServing;
+  const photo = photoFor(recipe.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Recipe",
     name: recipe.title,
     description: recipe.description,
+    ...(photo && { image: `${SITE_URL}${photo.path}` }),
     recipeCuisine: CUISINE_LABELS[recipe.cuisine],
     recipeCategory: recipe.mealTypes.join(", "),
     prepTime: iso(recipe.prepMinutes),
@@ -63,7 +67,17 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <div className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-start">
-        <RecipeArt emoji={recipe.emoji} title={recipe.title} className="aspect-[16/9] rounded-xl md:aspect-[4/3]" />
+        <figure className="space-y-1">
+          <RecipeArt slug={recipe.slug} emoji={recipe.emoji} title={recipe.title} priority sizes="(min-width: 768px) 55vw, 100vw" className="aspect-[16/9] rounded-xl md:aspect-[4/3]" />
+          {photo && (
+            <figcaption className="text-xs text-text-subtle">
+              {photoCredit(photo)} ·{" "}
+              <a href={photo.sourceUrl} className="underline" rel="noopener" target="_blank">source</a> ·{" "}
+              <a href={photo.licenseUrl || photo.sourceUrl} className="underline" rel="noopener license" target="_blank">licence</a>
+              {" "}· Illustrative; your dish may look different.
+            </figcaption>
+          )}
+        </figure>
         <div className="space-y-4">
           <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
             <Link href="/discover" className="hover:text-primary">Discover</Link> / {CUISINE_LABELS[recipe.cuisine]}

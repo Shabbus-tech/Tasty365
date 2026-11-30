@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { HEALTH_TAG_RULES, type Recipe } from '@tasty365/core';
 import { colors, radius, spacing, type } from '@/theme';
+import { RecipePhoto } from './recipe-photo';
 import { VegMark } from './veg-mark';
 
 export function RecipeCard({ recipe, eyebrow, compact }: { recipe: Recipe; eyebrow?: string; compact?: boolean }) {
@@ -12,9 +13,7 @@ export function RecipeCard({ recipe, eyebrow, compact }: { recipe: Recipe; eyebr
       accessibilityLabel={`${recipe.title}, ${recipe.totalMinutes} minutes`}
       onPress={() => router.push(`/recipe/${recipe.slug}`)}
       style={({ pressed }) => [styles.card, compact && styles.compact, pressed && { opacity: 0.85 }]}>
-      <View style={[styles.art, compact && styles.artCompact]}>
-        <Text style={{ fontSize: compact ? 32 : 48 }}>{recipe.emoji}</Text>
-      </View>
+      <RecipePhoto recipe={recipe} emojiSize={compact ? 32 : 48} style={[styles.art, compact && styles.artCompact]} />
       <View style={styles.body}>
         {eyebrow ? <Text style={styles.eyebrow}>{eyebrow.toUpperCase()}</Text> : null}
         <View style={styles.titleRow}>
@@ -34,7 +33,7 @@ export function RecipeCard({ recipe, eyebrow, compact }: { recipe: Recipe; eyebr
 const styles = StyleSheet.create({
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
   compact: { flexDirection: 'row' },
-  art: { aspectRatio: 16 / 9, backgroundColor: colors.secondarySoft, alignItems: 'center', justifyContent: 'center' },
+  art: { aspectRatio: 16 / 9 },
   artCompact: { aspectRatio: 1, width: 88 },
   body: { padding: spacing.lg, gap: spacing.xs, flex: 1 },
   eyebrow: { fontSize: 11, fontWeight: '700', color: colors.accentText, letterSpacing: 0.5 },
