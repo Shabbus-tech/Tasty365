@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'अंडा भुर्जी',
   description: 'Indian-style scrambled eggs with onion, tomato and green chilli. A 15-minute high-protein breakfast or dinner.',
   cuisine: 'north_indian',
+  dishType: 'main',
   mealTypes: ['breakfast', 'dinner'],
   servings: 2,
   prepMinutes: 5,

@@ -5,6 +5,7 @@ import { ChefHat, Clock, Flame, Users } from "lucide-react";
 import { ALLERGEN_LABELS, ALLERGENS, BUDGET_LABELS, CUISINE_LABELS, DIET_LABELS, EQUIPMENT_NEED_LABELS, HEALTH_TAG_RULES, brand } from "@tasty365/core";
 import { RECIPES, getRecipe, photoCredit, photoFor } from "@tasty365/content";
 import { IngredientsScaler } from "@/components/recipe/ingredients-scaler";
+import { BalanceCard } from "@/components/recipe/balance-card";
 import { NutritionPanel } from "@/components/recipe/nutrition-panel";
 import { PersonalNotice } from "@/components/recipe/personal-notice";
 import { RecipeArt } from "@/components/recipe/recipe-art";
@@ -63,7 +64,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
   };
 
   return (
-    <article className="space-y-8">
+    <article className="space-y-8 pb-16 md:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <div className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-start">
@@ -169,6 +170,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
         </div>
 
         <aside className="space-y-6">
+          <BalanceCard recipe={recipe} />
           <NutritionPanel recipe={recipe} />
           <section aria-labelledby="allergens" className="rounded-lg bg-surface p-5 ring-1 ring-border">
             <h2 id="allergens" className="text-lg font-semibold">Allergens</h2>
@@ -181,6 +183,13 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
             </p>
           </section>
         </aside>
+      </div>
+      {/* Phones: keep the main actions in reach while scrolling, just above the tab bar. */}
+      <div className="fixed inset-x-0 bottom-[calc(3.625rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-border bg-background/95 px-4 py-2 backdrop-blur md:hidden">
+        <SaveButton slug={recipe.slug} title={recipe.title} compact />
+        <Link href={`/recipes/${recipe.slug}/cook`} className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
+          Start cooking
+        </Link>
       </div>
     </article>
   );

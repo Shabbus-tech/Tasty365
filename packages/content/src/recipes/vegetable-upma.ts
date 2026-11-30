@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'वेजिटेबल उपमा',
   description: 'A comforting South Indian breakfast of roasted semolina cooked with mustard seeds, vegetables and a squeeze of lemon.',
   cuisine: 'karnataka',
+  dishType: 'breakfast',
   mealTypes: ['breakfast'],
   servings: 3,
   prepMinutes: 10,

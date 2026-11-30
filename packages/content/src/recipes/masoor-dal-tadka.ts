@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'मसूर दाल तड़का',
   description: 'Red lentils cooked soft and finished with a sizzling tadka of ghee, cumin and garlic. Everyday comfort food in 30 minutes.',
   cuisine: 'north_indian',
+  dishType: 'dal',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 5,

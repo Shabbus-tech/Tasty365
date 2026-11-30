@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import {
   calculateNutrition,
+  toGrams,
+  type Aisle,
   deriveHealthTags,
   UNITS,
   type IngredientInfo,
@@ -65,7 +67,7 @@ export const recipeSourceSchema = z.object({
 export type RecipeSource = z.input<typeof recipeSourceSchema>;
 
 export interface Recipe extends Omit<z.output<typeof recipeSourceSchema>, 'ingredients'> {
-  ingredients: (IngredientLine & { name: string; hindi?: string; pieceName?: string; aliases?: string[] })[];
+  ingredients: (IngredientLine & { name: string; hindi?: string; pieceName?: string; aliases?: string[]; aisle: Aisle; grams: number | null })[];
   totalMinutes: number;
   diet: RecipeDiet;
   jainFriendly: boolean;
@@ -82,8 +84,19 @@ export interface Recipe extends Omit<z.output<typeof recipeSourceSchema>, 'ingre
   vegetableCount: number;
   /** Contains sugar, jaggery or honey (not counting optional garnishes). */
   hasAddedSugar: boolean;
+  /** Grams of added sugar per serving (sugar, jaggery and honey by their sugar content). */
+  addedSugarG: number;
   /** Chilli ingredients, for spice-level tips. */
   chilliIngredients: string[];
+}
+
+/** Gram weight of a line, or null when it has no conversion (e.g. some optional garnishes). */
+function safeGrams(l: IngredientLine, info: IngredientInfo): number | null {
+  try {
+    return Math.round(toGrams(l, info) * 10) / 10;
+  } catch {
+    return null;
+  }
 }
 
 /** Kitchen equipment a recipe's steps can call for. The stove is satisfied by gas or induction. */
@@ -117,6 +130,8 @@ const NOT_VEGETABLES = new Set([
   'apple', 'banana', 'papaya', 'pomegranate', 'orange', 'grapes', 'pineapple', 'avocado',
 ]);
 const ADDED_SUGARS = new Set(['sugar', 'jaggery', 'honey']);
+/** Share of each added-sugar ingredient that is sugar (USDA: jaggery ~85%, honey ~82%). */
+const SUGAR_SHARE: Record<string, number> = { sugar: 1, jaggery: 0.85, honey: 0.82 };
 const CHILLIES = ['green_chili', 'red_chili_powder', 'red_chili_flakes'];
 
 const DIET_ORDER: RecipeDiet[] = ['vegan', 'vegetarian', 'egg', 'pescatarian', 'non_vegetarian'];
@@ -144,7 +159,7 @@ export function compileRecipe(source: RecipeSource, catalogue: ReadonlyMap<strin
   const main = infos.filter((_, i) => !r.ingredients[i]!.optional);
   return {
     ...r,
-    ingredients: r.ingredients.map((l, i) => ({ ...l, name: infos[i]!.name, hindi: infos[i]!.hindi, pieceName: infos[i]!.pieceName, aliases: infos[i]!.aliases })),
+    ingredients: r.ingredients.map((l, i) => ({ ...l, name: infos[i]!.name, hindi: infos[i]!.hindi, pieceName: infos[i]!.pieceName, aliases: infos[i]!.aliases, aisle: infos[i]!.aisle, grams: safeGrams(l, infos[i]!) })),
     totalMinutes: r.prepMinutes + r.cookMinutes,
     diet,
     jainFriendly: (diet === 'vegan' || diet === 'vegetarian') && !infos.some((i) => i.jainExcluded),
@@ -157,6 +172,10 @@ export function compileRecipe(source: RecipeSource, catalogue: ReadonlyMap<strin
     equipment: deriveEquipment(r.steps),
     vegetableCount: new Set(main.filter((i) => i.aisle === 'vegetables' && !NOT_VEGETABLES.has(i.id)).map((i) => i.id)).size,
     hasAddedSugar: main.some((i) => ADDED_SUGARS.has(i.id)),
+    addedSugarG:
+      Math.round(
+        (r.ingredients.reduce((s, l, i) => (l.optional || !ADDED_SUGARS.has(l.ingredient) ? s : s + toGrams(l, infos[i]!) * SUGAR_SHARE[l.ingredient]!), 0) / r.servings) * 10,
+      ) / 10,
     chilliIngredients: CHILLIES.filter((c) => main.some((i) => i.id === c)).map((c) => catalogue.get(c)?.name ?? c),
   };
 }

@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'दही चावल / தயிர் சாதம்',
   description: 'Soft rice mixed with cool curd and a tempering of mustard seeds, ginger and chilli. Gentle, cooling Tamil comfort food.',
   cuisine: 'tamil',
+  dishType: 'rice',
   mealTypes: ['lunch', 'dinner'],
   servings: 3,
   prepMinutes: 10,

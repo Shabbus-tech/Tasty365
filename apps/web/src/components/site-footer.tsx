@@ -9,6 +9,8 @@ const COLUMNS = [
     title: "Explore",
     links: [
       { href: "/discover", label: "Discover recipes" },
+      { href: "/explore", label: "All categories" },
+      { href: "/what-can-i-cook", label: "What can I cook?" },
       { href: "/discover?type=salad", label: "Salads" },
       { href: "/discover?type=soup", label: "Soups" },
       { href: "/planner", label: "Meal planner" },

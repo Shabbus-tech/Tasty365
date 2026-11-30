@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkSuitability, discoverRecipes, isVegDiet } from '@tasty365/core';
+import { checkSuitability, cookWith, discoverRecipes, isVegDiet } from '@tasty365/core';
 import { ALLOWED_PHOTO_LICENSES, INGREDIENTS, PHOTO_SLUGS, RECIPES, getRecipe, photoCredit, photoFor } from './index';
 
 describe('ingredient catalogue', () => {
@@ -228,5 +228,21 @@ describe('onboarding preferences: derived recipe facts', () => {
     expect(getRecipe('minestrone')!.vegetableCount).toBeGreaterThanOrEqual(5);
     expect(getRecipe('overnight-oats')!.hasAddedSugar).toBe(true);
     expect(getRecipe('chana-masala')!.hasAddedSugar).toBe(false);
+  });
+});
+
+describe('what can I cook?', () => {
+  it('ranks recipes by how many main ingredients you have; pantry staples never count as missing', () => {
+    const m = cookWith(RECIPES, ['egg', 'onion', 'tomato', 'green_chili'], null);
+    expect(m[0]!.coverage).toBeGreaterThanOrEqual(0.75);
+    expect(m.slice(0, 5).map((x) => x.recipe.slug)).toContain('egg-bhurji');
+    const bhurji = m.find((x) => x.recipe.slug === 'egg-bhurji')!;
+    expect(bhurji.missing.join(' ')).not.toMatch(/Salt|Turmeric|oil/i);
+    for (let i = 1; i < m.length; i++) expect(m[i - 1]!.coverage).toBeGreaterThanOrEqual(m[i]!.coverage);
+  });
+  it('respects diet and allergies, and needs at least one of your ingredients', () => {
+    const veg = cookWith(RECIPES, ['chicken_breast', 'onion'], { diet: 'vegetarian', allergies: [], dislikedIngredientIds: [] });
+    expect(veg.every((x) => x.recipe.diet === 'vegan' || x.recipe.diet === 'vegetarian')).toBe(true);
+    expect(cookWith(RECIPES, [], null)).toEqual([]);
   });
 });

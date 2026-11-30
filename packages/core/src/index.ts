@@ -14,3 +14,5 @@ export * from './premium';
 export * from './match';
 export * from './kitchen';
 export * from './contact';
+export * from './balance';
+export * from './cook-with';

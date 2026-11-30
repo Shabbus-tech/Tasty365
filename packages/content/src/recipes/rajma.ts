@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'राजमा',
   description: 'Punjabi-style red kidney beans in a slow-cooked onion-tomato gravy. The classic Sunday lunch with rice.',
   cuisine: 'punjabi',
+  dishType: 'curry',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 15,

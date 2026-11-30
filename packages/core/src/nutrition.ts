@@ -22,6 +22,49 @@ export const NUTRIENT_LABELS: Record<NutrientKey, { label: string; unit: 'kcal' 
   satFat: { label: 'Saturated fat', unit: 'g' },
 };
 
+/**
+ * Vitamins, minerals and fat breakdown, shown in "All nutrients". Kept separate from
+ * NUTRIENT_KEYS so health tags and existing records are unaffected.
+ * `dv` = US FDA Daily Value (2016 rule, 2,000 kcal reference diet); null = no Daily Value.
+ */
+export const MICRO_INFO = {
+  cholesterolMg: { label: 'Cholesterol', unit: 'mg', dv: 300 },
+  transFat: { label: 'Trans fat', unit: 'g', dv: null },
+  monoFat: { label: 'Monounsaturated fat', unit: 'g', dv: null },
+  polyFat: { label: 'Polyunsaturated fat', unit: 'g', dv: null },
+  potassiumMg: { label: 'Potassium', unit: 'mg', dv: 4700 },
+  calciumMg: { label: 'Calcium', unit: 'mg', dv: 1300 },
+  ironMg: { label: 'Iron', unit: 'mg', dv: 18 },
+  magnesiumMg: { label: 'Magnesium', unit: 'mg', dv: 420 },
+  phosphorusMg: { label: 'Phosphorus', unit: 'mg', dv: 1250 },
+  zincMg: { label: 'Zinc', unit: 'mg', dv: 11 },
+  vitaminAUg: { label: 'Vitamin A', unit: 'mcg', dv: 900 },
+  vitaminCMg: { label: 'Vitamin C', unit: 'mg', dv: 90 },
+  vitaminDUg: { label: 'Vitamin D', unit: 'mcg', dv: 20 },
+  vitaminEMg: { label: 'Vitamin E', unit: 'mg', dv: 15 },
+  vitaminKUg: { label: 'Vitamin K', unit: 'mcg', dv: 120 },
+  thiaminMg: { label: 'Thiamin (B1)', unit: 'mg', dv: 1.2 },
+  riboflavinMg: { label: 'Riboflavin (B2)', unit: 'mg', dv: 1.3 },
+  niacinMg: { label: 'Niacin (B3)', unit: 'mg', dv: 16 },
+  vitaminB6Mg: { label: 'Vitamin B6', unit: 'mg', dv: 1.7 },
+  folateUg: { label: 'Folate (B9)', unit: 'mcg', dv: 400 },
+  vitaminB12Ug: { label: 'Vitamin B12', unit: 'mcg', dv: 2.4 },
+} as const satisfies Record<string, { label: string; unit: 'g' | 'mg' | 'mcg'; dv: number | null }>;
+export type MicroKey = keyof typeof MICRO_INFO;
+export const MICRO_KEYS = Object.keys(MICRO_INFO) as MicroKey[];
+export type Micros = Record<MicroKey, number>;
+
+/** FDA Daily Values for the main nutrients (sugar: none for total sugars, so the 50 g added-sugar value is used as a guide). */
+export const MAIN_DAILY_VALUES: Record<NutrientKey, number> = {
+  kcal: 2000, protein: 50, carbs: 275, fat: 78, fibre: 28, sugar: 50, sodiumMg: 2300, satFat: 20,
+};
+
+/** % of the Daily Value, rounded; null when there is no Daily Value. */
+export function percentDV(key: NutrientKey | MicroKey, amount: number): number | null {
+  const dv = key in MAIN_DAILY_VALUES ? MAIN_DAILY_VALUES[key as NutrientKey] : MICRO_INFO[key as MicroKey].dv;
+  return dv ? Math.round((amount / dv) * 100) : null;
+}
+
 export const UNITS = ['g', 'ml', 'tsp', 'tbsp', 'cup', 'katori', 'piece', 'pinch'] as const;
 export type Unit = (typeof UNITS)[number];
 
@@ -43,6 +86,8 @@ export interface IngredientInfo {
   aliases?: string[];
   /** Composition per 100 g; null for ingredients with no nutritional contribution (water). */
   per100g: Record<NutrientKey, number | null> | null;
+  /** Vitamins, minerals and fat breakdown per 100 g (null = not reported). */
+  micros?: Partial<Record<MicroKey, number | null>> | null;
   source: { dataset: string; fdcId: number; description: string } | null;
   gramsPer: Partial<Record<'tsp' | 'tbsp' | 'cup' | 'piece', number>>;
   pieceName?: string;
@@ -120,6 +165,10 @@ export interface NutritionResult {
   sources: string[];
   /** Significant ingredients whose values come from a similar food, so totals are approximate. */
   approximations: string[];
+  /** Vitamins, minerals and fat breakdown per serving. */
+  micros: Micros;
+  /** Micronutrients missing for a significant ingredient (shown as at least the given value). */
+  microsIncomplete: MicroKey[];
 }
 
 export function calculateNutrition(
@@ -156,6 +205,20 @@ export function calculateNutrition(
     }
   }
   const perServing = Object.fromEntries(NUTRIENT_KEYS.map((k) => [k, round(total[k] / servings, k)])) as Nutrients;
+  const microTotal = Object.fromEntries(MICRO_KEYS.map((k) => [k, 0])) as Micros;
+  const microsIncomplete = new Set<MicroKey>();
+  for (const { grams, info } of weights) {
+    if (!info.per100g) continue;
+    for (const k of MICRO_KEYS) {
+      const v = info.micros?.[k];
+      if (v === null || v === undefined) {
+        if (grams / solidGrams > SIGNIFICANT_SHARE) microsIncomplete.add(k);
+        continue;
+      }
+      microTotal[k] += (v * grams) / 100;
+    }
+  }
+  const micros = Object.fromEntries(MICRO_KEYS.map((k) => [k, roundMicro(microTotal[k] / servings)])) as Micros;
   return {
     perServing,
     incomplete: NUTRIENT_KEYS.filter((k) => incomplete.has(k)),
@@ -164,7 +227,15 @@ export function calculateNutrition(
     calculationVersion: NUTRITION_CALCULATION_VERSION,
     sources: [...sources],
     approximations: [...approximations],
+    micros,
+    microsIncomplete: MICRO_KEYS.filter((k) => microsIncomplete.has(k)),
   };
+}
+
+function roundMicro(v: number): number {
+  if (v >= 100) return Math.round(v);
+  if (v >= 10) return Math.round(v * 10) / 10;
+  return Math.round(v * 100) / 100;
 }
 
 function round(v: number, k: NutrientKey): number {
@@ -258,4 +329,19 @@ export function formatAmount(line: Pick<IngredientLine, 'quantity' | 'unit'> & {
   }
   const [one, many] = UNIT_LABEL[line.unit];
   return `${text} ${plural ? many : one}`;
+}
+
+/**
+ * Amount in metric units for "Convert units": spoons, cups, katoris and pieces become
+ * grams (water in ml), scaled to the chosen servings. Lines already in g or ml are unchanged.
+ */
+export function formatMetric(
+  line: Pick<IngredientLine, 'quantity' | 'unit' | 'ingredient'> & { pieceName?: string; grams: number | null },
+  fromServings: number,
+  toServings: number,
+): string {
+  if (line.unit === 'g' || line.unit === 'ml' || line.grams === null) return formatAmount(line, fromServings, toServings);
+  const g = (line.grams * toServings) / fromServings;
+  const shown = g >= 20 ? Math.round(g / 5) * 5 : g >= 2 ? Math.round(g) : Math.round(g * 10) / 10;
+  return `${shown} ${line.ingredient === 'water' ? 'ml' : 'g'}`;
 }

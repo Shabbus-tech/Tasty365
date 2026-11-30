@@ -47,6 +47,7 @@ function toInfo(e: CatalogueEntry): IngredientInfo {
     hindi: e.hindi,
     aliases: e.aliases,
     per100g: usda ? usda.per100g : null,
+    micros: usda ? usda.micros : null,
     source: usda ? { dataset: USDA_DATASET, fdcId: e.fdcId!, description: usda.description } : null,
     gramsPer,
     pieceName: e.pieceName,

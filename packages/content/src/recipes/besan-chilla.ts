@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'बेसन चीला',
   description: 'Quick gram-flour pancakes with onion, tomato and coriander. Ready in 15 minutes with pantry staples.',
   cuisine: 'north_indian',
+  dishType: 'breakfast',
   mealTypes: ['breakfast', 'snack'],
   servings: 2,
   prepMinutes: 5,

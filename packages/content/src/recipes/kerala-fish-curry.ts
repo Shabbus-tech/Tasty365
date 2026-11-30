@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'मछली करी',
   description: 'Mackerel simmered in a tangy tamarind and coconut milk gravy, cooked the Kerala way with coconut oil.',
   cuisine: 'kerala',
+  dishType: 'curry',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 15,

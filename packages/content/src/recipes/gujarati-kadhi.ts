@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'गुजराती कढ़ी',
   description: 'A thin, sweet-and-sour yogurt and gram-flour soup tempered with cumin and ginger. Light and soothing with rice or khichdi.',
   cuisine: 'gujarati',
+  dishType: 'curry',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 5,

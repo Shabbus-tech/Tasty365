@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'आलू गोभी',
   description: 'Dry-style cauliflower and potato with turmeric, cumin and ginger. A dependable everyday sabzi for roti.',
   cuisine: 'punjabi',
+  dishType: 'side',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 15,

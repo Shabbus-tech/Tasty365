@@ -7,6 +7,7 @@ import { logCooked } from "@tasty365/api";
 import { formatAmount, type Recipe } from "@tasty365/core";
 import { getRecipe } from "@tasty365/content";
 import { Button, Notice } from "@/components/ui";
+import { StepTimer } from "./step-timer";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
 
@@ -70,7 +71,7 @@ export function CookMode({ slug }: { slug: string }) {
           <section className="space-y-4">
             <p className="text-sm font-semibold text-primary">Step {step + 1} of {total}</p>
             <p className="text-2xl leading-relaxed md:text-3xl">{recipe.steps[step]!.text}</p>
-            {recipe.steps[step]!.minutes && <p className="text-text-muted">About {recipe.steps[step]!.minutes} min</p>}
+            {recipe.steps[step]!.minutes && <StepTimer key={step} minutes={recipe.steps[step]!.minutes!} />}
           </section>
         )}
         {done && <Finished slug={slug} />}

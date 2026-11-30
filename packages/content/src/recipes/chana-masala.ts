@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'छोले मसाला',
   description: 'Chickpeas simmered in a tangy onion-tomato masala. Hearty, high in fibre and even better the next day.',
   cuisine: 'punjabi',
+  dishType: 'curry',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 15,

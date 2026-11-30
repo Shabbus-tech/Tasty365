@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'चिकन करी',
   description: 'Boneless chicken thigh in an onion-tomato gravy with yogurt and whole spices. Lighter than restaurant curries, full of flavour.',
   cuisine: 'north_indian',
+  dishType: 'curry',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 15,

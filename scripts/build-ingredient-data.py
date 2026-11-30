@@ -18,6 +18,15 @@ NUTRIENTS = {  # USDA nutrient id -> our key (all per 100 g)
     "1008": "kcal", "1003": "protein", "1005": "carbs", "1004": "fat",
     "1079": "fibre", "2000": "sugar", "1093": "sodiumMg", "1258": "satFat",
 }
+# Vitamins, minerals and fat breakdown (per 100 g). Must match MICRO_KEYS in packages/core/src/nutrition.ts.
+MICROS = {
+    "1253": "cholesterolMg", "1257": "transFat", "1292": "monoFat", "1293": "polyFat",
+    "1092": "potassiumMg", "1087": "calciumMg", "1089": "ironMg", "1090": "magnesiumMg",
+    "1091": "phosphorusMg", "1095": "zincMg", "1106": "vitaminAUg", "1162": "vitaminCMg",
+    "1114": "vitaminDUg", "1109": "vitaminEMg", "1185": "vitaminKUg", "1165": "thiaminMg",
+    "1166": "riboflavinMg", "1167": "niacinMg", "1175": "vitaminB6Mg", "1177": "folateUg",
+    "1178": "vitaminB12Ug",
+}
 
 def main(src: str) -> None:
     d = pathlib.Path(src)
@@ -28,16 +37,19 @@ def main(src: str) -> None:
     if missing:
         sys.exit(f"FDC ids not found in dataset: {sorted(missing)}")
     per100 = {f: {k: None for k in NUTRIENTS.values()} for f in wanted}
+    micros = {f: {k: None for k in MICROS.values()} for f in wanted}
     for r in csv.DictReader(open(d / "food_nutrient.csv")):
         if r["fdc_id"] in wanted and r["nutrient_id"] in NUTRIENTS:
             per100[r["fdc_id"]][NUTRIENTS[r["nutrient_id"]]] = round(float(r["amount"]), 3)
+        elif r["fdc_id"] in wanted and r["nutrient_id"] in MICROS:
+            micros[r["fdc_id"]][MICROS[r["nutrient_id"]]] = round(float(r["amount"]), 3)
     portions = {f: {} for f in wanted}
     for r in csv.DictReader(open(d / "food_portion.csv")):
         if r["fdc_id"] in wanted and r["modifier"] and float(r["amount"] or 0) > 0:
             grams = round(float(r["gram_weight"]) / float(r["amount"]), 2)
             portions[r["fdc_id"]].setdefault(r["modifier"].strip(), grams)
     data = {
-        f: {"description": foods[f], "per100g": per100[f], "portions": portions[f]}
+        f: {"description": foods[f], "per100g": per100[f], "micros": micros[f], "portions": portions[f]}
         for f in sorted(wanted, key=int)
     }
     OUT.write_text(
@@ -47,6 +59,8 @@ def main(src: str) -> None:
         "export const USDA_DATASET = 'USDA FoodData Central SR Legacy 2018-04' as const;\n\n"
         "export interface UsdaFood {\n  description: string;\n"
         "  per100g: Record<'kcal' | 'protein' | 'carbs' | 'fat' | 'fibre' | 'sugar' | 'sodiumMg' | 'satFat', number | null>;\n"
+        "  /** Vitamins, minerals and fat breakdown per 100 g (null = not reported). */\n"
+        f"  micros: Record<{' | '.join(repr(k) for k in MICROS.values())}, number | null>;\n"
         "  portions: Record<string, number>;\n}\n\n"
         f"export const USDA_FOODS: Record<string, UsdaFood> = {json.dumps(data, indent=2, ensure_ascii=False)};\n"
     )

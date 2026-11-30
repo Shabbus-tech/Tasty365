@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'जीरा राइस',
   description: 'Fluffy basmati-style rice tempered with cumin seeds and ghee. The simplest upgrade for any dal or curry.',
   cuisine: 'north_indian',
+  dishType: 'rice',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 5,

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, Clock, Leaf, Search, Sparkles, Wheat } from "lucide-react";
+import { CalendarDays, Clock, Leaf, Refrigerator, Search, Sparkles } from "lucide-react";
 import { RECIPES } from "@tasty365/content";
 import { Greeting } from "@/components/greeting";
 import { BannerCarousel, type Banner } from "@/components/home/banner-carousel";
@@ -22,7 +22,7 @@ const SPOTLIGHT: Banner[] = [
 const SHORTCUTS = [
   { label: "Under 15 min", icon: Clock, href: "/discover?time=15" },
   { label: "High protein", icon: Sparkles, href: "/discover?tag=high_protein" },
-  { label: "High fibre", icon: Wheat, href: "/discover?tag=high_fibre" },
+  { label: "What can I cook?", icon: Refrigerator, href: "/what-can-i-cook" },
   { label: "Plan my week", icon: CalendarDays, href: "/planner" },
 ];
 
@@ -55,6 +55,11 @@ export default function HomePage() {
           <div className="relative space-y-5 px-4 pb-8 md:px-6">
             <BannerCarousel banners={HERO} label="Featured collections" onDark />
             <CategoryBubbles />
+            <p className="text-center">
+              <Link href="/explore" className="inline-block rounded-full bg-surface/15 px-4 py-1.5 text-sm font-semibold text-on-primary ring-1 ring-on-primary/40 hover:bg-surface/25">
+                All categories →
+              </Link>
+            </p>
           </div>
         </div>
       </section>

@@ -1,5 +1,15 @@
 # Changelog
 
+## Richer nutrition and cooking tools (inspired by best-in-class recipe apps)
+
+- **All nutrients**: 21 more per serving from USDA — cholesterol, fat breakdown, potassium, calcium, iron, magnesium, phosphorus, zinc, vitamins A, C, D, E, K and B-vitamins — with **% Daily Value** (US FDA, 2,000 kcal reference). "≥" marks values where an ingredient has no data.
+- **Balance score (1–10)**: a published nutrient-density score per 500 kcal — credit for protein, fibre, potassium, magnesium, iron, calcium, vitamins A and C and folate; penalty for saturated fat, sodium and *added* sugar (natural sugars aren't penalised). Green "Helps balance" and red "Worth limiting" bars, with "How is this calculated?". Not a health rating for individuals.
+- **Recipe page**: units toggle (cups & spoons / grams), **Add to grocery list** (this week, skips water and garnishes), sticky Save / Start cooking bar on phones.
+- **Cooking mode**: timers for timed steps (pause/resume/reset, beep and vibration).
+- **What can I cook?** (`/what-can-i-cook`): pick ingredients; recipes ranked by how many main ingredients you have (salt, spices and oil assumed), with diet and allergy filters.
+- **Explore categories** (`/explore`): photo tiles with counts by collection, meal, diet, health goal, time and cuisine.
+- Dish types added to 15 older recipes. Shared logic in core (`balance.ts`, `cook-with.ts`, `formatMetric`), tested; e2e for every feature.
+
 ## Footer, About, FAQ and Contact
 
 - **Footer** on every web page: logo and positioning, Explore / Tasty365 / Legal links, "© YEAR Tasty365. All rights reserved." (year fixed at build time) and a short guidance note.

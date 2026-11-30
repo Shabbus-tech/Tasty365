@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'टमाटर पप्पू',
   description: 'Toor dal cooked with plenty of tomatoes and green chillies, finished with a garlic and mustard tadka. Tangy, spicy and very Andhra.',
   cuisine: 'andhra',
+  dishType: 'dal',
   mealTypes: ['lunch', 'dinner'],
   servings: 4,
   prepMinutes: 10,

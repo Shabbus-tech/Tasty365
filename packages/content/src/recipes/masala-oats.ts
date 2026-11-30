@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'मसाला ओट्स',
   description: 'Savoury oats cooked like upma with onion, tomato, carrot and peas. A warm, fibre-rich breakfast in 15 minutes.',
   cuisine: 'indian_fusion',
+  dishType: 'breakfast',
   mealTypes: ['breakfast'],
   servings: 2,
   prepMinutes: 5,

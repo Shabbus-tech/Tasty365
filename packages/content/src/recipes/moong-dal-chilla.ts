@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'मूंग दाल चीला',
   description: 'Savoury pancakes made from soaked yellow moong dal — a protein-rich breakfast that needs no flour and cooks in minutes.',
   cuisine: 'north_indian',
+  dishType: 'breakfast',
   mealTypes: ['breakfast', 'snack'],
   servings: 2,
   prepMinutes: 10,
