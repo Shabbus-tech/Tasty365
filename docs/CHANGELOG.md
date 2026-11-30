@@ -2,7 +2,7 @@
 
 ## Real recipe photos
 
-- 62 of 63 recipes now show **real food photos** from Wikimedia Commons instead of emoji, on web and mobile. Only licences that allow commercial use are accepted (CC0, public domain, CC BY, CC BY-SA); each recipe page credits the photographer and licence with links, and labels the photo as illustrative.
+- All recipes now show **real food photos** from Wikimedia Commons instead of emoji, on web and mobile. Only licences that allow commercial use are accepted (CC0, public domain, CC BY, CC BY-SA); each recipe page credits the photographer and licence with links, and labels the photo as illustrative.
 - Photos are cropped to 800×600, stripped of metadata and served by the website (`apps/web/public/recipe-photos`); the mobile app loads them from there (cached), with the emoji as placeholder while loading, offline, or when a recipe has no photo yet.
 - Credits live in `packages/content/data/photos.json`; tests check every photo's file, licence (no NC/ND), author and source, and that no email addresses are published.
 - Recipe pages include the photo in search-engine data and link previews.
