@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "kale-potato-soup",
+  emoji: "🥔",
+  title: "Kale Potato Soup",
+  description: "Potatoes simmered with garlic, then loaded with kale. Rustic and comforting.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "minced"},
+    {"ingredient": "potato", "quantity": 2, "unit": "piece", "note": "diced"},
+    {"ingredient": "water", "quantity": 700, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "kale", "quantity": 3, "unit": "cup", "note": "chopped"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Sauté the onion and garlic in the oil.", "minutes": 4},
+    {"text": "Add the potato, water and salt; simmer until tender.", "minutes": 15},
+    {"text": "Add the kale and cook until wilted.", "minutes": 4},
+    {"text": "Blend lightly if you like."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

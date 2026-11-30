@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "broccoli-soup",
+  emoji: "🥦",
+  title: "Broccoli Soup",
+  description: "Broccoli and potato simmered and blended until creamy — no cream needed — with lemon and pepper.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "potato", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "broccoli", "quantity": 3, "unit": "cup", "note": "florets"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 10, "unit": "ml"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Sauté the onion in the oil.", "minutes": 4},
+    {"text": "Add the potato, broccoli, water and salt."},
+    {"text": "Simmer until tender.", "minutes": 15},
+    {"text": "Blend, then add lemon and pepper."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

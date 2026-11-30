@@ -165,6 +165,12 @@ describe('recipe photos', () => {
     for (const slug of PHOTO_SLUGS) {
       expect(getRecipe(slug), `${slug} is a recipe`).toBeDefined();
       const p = photoFor(slug)!;
+      if (p.own) {
+        // The brand's own photos (Tasty365 cookbook): no third-party credit needed.
+        expect(p.author, slug).toBe('Tasty365');
+        expect(photoCredit(p)).toMatch(/^Photo: /);
+        continue;
+      }
       expect(p.license, slug).toMatch(ALLOWED_PHOTO_LICENSES);
       expect(p.license, `${slug}: no non-commercial or no-derivatives licences`).not.toMatch(/NC|ND/);
       expect(p.author.length, `${slug} author`).toBeGreaterThan(1);

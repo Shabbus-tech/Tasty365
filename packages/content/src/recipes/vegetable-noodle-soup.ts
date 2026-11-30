@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "vegetable-noodle-soup",
+  emoji: "🍜",
+  title: "Vegetable Noodle Soup",
+  description: "Ginger-scented broth with mushrooms, carrot, bok choy and rice noodles.",
+  cuisine: "asian",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 15,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tbsp", "note": "julienned"},
+    {"ingredient": "garlic", "quantity": 2, "unit": "piece", "note": "sliced"},
+    {"ingredient": "mushrooms", "quantity": 100, "unit": "g", "note": "sliced"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "julienned"},
+    {"ingredient": "water", "quantity": 800, "unit": "ml"},
+    {"ingredient": "soy_sauce", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "rice_noodles", "quantity": 80, "unit": "g"},
+    {"ingredient": "bok_choy", "quantity": 2, "unit": "cup", "note": "chopped"},
+    {"ingredient": "spring_onion", "quantity": 2, "unit": "piece", "note": "sliced"},
+  ],
+  steps: [
+    {"text": "Sauté the ginger, garlic and mushrooms in the oil.", "minutes": 3},
+    {"text": "Add the water, soy sauce and carrot; simmer.", "minutes": 5},
+    {"text": "Add the noodles and bok choy; cook according to the noodle directions. Top with spring onion.", "minutes": 5},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

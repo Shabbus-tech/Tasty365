@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "butternut-squash-soup",
+  emoji: "🎃",
+  title: "Butternut Squash Soup",
+  description: "Roasted butternut squash blended with onion, garlic and sage into a naturally sweet, velvety soup.",
+  cuisine: "american",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 35,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "butternut_squash", "quantity": 3, "unit": "cup", "note": "cubed"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 2, "unit": "piece"},
+    {"ingredient": "sage", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 500, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Roast the squash with half the oil at 200 °C until tender (or simmer it in the soup instead).", "minutes": 25},
+    {"text": "Sauté the onion and garlic in the remaining oil.", "minutes": 4},
+    {"text": "Add the squash, sage, water and salt."},
+    {"text": "Simmer briefly, then blend.", "minutes": 5},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

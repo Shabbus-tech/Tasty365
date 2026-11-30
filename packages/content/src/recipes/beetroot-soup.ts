@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "beetroot-soup",
+  emoji: "🫜",
+  title: "Beetroot Soup",
+  description: "Earthy beetroot and carrot simmered and blended into a deep-pink soup with lemon and fresh dill.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 30,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "beetroot", "quantity": 2, "unit": "piece", "note": "peeled and diced"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+    {"ingredient": "dill", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+  ],
+  steps: [
+    {"text": "Sauté the onion and carrot in the oil.", "minutes": 5},
+    {"text": "Add the beetroot, water and salt; simmer until soft.", "minutes": 25},
+    {"text": "Blend and brighten with lemon juice; scatter with dill."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "chickpea-tomato-soup",
+  emoji: "🫘",
+  title: "Chickpea Tomato Soup",
+  description: "Chickpeas simmered in a garlicky tomato broth with smoked paprika; a few are mashed for body.",
+  cuisine: "mediterranean",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "minced"},
+    {"ingredient": "tomato", "quantity": 4, "unit": "piece", "note": "chopped"},
+    {"ingredient": "canned_chickpeas", "quantity": 240, "unit": "g", "note": "drained"},
+    {"ingredient": "paprika", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Sauté the onion and garlic in the oil.", "minutes": 4},
+    {"text": "Add the tomatoes, chickpeas, paprika, water and salt."},
+    {"text": "Simmer 20 minutes; mash a few chickpeas for body.", "minutes": 20},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

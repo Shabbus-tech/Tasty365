@@ -1,5 +1,11 @@
 # Changelog
 
+## Vegan soups from the Tasty365 cookbook (116 recipes)
+
+- **28 vegan soups** added from the *Tasty365 Vegan Soup Cookbook* (the cookbook's Roasted Pumpkin Soup and Minestrone already existed). Quantities were written for 2 servings; nutrition, allergens and tags are calculated by the app (the cookbook's nutrition figures were placeholders and were not used). "Stock" is water plus measured salt, with a tip to use low-salt stock.
+- **17 new USDA ingredients** (leek, kale, butternut squash, bok choy, French beans, tofu, miso, rice noodles, white beans, plant milk, thyme, rosemary, sage, dill, nutmeg, Thai curry paste (approximate), orzo).
+- **Cookbook photos** for 29 soups (incl. existing pumpkin soup and minestrone), credited "Photo: Tasty365". The cookbook's photos are one page late from soup 21 onwards; they were re-matched. Lemony Orzo has no cookbook photo and keeps its emoji. The photos are small (324×162) and should be replaced by the originals when available.
+
 ## Onboarding improvements and deeper personalisation
 
 - **Onboarding (web + mobile, also used to edit preferences from Profile)**: clearer diet descriptions; allergy step with new wording, **mustard** added, custom allergies as removable chips, and an allergy disclaimer; cuisines grouped (Indian / International) with search and "Explore more cuisines", 10 new cuisines (Goan, Kashmiri, Assamese, Odisha, Chinese, Japanese, Thai, Korean, French, Greek; Tamil → Tamil Nadu); goals step renamed "What would you like to focus on?" with descriptions and 3 new goals (more fibre, reduce added sugar, weight management); kitchen step with clearer questions, disliked ingredients as chips with quick-add suggestions, and new optional **cooking skill, kitchen equipment and spice level**.

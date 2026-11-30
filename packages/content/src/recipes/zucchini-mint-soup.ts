@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "zucchini-mint-soup",
+  emoji: "🥒",
+  title: "Zucchini Mint Soup",
+  description: "Light, fresh zucchini soup blended with mint and lemon. Lovely warm or chilled.",
+  cuisine: "mediterranean",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 18,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "zucchini", "quantity": 2, "unit": "piece", "note": "sliced"},
+    {"ingredient": "potato", "quantity": 0.5, "unit": "piece", "note": "diced"},
+    {"ingredient": "water", "quantity": 500, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "mint_leaves", "quantity": 3, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "lemon_juice", "quantity": 10, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Sauté the onion in the oil.", "minutes": 4},
+    {"text": "Add the zucchini, potato, water and salt; simmer until tender.", "minutes": 12},
+    {"text": "Blend, then stir in the mint and lemon."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

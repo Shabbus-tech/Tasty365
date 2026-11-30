@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "clear-vegetable-soup",
+  emoji: "🍵",
+  title: "Clear Vegetable Soup",
+  description: "A light, clear broth with carrot, French beans, celery and cabbage, seasoned with herbs.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 18,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "celery", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "green_beans", "quantity": 0.75, "unit": "cup", "note": "chopped"},
+    {"ingredient": "green_cabbage", "quantity": 1, "unit": "cup", "note": "shredded"},
+    {"ingredient": "garlic", "quantity": 2, "unit": "piece", "note": "minced"},
+    {"ingredient": "water", "quantity": 700, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Dice the vegetables."},
+    {"text": "Sauté the carrot, celery and garlic in the oil.", "minutes": 3},
+    {"text": "Add the remaining vegetables, water and salt."},
+    {"text": "Simmer until tender; season with pepper and herbs.", "minutes": 12},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

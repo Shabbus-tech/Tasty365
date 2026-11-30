@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "cabbage-vegetable-soup",
+  emoji: "🥬",
+  title: "Cabbage Vegetable Soup",
+  description: "A light, chunky soup of cabbage, carrot, celery and tomato.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 30,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "celery", "quantity": 2, "unit": "piece", "note": "diced"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "green_cabbage", "quantity": 3, "unit": "cup", "note": "shredded"},
+    {"ingredient": "tomato", "quantity": 2, "unit": "piece", "note": "chopped"},
+    {"ingredient": "water", "quantity": 700, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Sauté the carrot, celery and onion in the oil.", "minutes": 5},
+    {"text": "Add the cabbage, tomato, water and salt."},
+    {"text": "Simmer 20–25 minutes until the vegetables are tender; season with pepper.", "minutes": 25},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

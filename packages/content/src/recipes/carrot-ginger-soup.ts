@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "carrot-ginger-soup",
+  emoji: "🥕",
+  title: "Carrot Ginger Soup",
+  description: "Sweet carrots and warming ginger blended into a smooth, bright soup with a squeeze of lemon.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tbsp", "note": "grated"},
+    {"ingredient": "carrot", "quantity": 5, "unit": "piece", "note": "sliced"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Sauté the onion and ginger in the oil.", "minutes": 5},
+    {"text": "Add the carrots, water and salt."},
+    {"text": "Simmer until tender, about 20 minutes.", "minutes": 20},
+    {"text": "Blend and finish with lemon juice."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

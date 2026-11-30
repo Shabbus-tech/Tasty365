@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "lemony-orzo-vegetable-soup",
+  emoji: "🍋",
+  title: "Lemony Orzo Vegetable Soup",
+  description: "Orzo pasta with zucchini, carrot and peas in a light broth, brightened with plenty of lemon.",
+  cuisine: "greek",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 18,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "zucchini", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "garlic", "quantity": 2, "unit": "piece", "note": "minced"},
+    {"ingredient": "water", "quantity": 800, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "orzo", "quantity": 60, "unit": "g"},
+    {"ingredient": "green_peas", "quantity": 75, "unit": "g"},
+    {"ingredient": "lemon_juice", "quantity": 25, "unit": "ml"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Sauté the carrot, zucchini and garlic in the oil.", "minutes": 5},
+    {"text": "Add the water, salt and orzo; simmer until the pasta is nearly done.", "minutes": 8},
+    {"text": "Add the peas, cook 2 minutes and finish with lemon and pepper.", "minutes": 2},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

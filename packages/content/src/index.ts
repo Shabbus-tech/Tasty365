@@ -88,6 +88,34 @@ import rogan_josh from './recipes/rogan-josh';
 import spinach_mushroom_frittata from './recipes/spinach-mushroom-frittata';
 import tandoori_chicken from './recipes/tandoori-chicken';
 import tuna_bean_salad from './recipes/tuna-bean-salad';
+import beetroot_soup from './recipes/beetroot-soup';
+import black_bean_soup from './recipes/black-bean-soup';
+import broccoli_soup from './recipes/broccoli-soup';
+import butternut_squash_soup from './recipes/butternut-squash-soup';
+import cabbage_vegetable_soup from './recipes/cabbage-vegetable-soup';
+import carrot_ginger_soup from './recipes/carrot-ginger-soup';
+import cauliflower_soup from './recipes/cauliflower-soup';
+import celery_apple_soup from './recipes/celery-apple-soup';
+import chickpea_tomato_soup from './recipes/chickpea-tomato-soup';
+import clear_vegetable_soup from './recipes/clear-vegetable-soup';
+import creamy_mushroom_soup from './recipes/creamy-mushroom-soup';
+import green_pea_soup from './recipes/green-pea-soup';
+import kale_potato_soup from './recipes/kale-potato-soup';
+import lemony_orzo_vegetable_soup from './recipes/lemony-orzo-vegetable-soup';
+import miso_tofu_soup from './recipes/miso-tofu-soup';
+import moroccan_chickpea_soup from './recipes/moroccan-chickpea-soup';
+import potato_leek_soup from './recipes/potato-leek-soup';
+import quinoa_vegetable_soup from './recipes/quinoa-vegetable-soup';
+import red_lentil_vegetable_soup from './recipes/red-lentil-vegetable-soup';
+import roasted_red_pepper_soup from './recipes/roasted-red-pepper-soup';
+import spinach_pea_soup from './recipes/spinach-pea-soup';
+import sweet_corn_soup from './recipes/sweet-corn-soup';
+import thai_coconut_vegetable_soup from './recipes/thai-coconut-vegetable-soup';
+import tomato_basil_soup from './recipes/tomato-basil-soup';
+import vegetable_noodle_soup from './recipes/vegetable-noodle-soup';
+import vegetable_rice_soup from './recipes/vegetable-rice-soup';
+import white_bean_rosemary_soup from './recipes/white-bean-rosemary-soup';
+import zucchini_mint_soup from './recipes/zucchini-mint-soup';
 
 /** To add a recipe: create src/recipes/<slug>.ts and list it here. */
 const SOURCES = [
@@ -179,6 +207,34 @@ const SOURCES = [
   spinach_mushroom_frittata,
   tandoori_chicken,
   tuna_bean_salad,
+  beetroot_soup,
+  black_bean_soup,
+  broccoli_soup,
+  butternut_squash_soup,
+  cabbage_vegetable_soup,
+  carrot_ginger_soup,
+  cauliflower_soup,
+  celery_apple_soup,
+  chickpea_tomato_soup,
+  clear_vegetable_soup,
+  creamy_mushroom_soup,
+  green_pea_soup,
+  kale_potato_soup,
+  lemony_orzo_vegetable_soup,
+  miso_tofu_soup,
+  moroccan_chickpea_soup,
+  potato_leek_soup,
+  quinoa_vegetable_soup,
+  red_lentil_vegetable_soup,
+  roasted_red_pepper_soup,
+  spinach_pea_soup,
+  sweet_corn_soup,
+  thai_coconut_vegetable_soup,
+  tomato_basil_soup,
+  vegetable_noodle_soup,
+  vegetable_rice_soup,
+  white_bean_rosemary_soup,
+  zucchini_mint_soup,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

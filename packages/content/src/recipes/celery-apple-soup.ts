@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "celery-apple-soup",
+  emoji: "🍏",
+  title: "Celery Apple Soup",
+  description: "Celery and apple simmered with potato for a gently sweet, savoury soup finished with black pepper.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "celery", "quantity": 4, "unit": "piece", "note": "sliced"},
+    {"ingredient": "apple", "quantity": 1, "unit": "piece", "note": "peeled and chopped"},
+    {"ingredient": "potato", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.5, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Sauté the onion and celery in the oil.", "minutes": 5},
+    {"text": "Add the apple, potato, water and salt."},
+    {"text": "Simmer until soft.", "minutes": 18},
+    {"text": "Blend and season with black pepper."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

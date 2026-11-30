@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "roasted-red-pepper-soup",
+  emoji: "🫑",
+  title: "Roasted Red Pepper Soup",
+  description: "Sweet roasted red peppers and tomatoes blended with garlic into a smoky, silky soup.",
+  cuisine: "mediterranean",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 35,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "red_capsicum", "quantity": 3, "unit": "piece", "note": "halved and deseeded"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "chopped"},
+    {"ingredient": "tomato", "quantity": 2, "unit": "piece", "note": "chopped"},
+    {"ingredient": "water", "quantity": 400, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "paprika", "quantity": 0.5, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Roast the peppers at 220 °C (or char over a gas flame) until softened and lightly charred.", "minutes": 20},
+    {"text": "Sauté the onion and garlic in the oil, then add the tomatoes, peppers, paprika, water and salt.", "minutes": 6},
+    {"text": "Simmer 10 minutes and blend.", "minutes": 10},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

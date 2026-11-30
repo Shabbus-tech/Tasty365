@@ -49,6 +49,11 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_on_pancake.jpg"
     },
+    "beetroot-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "besan-chilla": {
       "author": "Mdsmds0",
       "license": "CC BY-SA 4.0",
@@ -61,6 +66,26 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhindi_Masala.jpg"
     },
+    "black-bean-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "broccoli-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "butternut-squash-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "cabbage-vegetable-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "caesar-salad": {
       "author": "Banej",
       "license": "CC BY-SA 4.0",
@@ -72,6 +97,21 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caprese-1.jpg"
+    },
+    "carrot-ginger-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "cauliflower-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "celery-apple-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     },
     "chana-masala": {
       "author": "Billjones94",
@@ -127,17 +167,32 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_in_Araku_Valley,_Andhra_Pradesh_01.jpg"
     },
+    "chickpea-tomato-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "chingri-malai-curry": {
       "author": "Prads2189",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawn_Malai_Curry.jpg"
     },
+    "clear-vegetable-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "coleslaw": {
       "author": "Stanistani",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coleslaw_at_Charlies.jpg"
+    },
+    "creamy-mushroom-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     },
     "curd-fruit-parfait": {
       "author": "Kolforn",
@@ -211,6 +266,11 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BB%D0%B0%D1%82%D0%B0_%D1%81%D0%BE_%D0%BC%D0%BE%D1%80%D0%BA%D0%BE%D0%B2,_%D1%86%D0%B2%D0%B5%D0%BA%D0%BB%D0%BE_%D0%B8_%D1%80%D0%BE%D1%82%D0%BA%D0%B2%D0%B8%D1%86%D0%B0.jpg"
     },
+    "green-pea-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "grilled-chicken-salad": {
       "author": "Prayitno",
       "license": "CC BY 2.0",
@@ -234,6 +294,11 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeera_Rice_Recipe_-_A_Main_Course_Recipe_From_Indian_Cuisine_By_Sonia_Goyal.jpg"
+    },
+    "kale-potato-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     },
     "keema-matar": {
       "author": "Fatimahope",
@@ -326,10 +391,14 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corn_and_black_bean_salad.jpg"
     },
     "minestrone": {
-      "author": "Katrin Morenz from Aachen, Deutschland",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg"
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "miso-tofu-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     },
     "moong-dal-chilla": {
       "author": "NAVYA",
@@ -342,6 +411,11 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sprouts_Salad_with_Corn.JPG"
+    },
+    "moroccan-chickpea-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     },
     "mushroom-matar": {
       "author": "Dr. Raju Kasambe",
@@ -403,6 +477,11 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peanut_Salad.jpg"
     },
+    "potato-leek-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "prawn-masala": {
       "author": "Silpajoset",
       "license": "CC BY-SA 4.0",
@@ -422,10 +501,9 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baja_Bean_Salad_(8254245560).jpg"
     },
     "pumpkin-soup": {
-      "author": "MOs810",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pumpkin_soup_preparation.jpg"
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     },
     "quinoa-salad": {
       "author": "Geoff Peters from Vancouver, BC, Canada",
@@ -433,11 +511,26 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5045982815).jpg"
     },
+    "quinoa-vegetable-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "rajma": {
       "author": "Monali.mishra",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rajmamasala.jpg"
+    },
+    "red-lentil-vegetable-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "roasted-red-pepper-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     },
     "rogan-josh": {
       "author": "Spice Eats",
@@ -463,6 +556,16 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A4%D1%80%D0%B8%D1%82%D0%B0%D1%82%D0%B0_%D1%81%D0%BE_%D1%81%D0%BF%D0%B0%D0%BD%D0%B0%D1%9C_(02).jpg"
     },
+    "spinach-pea-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "sweet-corn-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "sweet-potato-chaat": {
       "author": "Ranganm2021",
       "license": "CC BY-SA 4.0",
@@ -481,11 +584,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tandoori_chicken_Indian.jpg"
     },
+    "thai-coconut-vegetable-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "tomato-basil-pasta": {
       "author": "Georges Seguin",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penne_with_tomato_20100915.jpg"
+    },
+    "tomato-basil-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     },
     "tuna-bean-salad": {
       "author": "Adesolive",
@@ -505,6 +618,16 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%A6%96%E0%A6%BF%E0%A6%9A%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF_(Khichuri)-MA18.jpg"
     },
+    "vegetable-noodle-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
+    "vegetable-rice-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "vegetable-sambar": {
       "author": "Samphotography",
       "license": "CC BY-SA 4.0",
@@ -523,11 +646,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waldorfsalat.jpg"
     },
+    "white-bean-rosemary-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
+    },
     "whole-wheat-roti": {
       "author": "Gaurav Dhwaj Khadka",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chapati_1.jpg"
+    },
+    "zucchini-mint-soup": {
+      "author": "Tasty365",
+      "license": "Tasty365 Vegan Soup Cookbook",
+      "own": true
     }
   }
 }

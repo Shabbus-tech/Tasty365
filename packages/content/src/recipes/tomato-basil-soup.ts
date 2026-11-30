@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "tomato-basil-soup",
+  emoji: "🍅",
+  title: "Classic Tomato Basil Soup",
+  description: "Ripe tomatoes simmered with onion and garlic, blended smooth and finished with fresh basil.",
+  cuisine: "italian",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "chopped"},
+    {"ingredient": "tomato", "quantity": 6, "unit": "piece", "note": "chopped"},
+    {"ingredient": "water", "quantity": 400, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "basil", "quantity": 0.25, "unit": "cup", "note": "torn"},
+  ],
+  steps: [
+    {"text": "Sauté the onion and garlic in the oil until soft.", "minutes": 5},
+    {"text": "Add the tomatoes, water and salt; simmer 20 minutes.", "minutes": 20},
+    {"text": "Blend smooth."},
+    {"text": "Stir in the basil and season with pepper."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

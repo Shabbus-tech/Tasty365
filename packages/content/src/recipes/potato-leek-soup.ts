@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "potato-leek-soup",
+  emoji: "🥔",
+  title: "Potato Leek Soup",
+  description: "A French classic: soft leeks and potatoes blended until velvety with a splash of plant milk.",
+  cuisine: "french",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "leek", "quantity": 2, "unit": "piece", "note": "washed well and sliced"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "chopped"},
+    {"ingredient": "potato", "quantity": 2, "unit": "piece", "note": "diced"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "plant_milk", "quantity": 100, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Wash the leeks well and slice."},
+    {"text": "Sauté the leeks and onion in the oil until soft.", "minutes": 6},
+    {"text": "Add the potatoes, water and salt; simmer until tender.", "minutes": 18},
+    {"text": "Blend and add the plant milk and pepper."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

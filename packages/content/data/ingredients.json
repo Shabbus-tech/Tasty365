@@ -1715,6 +1715,250 @@
       "aisle": "grains_pulses",
       "piece": 41,
       "pieceName": "wrap"
+    },
+    {
+      "id": "leek",
+      "name": "Leek",
+      "fdcId": 169246,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "aisle": "vegetables",
+      "piece": "leek",
+      "pieceName": "medium",
+      "overrides": {
+        "cup": 89
+      }
+    },
+    {
+      "id": "kale",
+      "name": "Kale",
+      "fdcId": 168421,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 21
+      },
+      "note": "Cup = loosely packed chopped leaves."
+    },
+    {
+      "id": "butternut_squash",
+      "name": "Butternut squash",
+      "aliases": [
+        "squash"
+      ],
+      "fdcId": 169295,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 140
+      }
+    },
+    {
+      "id": "bok_choy",
+      "name": "Bok choy (pak choi)",
+      "aliases": [
+        "pak choi",
+        "pak choy"
+      ],
+      "fdcId": 170390,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 70
+      }
+    },
+    {
+      "id": "green_beans",
+      "name": "French beans (green beans)",
+      "aliases": [
+        "beans",
+        "french beans"
+      ],
+      "hindi": "फ्रेंच बीन्स",
+      "fdcId": 169961,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 100
+      }
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu (firm)",
+      "aliases": [
+        "bean curd"
+      ],
+      "fdcId": 172475,
+      "animal": "none",
+      "allergens": [
+        "soy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs",
+      "overrides": {
+        "cup": 252
+      }
+    },
+    {
+      "id": "miso",
+      "name": "Miso paste",
+      "fdcId": 172442,
+      "animal": "none",
+      "allergens": [
+        "soy"
+      ],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "note": "Check the label: some miso contains barley (gluten)."
+    },
+    {
+      "id": "rice_noodles",
+      "name": "Rice noodles (dry)",
+      "aliases": [
+        "noodles"
+      ],
+      "fdcId": 169742,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
+    },
+    {
+      "id": "white_beans",
+      "name": "White beans (canned, drained)",
+      "aliases": [
+        "cannellini",
+        "beans"
+      ],
+      "fdcId": 175204,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 180
+      },
+      "note": "USDA lists canned beans with their liquid; drained weight used per cup."
+    },
+    {
+      "id": "plant_milk",
+      "name": "Plant milk (unsweetened soy; or oat)",
+      "aliases": [
+        "soy milk",
+        "oat milk",
+        "soya milk"
+      ],
+      "fdcId": 172446,
+      "animal": "none",
+      "allergens": [
+        "soy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs",
+      "approximate": true,
+      "note": "Soy milk is used as the reference; oat milk is similar in calories with less protein."
+    },
+    {
+      "id": "thyme",
+      "name": "Thyme (dried)",
+      "fdcId": 170938,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 1
+      }
+    },
+    {
+      "id": "rosemary",
+      "name": "Rosemary (dried)",
+      "fdcId": 171333,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
+    },
+    {
+      "id": "sage",
+      "name": "Sage (dried)",
+      "fdcId": 170935,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
+    },
+    {
+      "id": "dill",
+      "name": "Dill (fresh)",
+      "aliases": [
+        "suva",
+        "soya leaves"
+      ],
+      "hindi": "सोआ",
+      "fdcId": 172233,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "tbsp": 1,
+        "cup": 16
+      },
+      "note": "Cup = chopped, loosely packed."
+    },
+    {
+      "id": "nutmeg",
+      "name": "Nutmeg (ground)",
+      "aliases": [
+        "jaiphal"
+      ],
+      "hindi": "जायफल",
+      "fdcId": 171326,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
+    },
+    {
+      "id": "curry_paste",
+      "name": "Thai curry paste (vegan)",
+      "fdcId": 170924,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "approximate": true,
+      "overrides": {
+        "tbsp": 16
+      },
+      "note": "Curry powder is the closest reference. Many Thai pastes contain shrimp or fish — choose one labelled vegan."
+    },
+    {
+      "id": "orzo",
+      "name": "Orzo pasta (dry)",
+      "aliases": [
+        "pasta"
+      ],
+      "fdcId": 169736,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 170
+      }
     }
   ]
 }

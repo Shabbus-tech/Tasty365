@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "creamy-mushroom-soup",
+  emoji: "🍄",
+  title: "Creamy Mushroom Soup",
+  description: "Browned mushrooms with garlic and thyme, made creamy with plant milk instead of cream.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "mushrooms", "quantity": 300, "unit": "g", "note": "sliced"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "minced"},
+    {"ingredient": "thyme", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 400, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "plant_milk", "quantity": 150, "unit": "ml", "note": "unsweetened oat or soy"},
+  ],
+  steps: [
+    {"text": "Sauté the mushrooms in the oil until browned.", "minutes": 7},
+    {"text": "Add the onion, garlic and thyme and cook until soft.", "minutes": 4},
+    {"text": "Pour in the water with the salt and simmer 15 minutes.", "minutes": 15},
+    {"text": "Blend partly or fully, then stir in the plant milk and warm through."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

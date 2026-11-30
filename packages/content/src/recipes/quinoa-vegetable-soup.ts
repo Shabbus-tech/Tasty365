@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "quinoa-vegetable-soup",
+  emoji: "🌾",
+  title: "Quinoa Vegetable Soup",
+  description: "Quinoa, beans and vegetables in a light tomato broth — a complete, protein-rich bowl.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "quinoa", "quantity": 60, "unit": "g", "note": "rinsed"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "celery", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "tomato", "quantity": 2, "unit": "piece", "note": "chopped"},
+    {"ingredient": "white_beans", "quantity": 1, "unit": "cup"},
+    {"ingredient": "water", "quantity": 800, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "oregano", "quantity": 0.5, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Rinse the quinoa."},
+    {"text": "Sauté the vegetables in the oil.", "minutes": 5},
+    {"text": "Add the quinoa, beans, tomato, oregano, water and salt; simmer 15–20 minutes until the quinoa is fluffy.", "minutes": 20},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

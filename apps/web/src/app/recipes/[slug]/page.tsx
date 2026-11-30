@@ -72,9 +72,13 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
           {photo && (
             <figcaption className="text-xs text-text-subtle">
               {photoCredit(photo)} ·{" "}
-              <a href={photo.sourceUrl} className="underline" rel="noopener" target="_blank">source</a> ·{" "}
-              <a href={photo.licenseUrl || photo.sourceUrl} className="underline" rel="noopener license" target="_blank">licence</a>
-              {" "}· Illustrative; your dish may look different.
+              {photo.sourceUrl && (
+                <>
+                  <a href={photo.sourceUrl} className="underline" rel="noopener" target="_blank">source</a> ·{" "}
+                  <a href={photo.licenseUrl || photo.sourceUrl} className="underline" rel="noopener license" target="_blank">licence</a> ·{" "}
+                </>
+              )}
+              Illustrative; your dish may look different.
             </figcaption>
           )}
         </figure>

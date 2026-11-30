@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "sweet-corn-soup",
+  emoji: "🌽",
+  title: "Creamy Sweet Corn Soup",
+  description: "Sweet corn and potato simmered, half blended for a creamy-chunky texture, with a touch of plant milk.",
+  cuisine: "american",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "sweet_corn", "quantity": 250, "unit": "g"},
+    {"ingredient": "potato", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "water", "quantity": 500, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "plant_milk", "quantity": 120, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Sauté the onion in the oil.", "minutes": 4},
+    {"text": "Add the corn, potato, water and salt."},
+    {"text": "Simmer until the potato is tender.", "minutes": 15},
+    {"text": "Blend half, stir it back in, add the plant milk and pepper."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

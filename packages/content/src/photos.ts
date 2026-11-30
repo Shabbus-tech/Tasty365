@@ -1,22 +1,22 @@
+import { brand } from '@tasty365/core';
 import raw from '../data/photos.json';
 
-/** A freely licensed recipe photo and the credit its licence requires. */
+/**
+ * A recipe photo: either the brand's own (e.g. from the Tasty365 cookbook, `own: true`)
+ * or a freely licensed one with the credit its licence requires.
+ */
 export interface RecipePhoto {
   /** Path on the website (apps/web/public), e.g. /recipe-photos/rajma.jpg. */
   path: string;
   author: string;
   license: string;
-  licenseUrl: string;
-  /** Page of the original file (Wikimedia Commons). */
-  sourceUrl: string;
+  /** Licence and source links (Wikimedia Commons photos only). */
+  licenseUrl?: string;
+  sourceUrl?: string;
+  own?: boolean;
 }
 
-interface PhotoEntry {
-  author: string;
-  license: string;
-  licenseUrl: string;
-  sourceUrl: string;
-}
+type PhotoEntry = Omit<RecipePhoto, 'path'>;
 
 const PHOTOS = raw.photos as Record<string, PhotoEntry>;
 
@@ -30,6 +30,8 @@ export function photoFor(slug: string): RecipePhoto | undefined {
 
 /** One-line credit, e.g. "Photo: Jane Doe, CC BY-SA 4.0 (cropped), via Wikimedia Commons". */
 export const photoCredit = (p: RecipePhoto) =>
-  `Photo: ${p.author}, ${p.license}${/^(CC0|Public domain)$/i.test(p.license) ? '' : ' (cropped)'}, via Wikimedia Commons`;
+  p.own
+    ? `Photo: ${brand.name}`
+    : `Photo: ${p.author}, ${p.license}${/^(CC0|Public domain)$/i.test(p.license) ? '' : ' (cropped)'}, via Wikimedia Commons`;
 
 export const PHOTO_SLUGS = Object.keys(PHOTOS);

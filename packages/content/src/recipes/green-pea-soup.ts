@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "green-pea-soup",
+  emoji: "🫛",
+  title: "Green Pea Soup",
+  description: "Sweet green peas and potato blended with fresh mint.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 18,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "green_peas", "quantity": 300, "unit": "g"},
+    {"ingredient": "potato", "quantity": 0.5, "unit": "piece", "note": "diced"},
+    {"ingredient": "water", "quantity": 550, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "mint_leaves", "quantity": 2, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Sauté the onion in the oil.", "minutes": 4},
+    {"text": "Add the peas, potato, water and salt."},
+    {"text": "Simmer until tender.", "minutes": 12},
+    {"text": "Blend and add the mint."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

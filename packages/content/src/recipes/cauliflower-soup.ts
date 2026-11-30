@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "cauliflower-soup",
+  emoji: "🥣",
+  title: "Cauliflower Soup",
+  description: "Cauliflower and potato blended until silky, with a pinch of nutmeg.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "cauliflower", "quantity": 400, "unit": "g", "note": "florets"},
+    {"ingredient": "potato", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "nutmeg", "quantity": 1, "unit": "pinch"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Sauté the onion in the oil.", "minutes": 4},
+    {"text": "Add the cauliflower, potato, water and salt."},
+    {"text": "Simmer until tender.", "minutes": 18},
+    {"text": "Blend silky; add a pinch of nutmeg and pepper."},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

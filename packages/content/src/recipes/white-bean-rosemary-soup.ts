@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "white-bean-rosemary-soup",
+  emoji: "🌿",
+  title: "Creamy White Bean Rosemary Soup",
+  description: "White beans simmered with garlic and rosemary, blended creamy and finished with lemon.",
+  cuisine: "italian",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "sliced"},
+    {"ingredient": "white_beans", "quantity": 2, "unit": "cup"},
+    {"ingredient": "rosemary", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Sauté the onion and garlic in the oil.", "minutes": 4},
+    {"text": "Add the beans, rosemary, water and salt."},
+    {"text": "Simmer 15 minutes.", "minutes": 15},
+    {"text": "Blend until creamy and finish with lemon."},
+  ],
+  tips: ["Canned beans are salty — taste before adding more salt.", "For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});

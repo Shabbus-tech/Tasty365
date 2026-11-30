@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "red-lentil-vegetable-soup",
+  emoji: "🍲",
+  title: "Red Lentil Vegetable Soup",
+  description: "Hearty red lentils with carrot, celery and tomato, gently spiced with cumin. Filling and high in fibre.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 30,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "masoor_dal", "quantity": 100, "unit": "g", "note": "rinsed"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "celery", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "tomato", "quantity": 2, "unit": "piece", "note": "chopped"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp", "note": "ground"},
+    {"ingredient": "water", "quantity": 800, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Rinse the lentils."},
+    {"text": "Sauté the diced vegetables in the oil.", "minutes": 5},
+    {"text": "Add the lentils, tomato, cumin, water and salt."},
+    {"text": "Simmer about 25 minutes until the lentils soften; adjust seasoning.", "minutes": 25},
+  ],
+  tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
+  substitutions: [],
+  review: DRAFT,
+});
