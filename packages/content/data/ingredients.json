@@ -1223,6 +1223,172 @@
       "jainExcluded": false,
       "aisle": "spices_pantry",
       "note": "No composition data; used only as an optional garnish."
+    },
+    {
+      "id": "okra",
+      "name": "Bhindi (okra)",
+      "hindi": "भिंडी",
+      "fdcId": 169260,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables"
+    },
+    {
+      "id": "eggplant",
+      "name": "Baingan (eggplant)",
+      "hindi": "बैंगन",
+      "fdcId": 169228,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 400,
+      "pieceName": "large",
+      "note": "A large bharta brinjal is about 400 g."
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "fdcId": 170379,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 91
+      }
+    },
+    {
+      "id": "mushrooms",
+      "name": "Mushrooms (button)",
+      "hindi": "मशरूम",
+      "fdcId": 169251,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 70
+      }
+    },
+    {
+      "id": "sweet_potato",
+      "name": "Shakarkandi (sweet potato)",
+      "hindi": "शकरकंद",
+      "fdcId": 168482,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "aisle": "vegetables",
+      "piece": 130,
+      "pieceName": "medium"
+    },
+    {
+      "id": "pumpkin",
+      "name": "Kaddu (pumpkin)",
+      "hindi": "कद्दू",
+      "fdcId": 168448,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 116
+      }
+    },
+    {
+      "id": "bottle_gourd",
+      "name": "Lauki (bottle gourd)",
+      "hindi": "लौकी",
+      "fdcId": 169232,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 116
+      }
+    },
+    {
+      "id": "chia_seeds",
+      "name": "Chia seeds",
+      "fdcId": 170554,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "oils_nuts",
+      "overrides": {
+        "tsp": 4,
+        "tbsp": 12
+      }
+    },
+    {
+      "id": "tahini",
+      "name": "Tahini (sesame paste)",
+      "fdcId": 170189,
+      "animal": "none",
+      "allergens": [
+        "sesame"
+      ],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 5,
+        "tbsp": 15
+      }
+    },
+    {
+      "id": "wheat_flour",
+      "name": "Atta (whole-wheat flour)",
+      "hindi": "आटा",
+      "fdcId": 168893,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 120
+      }
+    },
+    {
+      "id": "wholewheat_pasta",
+      "name": "Whole-wheat pasta (dry)",
+      "fdcId": 169738,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 95
+      },
+      "note": "Cup = dry penne."
+    },
+    {
+      "id": "brown_rice",
+      "name": "Brown rice (raw)",
+      "hindi": "ब्राउन राइस",
+      "fdcId": 169703,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 185
+      }
+    },
+    {
+      "id": "paprika",
+      "name": "Paprika",
+      "fdcId": 171329,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
     }
   ]
 }

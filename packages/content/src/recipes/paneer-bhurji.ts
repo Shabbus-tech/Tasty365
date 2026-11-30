@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "paneer-bhurji",
+  emoji: "🧀",
+  title: "Paneer Bhurji",
+  hindiTitle: "पनीर भुर्जी",
+  description: "Crumbled paneer scrambled with onion, tomato and capsicum. A quick, protein-rich vegetarian dish for breakfast, lunch or a roti roll.",
+  cuisine: "north_indian",
+  dishType: "main",
+  mealTypes: ["breakfast", "lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 10,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["beginner_friendly", "tiffin"],
+  ingredients: [
+    {"ingredient": "paneer", "quantity": 200, "unit": "g", "note": "crumbled"},
+    {"ingredient": "cooking_oil", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece"},
+    {"ingredient": "capsicum", "quantity": 0.5, "unit": "piece", "note": "chopped"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "garam_masala", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Heat the oil, add cumin, then onion and green chilli until soft.", "minutes": 4},
+    {"text": "Add capsicum and tomato with the spice powders and salt; cook until the tomato breaks down.", "minutes": 4},
+    {"text": "Fold in the paneer and cook 2 minutes. Finish with coriander.", "minutes": 2},
+  ],
+  tips: ["Don’t overcook — paneer turns chewy.", "Paneer is naturally low in salt; taste before adding more."],
+  substitutions: [
+    {"ingredient": "paneer", "with": "Firm tofu", "note": "Makes it vegan."},
+  ],
+  review: DRAFT,
+});

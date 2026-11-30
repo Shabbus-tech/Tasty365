@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "chicken-broccoli-stir-fry",
+  emoji: "🥦",
+  title: "Chicken & Broccoli Stir-Fry",
+  description: "Quick-seared chicken with broccoli and red pepper in a garlic-ginger soy glaze. On the table in 25 minutes.",
+  cuisine: "asian",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 15,
+  cookMinutes: 10,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot"],
+  ingredients: [
+    {"ingredient": "chicken_breast", "quantity": 400, "unit": "g", "note": "thinly sliced"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "broccoli", "quantity": 2, "unit": "cup", "note": "small florets"},
+    {"ingredient": "red_capsicum", "quantity": 1, "unit": "piece", "note": "sliced"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "minced"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tbsp", "note": "grated"},
+    {"ingredient": "soy_sauce", "quantity": 2, "unit": "tbsp"},
+    {"ingredient": "vinegar", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "honey", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "sesame_oil", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "spring_onion", "quantity": 2, "unit": "piece", "note": "sliced"},
+    {"ingredient": "sesame_seeds", "quantity": 1, "unit": "tsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Mix the soy sauce, vinegar, honey and sesame oil."},
+    {"text": "Heat the oil in a wok on high. Stir-fry the chicken until browned and cooked through. Remove.", "minutes": 5},
+    {"text": "Stir-fry the broccoli, pepper, garlic and ginger 3 minutes, with a splash of water if needed.", "minutes": 3},
+    {"text": "Return the chicken, add the sauce and toss until glossy. Top with spring onion and sesame.", "minutes": 2},
+  ],
+  tips: ["Serve with brown rice or on its own for a lighter meal."],
+  substitutions: [
+    {"ingredient": "chicken_breast", "with": "Firm tofu", "note": "Press dry first; makes it vegan if you swap honey for jaggery."},
+  ],
+  review: DRAFT,
+});

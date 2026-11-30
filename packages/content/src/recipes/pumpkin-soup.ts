@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "pumpkin-soup",
+  emoji: "🎃",
+  title: "Roasted Pumpkin Soup",
+  description: "Velvety pumpkin soup with onion, garlic and a pinch of cumin. Naturally creamy without any cream.",
+  cuisine: "continental",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 30,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["meal_prep", "beginner_friendly"],
+  ingredients: [
+    {"ingredient": "pumpkin", "quantity": 700, "unit": "g", "note": "cubed"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 700, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.5, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Heat the oil and cook the onion, garlic and cumin until soft.", "minutes": 5},
+    {"text": "Add the pumpkin, water and salt. Simmer until the pumpkin is very tender.", "minutes": 20},
+    {"text": "Blend until smooth, season with pepper and adjust the thickness with water.", "minutes": 5},
+  ],
+  tips: ["Freezes well for up to 2 months."],
+  substitutions: [],
+  review: DRAFT,
+});

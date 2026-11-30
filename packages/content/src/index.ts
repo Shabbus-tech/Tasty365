@@ -36,6 +36,33 @@ import moong_dal_chilla from './recipes/moong-dal-chilla';
 import moong_sprouts_salad from './recipes/moong-sprouts-salad';
 import rajma from './recipes/rajma';
 import vegetable_upma from './recipes/vegetable-upma';
+import avocado_egg_toast from './recipes/avocado-egg-toast';
+import baingan_bharta from './recipes/baingan-bharta';
+import banana_oat_pancakes from './recipes/banana-oat-pancakes';
+import bhindi_masala from './recipes/bhindi-masala';
+import chicken_broccoli_stir_fry from './recipes/chicken-broccoli-stir-fry';
+import chicken_burrito_bowl from './recipes/chicken-burrito-bowl';
+import chicken_tikka from './recipes/chicken-tikka';
+import curd_fruit_parfait from './recipes/curd-fruit-parfait';
+import hummus_veggie_sticks from './recipes/hummus-veggie-sticks';
+import lauki_sabzi from './recipes/lauki-sabzi';
+import lentil_soup from './recipes/lentil-soup';
+import masala_omelette from './recipes/masala-omelette';
+import minestrone from './recipes/minestrone';
+import mushroom_matar from './recipes/mushroom-matar';
+import overnight_oats from './recipes/overnight-oats';
+import palak_dal from './recipes/palak-dal';
+import paneer_bhurji from './recipes/paneer-bhurji';
+import peanut_chaat from './recipes/peanut-chaat';
+import prawn_masala from './recipes/prawn-masala';
+import pumpkin_soup from './recipes/pumpkin-soup';
+import shakshuka from './recipes/shakshuka';
+import sweet_potato_chaat from './recipes/sweet-potato-chaat';
+import tomato_basil_pasta from './recipes/tomato-basil-pasta';
+import veg_fried_rice from './recipes/veg-fried-rice';
+import vegetable_khichdi from './recipes/vegetable-khichdi';
+import vegetable_sambar from './recipes/vegetable-sambar';
+import whole_wheat_roti from './recipes/whole-wheat-roti';
 
 /** To add a recipe: create src/recipes/<slug>.ts and list it here. */
 const SOURCES = [
@@ -75,6 +102,33 @@ const SOURCES = [
   moong_sprouts_salad,
   rajma,
   vegetable_upma,
+  avocado_egg_toast,
+  baingan_bharta,
+  banana_oat_pancakes,
+  bhindi_masala,
+  chicken_broccoli_stir_fry,
+  chicken_burrito_bowl,
+  chicken_tikka,
+  curd_fruit_parfait,
+  hummus_veggie_sticks,
+  lauki_sabzi,
+  lentil_soup,
+  masala_omelette,
+  minestrone,
+  mushroom_matar,
+  overnight_oats,
+  palak_dal,
+  paneer_bhurji,
+  peanut_chaat,
+  prawn_masala,
+  pumpkin_soup,
+  shakshuka,
+  sweet_potato_chaat,
+  tomato_basil_pasta,
+  veg_fried_rice,
+  vegetable_khichdi,
+  vegetable_sambar,
+  whole_wheat_roti,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

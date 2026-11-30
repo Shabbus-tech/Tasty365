@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "masala-omelette",
+  emoji: "🍳",
+  title: "Masala Vegetable Omelette",
+  hindiTitle: "मसाला ऑमलेट",
+  description: "A fluffy two-egg omelette packed with onion, tomato, capsicum and spinach, spiced with green chilli and turmeric.",
+  cuisine: "north_indian",
+  dishType: "breakfast",
+  mealTypes: ["breakfast", "dinner"],
+  servings: 1,
+  prepMinutes: 8,
+  cookMinutes: 6,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly"],
+  ingredients: [
+    {"ingredient": "egg", "quantity": 2, "unit": "piece"},
+    {"ingredient": "onion", "quantity": 0.25, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "tomato", "quantity": 0.25, "unit": "piece", "note": "chopped"},
+    {"ingredient": "capsicum", "quantity": 0.25, "unit": "piece", "note": "chopped"},
+    {"ingredient": "spinach", "quantity": 15, "unit": "g", "note": "shredded"},
+    {"ingredient": "green_chili", "quantity": 0.5, "unit": "piece", "note": "minced"},
+    {"ingredient": "turmeric", "quantity": 0.125, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 1, "unit": "tbsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Beat the eggs with salt and turmeric until frothy. Stir in all the vegetables and chilli."},
+    {"text": "Heat the oil in a non-stick pan on medium. Pour in the eggs and spread evenly.", "minutes": 1},
+    {"text": "Cook until the base is set and golden, then fold or flip and cook 1 more minute until no runny egg remains.", "minutes": 4},
+  ],
+  tips: ["Serve with a slice of whole-wheat toast for a fuller breakfast."],
+  substitutions: [],
+  review: DRAFT,
+});

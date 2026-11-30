@@ -17,10 +17,10 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^36 recipes/)).toBeVisible();
+    await expect(page.getByText(/^63 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
-    await expect(page.getByText(/^5 recipes/)).toBeVisible();
+    await expect(page.getByText(/^13 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "All", exact: true }).click();
     await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
     await expect(page.getByText(/^1 recipe$/)).toBeVisible();
@@ -87,7 +87,7 @@ test.describe("signed in", () => {
     await signIn(page, "/discover");
     await expect(page).toHaveURL("/discover");
     // Draft recipes have unreviewed allergens, so nothing is shown to a user with allergies.
-    await expect(page.getByText(/0 recipes · 36 hidden based on your diet and allergies/)).toBeVisible();
+    await expect(page.getByText(/0 recipes · 63 hidden based on your diet and allergies/)).toBeVisible();
 
     await page.goto("/recipes/vegetable-upma");
     await expect(page.getByText(/hasn’t been checked by our team yet/)).toBeVisible();
@@ -110,4 +110,16 @@ test("salads collection: international salads with calculated nutrition", async 
   await page.goto("/recipes/paneer-salad");
   await expect(page.getByText(/serves 2 · approximate/)).toBeVisible();
   await expect(page.getByText(/Approximate: Paneer has no entry/)).toBeVisible();
+});
+
+test("soups collection and a new international recipe", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/discover");
+  await page.getByRole("button", { name: "🍲 Soups" }).click();
+  await expect(page).toHaveURL(/type=soup/);
+  await expect(page.getByText(/^3 recipes/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Minestrone Soup/ })).toBeVisible();
+  await page.goto("/recipes/chicken-burrito-bowl");
+  await expect(page.getByRole("heading", { name: "Chicken Burrito Bowl" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Nutrition/ })).toBeVisible();
 });

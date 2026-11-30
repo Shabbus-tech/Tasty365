@@ -8,6 +8,7 @@ import {
   MEAL_TYPES,
   discoverRecipes,
   hasFeature,
+  type DishType,
   type HealthTag,
   type MealType,
   type RecipeFilters,
@@ -22,6 +23,12 @@ import { colors, radius, spacing, type } from '@/theme';
 
 const TAGS: HealthTag[] = ['high_protein', 'high_fibre', 'lighter_portion', 'lower_sodium'];
 
+
+/** Dish-type collections offered as quick chips. */
+const COLLECTIONS: [DishType, string][] = [
+  ['salad', '🥗 Salads'],
+  ['soup', '🍲 Soups'],
+];
 export default function DiscoverScreen() {
   const params = useLocalSearchParams<{ meal?: string; type?: string }>();
   const insets = useSafeAreaInsets();
@@ -35,11 +42,11 @@ export default function DiscoverScreen() {
   const nutritionFilters = hasFeature('nutrition_filters', entitlement);
   const meal = (MEAL_TYPES as readonly string[]).includes(params.meal ?? '') ? (params.meal as MealType) : undefined;
   const setMeal = (m: MealType | undefined) => router.setParams({ meal: m });
-  const salads = params.type === 'salad';
+  const dishType = COLLECTIONS.find(([t]) => t === params.type)?.[0];
 
   const { recipes, hiddenForUser } = useMemo(
-    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType: salads ? 'salad' : undefined }, user),
-    [query, veg, meal, time, tag, state, nutritionFilters, salads], // eslint-disable-line react-hooks/exhaustive-deps
+    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType }, user),
+    [query, veg, meal, time, tag, state, nutritionFilters, dishType], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const header = (
@@ -56,7 +63,9 @@ export default function DiscoverScreen() {
         style={styles.search}
       />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
-        <Chip label="🥗 Salads" active={salads} onPress={() => router.setParams({ type: salads ? undefined : 'salad' })} />
+        {COLLECTIONS.map(([t, label]) => (
+          <Chip key={t} label={label} active={dishType === t} onPress={() => router.setParams({ type: dishType === t ? undefined : t })} />
+        ))}
         <Chip label="Veg" active={veg === 'veg'} onPress={() => setVeg(veg === 'veg' ? undefined : 'veg')} />
         <Chip label="Non-veg" active={veg === 'non_veg'} onPress={() => setVeg(veg === 'non_veg' ? undefined : 'non_veg')} />
         {MEAL_TYPES.map((m) => (

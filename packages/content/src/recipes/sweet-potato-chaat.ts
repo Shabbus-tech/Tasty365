@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "sweet-potato-chaat",
+  emoji: "🍠",
+  title: "Shakarkandi Chaat",
+  hindiTitle: "शकरकंदी चाट",
+  description: "Roasted sweet potato tossed with lemon, roasted cumin, chilli and pomegranate. A Delhi winter street snack made at home.",
+  cuisine: "north_indian",
+  dishType: "snack",
+  mealTypes: ["snack"],
+  servings: 2,
+  prepMinutes: 5,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly"],
+  ingredients: [
+    {"ingredient": "sweet_potato", "quantity": 2, "unit": "piece"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp", "note": "dry-roasted and crushed"},
+    {"ingredient": "red_chili_powder", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "pomegranate", "quantity": 40, "unit": "g"},
+    {"ingredient": "coriander_leaves", "quantity": 1, "unit": "tbsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Pressure-cook (2 whistles) or roast the sweet potatoes at 200 °C until tender.", "minutes": 25},
+    {"text": "Peel and cut into cubes."},
+    {"text": "Toss with lemon, roasted cumin, chilli and salt; top with pomegranate and coriander."},
+  ],
+  tips: [],
+  substitutions: [],
+  review: DRAFT,
+});

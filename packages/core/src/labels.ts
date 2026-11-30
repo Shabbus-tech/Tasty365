@@ -86,6 +86,7 @@ export const MEAL_TYPE_LABELS: Record<MealType, string> = {
 
 export const DISH_TYPE_LABELS: Record<DishType, string> = {
   salad: 'Salads',
+  soup: 'Soups',
   main: 'Mains',
   breakfast: 'Breakfast dishes',
   snack: 'Snacks',

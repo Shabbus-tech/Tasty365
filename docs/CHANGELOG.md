@@ -1,5 +1,14 @@
 # Changelog
 
+## 27 more recipes (63 total) and a Soups collection
+
+- **Breakfast**: Banana Chia Overnight Oats, Masala Vegetable Omelette, Banana Oat Pancakes, Shakshuka, Avocado & Egg Toast, Curd & Fruit Parfait.
+- **Indian**: Palak Dal, Bhindi Masala, Baingan Bharta, Vegetable Moong Dal Khichdi, Vegetable Sambar, Grilled Chicken Tikka, Konkan Prawn Masala, Paneer Bhurji, Lauki Tamatar Sabzi (Jain-friendly), Whole-Wheat Roti (Jain-friendly), Mushroom Matar, Shakarkandi Chaat, Masala Peanut Chaat.
+- **International**: Chicken & Broccoli Stir-Fry, Hummus with Veggie Sticks, Minestrone, Lemony Red Lentil Soup, Whole-Wheat Tomato Basil Pasta, Chicken Burrito Bowl, Roasted Pumpkin Soup, Brown Rice Veg Fried Rice.
+- **13 new USDA ingredients** (110 total): okra, eggplant, broccoli, mushrooms (not Jain), sweet potato (not Jain), pumpkin, bottle gourd, chia, tahini (sesame), atta and whole-wheat pasta (gluten), brown rice, paprika.
+- New dish type **soup**; Discover gets a "Soups" chip next to "Salads" (web and mobile).
+- All new recipes are drafts (not yet kitchen-tested or allergen-reviewed).
+
 ## Salads and international recipes
 
 - **20 new salads** (21 with Moong Sprouts Salad) across Indian, Mediterranean, Middle Eastern, Italian, Mexican, Asian, American and Continental cuisines: Protein Power, Mediterranean Chickpea, Grilled Chicken, Quinoa, Green Goodness (renamed from "Detox" — no health claims), Fresh Fruit, Paneer Tikka, Avocado, Keto Egg & Avocado, Lighter Caesar, Greek, Garden, Russian, Creamy Coleslaw, Fattoush, Tabbouleh, Caprese, Mexican Bean & Corn, Asian Sesame, Waldorf. All drafts (not yet kitchen-tested or allergen-reviewed).

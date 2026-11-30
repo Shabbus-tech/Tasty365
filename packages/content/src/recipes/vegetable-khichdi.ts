@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "vegetable-khichdi",
+  emoji: "🍲",
+  title: "Vegetable Moong Dal Khichdi",
+  hindiTitle: "वेज खिचड़ी",
+  description: "Rice and moong dal cooked soft with carrots, peas and a gentle cumin-ginger tempering. A complete, easy-to-digest one-pot meal.",
+  cuisine: "gujarati",
+  dishType: "rice",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot", "family", "beginner_friendly"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 100, "unit": "g", "note": "rinsed"},
+    {"ingredient": "moong_dal", "quantity": 100, "unit": "g", "note": "rinsed"},
+    {"ingredient": "ghee", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "green_peas", "quantity": 75, "unit": "g"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 900, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Heat the ghee in a pressure cooker, add cumin and ginger."},
+    {"text": "Add the vegetables and turmeric and sauté 2 minutes.", "minutes": 2},
+    {"text": "Add the rice, dal, salt and water. Pressure-cook for 3 whistles, then let the pressure drop naturally.", "minutes": 18},
+    {"text": "Stir well and add hot water if you like it looser."},
+  ],
+  tips: ["Serve with curd and a little pickle or papad."],
+  substitutions: [
+    {"ingredient": "rice", "with": "Broken wheat (dalia)", "note": "Adds fibre; contains gluten."},
+  ],
+  review: DRAFT,
+});

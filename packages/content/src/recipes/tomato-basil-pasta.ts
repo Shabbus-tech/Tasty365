@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "tomato-basil-pasta",
+  emoji: "🍝",
+  title: "Whole-Wheat Tomato Basil Pasta",
+  description: "Whole-wheat penne in a quick garlicky fresh-tomato sauce with basil and a touch of chilli.",
+  cuisine: "italian",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["family", "beginner_friendly"],
+  ingredients: [
+    {"ingredient": "wholewheat_pasta", "quantity": 225, "unit": "g"},
+    {"ingredient": "olive_oil", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "garlic", "quantity": 4, "unit": "piece", "note": "sliced"},
+    {"ingredient": "red_chili_flakes", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "tomato", "quantity": 5, "unit": "piece", "note": "chopped"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "basil", "quantity": 0.25, "unit": "cup", "note": "torn"},
+    {"ingredient": "spinach", "quantity": 50, "unit": "g"},
+  ],
+  steps: [
+    {"text": "Cook the pasta in boiling water until just tender. Keep a cup of the pasta water.", "minutes": 10},
+    {"text": "Meanwhile warm the oil with the garlic and chilli flakes until fragrant, then add tomato and salt and simmer into a sauce.", "minutes": 12},
+    {"text": "Toss in the pasta, spinach and enough pasta water to coat. Finish with basil and pepper."},
+  ],
+  tips: ["Grated parmesan is optional at the table (contains dairy)."],
+  substitutions: [],
+  review: DRAFT,
+});

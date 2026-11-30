@@ -49,7 +49,7 @@ test("free plan: nutrition filters are locked and explained; Premium users can u
   await mockSupabase(page);
   await page.goto("/discover?tag=high_protein");
   await expect(page.getByText(/Filtering by “High protein” is a Premium feature/)).toBeVisible();
-  await expect(page.getByText(/^36 recipes/)).toBeVisible();
+  await expect(page.getByText(/^63 recipes/)).toBeVisible();
   await page.getByRole("button", { name: /High fibre/ }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Nutrition filters are a Premium feature" })).toBeVisible();
 });
@@ -58,7 +58,7 @@ test("Premium users: no locks, profile shows the plan", async ({ page }) => {
   await mockSupabase(page, { profile: onboarded, premium: true });
   await signIn(page, "/discover?tag=high_protein");
   await expect(page.getByText(/is a Premium feature/)).toHaveCount(0);
-  await expect(page.getByText(/^[1-9] recipes?/)).toBeVisible();
+  await expect(page.getByText(/^[1-9]\d* recipes?/)).toBeVisible();
   await page.goto("/profile");
   await expect(page.getByText("Premium 👑")).toBeVisible();
   await page.goto("/premium");

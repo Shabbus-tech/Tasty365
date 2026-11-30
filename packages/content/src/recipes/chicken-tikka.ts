@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "chicken-tikka",
+  emoji: "🍢",
+  title: "Grilled Chicken Tikka",
+  hindiTitle: "चिकन टिक्का",
+  description: "Chicken breast marinated in spiced hung curd, ginger and garlic, then grilled until charred at the edges. High in protein, low in oil.",
+  cuisine: "punjabi",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner", "snack"],
+  servings: 3,
+  prepMinutes: 15,
+  cookMinutes: 15,
+  difficulty: "medium",
+  costBand: "medium",
+  lifestyle: ["meal_prep"],
+  ingredients: [
+    {"ingredient": "chicken_breast", "quantity": 450, "unit": "g", "note": "in 4 cm cubes"},
+    {"ingredient": "hung_curd", "quantity": 100, "unit": "g"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tbsp", "note": "grated"},
+    {"ingredient": "garlic", "quantity": 4, "unit": "piece", "note": "grated"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+    {"ingredient": "red_chili_powder", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "garam_masala", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp", "note": "roasted and ground"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "in petals, to grill alongside"},
+    {"ingredient": "capsicum", "quantity": 1, "unit": "piece", "note": "in squares"},
+  ],
+  steps: [
+    {"text": "Mix the curd, ginger, garlic, lemon, spices, salt and half the oil. Coat the chicken and marinate at least 1 hour in the fridge."},
+    {"text": "Thread the chicken, onion and capsicum onto skewers."},
+    {"text": "Grill, air-fry at 200 °C or cook in a hot pan, brushing with the remaining oil and turning, until charred and cooked through.", "minutes": 15},
+  ],
+  tips: ["Chicken is cooked when the thickest piece reaches 74 °C and has no pink inside."],
+  substitutions: [
+    {"ingredient": "chicken_breast", "with": "Paneer cubes", "note": "Grill for only 6–8 minutes."},
+  ],
+  review: DRAFT,
+});

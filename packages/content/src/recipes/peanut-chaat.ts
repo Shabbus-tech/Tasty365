@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "peanut-chaat",
+  emoji: "🥜",
+  title: "Masala Peanut Chaat",
+  hindiTitle: "मूंगफली चाट",
+  description: "Boiled peanuts with crunchy onion, tomato and cucumber in a lemony, spicy dressing. A filling evening snack.",
+  cuisine: "indian_fusion",
+  dishType: "snack",
+  mealTypes: ["snack"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly"],
+  ingredients: [
+    {"ingredient": "peanuts", "quantity": 120, "unit": "g", "note": "raw"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "cucumber", "quantity": 0.5, "unit": "piece", "note": "diced"},
+    {"ingredient": "green_chili", "quantity": 0.5, "unit": "piece", "note": "minced"},
+    {"ingredient": "lemon_juice", "quantity": 15, "unit": "ml"},
+    {"ingredient": "red_chili_powder", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Pressure-cook the peanuts in the water with a pinch of the salt for 3 whistles until soft. Drain and cool.", "minutes": 20},
+    {"text": "Mix with the vegetables, chilli, lemon, chilli powder and the remaining salt."},
+    {"text": "Garnish with coriander and serve immediately."},
+  ],
+  tips: [],
+  substitutions: [],
+  review: DRAFT,
+});

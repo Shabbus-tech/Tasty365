@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "hummus-veggie-sticks",
+  emoji: "🥕",
+  title: "Hummus with Veggie Sticks",
+  description: "Creamy chickpea and tahini dip with lemon and garlic, served with carrot and cucumber sticks.",
+  cuisine: "middle_eastern",
+  dishType: "snack",
+  mealTypes: ["snack"],
+  servings: 4,
+  prepMinutes: 15,
+  cookMinutes: 0,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["meal_prep", "beginner_friendly"],
+  ingredients: [
+    {"ingredient": "canned_chickpeas", "quantity": 240, "unit": "g", "note": "drained"},
+    {"ingredient": "tahini", "quantity": 3, "unit": "tbsp"},
+    {"ingredient": "lemon_juice", "quantity": 30, "unit": "ml"},
+    {"ingredient": "garlic", "quantity": 1, "unit": "piece"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp", "note": "ground"},
+    {"ingredient": "olive_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "water", "quantity": 45, "unit": "ml", "note": "ice-cold"},
+    {"ingredient": "salt", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "paprika", "quantity": 1, "unit": "pinch", "optional": true},
+    {"ingredient": "carrot", "quantity": 2, "unit": "piece", "note": "in sticks"},
+    {"ingredient": "cucumber", "quantity": 1, "unit": "piece", "note": "in sticks"},
+  ],
+  steps: [
+    {"text": "Blend the tahini and lemon juice until thick and pale."},
+    {"text": "Add the chickpeas, garlic, cumin, salt and half the oil; blend, adding the cold water a little at a time until very smooth.", "minutes": 3},
+    {"text": "Spread in a bowl, drizzle with the remaining oil and sprinkle paprika. Serve with the vegetable sticks."},
+  ],
+  tips: ["Keeps 4 days in the fridge."],
+  substitutions: [],
+  review: DRAFT,
+});

@@ -1,0 +1,33 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "curd-fruit-parfait",
+  emoji: "🍨",
+  title: "Curd & Fruit Parfait",
+  description: "Layers of thick hung curd, fresh apple and pomegranate, toasted oats and walnuts, lightly sweetened with honey.",
+  cuisine: "indian_fusion",
+  dishType: "breakfast",
+  mealTypes: ["breakfast", "snack"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 3,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["beginner_friendly"],
+  ingredients: [
+    {"ingredient": "hung_curd", "quantity": 250, "unit": "g"},
+    {"ingredient": "oats", "quantity": 30, "unit": "g"},
+    {"ingredient": "apple", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "pomegranate", "quantity": 60, "unit": "g"},
+    {"ingredient": "walnuts", "quantity": 15, "unit": "g", "note": "chopped"},
+    {"ingredient": "honey", "quantity": 2, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Dry-toast the oats in a pan until fragrant. Cool.", "minutes": 3},
+    {"text": "Layer curd, fruit, oats and walnuts in two glasses."},
+    {"text": "Drizzle with honey and serve straight away."},
+  ],
+  tips: ["Make hung curd by draining plain curd in a muslin cloth in the fridge for 3–4 hours."],
+  substitutions: [],
+  review: DRAFT,
+});

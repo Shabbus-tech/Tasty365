@@ -87,7 +87,7 @@ export const GOALS = [
 export type Goal = (typeof GOALS)[number];
 
 /** Kind of dish, for browsing (e.g. a "Salads" collection). */
-export const DISH_TYPES = ['salad', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry'] as const;
+export const DISH_TYPES = ['salad', 'soup', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry'] as const;
 export type DishType = (typeof DISH_TYPES)[number];
 
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;

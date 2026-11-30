@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "lauki-sabzi",
+  emoji: "🥒",
+  title: "Lauki Tamatar Sabzi",
+  hindiTitle: "लौकी टमाटर सब्ज़ी",
+  description: "Tender bottle gourd simmered with tomato and cumin. Light, gentle and made without onion or garlic.",
+  cuisine: "north_indian",
+  dishType: "side",
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly", "tiffin"],
+  ingredients: [
+    {"ingredient": "bottle_gourd", "quantity": 500, "unit": "g", "note": "peeled and cubed"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "slit"},
+    {"ingredient": "tomato", "quantity": 2, "unit": "piece", "note": "chopped"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_powder", "quantity": 1.5, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
+  ],
+  steps: [
+    {"text": "Heat the oil, add the cumin and green chilli."},
+    {"text": "Add the tomato and spice powders and cook until soft.", "minutes": 5},
+    {"text": "Add the lauki and salt, cover and cook on low until tender, stirring now and then. It cooks in its own water.", "minutes": 15},
+  ],
+  tips: ["Choose a young, light-green lauki with no hard seeds."],
+  substitutions: [],
+  review: DRAFT,
+});

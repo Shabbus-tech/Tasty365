@@ -45,6 +45,12 @@ function readFilters(p: URLSearchParams): RecipeFilters {
   };
 }
 
+
+/** Dish-type collections offered as quick chips. */
+const COLLECTIONS: [DishType, string][] = [
+  ["salad", "🥗 Salads"],
+  ["soup", "🍲 Soups"],
+];
 export function DiscoverClient() {
   const params = useSearchParams();
   const router = useRouter();
@@ -104,7 +110,11 @@ export function DiscoverClient() {
           <span className="mx-1 w-px bg-border" aria-hidden />
           <button className={chip(!!filters.jainOnly)} aria-pressed={!!filters.jainOnly} onClick={() => set("jain", filters.jainOnly ? undefined : "1")}>Jain</button>
           <span className="mx-1 w-px bg-border" aria-hidden />
-          <button className={chip(filters.dishType === "salad")} aria-pressed={filters.dishType === "salad"} onClick={() => set("type", filters.dishType === "salad" ? undefined : "salad")}>🥗 Salads</button>
+          {COLLECTIONS.map(([t, label]) => (
+            <button key={t} className={chip(filters.dishType === t)} aria-pressed={filters.dishType === t} onClick={() => set("type", filters.dishType === t ? undefined : t)}>
+              {label}
+            </button>
+          ))}
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Meal">
           {MEAL_TYPES.map((m) => (
