@@ -7,8 +7,10 @@ import { ALLERGENS, BUDGET_BANDS, COOKING_TIME_PREFERENCES, CUISINES, GOALS, MEA
 const dir = join(__dirname, '../../../supabase/migrations');
 const sql = readdirSync(dir).sort().map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
 
+// The newest migration defining a constraint wins (later migrations replace earlier ones).
 const listFor = (column: string) => {
-  const m = sql.match(new RegExp(`\\b${column}\\b[^\\n]*\\n?\\s*check \\(${column} (?:in \\(|<@ array\\[)([^\\])]+)`));
+  const all = [...sql.matchAll(new RegExp(`check \\(${column} (?:in \\(|<@ array\\[)([^\\])]+)`, 'g'))];
+  const m = all.at(-1);
   if (!m) throw new Error(`no CHECK list for ${column}`);
   return [...m[1]!.matchAll(/'([^']+)'/g)].map((x) => x[1]).sort();
 };

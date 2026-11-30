@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "mediterranean-chickpea-salad",
+  emoji: "🫘",
+  title: "Mediterranean Chickpea Salad",
+  description: "Chickpeas with cucumber, tomato, onion, parsley and feta in a lemon–olive oil dressing. Bright, filling and ready in 15 minutes.",
+  cuisine: "mediterranean",
+  dishType: 'salad',
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 15,
+  cookMinutes: 0,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["meal_prep", "tiffin"],
+  ingredients: [
+    {ingredient:  "canned_chickpeas", quantity:  1.5, unit:  "cup", note:  "drained and rinsed"},
+    {ingredient:  "cucumber", quantity:  1, unit:  "piece", note:  "diced"},
+    {ingredient:  "tomato", quantity:  2, unit:  "piece", note:  "diced"},
+    {ingredient:  "onion", quantity:  0.5, unit:  "piece", note:  "finely chopped"},
+    {ingredient:  "parsley", quantity:  4, unit:  "tbsp", note:  "chopped"},
+    {ingredient:  "feta", quantity:  60, unit:  "g", note:  "crumbled"},
+    {ingredient:  "olive_oil", quantity:  1.5, unit:  "tbsp"},
+    {ingredient:  "lemon_juice", quantity:  25, unit:  "ml"},
+    {ingredient:  "oregano", quantity:  0.5, unit:  "tsp"},
+    {ingredient:  "salt", quantity:  0.25, unit:  "tsp"},
+    {ingredient:  "black_pepper", quantity:  0.25, unit:  "tsp"},
+  ],
+  steps: [
+    { text: "Put the chickpeas, cucumber, tomato, onion and parsley in a bowl." },
+    { text: "Whisk the olive oil, lemon juice, oregano, salt and pepper." },
+    { text: "Pour the dressing over, toss, and top with crumbled feta." },
+  ],
+  tips: ["Feta is salty — taste before adding more salt."],
+  substitutions: [
+    {ingredient:  "feta", with:  "Crumbled paneer", note:  "Milder and less salty."},
+  ],
+  review: DRAFT,
+});

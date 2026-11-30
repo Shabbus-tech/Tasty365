@@ -11,6 +11,7 @@ import {
   BUDGET_BANDS,
   CUISINES,
   DIFFICULTIES,
+  DISH_TYPES,
   LIFESTYLE_TAGS,
   MEAL_TYPES,
   type Allergen,
@@ -27,6 +28,7 @@ export const recipeSourceSchema = z.object({
   hindiTitle: z.string().optional(),
   description: z.string().min(20).max(300),
   cuisine: z.enum(CUISINES),
+  dishType: z.enum(DISH_TYPES).optional(),
   mealTypes: z.array(z.enum(MEAL_TYPES)).min(1),
   servings: z.number().int().min(1).max(12),
   prepMinutes: z.number().int().min(0).max(24 * 60),
@@ -73,7 +75,7 @@ export interface Recipe extends Omit<z.output<typeof recipeSourceSchema>, 'ingre
 }
 
 const DIET_ORDER: RecipeDiet[] = ['vegan', 'vegetarian', 'egg', 'pescatarian', 'non_vegetarian'];
-const ANIMAL_TO_DIET = { none: 'vegan', dairy: 'vegetarian', egg: 'egg', fish: 'pescatarian', shellfish: 'pescatarian', meat: 'non_vegetarian' } as const;
+const ANIMAL_TO_DIET = { none: 'vegan', dairy: 'vegetarian', honey: 'vegetarian', egg: 'egg', fish: 'pescatarian', shellfish: 'pescatarian', meat: 'non_vegetarian' } as const;
 
 /** Diet is the least restrictive category any ingredient requires (optional garnishes included). */
 export function deriveDiet(infos: readonly IngredientInfo[]): RecipeDiet {

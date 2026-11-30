@@ -23,7 +23,7 @@ import { colors, radius, spacing, type } from '@/theme';
 const TAGS: HealthTag[] = ['high_protein', 'high_fibre', 'lighter_portion', 'lower_sodium'];
 
 export default function DiscoverScreen() {
-  const params = useLocalSearchParams<{ meal?: string }>();
+  const params = useLocalSearchParams<{ meal?: string; type?: string }>();
   const insets = useSafeAreaInsets();
   const { state } = useAccount();
   const user = constraintsFor(state);
@@ -35,10 +35,11 @@ export default function DiscoverScreen() {
   const nutritionFilters = hasFeature('nutrition_filters', entitlement);
   const meal = (MEAL_TYPES as readonly string[]).includes(params.meal ?? '') ? (params.meal as MealType) : undefined;
   const setMeal = (m: MealType | undefined) => router.setParams({ meal: m });
+  const salads = params.type === 'salad';
 
   const { recipes, hiddenForUser } = useMemo(
-    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined }, user),
-    [query, veg, meal, time, tag, state, nutritionFilters], // eslint-disable-line react-hooks/exhaustive-deps
+    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType: salads ? 'salad' : undefined }, user),
+    [query, veg, meal, time, tag, state, nutritionFilters, salads], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const header = (
@@ -47,7 +48,7 @@ export default function DiscoverScreen() {
       <TextInput
         value={query}
         onChangeText={setQuery}
-        placeholder="Search dal, palak, chicken…"
+        placeholder="Search dal, salad, chicken…"
         placeholderTextColor={colors.textSubtle}
         accessibilityLabel="Search recipes"
         returnKeyType="search"
@@ -55,6 +56,7 @@ export default function DiscoverScreen() {
         style={styles.search}
       />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+        <Chip label="🥗 Salads" active={salads} onPress={() => router.setParams({ type: salads ? undefined : 'salad' })} />
         <Chip label="Veg" active={veg === 'veg'} onPress={() => setVeg(veg === 'veg' ? undefined : 'veg')} />
         <Chip label="Non-veg" active={veg === 'non_veg'} onPress={() => setVeg(veg === 'non_veg' ? undefined : 'non_veg')} />
         {MEAL_TYPES.map((m) => (

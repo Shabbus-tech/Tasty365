@@ -71,6 +71,7 @@ export default function HomeScreen() {
       <View style={styles.section}>
         <Text style={type.title}>Browse by meal</Text>
         <View style={styles.chips}>
+          <Chip label="🥗 Diet & healthy salads" active={false} onPress={() => router.navigate({ pathname: '/discover', params: { type: 'salad' } })} />
           {MEAL_TYPES.map((m) => (
             <Chip key={m} label={MEAL_TYPE_LABELS[m]} active={false} onPress={() => router.navigate({ pathname: '/discover', params: { meal: m } })} />
           ))}

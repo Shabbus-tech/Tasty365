@@ -1,5 +1,6 @@
 import type {
   Allergen,
+  DishType,
   BudgetBand,
   CookingTimePreference,
   Cuisine,
@@ -44,6 +45,13 @@ export const CUISINE_LABELS: Record<Cuisine, string> = {
   maharashtrian: 'Maharashtrian',
   gujarati: 'Gujarati',
   indian_fusion: 'Indian fusion',
+  italian: 'Italian',
+  mediterranean: 'Mediterranean',
+  middle_eastern: 'Middle Eastern',
+  mexican: 'Mexican',
+  asian: 'Asian',
+  american: 'American',
+  continental: 'Continental',
   other: 'Other cuisines',
 };
 
@@ -74,4 +82,15 @@ export const MEAL_TYPE_LABELS: Record<MealType, string> = {
   lunch: 'Lunch',
   dinner: 'Dinner',
   snack: 'Snacks',
+};
+
+export const DISH_TYPE_LABELS: Record<DishType, string> = {
+  salad: 'Salads',
+  main: 'Mains',
+  breakfast: 'Breakfast dishes',
+  snack: 'Snacks',
+  side: 'Sides',
+  rice: 'Rice',
+  dal: 'Dals',
+  curry: 'Curries',
 };

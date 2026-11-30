@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "grilled-chicken-salad",
+  emoji: "🍗",
+  title: "Grilled Chicken Salad",
+  description: "Lemon-garlic grilled chicken breast over crisp romaine, cucumber, tomato and red pepper, with a honey-mustard dressing.",
+  cuisine: "continental",
+  dishType: 'salad',
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 15,
+  cookMinutes: 15,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: [],
+  ingredients: [
+    {ingredient:  "chicken_breast", quantity:  250, unit:  "g"},
+    {ingredient:  "garlic", quantity:  1, unit:  "piece", note:  "grated"},
+    {ingredient:  "lemon_juice", quantity:  20, unit:  "ml"},
+    {ingredient:  "olive_oil", quantity:  1, unit:  "tbsp"},
+    {ingredient:  "salt", quantity:  0.5, unit:  "tsp"},
+    {ingredient:  "black_pepper", quantity:  0.5, unit:  "tsp"},
+    {ingredient:  "romaine_lettuce", quantity:  3, unit:  "cup", note:  "torn"},
+    {ingredient:  "cucumber", quantity:  0.5, unit:  "piece", note:  "sliced"},
+    {ingredient:  "tomato", quantity:  1, unit:  "piece", note:  "in wedges"},
+    {ingredient:  "red_capsicum", quantity:  0.5, unit:  "piece", note:  "sliced"},
+    {ingredient:  "mustard_paste", quantity:  1, unit:  "tsp"},
+    {ingredient:  "honey", quantity:  1, unit:  "tsp"},
+  ],
+  steps: [
+    { text: "Rub the chicken with garlic, half the lemon juice, 1 tsp of the oil, half the salt and pepper. Rest 10 minutes." },
+    { text: "Grill or pan-sear on medium-high heat for 5–6 minutes a side until cooked through (no pink inside). Rest 5 minutes, then slice." },
+    { text: "Whisk the remaining oil and lemon juice with the mustard, honey, salt and pepper." },
+    { text: "Arrange the lettuce and vegetables, top with the chicken and drizzle with dressing." },
+  ],
+  tips: ["Chicken is cooked when the thickest part reaches 74 °C."],
+  substitutions: [
+    {ingredient:  "chicken_breast", with:  "Grilled paneer", note:  "Makes it vegetarian."},
+  ],
+  review: DRAFT,
+});

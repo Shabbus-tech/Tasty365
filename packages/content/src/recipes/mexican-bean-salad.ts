@@ -1,0 +1,41 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "mexican-bean-salad",
+  emoji: "🌽",
+  title: "Mexican Bean & Corn Salad",
+  description: "Black beans, sweet corn, tomato, peppers and avocado with lime, cumin and coriander. Hearty, fibre-rich and vegan.",
+  cuisine: "mexican",
+  dishType: 'salad',
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 15,
+  cookMinutes: 0,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["meal_prep", "tiffin"],
+  ingredients: [
+    {ingredient:  "black_beans", quantity:  1, unit:  "cup", note:  "cooked or canned, drained"},
+    {ingredient:  "sweet_corn", quantity:  1, unit:  "cup"},
+    {ingredient:  "tomato", quantity:  1, unit:  "piece", note:  "diced"},
+    {ingredient:  "red_capsicum", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "onion", quantity:  0.5, unit:  "piece", note:  "finely chopped"},
+    {ingredient:  "avocado", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "coriander_leaves", quantity:  3, unit:  "tbsp"},
+    {ingredient:  "lime_juice", quantity:  30, unit:  "ml"},
+    {ingredient:  "olive_oil", quantity:  1, unit:  "tbsp"},
+    {ingredient:  "cumin_seeds", quantity:  0.5, unit:  "tsp", note:  "roasted and ground"},
+    {ingredient:  "red_chili_flakes", quantity:  0.25, unit:  "tsp"},
+    {ingredient:  "salt", quantity:  0.5, unit:  "tsp"},
+  ],
+  steps: [
+    { text: "Combine the beans, corn, tomato, pepper and onion." },
+    { text: "Whisk the lime juice, olive oil, cumin, chilli flakes and salt." },
+    { text: "Toss with the dressing, then fold in the avocado and coriander." },
+  ],
+  tips: ["Rajma works well instead of black beans."],
+  substitutions: [
+    {ingredient:  "black_beans", with:  "Boiled rajma (kidney beans)"},
+  ],
+  review: DRAFT,
+});

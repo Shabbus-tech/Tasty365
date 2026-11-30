@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "fattoush",
+  emoji: "🥙",
+  title: "Fattoush",
+  description: "A crunchy Levantine bread salad of lettuce, cucumber, tomato, herbs and toasted pita with a lemon-garlic dressing and sumac.",
+  cuisine: "middle_eastern",
+  dishType: 'salad',
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 20,
+  cookMinutes: 5,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: [],
+  ingredients: [
+    {ingredient:  "romaine_lettuce", quantity:  2, unit:  "cup", note:  "chopped"},
+    {ingredient:  "cucumber", quantity:  1, unit:  "piece", note:  "diced"},
+    {ingredient:  "tomato", quantity:  2, unit:  "piece", note:  "diced"},
+    {ingredient:  "red_capsicum", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "spring_onion", quantity:  2, unit:  "piece", note:  "sliced"},
+    {ingredient:  "parsley", quantity:  4, unit:  "tbsp", note:  "chopped"},
+    {ingredient:  "mint_leaves", quantity:  2, unit:  "tbsp", note:  "chopped"},
+    {ingredient:  "pita_bread", quantity:  1, unit:  "piece", note:  "torn and toasted"},
+    {ingredient:  "olive_oil", quantity:  2, unit:  "tbsp"},
+    {ingredient:  "lemon_juice", quantity:  30, unit:  "ml"},
+    {ingredient:  "garlic", quantity:  1, unit:  "piece", note:  "grated"},
+    {ingredient:  "salt", quantity:  0.5, unit:  "tsp"},
+    {ingredient:  "sumac", quantity:  1, unit:  "tsp", optional:  true},
+  ],
+  steps: [
+    { text: "Toast the torn pita in a dry pan or oven until crisp." },
+    { text: "Combine the lettuce, vegetables and herbs." },
+    { text: "Whisk the olive oil, lemon juice, garlic and salt; toss with the salad." },
+    { text: "Add the pita just before serving and sprinkle with sumac." },
+  ],
+  tips: ["Add the pita at the end so it stays crunchy."],
+  substitutions: [
+    {ingredient:  "sumac", with:  "Lemon zest", note:  "Similar tang if you can’t find sumac."},
+  ],
+  review: DRAFT,
+});

@@ -11,6 +11,8 @@ import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
   discoverRecipes,
+  DISH_TYPES,
+  type DishType,
   hasFeature,
   type Cuisine,
   type HealthTag,
@@ -39,6 +41,7 @@ function readFilters(p: URLSearchParams): RecipeFilters {
     maxMinutes: TIMES.includes(time as (typeof TIMES)[number]) ? time : undefined,
     healthTag: oneOf<HealthTag>(HEALTH_TAGS, p.get("tag")),
     jainOnly: p.get("jain") === "1" || undefined,
+    dishType: oneOf<DishType>(DISH_TYPES, p.get("type")),
   };
 }
 
@@ -78,7 +81,7 @@ export function DiscoverClient() {
     <div className="space-y-6">
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Discover</h1>
-        <p className="text-text-muted">Healthy Indian recipes with honest, calculated nutrition.</p>
+        <p className="text-text-muted">Healthy recipes from India and around the world, with honest, calculated nutrition.</p>
       </header>
 
       <label className="relative block">
@@ -88,7 +91,7 @@ export function DiscoverClient() {
           type="search"
           defaultValue={filters.query}
           onChange={(e) => set("q", e.target.value.trim() || undefined)}
-          placeholder="Search dal, paneer, palak, chicken…"
+          placeholder="Search dal, paneer, salad, chicken…"
           className="w-full rounded-full border border-border bg-surface py-3 pl-11 pr-4 outline-none focus:border-primary"
         />
       </label>
@@ -100,6 +103,8 @@ export function DiscoverClient() {
           <button className={chip(filters.veg === "non_veg")} aria-pressed={filters.veg === "non_veg"} onClick={() => set("diet", "non_veg")}>Non-veg</button>
           <span className="mx-1 w-px bg-border" aria-hidden />
           <button className={chip(!!filters.jainOnly)} aria-pressed={!!filters.jainOnly} onClick={() => set("jain", filters.jainOnly ? undefined : "1")}>Jain</button>
+          <span className="mx-1 w-px bg-border" aria-hidden />
+          <button className={chip(filters.dishType === "salad")} aria-pressed={filters.dishType === "salad"} onClick={() => set("type", filters.dishType === "salad" ? undefined : "salad")}>🥗 Salads</button>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Meal">
           {MEAL_TYPES.map((m) => (

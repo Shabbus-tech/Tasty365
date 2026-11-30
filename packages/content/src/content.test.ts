@@ -6,8 +6,12 @@ import { INGREDIENTS, RECIPES, getRecipe } from './index';
 
 describe('ingredient catalogue', () => {
   it('maps every ingredient with nutrition to a USDA record', () => {
+    // Ingredients without data (water, or garnishes like sumac) may only ever be optional
+    // in recipes, so they can never silently leave a gap in the nutrition.
+    const noData = ['water', 'sumac'];
+    for (const r of RECIPES) for (const l of r.ingredients) if (l.ingredient === 'sumac') expect(l.optional, `${r.slug}: sumac must be optional`).toBe(true);
     for (const i of INGREDIENTS.values()) {
-      if (i.id === 'water') continue;
+      if (noData.includes(i.id)) continue;
       expect(i.source?.fdcId, i.id).toBeTypeOf('number');
       expect(i.per100g, i.id).not.toBeNull();
     }
@@ -118,5 +122,37 @@ describe('recommendations with real recipes', () => {
     const out = planSuggestions([], RECIPES, '2026-11-30', '2026-11-30', ctx, 2);
     expect(out).toHaveLength(21);
     for (const e of out) expect(['vegan', 'vegetarian']).toContain(getRecipe(e.recipeSlug)!.diet);
+  });
+});
+
+describe('salads and claims in titles', () => {
+  const salads = RECIPES.filter((r) => r.dishType === 'salad');
+  it('has the salad collection, across several cuisines', () => {
+    expect(salads.length).toBeGreaterThanOrEqual(21);
+    expect(new Set(salads.map((r) => r.cuisine)).size).toBeGreaterThanOrEqual(7);
+  });
+  it('a recipe called "Protein" really is high in protein', () => {
+    for (const r of RECIPES.filter((x) => /protein/i.test(x.title))) expect(r.healthTags, r.slug).toContain('high_protein');
+  });
+  it('a recipe called "Keto" really is low-carb (≤ 10 g net carbs per serving)', () => {
+    for (const r of RECIPES.filter((x) => /keto/i.test(x.title))) {
+      const n = r.nutrition.perServing;
+      expect(n.carbs - n.fibre, r.slug).toBeLessThanOrEqual(10);
+    }
+  });
+  it('makes no detox, cure or weight-loss claims (AI_RULES §9)', () => {
+    for (const r of RECIPES) expect(`${r.title} ${r.description}`, r.slug).not.toMatch(/\b(detox\w*|cleanse|cures?|heal(s|ing)?|weight[- ]loss|fat[- ]burn\w*)\b/i);
+  });
+  it('flags approximate nutrition where paneer is a main ingredient', () => {
+    expect(getRecipe('paneer-salad')!.nutrition.approximations).toContain('Paneer');
+    expect(getRecipe('chicken-curry')!.nutrition.approximations).toEqual([]);
+  });
+  it('treats honey as vegetarian (not vegan) and not Jain-friendly', () => {
+    const fruit = getRecipe('fruit-salad')!;
+    expect(fruit.diet).toBe('vegetarian');
+    expect(fruit.jainFriendly).toBe(false);
+  });
+  it('uses curd-based dressings, so classic egg salads are vegetarian here', () => {
+    for (const slug of ['caesar-salad', 'coleslaw', 'russian-salad', 'waldorf-salad']) expect(getRecipe(slug)!.diet, slug).toBe('vegetarian');
   });
 });

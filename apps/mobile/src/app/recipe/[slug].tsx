@@ -178,6 +178,7 @@ export default function RecipeScreen() {
         ))}
         <Text style={type.small}>
           Estimated from raw ingredient weights using {n.sources.join(', ')}. Cooking losses not included. Calculation {n.calculationVersion}.
+          {n.approximations.length > 0 ? ` Approximate: ${n.approximations.join(', ')} has no database entry, so the closest similar food was used.` : ''}
         </Text>
       </Card>
 

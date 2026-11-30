@@ -1,0 +1,41 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "quinoa-salad",
+  emoji: "🌾",
+  title: "Quinoa Salad",
+  description: "Fluffy quinoa with cucumber, tomato, red pepper, sweet corn and herbs in a cumin-lemon dressing. Naturally gluten-free.",
+  cuisine: "continental",
+  dishType: 'salad',
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 15,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["meal_prep", "tiffin"],
+  ingredients: [
+    {ingredient:  "quinoa", quantity:  100, unit:  "g", note:  "rinsed well"},
+    {ingredient:  "water", quantity:  250, unit:  "ml"},
+    {ingredient:  "cucumber", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "tomato", quantity:  1, unit:  "piece", note:  "diced"},
+    {ingredient:  "red_capsicum", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "sweet_corn", quantity:  0.5, unit:  "cup"},
+    {ingredient:  "onion", quantity:  0.25, unit:  "piece", note:  "finely chopped"},
+    {ingredient:  "coriander_leaves", quantity:  3, unit:  "tbsp"},
+    {ingredient:  "lemon_juice", quantity:  25, unit:  "ml"},
+    {ingredient:  "olive_oil", quantity:  1, unit:  "tbsp"},
+    {ingredient:  "cumin_seeds", quantity:  0.5, unit:  "tsp", note:  "roasted and crushed"},
+    {ingredient:  "salt", quantity:  0.5, unit:  "tsp"},
+    {ingredient:  "black_pepper", quantity:  0.25, unit:  "tsp"},
+  ],
+  steps: [
+    { text: "Simmer the quinoa in the water, covered, for 12–15 minutes until the water is absorbed. Fluff and cool." },
+    { text: "Mix the cooled quinoa with the vegetables, corn and coriander." },
+    { text: "Whisk the lemon juice, olive oil, cumin, salt and pepper, pour over and toss." },
+  ],
+  tips: ["Rinse quinoa thoroughly to remove its bitter coating."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

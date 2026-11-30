@@ -20,7 +20,7 @@
 
 - [ ] **Kitchen-test the 16 draft recipes**, adjust quantities, then set `review.kitchenTested: true`.
 - [ ] **Review allergens** of each recipe and set `review.allergensReviewed: true` — until then, users with any allergy see no recipes (fail-closed).
-- [ ] Food photography to replace the emoji placeholders.
+- [ ] Food photography to replace the emoji placeholders (36 recipes) — choose a source: own photos, licensed stock (Unsplash/Pexels), or a food photographer.
 - [ ] Grow the library (target 50–100 at launch); paneer and poha need non-USDA composition data.
 - [ ] Decide on licensing IFCT 2017 from NIN.
 

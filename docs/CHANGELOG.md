@@ -1,5 +1,12 @@
 # Changelog
 
+## Salads and international recipes
+
+- **20 new salads** (21 with Moong Sprouts Salad) across Indian, Mediterranean, Middle Eastern, Italian, Mexican, Asian, American and Continental cuisines: Protein Power, Mediterranean Chickpea, Grilled Chicken, Quinoa, Green Goodness (renamed from "Detox" — no health claims), Fresh Fruit, Paneer Tikka, Avocado, Keto Egg & Avocado, Lighter Caesar, Greek, Garden, Russian, Creamy Coleslaw, Fattoush, Tabbouleh, Caprese, Mexican Bean & Corn, Asian Sesame, Waldorf. All drafts (not yet kitchen-tested or allergen-reviewed).
+- **45 new ingredients** mapped to USDA (97 total); honey handled as not vegan and not Jain; paneer marked approximate (queso fresco reference) and shown as such; sumac is an optional no-data garnish.
+- **Vocabulary**: international cuisines (migration 5 updates the profile constraint), dish types; Discover gets a "Salads" filter (`?type=salad`), Home a "Diet & healthy salads" link.
+- **Tests**: titles can't claim more than the numbers show (Protein ⇒ high-protein, Keto ⇒ ≤ 10 g net carbs), no detox/cure/weight-loss wording, curd-dressed classics are vegetarian, approximation flags; e2e for the salads collection.
+
 ## Phase 6 — Premium
 
 - **core** `premium.ts`: plans (₹99 / ₹249 / ₹799), free limits, feature gates, per-month value and savings, paywall headlines.

@@ -1,7 +1,7 @@
 import { checkSuitability, type UserConstraints } from './diet';
-import { CUISINE_LABELS, MEAL_TYPE_LABELS } from './labels';
+import { CUISINE_LABELS, DISH_TYPE_LABELS, MEAL_TYPE_LABELS } from './labels';
 import type { Recipe } from './recipe';
-import type { Cuisine, HealthTag, MealType, RecipeDiet } from './vocabulary';
+import type { Cuisine, DishType, HealthTag, MealType, RecipeDiet } from './vocabulary';
 
 export const isVegDiet = (d: RecipeDiet) => d === 'vegan' || d === 'vegetarian';
 
@@ -13,6 +13,7 @@ export interface RecipeFilters {
   maxMinutes?: number;
   healthTag?: HealthTag;
   jainOnly?: boolean;
+  dishType?: DishType;
 }
 
 const normalise = (s: string) =>
@@ -29,6 +30,8 @@ function haystack(r: Recipe): string {
       r.hindiTitle ?? '',
       r.description,
       CUISINE_LABELS[r.cuisine],
+      r.dishType ? DISH_TYPE_LABELS[r.dishType] : '',
+      r.dishType === 'salad' ? 'salad' : '',
       ...r.mealTypes.map((m) => MEAL_TYPE_LABELS[m]),
       ...r.ingredients.flatMap((i) => [i.name, i.hindi ?? '']),
     ].join(' '),
@@ -51,6 +54,7 @@ export function matchesFilters(r: Recipe, f: RecipeFilters): boolean {
   if (f.maxMinutes !== undefined && r.totalMinutes > f.maxMinutes) return false;
   if (f.healthTag && !r.healthTags.includes(f.healthTag)) return false;
   if (f.jainOnly && !r.jainFriendly) return false;
+  if (f.dishType && r.dishType !== f.dishType) return false;
   return f.query ? matchesQuery(r, f.query) : true;
 }
 

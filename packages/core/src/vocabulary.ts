@@ -58,6 +58,13 @@ export const CUISINES = [
   'gujarati',
   'punjabi',
   'indian_fusion',
+  'italian',
+  'mediterranean',
+  'middle_eastern',
+  'mexican',
+  'asian',
+  'american',
+  'continental',
   'other',
 ] as const;
 export type Cuisine = (typeof CUISINES)[number];
@@ -78,6 +85,10 @@ export const GOALS = [
   'general_wellness',
 ] as const;
 export type Goal = (typeof GOALS)[number];
+
+/** Kind of dish, for browsing (e.g. a "Salads" collection). */
+export const DISH_TYPES = ['salad', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry'] as const;
+export type DishType = (typeof DISH_TYPES)[number];
 
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];

@@ -29,7 +29,7 @@ export type Unit = (typeof UNITS)[number];
 const KATORI_PER_CUP = 150 / 240;
 const PINCH_GRAMS = 0.3;
 
-export type Animal = 'none' | 'dairy' | 'egg' | 'fish' | 'shellfish' | 'meat';
+export type Animal = 'none' | 'dairy' | 'honey' | 'egg' | 'fish' | 'shellfish' | 'meat';
 
 /** Shop section, used to group the grocery list. 'none' = never bought (water). */
 export const AISLES = ['vegetables', 'grains_pulses', 'dairy_eggs', 'meat_fish', 'oils_nuts', 'spices_pantry', 'none'] as const;
@@ -48,6 +48,8 @@ export interface IngredientInfo {
   aisle: Aisle;
   allergens: Allergen[];
   jainExcluded: boolean;
+  /** Composition taken from the closest available food (e.g. paneer ← queso fresco). */
+  approximate?: boolean;
   note?: string;
 }
 
@@ -112,6 +114,8 @@ export interface NutritionResult {
   totalGrams: number;
   calculationVersion: string;
   sources: string[];
+  /** Significant ingredients whose values come from a similar food, so totals are approximate. */
+  approximations: string[];
 }
 
 export function calculateNutrition(
@@ -132,9 +136,11 @@ export function calculateNutrition(
   const solidGrams = weights.filter((w) => w.info.per100g).reduce((s, w) => s + w.grams, 0) || 1;
   const incomplete = new Set<NutrientKey>();
   const sources = new Set<string>();
+  const approximations = new Set<string>();
   for (const { grams, info } of weights) {
     if (!info.per100g) continue;
     if (info.source) sources.add(info.source.dataset);
+    if (info.approximate && grams / solidGrams > SIGNIFICANT_SHARE) approximations.add(info.name);
     for (const k of NUTRIENT_KEYS) {
       const v = info.per100g[k];
       if (v === null) {
@@ -153,6 +159,7 @@ export function calculateNutrition(
     totalGrams: Math.round(totalGrams),
     calculationVersion: NUTRITION_CALCULATION_VERSION,
     sources: [...sources],
+    approximations: [...approximations],
   };
 }
 

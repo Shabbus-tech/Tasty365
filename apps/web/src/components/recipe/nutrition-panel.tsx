@@ -5,7 +5,7 @@ export function NutritionPanel({ recipe }: { recipe: Recipe }) {
   return (
     <section aria-labelledby="nutrition" className="rounded-lg bg-surface p-5 ring-1 ring-border">
       <h2 id="nutrition" className="text-lg font-semibold">
-        Nutrition <span className="text-sm font-normal text-text-muted">per serving · serves {n.servings}</span>
+        Nutrition <span className="text-sm font-normal text-text-muted">per serving · serves {n.servings}{n.approximations.length > 0 ? " · approximate" : ""}</span>
       </h2>
       <dl className="mt-3 divide-y divide-border">
         {NUTRIENT_KEYS.map((k) => {
@@ -30,6 +30,8 @@ export function NutritionPanel({ recipe }: { recipe: Recipe }) {
         Estimated from raw ingredient weights using {n.sources.join(", ")} (public domain). Cooking losses and brand
         differences are not included. Calculation {n.calculationVersion}.
         {n.incomplete.length > 0 && " “Partial” means some ingredients had no data for that nutrient."}
+        {n.approximations.length > 0 &&
+          ` Approximate: ${n.approximations.join(", ")} has no entry in the database, so values from the closest similar food were used.`}
       </p>
     </section>
   );

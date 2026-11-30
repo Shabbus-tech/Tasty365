@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "paneer-salad",
+  emoji: "🧀",
+  title: "Paneer Tikka Salad",
+  hindiTitle: "पनीर सलाद",
+  description: "Spiced, pan-seared paneer with peppers, onion, tomato and cucumber, finished with lemon and mint. All the flavour of tikka in a salad.",
+  cuisine: "north_indian",
+  dishType: 'salad',
+  mealTypes: ["lunch", "dinner", "snack"],
+  servings: 2,
+  prepMinutes: 15,
+  cookMinutes: 5,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {ingredient:  "paneer", quantity:  150, unit:  "g", note:  "cubed"},
+    {ingredient:  "red_chili_powder", quantity:  0.25, unit:  "tsp"},
+    {ingredient:  "turmeric", quantity:  0.25, unit:  "tsp"},
+    {ingredient:  "olive_oil", quantity:  1, unit:  "tsp"},
+    {ingredient:  "red_capsicum", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "capsicum", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "onion", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "tomato", quantity:  1, unit:  "piece", note:  "diced"},
+    {ingredient:  "cucumber", quantity:  0.5, unit:  "piece", note:  "diced"},
+    {ingredient:  "lemon_juice", quantity:  15, unit:  "ml"},
+    {ingredient:  "cumin_seeds", quantity:  0.5, unit:  "tsp", note:  "roasted and crushed"},
+    {ingredient:  "salt", quantity:  0.5, unit:  "tsp"},
+    {ingredient:  "mint_leaves", quantity:  2, unit:  "tbsp", note:  "chopped"},
+  ],
+  steps: [
+    { text: "Toss the paneer with chilli powder, turmeric and a pinch of salt." },
+    { text: "Sear in the oil in a hot pan for 2–3 minutes until charred at the edges." },
+    { text: "Combine with the vegetables, add lemon juice, roasted cumin, the remaining salt and the mint, and toss." },
+  ],
+  tips: [],
+  substitutions: [
+    {ingredient:  "paneer", with:  "Tofu", note:  "Makes it vegan."},
+  ],
+  review: DRAFT,
+});

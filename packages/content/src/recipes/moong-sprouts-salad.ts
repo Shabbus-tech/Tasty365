@@ -7,6 +7,7 @@ export default defineRecipe({
   hindiTitle: 'अंकुरित मूंग सलाद',
   description: 'Crunchy sprouted moong with cucumber, tomato, onion, lemon and green chilli. A no-cook, high-fibre snack.',
   cuisine: 'maharashtrian',
+  dishType: 'salad',
   mealTypes: ['snack', 'breakfast'],
   servings: 2,
   prepMinutes: 10,

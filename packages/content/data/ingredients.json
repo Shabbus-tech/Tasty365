@@ -624,6 +624,605 @@
       "jainExcluded": false,
       "note": "No nutritional contribution.",
       "aisle": "none"
+    },
+    {
+      "id": "romaine_lettuce",
+      "name": "Romaine lettuce",
+      "fdcId": 169247,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 47
+      },
+      "note": "Shredded, loosely packed cup."
+    },
+    {
+      "id": "iceberg_lettuce",
+      "name": "Iceberg lettuce",
+      "fdcId": 169248,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 72
+      }
+    },
+    {
+      "id": "green_cabbage",
+      "name": "Cabbage",
+      "hindi": "पत्ता गोभी",
+      "fdcId": 169975,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 89
+      },
+      "note": "Shredded cup."
+    },
+    {
+      "id": "red_cabbage",
+      "name": "Red cabbage",
+      "fdcId": 169977,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 89
+      }
+    },
+    {
+      "id": "red_capsicum",
+      "name": "Red capsicum (bell pepper)",
+      "hindi": "लाल शिमला मिर्च",
+      "fdcId": 170108,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 120,
+      "pieceName": "medium"
+    },
+    {
+      "id": "black_olives",
+      "name": "Black olives",
+      "fdcId": 169094,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "tbsp": 8.4
+      },
+      "note": "Sliced, canned."
+    },
+    {
+      "id": "celery",
+      "name": "Celery",
+      "fdcId": 169988,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 40,
+      "pieceName": "stalk"
+    },
+    {
+      "id": "parsley",
+      "name": "Parsley",
+      "fdcId": 170416,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 60,
+        "tbsp": 3.8
+      }
+    },
+    {
+      "id": "basil",
+      "name": "Basil leaves",
+      "hindi": "तुलसी",
+      "fdcId": 172232,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 21,
+        "tbsp": 2.6
+      }
+    },
+    {
+      "id": "mint_leaves",
+      "name": "Mint leaves",
+      "hindi": "पुदीना",
+      "fdcId": 173475,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 45,
+        "tbsp": 2.8
+      }
+    },
+    {
+      "id": "spring_onion",
+      "name": "Spring onion",
+      "hindi": "हरा प्याज",
+      "fdcId": 170005,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "aisle": "vegetables",
+      "piece": 15,
+      "pieceName": "stalk"
+    },
+    {
+      "id": "sweet_corn",
+      "name": "Sweet corn",
+      "hindi": "स्वीट कॉर्न",
+      "fdcId": 169998,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 145
+      }
+    },
+    {
+      "id": "avocado",
+      "name": "Avocado",
+      "fdcId": 171705,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 150,
+      "pieceName": "medium",
+      "note": "Edible flesh of a medium avocado."
+    },
+    {
+      "id": "beetroot",
+      "name": "Beetroot",
+      "hindi": "चुकंदर",
+      "fdcId": 169145,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "aisle": "vegetables",
+      "piece": 130,
+      "pieceName": "medium"
+    },
+    {
+      "id": "zucchini",
+      "name": "Zucchini",
+      "fdcId": 169291,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 200,
+      "pieceName": "medium"
+    },
+    {
+      "id": "lime_juice",
+      "name": "Lime juice",
+      "hindi": "नींबू का रस",
+      "fdcId": 168156,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "hindi": "सेब",
+      "fdcId": 171688,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 180,
+      "pieceName": "medium"
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "hindi": "केला",
+      "fdcId": 173944,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 118,
+      "pieceName": "medium"
+    },
+    {
+      "id": "papaya",
+      "name": "Papaya",
+      "hindi": "पपीता",
+      "fdcId": 169926,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 145
+      },
+      "note": "Cubed cup."
+    },
+    {
+      "id": "pomegranate",
+      "name": "Pomegranate seeds",
+      "hindi": "अनार",
+      "fdcId": 169134,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 174,
+        "tbsp": 11
+      }
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "hindi": "संतरा",
+      "fdcId": 169097,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "piece": 140,
+      "pieceName": "medium"
+    },
+    {
+      "id": "grapes",
+      "name": "Grapes",
+      "hindi": "अंगूर",
+      "fdcId": 174683,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 151
+      }
+    },
+    {
+      "id": "pineapple",
+      "name": "Pineapple",
+      "hindi": "अनानास",
+      "fdcId": 169124,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 165
+      }
+    },
+    {
+      "id": "feta",
+      "name": "Feta cheese",
+      "fdcId": 173420,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs",
+      "overrides": {
+        "cup": 150,
+        "tbsp": 9.4
+      }
+    },
+    {
+      "id": "parmesan",
+      "name": "Parmesan cheese (grated)",
+      "fdcId": 171247,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs",
+      "overrides": {
+        "tbsp": 5
+      },
+      "note": "Traditional Parmigiano-Reggiano uses animal rennet; vegetarians should choose a vegetarian hard cheese."
+    },
+    {
+      "id": "mozzarella",
+      "name": "Fresh mozzarella",
+      "fdcId": 170845,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs"
+    },
+    {
+      "id": "paneer",
+      "name": "Paneer",
+      "hindi": "पनीर",
+      "fdcId": 172223,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs",
+      "approximate": true,
+      "note": "No USDA entry for paneer; queso fresco is the closest fresh cheese (similar protein, ~13% more calories). Values are approximate."
+    },
+    {
+      "id": "hung_curd",
+      "name": "Hung curd (Greek yogurt)",
+      "hindi": "हंग कर्ड",
+      "fdcId": 171304,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs",
+      "overrides": {
+        "tbsp": 17.5,
+        "cup": 280
+      }
+    },
+    {
+      "id": "walnuts",
+      "name": "Walnuts",
+      "hindi": "अखरोट",
+      "fdcId": 170187,
+      "animal": "none",
+      "allergens": [
+        "tree_nuts"
+      ],
+      "jainExcluded": false,
+      "aisle": "oils_nuts",
+      "overrides": {
+        "tbsp": 7.5,
+        "cup": 100
+      }
+    },
+    {
+      "id": "olive_oil",
+      "name": "Olive oil",
+      "hindi": "जैतून का तेल",
+      "fdcId": 171413,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "oils_nuts",
+      "overrides": {
+        "tsp": 4.5,
+        "tbsp": 13.5
+      }
+    },
+    {
+      "id": "sesame_oil",
+      "name": "Sesame oil",
+      "hindi": "तिल का तेल",
+      "fdcId": 171016,
+      "animal": "none",
+      "allergens": [
+        "sesame"
+      ],
+      "jainExcluded": false,
+      "aisle": "oils_nuts",
+      "overrides": {
+        "tsp": 4.5,
+        "tbsp": 13.6
+      }
+    },
+    {
+      "id": "sesame_seeds",
+      "name": "Sesame seeds",
+      "hindi": "तिल",
+      "fdcId": 170150,
+      "animal": "none",
+      "allergens": [
+        "sesame"
+      ],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 3,
+        "tbsp": 9
+      }
+    },
+    {
+      "id": "quinoa",
+      "name": "Quinoa",
+      "fdcId": 168874,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 170
+      }
+    },
+    {
+      "id": "bulgur",
+      "name": "Bulgur (broken wheat)",
+      "hindi": "दलिया",
+      "fdcId": 170688,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 140
+      }
+    },
+    {
+      "id": "black_beans",
+      "name": "Black beans (cooked)",
+      "fdcId": 173735,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 172
+      }
+    },
+    {
+      "id": "canned_chickpeas",
+      "name": "Chickpeas (boiled/canned, drained)",
+      "hindi": "उबले छोले",
+      "fdcId": 173800,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 152
+      }
+    },
+    {
+      "id": "wholewheat_bread",
+      "name": "Whole-wheat bread",
+      "hindi": "ब्राउन ब्रेड",
+      "fdcId": 172688,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "piece": 28,
+      "pieceName": "slice"
+    },
+    {
+      "id": "pita_bread",
+      "name": "Pita bread",
+      "fdcId": 174915,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "piece": 60,
+      "pieceName": "pita"
+    },
+    {
+      "id": "honey",
+      "name": "Honey",
+      "hindi": "शहद",
+      "fdcId": 169640,
+      "animal": "honey",
+      "allergens": [],
+      "jainExcluded": true,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 7,
+        "tbsp": 21
+      },
+      "note": "Not vegan; avoided in Jain diets."
+    },
+    {
+      "id": "balsamic_vinegar",
+      "name": "Balsamic vinegar",
+      "fdcId": 172241,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinegar (apple cider)",
+      "hindi": "सिरका",
+      "fdcId": 173469,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
+    },
+    {
+      "id": "mustard_paste",
+      "name": "Prepared mustard",
+      "hindi": "सरसों पेस्ट",
+      "fdcId": 172234,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 5
+      },
+      "note": "Mustard is a common allergen not yet in our allergen list; users can add it as a custom allergy."
+    },
+    {
+      "id": "soy_sauce",
+      "name": "Soy sauce",
+      "fdcId": 174277,
+      "animal": "none",
+      "allergens": [
+        "soy",
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 5.3,
+        "tbsp": 16
+      }
+    },
+    {
+      "id": "oregano",
+      "name": "Dried oregano",
+      "fdcId": 171328,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 1
+      }
+    },
+    {
+      "id": "red_chili_flakes",
+      "name": "Red chilli flakes",
+      "fdcId": 170932,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "overrides": {
+        "tsp": 1.8
+      },
+      "note": "Cayenne used as the reference."
+    },
+    {
+      "id": "sumac",
+      "name": "Sumac",
+      "fdcId": null,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry",
+      "note": "No composition data; used only as an optional garnish."
     }
   ]
 }

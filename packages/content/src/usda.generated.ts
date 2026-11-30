@@ -47,6 +47,24 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "fruit (3\" x 1\")": 2.0
     }
   },
+  "168156": {
+    "description": "Lime juice, raw",
+    "per100g": {
+      "kcal": 25.0,
+      "protein": 0.42,
+      "carbs": 8.42,
+      "fat": 0.07,
+      "fibre": 0.4,
+      "sugar": 1.69,
+      "sodiumMg": 2.0,
+      "satFat": 0.008
+    },
+    "portions": {
+      "cup": 242.0,
+      "fl oz": 30.8,
+      "lime yields": 44.0
+    }
+  },
   "168409": {
     "description": "Cucumber, with peel, raw",
     "per100g": {
@@ -103,6 +121,22 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tsp brownulated": 3.2
     }
   },
+  "168874": {
+    "description": "Quinoa, uncooked",
+    "per100g": {
+      "kcal": 368.0,
+      "protein": 14.12,
+      "carbs": 64.16,
+      "fat": 6.07,
+      "fibre": 7.0,
+      "sugar": null,
+      "sodiumMg": 5.0,
+      "satFat": 0.706
+    },
+    "portions": {
+      "cup": 170.0
+    }
+  },
   "168877": {
     "description": "Rice, white, long-grain, regular, raw, enriched",
     "per100g": {
@@ -117,6 +151,97 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     },
     "portions": {
       "cup": 185.0
+    }
+  },
+  "169094": {
+    "description": "Olives, ripe, canned (small-extra large)",
+    "per100g": {
+      "kcal": 116.0,
+      "protein": 0.84,
+      "carbs": 6.04,
+      "fat": 10.9,
+      "fibre": 1.6,
+      "sugar": 0.0,
+      "sodiumMg": 735.0,
+      "satFat": 2.279
+    },
+    "portions": {
+      "tbsp": 8.4,
+      "large": 4.4,
+      "small": 3.2
+    }
+  },
+  "169097": {
+    "description": "Oranges, raw, all commercial varieties",
+    "per100g": {
+      "kcal": 47.0,
+      "protein": 0.94,
+      "carbs": 11.75,
+      "fat": 0.12,
+      "fibre": 2.4,
+      "sugar": 9.35,
+      "sodiumMg": 0.0,
+      "satFat": 0.015
+    },
+    "portions": {
+      "cup, sections": 180.0,
+      "large (3-1/16\" dia)": 184.0,
+      "small (2-3/8\" dia)": 96.0,
+      "fruit (2-5/8\" dia)": 131.0
+    }
+  },
+  "169124": {
+    "description": "Pineapple, raw, all varieties",
+    "per100g": {
+      "kcal": 50.0,
+      "protein": 0.54,
+      "carbs": 13.12,
+      "fat": 0.12,
+      "fibre": 1.4,
+      "sugar": 9.85,
+      "sodiumMg": 1.0,
+      "satFat": 0.009
+    },
+    "portions": {
+      "cup, chunks": 165.0,
+      "fruit": 905.0,
+      "slice (4-2/3\" dia x 3/4\" thick)": 166.0,
+      "slice (3-1/2\" dia x 3/4\" thick)": 84.0,
+      "slice, thin (3-1/2\" dia x 1/2\" thick)": 56.0
+    }
+  },
+  "169134": {
+    "description": "Pomegranates, raw",
+    "per100g": {
+      "kcal": 83.0,
+      "protein": 1.67,
+      "carbs": 18.7,
+      "fat": 1.17,
+      "fibre": 4.0,
+      "sugar": 13.67,
+      "sodiumMg": 3.0,
+      "satFat": 0.12
+    },
+    "portions": {
+      "cup arils (seed/juice sacs)": 174.0,
+      "pomegranate (4\" dia)": 282.0
+    }
+  },
+  "169145": {
+    "description": "Beets, raw",
+    "per100g": {
+      "kcal": 43.0,
+      "protein": 1.61,
+      "carbs": 9.56,
+      "fat": 0.17,
+      "fibre": 2.8,
+      "sugar": 6.76,
+      "sodiumMg": 78.0,
+      "satFat": 0.027
+    },
+    "portions": {
+      "cup": 136.0,
+      "beet (2\" dia)": 82.0
     }
   },
   "169230": {
@@ -154,6 +279,89 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tsp": 2.0,
       "cup slices (1\" dia)": 96.0,
       "slices (1\" dia)": 2.2
+    }
+  },
+  "169247": {
+    "description": "Lettuce, cos or romaine, raw",
+    "per100g": {
+      "kcal": 17.0,
+      "protein": 1.23,
+      "carbs": 3.29,
+      "fat": 0.3,
+      "fibre": 2.1,
+      "sugar": 1.19,
+      "sodiumMg": 8.0,
+      "satFat": 0.039
+    },
+    "portions": {
+      "cup shredded": 47.0,
+      "leaf inner": 6.0,
+      "leaf outer": 28.0,
+      "head": 626.0,
+      "NLEA serving": 85.0
+    }
+  },
+  "169248": {
+    "description": "Lettuce, iceberg (includes crisphead types), raw",
+    "per100g": {
+      "kcal": 14.0,
+      "protein": 0.9,
+      "carbs": 2.97,
+      "fat": 0.14,
+      "fibre": 1.2,
+      "sugar": 1.97,
+      "sodiumMg": 10.0,
+      "satFat": 0.018
+    },
+    "portions": {
+      "cup shredded": 72.0,
+      "cup, chopped (1/2\" pieces, loosely packed)": 57.0,
+      "head, large": 755.0,
+      "head, medium (6\" dia)": 539.0,
+      "head, small": 324.0,
+      "leaf, large": 15.0,
+      "leaf, medium": 8.0,
+      "leaf, small": 5.0,
+      "NLEA Serving": 89.0
+    }
+  },
+  "169291": {
+    "description": "Squash, summer, zucchini, includes skin, raw",
+    "per100g": {
+      "kcal": 17.0,
+      "protein": 1.21,
+      "carbs": 3.11,
+      "fat": 0.32,
+      "fibre": 1.0,
+      "sugar": 2.5,
+      "sodiumMg": 8.0,
+      "satFat": 0.084
+    },
+    "portions": {
+      "cup, chopped": 124.0,
+      "cup, sliced": 113.0,
+      "large": 323.0,
+      "medium": 196.0,
+      "slice": 9.9,
+      "small": 118.0
+    }
+  },
+  "169640": {
+    "description": "Honey",
+    "per100g": {
+      "kcal": 304.0,
+      "protein": 0.3,
+      "carbs": 82.4,
+      "fat": 0.0,
+      "fibre": 0.2,
+      "sugar": 82.12,
+      "sodiumMg": 4.0,
+      "satFat": 0.0
+    },
+    "portions": {
+      "cup": 339.0,
+      "tbsp": 21.0,
+      "packet (0.5 oz)": 14.0
     }
   },
   "169655": {
@@ -207,6 +415,25 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cup": 167.0
     }
   },
+  "169926": {
+    "description": "Papayas, raw",
+    "per100g": {
+      "kcal": 43.0,
+      "protein": 0.47,
+      "carbs": 10.82,
+      "fat": 0.26,
+      "fibre": 1.7,
+      "sugar": 7.82,
+      "sodiumMg": 8.0,
+      "satFat": 0.081
+    },
+    "portions": {
+      "cup 1\" pieces": 145.0,
+      "cup, mashed": 230.0,
+      "fruit, small": 157.0,
+      "fruit, large": 781.0
+    }
+  },
   "169957": {
     "description": "Mung beans, mature seeds, sprouted, raw",
     "per100g": {
@@ -222,6 +449,50 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "cup": 104.0,
       "package (12 oz)": 340.0
+    }
+  },
+  "169975": {
+    "description": "Cabbage, raw",
+    "per100g": {
+      "kcal": 25.0,
+      "protein": 1.28,
+      "carbs": 5.8,
+      "fat": 0.1,
+      "fibre": 2.5,
+      "sugar": 3.2,
+      "sodiumMg": 18.0,
+      "satFat": 0.034
+    },
+    "portions": {
+      "cup, chopped": 89.0,
+      "cup, shredded": 70.0,
+      "head, large (about 7\" dia)": 1248.0,
+      "leaf, large": 33.0,
+      "head, medium (about 5-3/4\" dia)": 908.0,
+      "leaf, medium": 23.0,
+      "head, small (about 4-1/2\" dia)": 714.0,
+      "leaf": 15.0
+    }
+  },
+  "169977": {
+    "description": "Cabbage, red, raw",
+    "per100g": {
+      "kcal": 31.0,
+      "protein": 1.43,
+      "carbs": 7.37,
+      "fat": 0.16,
+      "fibre": 2.1,
+      "sugar": 3.83,
+      "sodiumMg": 27.0,
+      "satFat": 0.021
+    },
+    "portions": {
+      "cup, chopped": 89.0,
+      "cup, shredded": 70.0,
+      "head, large (about 5-1/2\" dia)": 1134.0,
+      "leaf": 23.0,
+      "head, medium (about 5\" dia)": 839.0,
+      "head, small (4\" dia)": 567.0
     }
   },
   "169986": {
@@ -244,6 +515,28 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "head small (4\" dia.)": 265.0
     }
   },
+  "169988": {
+    "description": "Celery, raw",
+    "per100g": {
+      "kcal": 14.0,
+      "protein": 0.69,
+      "carbs": 2.97,
+      "fat": 0.17,
+      "fibre": 1.6,
+      "sugar": 1.34,
+      "sodiumMg": 80.0,
+      "satFat": 0.042
+    },
+    "portions": {
+      "cup chopped": 101.0,
+      "NLEA serving": 110.0,
+      "tbsp": 7.5,
+      "stalk, large (11\"-12\" long)": 64.0,
+      "stalk, medium (7-1/2\" - 8\" long)": 40.0,
+      "stalk, small (5\" long)": 17.0,
+      "strip (4\" long)": 4.0
+    }
+  },
   "169997": {
     "description": "Coriander (cilantro) leaves, raw",
     "per100g": {
@@ -259,6 +552,25 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "cup": 16.0,
       "sprigs": 2.22
+    }
+  },
+  "169998": {
+    "description": "Corn, sweet, yellow, raw",
+    "per100g": {
+      "kcal": 86.0,
+      "protein": 3.27,
+      "carbs": 18.7,
+      "fat": 1.35,
+      "fibre": 2.0,
+      "sugar": 6.26,
+      "sodiumMg": 15.0,
+      "satFat": 0.325
+    },
+    "portions": {
+      "cup": 145.0,
+      "ear, large (7-3/4\" to 9\" long) yields": 143.0,
+      "ear, medium (6-3/4\" to 7-1/2\" long) yields": 102.0,
+      "ear, small (5-1/2\" to 6-1/2\" long)": 73.0
     }
   },
   "170000": {
@@ -286,6 +598,26 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "rings": 6.0
     }
   },
+  "170005": {
+    "description": "Onions, spring or scallions (includes tops and bulb), raw",
+    "per100g": {
+      "kcal": 32.0,
+      "protein": 1.83,
+      "carbs": 7.34,
+      "fat": 0.19,
+      "fibre": 2.6,
+      "sugar": 2.33,
+      "sodiumMg": 16.0,
+      "satFat": 0.032
+    },
+    "portions": {
+      "cup, chopped": 100.0,
+      "tbsp chopped": 6.0,
+      "large": 25.0,
+      "medium (4-1/8\" long)": 15.0,
+      "small (3\" long)": 5.0
+    }
+  },
   "170026": {
     "description": "Potatoes, flesh and skin, raw",
     "per100g": {
@@ -303,6 +635,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "Potato large (3\" to 4-1/4\" dia)": 369.0,
       "Potato medium (2-1/4\" to 3-1/4\" dia)": 213.0,
       "Potato small (1-3/4\" to 2-1/2\" dia)": 170.0
+    }
+  },
+  "170108": {
+    "description": "Peppers, sweet, red, raw",
+    "per100g": {
+      "kcal": 26.0,
+      "protein": 0.99,
+      "carbs": 6.03,
+      "fat": 0.3,
+      "fibre": 2.1,
+      "sugar": 4.2,
+      "sodiumMg": 4.0,
+      "satFat": 0.059
+    },
+    "portions": {
+      "cup, chopped": 149.0,
+      "cup, sliced": 92.0,
+      "tablespoon": 9.3,
+      "large (2-1/4 per pound, approx 3-3/4\" long, 3\" dia.)": 164.0,
+      "medium (approx 2-3/4\" long, 2-1/2 dia.)": 119.0,
+      "small": 74.0,
+      "ring (3\" dia., 1/4\" thick)": 10.0
+    }
+  },
+  "170150": {
+    "description": "Seeds, sesame seeds, whole, dried",
+    "per100g": {
+      "kcal": 573.0,
+      "protein": 17.73,
+      "carbs": 23.45,
+      "fat": 49.67,
+      "fibre": 11.8,
+      "sugar": 0.3,
+      "sodiumMg": 11.0,
+      "satFat": 6.957
+    },
+    "portions": {
+      "cup": 144.0,
+      "tbsp": 9.0
     }
   },
   "170162": {
@@ -338,6 +709,27 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 15.0
     }
   },
+  "170187": {
+    "description": "Nuts, walnuts, english",
+    "per100g": {
+      "kcal": 654.0,
+      "protein": 15.23,
+      "carbs": 13.71,
+      "fat": 65.21,
+      "fibre": 6.7,
+      "sugar": 2.61,
+      "sodiumMg": 2.0,
+      "satFat": 6.126
+    },
+    "portions": {
+      "cup, chopped": 117.0,
+      "cup, ground": 80.0,
+      "cup, in shell, edible yield (7 nuts)": 28.0,
+      "cup shelled (50 halves)": 100.0,
+      "cup pieces or chips": 120.0,
+      "oz (14 halves)": 28.35
+    }
+  },
   "170393": {
     "description": "Carrots, raw",
     "per100g": {
@@ -360,6 +752,24 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "slice": 3.0,
       "strip large (3\" long)": 7.0,
       "strip medium": 4.0
+    }
+  },
+  "170416": {
+    "description": "Parsley, fresh",
+    "per100g": {
+      "kcal": 36.0,
+      "protein": 2.97,
+      "carbs": 6.33,
+      "fat": 0.79,
+      "fibre": 3.3,
+      "sugar": 0.85,
+      "sodiumMg": 56.0,
+      "satFat": 0.132
+    },
+    "portions": {
+      "cup chopped": 60.0,
+      "tbsp": 3.8,
+      "sprigs": 1.0
     }
   },
   "170419": {
@@ -444,6 +854,40 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "pepper": 45.0,
       "cup, chopped or diced": 150.0
+    }
+  },
+  "170688": {
+    "description": "Bulgur, dry",
+    "per100g": {
+      "kcal": 342.0,
+      "protein": 12.29,
+      "carbs": 75.87,
+      "fat": 1.33,
+      "fibre": 12.5,
+      "sugar": 0.41,
+      "sodiumMg": 17.0,
+      "satFat": 0.232
+    },
+    "portions": {
+      "cup": 140.0
+    }
+  },
+  "170845": {
+    "description": "Cheese, mozzarella, whole milk",
+    "per100g": {
+      "kcal": 299.0,
+      "protein": 22.17,
+      "carbs": 2.4,
+      "fat": 22.14,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 486.0,
+      "satFat": 13.9
+    },
+    "portions": {
+      "cup, shredded": 112.0,
+      "oz": 28.35,
+      "slices": 28.33
     }
   },
   "170917": {
@@ -550,6 +994,24 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 5.3
     }
   },
+  "171016": {
+    "description": "Oil, sesame, salad or cooking",
+    "per100g": {
+      "kcal": 884.0,
+      "protein": 0.0,
+      "carbs": 0.0,
+      "fat": 100.0,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 0.0,
+      "satFat": 14.2
+    },
+    "portions": {
+      "tablespoon": 13.6,
+      "cup": 218.0,
+      "tsp": 4.5
+    }
+  },
   "171025": {
     "description": "Oil, sunflower, linoleic, (approx. 65%)",
     "per100g": {
@@ -584,6 +1046,24 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "oz": 28.25,
       "piece": 272.0,
       "package": 926.0
+    }
+  },
+  "171247": {
+    "description": "Cheese, parmesan, grated",
+    "per100g": {
+      "kcal": 420.0,
+      "protein": 28.42,
+      "carbs": 13.91,
+      "fat": 27.84,
+      "fibre": 0.0,
+      "sugar": 0.07,
+      "sodiumMg": 1804.0,
+      "satFat": 15.371
+    },
+    "portions": {
+      "cup": 100.0,
+      "tbsp": 5.0,
+      "oz": 28.35
     }
   },
   "171265": {
@@ -645,6 +1125,20 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "small": 38.0
     }
   },
+  "171304": {
+    "description": "Yogurt, Greek, plain, whole milk",
+    "per100g": {
+      "kcal": 97.0,
+      "protein": 9.0,
+      "carbs": 3.98,
+      "fat": 5.0,
+      "fibre": 0.0,
+      "sugar": 4.0,
+      "sodiumMg": 35.0,
+      "satFat": 2.395
+    },
+    "portions": {}
+  },
   "171314": {
     "description": "Butter, Clarified butter (ghee)",
     "per100g": {
@@ -676,6 +1170,23 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 7.8
     }
   },
+  "171328": {
+    "description": "Spices, oregano, dried",
+    "per100g": {
+      "kcal": 265.0,
+      "protein": 9.0,
+      "carbs": 68.92,
+      "fat": 4.28,
+      "fibre": 42.5,
+      "sugar": 4.09,
+      "sodiumMg": 25.0,
+      "satFat": 1.551
+    },
+    "portions": {
+      "tsp, leaves": 1.0,
+      "tsp, ground": 1.8
+    }
+  },
   "171412": {
     "description": "Oil, coconut",
     "per100g": {
@@ -694,6 +1205,82 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tsp": 4.5
     }
   },
+  "171413": {
+    "description": "Oil, olive, salad or cooking",
+    "per100g": {
+      "kcal": 884.0,
+      "protein": 0.0,
+      "carbs": 0.0,
+      "fat": 100.0,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 2.0,
+      "satFat": 13.808
+    },
+    "portions": {
+      "tablespoon": 13.5,
+      "cup": 216.0,
+      "tsp": 4.5
+    }
+  },
+  "171688": {
+    "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "kcal": 52.0,
+      "protein": 0.26,
+      "carbs": 13.81,
+      "fat": 0.17,
+      "fibre": 2.4,
+      "sugar": 10.39,
+      "sodiumMg": 1.0,
+      "satFat": 0.028
+    },
+    "portions": {
+      "cup, quartered or chopped": 125.0,
+      "cup slices": 109.0,
+      "large (3-1/4\" dia)": 223.0,
+      "medium (3\" dia)": 182.0,
+      "small (2-3/4\" dia)": 149.0,
+      "extra small (2-1/2\" dia)": 101.0,
+      "NLEA serving": 242.0
+    }
+  },
+  "171705": {
+    "description": "Avocados, raw, all commercial varieties",
+    "per100g": {
+      "kcal": 160.0,
+      "protein": 2.0,
+      "carbs": 8.53,
+      "fat": 14.66,
+      "fibre": 6.7,
+      "sugar": 0.66,
+      "sodiumMg": 7.0,
+      "satFat": 2.126
+    },
+    "portions": {
+      "cup, cubes": 150.0,
+      "cup, pureed": 230.0,
+      "cup, sliced": 146.0,
+      "avocado, NS as to Florida or California": 201.0,
+      "NLEA Serving": 50.0
+    }
+  },
+  "172223": {
+    "description": "Cheese, fresh, queso fresco",
+    "per100g": {
+      "kcal": 299.0,
+      "protein": 18.09,
+      "carbs": 2.98,
+      "fat": 23.82,
+      "fibre": 0.0,
+      "sugar": 2.32,
+      "sodiumMg": 751.0,
+      "satFat": 12.94
+    },
+    "portions": {
+      "cup, crumbled": 122.0
+    }
+  },
   "172231": {
     "description": "Spices, turmeric, ground",
     "per100g": {
@@ -709,6 +1296,59 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "tsp": 3.0,
       "tbsp": 9.4
+    }
+  },
+  "172232": {
+    "description": "Basil, fresh",
+    "per100g": {
+      "kcal": 23.0,
+      "protein": 3.15,
+      "carbs": 2.65,
+      "fat": 0.64,
+      "fibre": 1.6,
+      "sugar": 0.3,
+      "sodiumMg": 4.0,
+      "satFat": 0.041
+    },
+    "portions": {
+      "leaves": 0.5,
+      "tbsp, chopped": 2.65,
+      "cup leaves, whole": 24.0
+    }
+  },
+  "172234": {
+    "description": "Mustard, prepared, yellow",
+    "per100g": {
+      "kcal": 60.0,
+      "protein": 3.74,
+      "carbs": 5.83,
+      "fat": 3.34,
+      "fibre": 4.0,
+      "sugar": 0.92,
+      "sodiumMg": 1104.0,
+      "satFat": 0.214
+    },
+    "portions": {
+      "tsp or 1 packet": 5.0,
+      "cup": 249.0
+    }
+  },
+  "172241": {
+    "description": "Vinegar, balsamic",
+    "per100g": {
+      "kcal": 88.0,
+      "protein": 0.49,
+      "carbs": 17.03,
+      "fat": 0.0,
+      "fibre": null,
+      "sugar": 14.95,
+      "sodiumMg": 23.0,
+      "satFat": 0.0
+    },
+    "portions": {
+      "tbsp": 16.0,
+      "cup": 255.0,
+      "tsp": 5.3
     }
   },
   "172337": {
@@ -762,6 +1402,42 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cup": 205.0
     }
   },
+  "172688": {
+    "description": "Bread, whole-wheat, commercially prepared",
+    "per100g": {
+      "kcal": 252.0,
+      "protein": 12.45,
+      "carbs": 42.71,
+      "fat": 3.5,
+      "fibre": 6.0,
+      "sugar": 4.34,
+      "sodiumMg": 455.0,
+      "satFat": 0.722
+    },
+    "portions": {
+      "slice": 32.0,
+      "oz": 28.35
+    }
+  },
+  "173420": {
+    "description": "Cheese, feta",
+    "per100g": {
+      "kcal": 265.0,
+      "protein": 14.21,
+      "carbs": 3.88,
+      "fat": 21.49,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 1139.0,
+      "satFat": 13.3
+    },
+    "portions": {
+      "cup, crumbled": 150.0,
+      "oz": 28.35,
+      "cubic inch": 17.0,
+      "wedge (1.33 oz)": 38.0
+    }
+  },
   "173468": {
     "description": "Salt, table",
     "per100g": {
@@ -779,6 +1455,41 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 18.0,
       "cup": 292.0,
       "dash": 0.4
+    }
+  },
+  "173469": {
+    "description": "Vinegar, cider",
+    "per100g": {
+      "kcal": 21.0,
+      "protein": 0.0,
+      "carbs": 0.93,
+      "fat": 0.0,
+      "fibre": 0.0,
+      "sugar": 0.4,
+      "sodiumMg": 5.0,
+      "satFat": 0.0
+    },
+    "portions": {
+      "tbsp": 14.9,
+      "cup": 239.0,
+      "tsp": 5.0
+    }
+  },
+  "173475": {
+    "description": "Spearmint, fresh",
+    "per100g": {
+      "kcal": 44.0,
+      "protein": 3.29,
+      "carbs": 8.41,
+      "fat": 0.73,
+      "fibre": 6.8,
+      "sugar": null,
+      "sodiumMg": 30.0,
+      "satFat": 0.191
+    },
+    "portions": {
+      "leaves": 0.15,
+      "tbsp": 5.7
     }
   },
   "173627": {
@@ -815,6 +1526,22 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "fillet": 225.0
     }
   },
+  "173735": {
+    "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+    "per100g": {
+      "kcal": 132.0,
+      "protein": 8.86,
+      "carbs": 23.71,
+      "fat": 0.54,
+      "fibre": 8.7,
+      "sugar": 0.32,
+      "sodiumMg": 1.0,
+      "satFat": 0.139
+    },
+    "portions": {
+      "cup": 172.0
+    }
+  },
   "173744": {
     "description": "Beans, kidney, red, mature seeds, raw",
     "per100g": {
@@ -849,6 +1576,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 12.5
     }
   },
+  "173800": {
+    "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+    "per100g": {
+      "kcal": 139.0,
+      "protein": 7.05,
+      "carbs": 22.53,
+      "fat": 2.77,
+      "fibre": 6.4,
+      "sugar": 4.01,
+      "sodiumMg": 246.0,
+      "satFat": 0.214
+    },
+    "portions": {
+      "can drained": 253.0
+    }
+  },
+  "173944": {
+    "description": "Bananas, raw",
+    "per100g": {
+      "kcal": 89.0,
+      "protein": 1.09,
+      "carbs": 22.84,
+      "fat": 0.33,
+      "fibre": 2.6,
+      "sugar": 12.23,
+      "sodiumMg": 1.0,
+      "satFat": 0.112
+    },
+    "portions": {
+      "cup, mashed": 225.0,
+      "cup, sliced": 150.0,
+      "extra small (less than 6\" long)": 81.0,
+      "small (6\" to 6-7/8\" long)": 101.0,
+      "medium (7\" to 7-7/8\" long)": 118.0,
+      "large (8\" to 8-7/8\" long)": 136.0,
+      "extra large (9\" or longer)": 152.0,
+      "NLEA serving": 126.0
+    }
+  },
   "174256": {
     "description": "Mung beans, mature seeds, raw",
     "per100g": {
@@ -864,6 +1630,25 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "cup": 207.0,
       "tbsp": 13.0
+    }
+  },
+  "174277": {
+    "description": "Soy sauce made from soy and wheat (shoyu)",
+    "per100g": {
+      "kcal": 53.0,
+      "protein": 8.14,
+      "carbs": 4.93,
+      "fat": 0.57,
+      "fibre": 0.8,
+      "sugar": 0.4,
+      "sodiumMg": 5493.0,
+      "satFat": 0.073
+    },
+    "portions": {
+      "tbsp": 16.0,
+      "tsp": 5.3,
+      "cup": 255.0,
+      "individual packet": 8.9
     }
   },
   "174284": {
@@ -896,6 +1681,41 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     },
     "portions": {
       "cup": 92.0
+    }
+  },
+  "174683": {
+    "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+    "per100g": {
+      "kcal": 69.0,
+      "protein": 0.72,
+      "carbs": 18.1,
+      "fat": 0.16,
+      "fibre": 0.9,
+      "sugar": 15.48,
+      "sodiumMg": 2.0,
+      "satFat": 0.054
+    },
+    "portions": {
+      "cup": 151.0,
+      "grapes": 4.9,
+      "NLEA serving": 126.0
+    }
+  },
+  "174915": {
+    "description": "Bread, pita, white, enriched",
+    "per100g": {
+      "kcal": 275.0,
+      "protein": 9.1,
+      "carbs": 55.7,
+      "fat": 1.2,
+      "fibre": 2.2,
+      "sugar": 1.3,
+      "sodiumMg": 536.0,
+      "satFat": 0.166
+    },
+    "portions": {
+      "pita, large (6-1/2\" dia)": 60.0,
+      "pita, small  (4\" dia)": 28.0
     }
   },
   "175179": {

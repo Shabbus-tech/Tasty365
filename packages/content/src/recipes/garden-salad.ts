@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "garden-salad",
+  emoji: "🥗",
+  title: "Garden Salad",
+  description: "A simple everyday mix of lettuce, cucumber, tomato, carrot and red cabbage with a honey-mustard vinaigrette.",
+  cuisine: "continental",
+  dishType: 'salad',
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 0,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly", "family"],
+  ingredients: [
+    {ingredient:  "iceberg_lettuce", quantity:  3, unit:  "cup", note:  "torn"},
+    {ingredient:  "cucumber", quantity:  0.5, unit:  "piece", note:  "sliced"},
+    {ingredient:  "tomato", quantity:  1, unit:  "piece", note:  "in wedges"},
+    {ingredient:  "carrot", quantity:  1, unit:  "piece", note:  "grated"},
+    {ingredient:  "red_cabbage", quantity:  0.5, unit:  "cup", note:  "shredded"},
+    {ingredient:  "onion", quantity:  0.25, unit:  "piece", note:  "thinly sliced"},
+    {ingredient:  "olive_oil", quantity:  1, unit:  "tbsp"},
+    {ingredient:  "vinegar", quantity:  10, unit:  "ml"},
+    {ingredient:  "honey", quantity:  0.5, unit:  "tsp"},
+    {ingredient:  "mustard_paste", quantity:  0.5, unit:  "tsp"},
+    {ingredient:  "salt", quantity:  0.25, unit:  "tsp"},
+    {ingredient:  "black_pepper", quantity:  0.25, unit:  "tsp"},
+  ],
+  steps: [
+    { text: "Combine all the vegetables in a large bowl." },
+    { text: "Shake the oil, vinegar, honey, mustard, salt and pepper in a jar." },
+    { text: "Dress the salad just before serving." },
+  ],
+  tips: [],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

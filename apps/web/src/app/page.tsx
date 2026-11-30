@@ -45,6 +45,14 @@ export default function HomePage() {
           Browse by meal
         </h2>
         <ul className="flex flex-wrap gap-2">
+          <li>
+            <Link
+              href="/discover?type=salad"
+              className="inline-block rounded-full border border-accent bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-text hover:border-accent-text"
+            >
+              🥗 Diet &amp; healthy salads
+            </Link>
+          </li>
           {MEAL_TYPES.map((m) => (
             <li key={m}>
               <Link

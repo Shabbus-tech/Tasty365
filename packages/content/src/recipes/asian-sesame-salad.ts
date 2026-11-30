@@ -1,0 +1,41 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "asian-sesame-salad",
+  emoji: "🥢",
+  title: "Asian Sesame Salad",
+  description: "Crunchy cabbage, carrot, peppers and spring onion with peanuts in a soy, sesame and ginger dressing.",
+  cuisine: "asian",
+  dishType: 'salad',
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 20,
+  cookMinutes: 0,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["meal_prep"],
+  ingredients: [
+    {ingredient:  "green_cabbage", quantity:  2, unit:  "cup", note:  "finely shredded"},
+    {ingredient:  "red_cabbage", quantity:  1, unit:  "cup", note:  "finely shredded"},
+    {ingredient:  "carrot", quantity:  1, unit:  "piece", note:  "julienned"},
+    {ingredient:  "red_capsicum", quantity:  0.5, unit:  "piece", note:  "thinly sliced"},
+    {ingredient:  "spring_onion", quantity:  2, unit:  "piece", note:  "sliced"},
+    {ingredient:  "peanuts", quantity:  25, unit:  "g", note:  "roasted, roughly chopped"},
+    {ingredient:  "sesame_oil", quantity:  2, unit:  "tsp"},
+    {ingredient:  "soy_sauce", quantity:  1, unit:  "tbsp"},
+    {ingredient:  "vinegar", quantity:  15, unit:  "ml"},
+    {ingredient:  "honey", quantity:  1, unit:  "tsp"},
+    {ingredient:  "ginger", quantity:  1, unit:  "tsp", note:  "grated"},
+    {ingredient:  "garlic", quantity:  1, unit:  "piece", note:  "grated"},
+    {ingredient:  "sesame_seeds", quantity:  1, unit:  "tbsp", note:  "toasted"},
+  ],
+  steps: [
+    { text: "Combine the cabbages, carrot, pepper and spring onion in a large bowl." },
+    { text: "Whisk the sesame oil, soy sauce, vinegar, honey, ginger and garlic." },
+    { text: "Toss the salad with the dressing and top with peanuts and sesame seeds." },
+  ],
+  tips: ["Use tamari instead of soy sauce for a gluten-free version."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});
