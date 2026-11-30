@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import {
   ALLERGEN_LABELS,
+  ALLERGENS,
   BUDGET_LABELS,
+  EQUIPMENT_NEED_LABELS,
   DIET_LABELS,
   HEALTH_TAG_RULES,
   NUTRIENT_KEYS,
@@ -29,7 +31,10 @@ export default function RecipeScreen() {
   const recipe = getRecipe(slug);
   const { state } = useAccount();
   const { signedIn, saved, toggle, error } = useSaved();
-  const [servings, setServings] = useState(recipe?.servings ?? 1);
+  // Start at the user's household size (from onboarding); they can still change it.
+  const household = state.status === 'signed_in' && state.profile?.onboarding_completed_at ? state.profile.household_size : null;
+  const [chosen, setServings] = useState<number | null>(null);
+  const servings = chosen ?? Math.min(12, Math.max(1, household ?? recipe?.servings ?? 1));
   const { entitlement } = useEntitlement();
 
   if (!recipe) {
@@ -79,6 +84,11 @@ export default function RecipeScreen() {
           {recipe.totalMinutes} min{recipe.soakHours ? ` + ${recipe.soakHours} h soaking` : ''} · serves {recipe.servings} · {n.perServing.kcal} kcal per serving ·{' '}
           {BUDGET_LABELS[recipe.costBand].label}
         </Text>
+        {recipe.equipment.uses.length ? (
+          <Text style={type.small}>
+            Equipment: {recipe.equipment.uses.map((e) => EQUIPMENT_NEED_LABELS[e] + (recipe.equipment.essential.includes(e) ? '' : ' (optional)')).join(' · ')}
+          </Text>
+        ) : null}
       </View>
 
       <View style={styles.actions}>
@@ -171,7 +181,7 @@ export default function RecipeScreen() {
       )}
 
       <Card>
-        <Text style={type.title}>Nutrition per serving</Text>
+        <Text style={type.title}>Nutrition per serving (estimated)</Text>
         {NUTRIENT_KEYS.map((k) => (
           <View key={k} style={styles.between}>
             <Text style={k === 'kcal' ? type.label : type.muted}>{NUTRIENT_LABELS[k].label}</Text>
@@ -190,7 +200,7 @@ export default function RecipeScreen() {
       <Card>
         <Text style={type.title}>Allergens</Text>
         <Text style={type.body}>
-          {recipe.allergens.length ? `Contains: ${recipe.allergens.map((a) => ALLERGEN_LABELS[a]).join(', ')}.` : 'None of the 9 common allergens we track.'}
+          {recipe.allergens.length ? `Contains: ${recipe.allergens.map((a) => ALLERGEN_LABELS[a]).join(', ')}.` : `None of the ${ALLERGENS.length} common allergens we track.`}
         </Text>
         <Text style={type.small}>
           {recipe.allergensReviewed ? 'Reviewed by our team.' : 'Worked out automatically from the ingredients; not yet reviewed by our team.'} Always check packaged ingredient labels.

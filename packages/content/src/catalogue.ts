@@ -5,6 +5,7 @@ import { USDA_DATASET, USDA_FOODS } from './usda.generated';
 interface CatalogueEntry {
   id: string;
   name: string;
+  aliases?: string[];
   hindi?: string;
   fdcId: number | null;
   animal: Animal;
@@ -44,6 +45,7 @@ function toInfo(e: CatalogueEntry): IngredientInfo {
     id: e.id,
     name: e.name,
     hindi: e.hindi,
+    aliases: e.aliases,
     per100g: usda ? usda.per100g : null,
     source: usda ? { dataset: USDA_DATASET, fdcId: e.fdcId!, description: usda.description } : null,
     gramsPer,

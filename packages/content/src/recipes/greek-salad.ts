@@ -5,7 +5,7 @@ export default defineRecipe({
   emoji: "🫒",
   title: "Greek Salad",
   description: "Tomatoes, cucumber, onion, green pepper and olives with a slab of feta, olive oil and oregano. The Mediterranean classic.",
-  cuisine: "mediterranean",
+  cuisine: "greek",
   dishType: 'salad',
   mealTypes: ["lunch", "dinner"],
   servings: 2,

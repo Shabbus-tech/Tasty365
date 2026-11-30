@@ -37,6 +37,10 @@
     {
       "id": "chickpeas",
       "name": "Kabuli chana (chickpeas, dry)",
+      "aliases": [
+        "chana",
+        "chole"
+      ],
       "hindi": "काबुली चना",
       "fdcId": 173756,
       "animal": "none",
@@ -47,6 +51,9 @@
     {
       "id": "rajma",
       "name": "Rajma (red kidney beans, dry)",
+      "aliases": [
+        "kidney bean"
+      ],
       "hindi": "राजमा",
       "fdcId": 173744,
       "animal": "none",
@@ -57,6 +64,10 @@
     {
       "id": "besan",
       "name": "Besan (gram flour)",
+      "aliases": [
+        "gram flour",
+        "chickpea flour"
+      ],
       "hindi": "बेसन",
       "fdcId": 174288,
       "animal": "none",
@@ -82,6 +93,10 @@
     {
       "id": "sooji",
       "name": "Sooji / rava (semolina)",
+      "aliases": [
+        "rava",
+        "semolina"
+      ],
       "hindi": "सूजी",
       "fdcId": 169715,
       "animal": "none",
@@ -118,6 +133,10 @@
     {
       "id": "onion",
       "name": "Onion",
+      "aliases": [
+        "pyaz",
+        "pyaaz"
+      ],
       "hindi": "प्याज",
       "fdcId": 170000,
       "animal": "none",
@@ -130,6 +149,9 @@
     {
       "id": "tomato",
       "name": "Tomato",
+      "aliases": [
+        "tamatar"
+      ],
       "hindi": "टमाटर",
       "fdcId": 170457,
       "animal": "none",
@@ -142,6 +164,9 @@
     {
       "id": "garlic",
       "name": "Garlic",
+      "aliases": [
+        "lahsun"
+      ],
       "hindi": "लहसुन",
       "fdcId": 169230,
       "animal": "none",
@@ -154,6 +179,9 @@
     {
       "id": "ginger",
       "name": "Ginger (fresh)",
+      "aliases": [
+        "adrak"
+      ],
       "hindi": "अदरक",
       "fdcId": 169231,
       "animal": "none",
@@ -171,6 +199,11 @@
     {
       "id": "green_chili",
       "name": "Green chilli",
+      "aliases": [
+        "chilli",
+        "chili",
+        "hari mirch"
+      ],
       "hindi": "हरी मिर्च",
       "fdcId": 170497,
       "animal": "none",
@@ -184,6 +217,11 @@
     {
       "id": "coriander_leaves",
       "name": "Coriander leaves",
+      "aliases": [
+        "coriander",
+        "cilantro",
+        "dhania"
+      ],
       "hindi": "हरा धनिया",
       "fdcId": 169997,
       "animal": "none",
@@ -199,6 +237,9 @@
     {
       "id": "spinach",
       "name": "Spinach",
+      "aliases": [
+        "palak"
+      ],
       "hindi": "पालक",
       "fdcId": 168462,
       "animal": "none",
@@ -209,6 +250,9 @@
     {
       "id": "potato",
       "name": "Potato",
+      "aliases": [
+        "aloo"
+      ],
       "hindi": "आलू",
       "fdcId": 170026,
       "animal": "none",
@@ -234,6 +278,10 @@
     {
       "id": "green_peas",
       "name": "Green peas",
+      "aliases": [
+        "matar",
+        "peas"
+      ],
       "hindi": "मटर",
       "fdcId": 170419,
       "animal": "none",
@@ -244,6 +292,9 @@
     {
       "id": "cauliflower",
       "name": "Cauliflower",
+      "aliases": [
+        "gobi"
+      ],
       "hindi": "फूलगोभी",
       "fdcId": 169986,
       "animal": "none",
@@ -254,6 +305,10 @@
     {
       "id": "capsicum",
       "name": "Capsicum (green)",
+      "aliases": [
+        "bell pepper",
+        "shimla mirch"
+      ],
       "hindi": "शिमला मिर्च",
       "fdcId": 170427,
       "animal": "none",
@@ -288,6 +343,9 @@
     {
       "id": "tamarind",
       "name": "Tamarind pulp",
+      "aliases": [
+        "imli"
+      ],
       "hindi": "इमली",
       "fdcId": 167763,
       "animal": "none",
@@ -302,6 +360,9 @@
     {
       "id": "ghee",
       "name": "Ghee",
+      "aliases": [
+        "butter"
+      ],
       "hindi": "घी",
       "fdcId": 171314,
       "animal": "dairy",
@@ -318,6 +379,11 @@
     {
       "id": "curd",
       "name": "Curd (plain whole-milk yogurt)",
+      "aliases": [
+        "yogurt",
+        "yoghurt",
+        "dahi"
+      ],
       "hindi": "दही",
       "fdcId": 171284,
       "animal": "dairy",
@@ -345,6 +411,9 @@
     {
       "id": "egg",
       "name": "Egg",
+      "aliases": [
+        "anda"
+      ],
       "hindi": "अंडा",
       "fdcId": 171287,
       "animal": "egg",
@@ -383,6 +452,10 @@
     {
       "id": "mackerel",
       "name": "Fish (mackerel / bangda)",
+      "aliases": [
+        "fish",
+        "bangda"
+      ],
       "hindi": "बांगड़ा",
       "fdcId": 173672,
       "animal": "fish",
@@ -396,6 +469,10 @@
     {
       "id": "prawns",
       "name": "Prawns",
+      "aliases": [
+        "shrimp",
+        "prawn"
+      ],
       "hindi": "झींगा",
       "fdcId": 175179,
       "animal": "shellfish",
@@ -424,6 +501,9 @@
     {
       "id": "coconut_oil",
       "name": "Coconut oil",
+      "aliases": [
+        "coconut"
+      ],
       "hindi": "नारियल तेल",
       "fdcId": 171412,
       "animal": "none",
@@ -441,10 +521,16 @@
     {
       "id": "mustard_oil",
       "name": "Mustard oil",
+      "aliases": [
+        "mustard",
+        "sarson"
+      ],
       "hindi": "सरसों का तेल",
       "fdcId": 172337,
       "animal": "none",
-      "allergens": [],
+      "allergens": [
+        "mustard"
+      ],
       "jainExcluded": false,
       "overrides": {
         "tsp": 4.5,
@@ -455,6 +541,9 @@
     {
       "id": "coconut_milk",
       "name": "Coconut milk",
+      "aliases": [
+        "coconut"
+      ],
       "hindi": "नारियल का दूध",
       "fdcId": 170172,
       "animal": "none",
@@ -467,6 +556,10 @@
     {
       "id": "peanuts",
       "name": "Peanuts",
+      "aliases": [
+        "groundnut",
+        "moongphali"
+      ],
       "hindi": "मूंगफली",
       "fdcId": 172430,
       "animal": "none",
@@ -479,6 +572,10 @@
     {
       "id": "cashews",
       "name": "Cashews",
+      "aliases": [
+        "cashew",
+        "kaju"
+      ],
       "hindi": "काजू",
       "fdcId": 170162,
       "animal": "none",
@@ -511,10 +608,17 @@
     {
       "id": "mustard_seeds",
       "name": "Mustard seeds (rai)",
+      "aliases": [
+        "mustard",
+        "rai",
+        "sarson"
+      ],
       "hindi": "राई",
       "fdcId": 170929,
       "animal": "none",
-      "allergens": [],
+      "allergens": [
+        "mustard"
+      ],
       "jainExcluded": false,
       "overrides": {
         "tsp": 3.3
@@ -535,6 +639,11 @@
     {
       "id": "red_chili_powder",
       "name": "Red chilli powder",
+      "aliases": [
+        "chilli",
+        "chili",
+        "lal mirch"
+      ],
       "hindi": "लाल मिर्च पाउडर",
       "fdcId": 170932,
       "animal": "none",
@@ -607,6 +716,9 @@
     {
       "id": "jaggery",
       "name": "Jaggery",
+      "aliases": [
+        "gur"
+      ],
       "hindi": "गुड़",
       "fdcId": 168833,
       "animal": "none",
@@ -684,6 +796,11 @@
     {
       "id": "red_capsicum",
       "name": "Red capsicum (bell pepper)",
+      "aliases": [
+        "bell pepper",
+        "capsicum",
+        "red pepper"
+      ],
       "hindi": "लाल शिमला मिर्च",
       "fdcId": 170108,
       "animal": "none",
@@ -798,6 +915,10 @@
     {
       "id": "beetroot",
       "name": "Beetroot",
+      "aliases": [
+        "beet",
+        "chukandar"
+      ],
       "hindi": "चुकंदर",
       "fdcId": 169145,
       "animal": "none",
@@ -962,6 +1083,9 @@
     {
       "id": "paneer",
       "name": "Paneer",
+      "aliases": [
+        "cottage cheese"
+      ],
       "hindi": "पनीर",
       "fdcId": 172223,
       "animal": "dairy",
@@ -976,6 +1100,11 @@
     {
       "id": "hung_curd",
       "name": "Hung curd (Greek yogurt)",
+      "aliases": [
+        "yogurt",
+        "yoghurt",
+        "curd"
+      ],
       "hindi": "हंग कर्ड",
       "fdcId": 171304,
       "animal": "dairy",
@@ -992,6 +1121,10 @@
     {
       "id": "walnuts",
       "name": "Walnuts",
+      "aliases": [
+        "walnut",
+        "akhrot"
+      ],
       "hindi": "अखरोट",
       "fdcId": 170187,
       "animal": "none",
@@ -1022,6 +1155,9 @@
     {
       "id": "sesame_oil",
       "name": "Sesame oil",
+      "aliases": [
+        "sesame"
+      ],
       "hindi": "तिल का तेल",
       "fdcId": 171016,
       "animal": "none",
@@ -1038,6 +1174,10 @@
     {
       "id": "sesame_seeds",
       "name": "Sesame seeds",
+      "aliases": [
+        "til",
+        "sesame"
+      ],
       "hindi": "तिल",
       "fdcId": 170150,
       "animal": "none",
@@ -1093,6 +1233,10 @@
     {
       "id": "canned_chickpeas",
       "name": "Chickpeas (boiled/canned, drained)",
+      "aliases": [
+        "chickpea",
+        "chana"
+      ],
       "hindi": "उबले छोले",
       "fdcId": 173800,
       "animal": "none",
@@ -1106,6 +1250,10 @@
     {
       "id": "wholewheat_bread",
       "name": "Whole-wheat bread",
+      "aliases": [
+        "bread",
+        "wheat"
+      ],
       "hindi": "ब्राउन ब्रेड",
       "fdcId": 172688,
       "animal": "none",
@@ -1120,6 +1268,10 @@
     {
       "id": "pita_bread",
       "name": "Pita bread",
+      "aliases": [
+        "bread",
+        "wheat"
+      ],
       "fdcId": 174915,
       "animal": "none",
       "allergens": [
@@ -1133,6 +1285,9 @@
     {
       "id": "honey",
       "name": "Honey",
+      "aliases": [
+        "shahad"
+      ],
       "hindi": "शहद",
       "fdcId": 169640,
       "animal": "honey",
@@ -1167,10 +1322,15 @@
     {
       "id": "mustard_paste",
       "name": "Prepared mustard",
+      "aliases": [
+        "mustard"
+      ],
       "hindi": "सरसों पेस्ट",
       "fdcId": 172234,
       "animal": "none",
-      "allergens": [],
+      "allergens": [
+        "mustard"
+      ],
       "jainExcluded": false,
       "aisle": "spices_pantry",
       "overrides": {
@@ -1181,6 +1341,10 @@
     {
       "id": "soy_sauce",
       "name": "Soy sauce",
+      "aliases": [
+        "soy",
+        "soya"
+      ],
       "fdcId": 174277,
       "animal": "none",
       "allergens": [
@@ -1209,6 +1373,10 @@
     {
       "id": "red_chili_flakes",
       "name": "Red chilli flakes",
+      "aliases": [
+        "chilli",
+        "chili"
+      ],
       "fdcId": 170932,
       "animal": "none",
       "allergens": [],
@@ -1232,6 +1400,11 @@
     {
       "id": "okra",
       "name": "Bhindi (okra)",
+      "aliases": [
+        "bhindi",
+        "lady finger",
+        "ladies finger"
+      ],
       "hindi": "भिंडी",
       "fdcId": 169260,
       "animal": "none",
@@ -1242,6 +1415,11 @@
     {
       "id": "eggplant",
       "name": "Baingan (eggplant)",
+      "aliases": [
+        "brinjal",
+        "baingan",
+        "aubergine"
+      ],
       "hindi": "बैंगन",
       "fdcId": 169228,
       "animal": "none",
@@ -1267,6 +1445,9 @@
     {
       "id": "mushrooms",
       "name": "Mushrooms (button)",
+      "aliases": [
+        "mushroom"
+      ],
       "hindi": "मशरूम",
       "fdcId": 169251,
       "animal": "none",
@@ -1280,6 +1461,9 @@
     {
       "id": "sweet_potato",
       "name": "Shakarkandi (sweet potato)",
+      "aliases": [
+        "shakarkandi"
+      ],
       "hindi": "शकरकंद",
       "fdcId": 168482,
       "animal": "none",
@@ -1292,6 +1476,9 @@
     {
       "id": "pumpkin",
       "name": "Kaddu (pumpkin)",
+      "aliases": [
+        "kaddu"
+      ],
       "hindi": "कद्दू",
       "fdcId": 168448,
       "animal": "none",
@@ -1305,6 +1492,11 @@
     {
       "id": "bottle_gourd",
       "name": "Lauki (bottle gourd)",
+      "aliases": [
+        "lauki",
+        "dudhi",
+        "ghiya"
+      ],
       "hindi": "लौकी",
       "fdcId": 169232,
       "animal": "none",
@@ -1346,6 +1538,10 @@
     {
       "id": "wheat_flour",
       "name": "Atta (whole-wheat flour)",
+      "aliases": [
+        "atta",
+        "wheat"
+      ],
       "hindi": "आटा",
       "fdcId": 168893,
       "animal": "none",
@@ -1361,6 +1557,10 @@
     {
       "id": "wholewheat_pasta",
       "name": "Whole-wheat pasta (dry)",
+      "aliases": [
+        "pasta",
+        "wheat"
+      ],
       "fdcId": 169738,
       "animal": "none",
       "allergens": [
@@ -1398,6 +1598,10 @@
     {
       "id": "mutton",
       "name": "Mutton (goat meat)",
+      "aliases": [
+        "goat",
+        "lamb"
+      ],
       "hindi": "मटन",
       "fdcId": 175303,
       "animal": "meat",
@@ -1410,6 +1614,9 @@
     {
       "id": "rohu",
       "name": "Rohu fish",
+      "aliases": [
+        "fish"
+      ],
       "hindi": "रोहू",
       "fdcId": 171952,
       "animal": "fish",
@@ -1425,6 +1632,11 @@
     {
       "id": "surmai",
       "name": "Surmai (king mackerel / seer fish)",
+      "aliases": [
+        "fish",
+        "seer fish",
+        "king mackerel"
+      ],
       "hindi": "सुरमई",
       "fdcId": 175122,
       "animal": "fish",
@@ -1438,6 +1650,9 @@
     {
       "id": "salmon",
       "name": "Salmon",
+      "aliases": [
+        "fish"
+      ],
       "hindi": "सैल्मन",
       "fdcId": 175167,
       "animal": "fish",
@@ -1451,6 +1666,10 @@
     {
       "id": "tilapia",
       "name": "Tilapia (or basa) fillet",
+      "aliases": [
+        "fish",
+        "basa"
+      ],
       "fdcId": 175176,
       "animal": "fish",
       "protein": "fish",
@@ -1465,6 +1684,10 @@
     {
       "id": "tuna_canned",
       "name": "Tuna, canned in water (drained)",
+      "aliases": [
+        "fish",
+        "tuna"
+      ],
       "fdcId": 173709,
       "animal": "fish",
       "protein": "fish",
@@ -1479,6 +1702,10 @@
     {
       "id": "wholewheat_tortilla",
       "name": "Whole-wheat tortilla / roti wrap",
+      "aliases": [
+        "tortilla",
+        "wheat"
+      ],
       "fdcId": 174081,
       "animal": "none",
       "allergens": [

@@ -6,7 +6,7 @@ export default defineRecipe({
   title: "Kashmiri Rogan Josh",
   hindiTitle: "रोगन जोश",
   description: "Mutton braised in a curd and Kashmiri-chilli gravy scented with fennel-like warm spices. Deep red, aromatic and not too hot.",
-  cuisine: "north_indian",
+  cuisine: "kashmiri",
   dishType: "curry",
   mealTypes: ["lunch", "dinner"],
   servings: 4,

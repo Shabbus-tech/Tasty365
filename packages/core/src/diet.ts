@@ -1,3 +1,4 @@
+import { matchingTerms, type MatchableIngredient } from './match';
 import type { Allergen, RecipeDiet, UserDiet } from './vocabulary';
 
 /** Which recipe diets each user diet may be shown. Jain additionally needs `jainFriendly`. */
@@ -19,6 +20,8 @@ export interface RecipeSafetyFacts {
   /** True only once a human has reviewed the allergen list. */
   allergensReviewed: boolean;
   ingredientIds: readonly string[];
+  /** Ingredient names (and aliases) for matching custom allergies. */
+  ingredients?: readonly MatchableIngredient[];
 }
 
 export interface UserConstraints {
@@ -30,23 +33,29 @@ export interface UserConstraints {
    * recipe page must tell the user to check ingredients themselves.
    */
   hasCustomAllergies?: boolean;
+  /** Custom allergies as typed (e.g. "coconut"); recipes with a matching ingredient are never shown. */
+  customAllergies?: readonly string[];
   dislikedIngredientIds: readonly string[];
 }
 
-export type ExclusionReason = 'diet' | 'jain' | 'allergen' | 'allergens_unreviewed' | 'disliked_ingredient';
+export type ExclusionReason = 'diet' | 'jain' | 'allergen' | 'custom_allergen' | 'allergens_unreviewed' | 'disliked_ingredient';
 
 export type Suitability = { ok: true } | { ok: false; reason: ExclusionReason };
 
 /**
  * Hard filter applied before any ranking or recommendation. Safety rules:
  * - a recipe outside the user's diet is never shown;
- * - a recipe containing any of the user's allergens is never shown;
+ * - a recipe containing any of the user's allergens is never shown, including custom
+ *   allergies that match an ingredient name or alias;
  * - a user with any allergy (listed or custom) never sees a recipe whose allergens are
  *   unreviewed (fail closed).
  */
 export function checkSuitability(recipe: RecipeSafetyFacts, user: UserConstraints): Suitability {
   if (!ALLOWED[user.diet].includes(recipe.diet)) return { ok: false, reason: 'diet' };
   if (user.diet === 'jain' && !recipe.jainFriendly) return { ok: false, reason: 'jain' };
+  if (user.customAllergies?.length && matchingTerms(recipe.ingredients ?? [], user.customAllergies).length > 0) {
+    return { ok: false, reason: 'custom_allergen' };
+  }
   if (user.allergies.length > 0 || user.hasCustomAllergies) {
     if (!recipe.allergensReviewed) return { ok: false, reason: 'allergens_unreviewed' };
     if (recipe.allergens.some((a) => user.allergies.includes(a))) return { ok: false, reason: 'allergen' };

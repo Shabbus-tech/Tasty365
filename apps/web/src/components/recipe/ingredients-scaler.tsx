@@ -3,9 +3,14 @@
 import { useState } from "react";
 import { formatAmount, type Recipe } from "@tasty365/core";
 import { Button } from "@/components/ui";
+import { useAccount } from "@/lib/use-account";
 
 export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
-  const [servings, setServings] = useState(recipe.servings);
+  const { state } = useAccount();
+  // Start at the user's household size (from onboarding); they can still change it here.
+  const household = state.status === "signed_in" && state.profile?.onboarding_completed_at ? state.profile.household_size : null;
+  const [chosen, setServings] = useState<number | null>(null);
+  const servings = chosen ?? Math.min(12, Math.max(1, household ?? recipe.servings));
   return (
     <section aria-labelledby="ingredients" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">

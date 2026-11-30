@@ -1,6 +1,8 @@
 import { isVegDiet } from './discover';
 import { checkSuitability, type UserConstraints } from './diet';
+import { missingEquipment } from './kitchen';
 import { CUISINE_LABELS } from './labels';
+import { matchingTerms } from './match';
 import { HEALTH_TAG_RULES } from './nutrition';
 import { addDays, weekDates, type PlanEntryInput } from './planner';
 import { toUserConstraints, type Profile } from './profile';
@@ -39,12 +41,21 @@ export interface Scored {
 export const PICK_SLOTS = ['veg', 'nonVeg', 'breakfast'] as const;
 export type PickSlot = (typeof PICK_SLOTS)[number];
 
-const GOAL_TAGS: Partial<Record<Goal, { tag: HealthTag; weight: number }>> = {
-  higher_protein: { tag: 'high_protein', weight: 3 },
-  balanced_eating: { tag: 'balanced', weight: 2 },
-  general_wellness: { tag: 'balanced', weight: 1 },
-  portion_awareness: { tag: 'lighter_portion', weight: 2 },
-  more_vegetables: { tag: 'high_fibre', weight: 1.5 },
+/**
+ * Goals map to measurable recipe facts only (health tags with published thresholds,
+ * vegetable count, added-sugar ingredients) — never calorie targets or medical rules.
+ * Weight management is treated as general balance, not as weight loss.
+ */
+const GOAL_TAGS: Partial<Record<Goal, { tag: HealthTag; weight: number }[]>> = {
+  higher_protein: [{ tag: 'high_protein', weight: 3 }],
+  balanced_eating: [{ tag: 'balanced', weight: 2 }],
+  general_wellness: [{ tag: 'balanced', weight: 1 }],
+  portion_awareness: [{ tag: 'lighter_portion', weight: 2 }],
+  more_fibre: [{ tag: 'high_fibre', weight: 2.5 }],
+  weight_management: [
+    { tag: 'balanced', weight: 1.5 },
+    { tag: 'high_fibre', weight: 1 },
+  ],
 };
 
 const TIME_LIMIT = { under_15: 15, under_30: 30, under_60: 60, any: Infinity } as const;
@@ -69,12 +80,24 @@ export function scoreRecipe(recipe: Recipe, ctx: RecommendationContext, dateKey:
     if (text && weight > 0) reasons.push({ text, weight });
   };
 
-  if (p.cuisines.length && p.cuisines.includes(recipe.cuisine)) add(3, `You like ${CUISINE_LABELS[recipe.cuisine]} food`);
+  // Priority (after the hard safety filter): dislikes > goals > cuisine > equipment >
+  // skill > time > budget. Weights decrease in that order. Spice level only adds tips.
+  if (matchingTerms(recipe.ingredients, p.dislikedIngredients).length > 0) add(-10);
 
   for (const g of p.goals) {
-    const m = GOAL_TAGS[g];
-    if (m && recipe.healthTags.includes(m.tag)) add(m.weight, `${HEALTH_TAG_RULES[m.tag].label}, for your goal`);
+    for (const m of GOAL_TAGS[g] ?? []) if (recipe.healthTags.includes(m.tag)) add(m.weight, `${HEALTH_TAG_RULES[m.tag].label}, for your goal`);
   }
+  if (p.goals.includes('more_vegetables') && recipe.vegetableCount >= 3) add(2, 'Plenty of vegetables');
+  if (p.goals.includes('less_added_sugar')) add(recipe.hasAddedSugar ? -1 : 1, recipe.hasAddedSugar ? undefined : 'No added sugar');
+  if (p.goals.includes('meal_planning') && recipe.lifestyle.includes('meal_prep')) add(1, 'Good for meal prep');
+
+  // Cuisines are a preference, not a filter: they lift a recipe without hiding others.
+  if (p.cuisines.length && p.cuisines.includes(recipe.cuisine)) add(2.5, `You like ${CUISINE_LABELS[recipe.cuisine]} food`);
+
+  if (missingEquipment(recipe, p.kitchenEquipment).length > 0) add(-3);
+
+  if (p.cookingSkill === 'beginner') add(recipe.difficulty === 'easy' ? 1.5 : recipe.difficulty === 'hard' ? -2 : 0, recipe.difficulty === 'easy' ? 'Easy to cook' : undefined);
+  if (p.cookingSkill === 'advanced' && recipe.difficulty !== 'easy') add(0.5);
 
   const limit = TIME_LIMIT[p.cookingTime];
   if (limit !== Infinity) {
@@ -86,8 +109,6 @@ export function scoreRecipe(recipe: Recipe, ctx: RecommendationContext, dateKey:
   if (p.budget === 'low') add(recipe.costBand === 'low' ? 1 : recipe.costBand === 'high' ? -2 : -0.5, recipe.costBand === 'low' ? 'Budget-friendly' : undefined);
   if (p.budget === 'medium' && recipe.costBand === 'high') add(-1);
 
-  const names = recipe.ingredients.map((i) => `${i.name} ${i.hindi ?? ''}`.toLowerCase());
-  if (p.dislikedIngredients.some((d) => names.some((n) => n.includes(d.toLowerCase())))) add(-10);
 
   if (ctx.saved.has(recipe.slug)) add(1.5, 'You saved this');
 

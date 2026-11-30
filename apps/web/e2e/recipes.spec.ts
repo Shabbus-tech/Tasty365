@@ -32,7 +32,7 @@ test.describe("signed out", () => {
     await page.goto("/recipes/masoor-dal-tadka");
     await expect(page.getByRole("heading", { level: 1, name: "Masoor Dal Tadka" })).toBeVisible();
     await expect(page.getByText("Draft recipe:")).toBeVisible();
-    await expect(page.getByText("Contains: Dairy.")).toBeVisible();
+    await expect(page.getByText("Contains: Dairy / Milk.")).toBeVisible();
     const dal = page.getByRole("listitem").filter({ hasText: "Masoor dal (red lentils)" });
     await expect(dal).toContainText("150 g");
     await page.getByRole("button", { name: "More servings" }).click();

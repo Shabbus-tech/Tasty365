@@ -6,7 +6,8 @@ import { personalPicks, planSuggestions, rankRecipes, scoreRecipe, type Recommen
 const r = (slug: string, o: Partial<Recipe> = {}): Recipe =>
   ({
     slug, title: slug, cuisine: 'north_indian', mealTypes: ['lunch', 'dinner'], totalMinutes: 30, diet: 'vegetarian', costBand: 'low',
-    healthTags: [], allergens: [], allergensReviewed: true, jainFriendly: false, ingredients: [], ingredientIds: [], ...o,
+    healthTags: [], allergens: [], allergensReviewed: true, jainFriendly: false, ingredients: [], ingredientIds: [], difficulty: 'easy', lifestyle: [],
+    equipment: { uses: ['stove'], essential: ['stove'] }, vegetableCount: 0, hasAddedSugar: false, chilliIngredients: [], ...o,
   }) as unknown as Recipe;
 
 const ctx = (profile: Partial<Profile> = {}, o: Partial<RecommendationContext> = {}): RecommendationContext => ({
@@ -140,5 +141,37 @@ describe('pinned picks', () => {
     pinned = refreshPick(recipes, ctx(), DAY, pinned, 'veg');
     expect(seen).toContain(pinned.veg!.at(-1));
     expect(pinned.breakfast).toEqual(breakfast);
+  });
+});
+
+describe('onboarding preferences in ranking', () => {
+  const date = '2026-12-01';
+  const score = (recipe: Recipe, profile: Partial<Profile>) => scoreRecipe(recipe, ctx(profile), date).score;
+
+  it('new goals use measurable recipe facts', () => {
+    const veg = r('veg', { vegetableCount: 4 });
+    expect(score(veg, { goals: ['more_vegetables'] })).toBeGreaterThan(score(r('plain'), { goals: ['more_vegetables'] }) + 1);
+    expect(score(r('sweet', { hasAddedSugar: true }), { goals: ['less_added_sugar'] })).toBeLessThan(score(r('nosugar'), { goals: ['less_added_sugar'] }));
+    expect(score(r('fibre', { healthTags: ['high_fibre'] }), { goals: ['more_fibre'] })).toBeGreaterThan(score(r('plain'), { goals: ['more_fibre'] }) + 2);
+  });
+
+  it('prefers recipes the user has the equipment for (but only when they told us)', () => {
+    const oven = r('bake', { equipment: { uses: ['oven'], essential: ['oven'] } });
+    expect(score(oven, { kitchenEquipment: ['gas_stove'] })).toBeLessThan(score(r('pan'), { kitchenEquipment: ['gas_stove'] }) - 2);
+    expect(Math.abs(score(oven, {}) - score(r('pan'), {}))).toBeLessThan(1);
+  });
+
+  it('beginners get easier recipes first; goals outrank cuisine', () => {
+    expect(score(r('easy'), { cookingSkill: 'beginner' })).toBeGreaterThan(score(r('hard', { difficulty: 'hard' }), { cookingSkill: 'beginner' }) + 3);
+    const cuisineMatch = r('c', { cuisine: 'andhra' });
+    const goalMatch = r('g', { healthTags: ['high_protein'] });
+    const prefs = { cuisines: ['andhra' as const], goals: ['higher_protein' as const] };
+    expect(score(goalMatch, prefs)).toBeGreaterThan(score(cuisineMatch, prefs));
+  });
+
+  it('dislikes match whole words via aliases', () => {
+    const brinjal = r('bharta', { ingredients: [{ name: 'Baingan (eggplant)', aliases: ['brinjal'] }] as Recipe['ingredients'] });
+    expect(score(brinjal, { dislikedIngredients: ['brinjal'] })).toBeLessThan(score(r('x'), { dislikedIngredients: ['brinjal'] }) - 5);
+    expect(score(brinjal, { dislikedIngredients: ['egg'] })).toBeGreaterThan(score(r('x'), { dislikedIngredients: ['egg'] }) - 1);
   });
 });

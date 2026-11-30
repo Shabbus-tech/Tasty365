@@ -196,3 +196,31 @@ describe('non-veg sub-filters (egg, chicken, mutton, fish, prawn)', () => {
     expect(chicken.every((r) => r.proteins.includes('chicken'))).toBe(true);
   });
 });
+
+describe('onboarding preferences: derived recipe facts', () => {
+  it('mustard is an allergen wherever mustard seeds, oil or paste are used', () => {
+    expect(getRecipe('machher-jhol')!.allergens).toContain('mustard');
+    expect(getRecipe('vegetable-upma')!.allergens).toContain('mustard');
+    expect(getRecipe('chana-masala')!.allergens).not.toContain('mustard');
+  });
+  it('derives equipment from the steps, treating "…or…" as an alternative', () => {
+    expect(getRecipe('tandoori-chicken')!.equipment.essential).toEqual(['oven']);
+    expect(getRecipe('hummus-veggie-sticks')!.equipment.essential).toEqual(['mixer_grinder']);
+    expect(getRecipe('chicken-tikka')!.equipment.essential).toEqual([]);
+    expect(getRecipe('chicken-tikka')!.equipment.uses).toEqual(expect.arrayContaining(['oven', 'air_fryer', 'stove']));
+    expect(getRecipe('garlic-prawns')!.equipment.essential).toEqual(['stove']);
+  });
+  it('custom allergies and dislikes match ingredients by name, Hindi name or alias', () => {
+    const bharta = { ...getRecipe('baingan-bharta')!, allergensReviewed: true };
+    const user = { diet: 'no_preference' as const, allergies: [], dislikedIngredientIds: [], hasCustomAllergies: true };
+    expect(checkSuitability(bharta, { ...user, customAllergies: ['brinjal'] })).toEqual({ ok: false, reason: 'custom_allergen' });
+    expect(checkSuitability(bharta, { ...user, customAllergies: ['bitter gourd'] })).toEqual({ ok: true });
+    const fishCurry = { ...getRecipe('kerala-fish-curry')!, allergensReviewed: true };
+    expect(checkSuitability(fishCurry, { ...user, customAllergies: ['coconut'] })).toEqual({ ok: false, reason: 'custom_allergen' });
+  });
+  it('counts vegetables and added sugar from ingredients', () => {
+    expect(getRecipe('minestrone')!.vegetableCount).toBeGreaterThanOrEqual(5);
+    expect(getRecipe('overnight-oats')!.hasAddedSugar).toBe(true);
+    expect(getRecipe('chana-masala')!.hasAddedSugar).toBe(false);
+  });
+});

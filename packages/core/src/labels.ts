@@ -8,36 +8,40 @@ import type {
   MealType,
   UserDiet,
   NonVegProtein,
+  CookingSkill,
+  KitchenEquipment,
+  SpiceLevel,
 } from './vocabulary';
 
 /** User-facing labels for controlled vocabularies (English; i18n later). */
 
 export const USER_DIET_LABELS: Record<UserDiet, { label: string; hint: string }> = {
-  vegetarian: { label: 'Vegetarian', hint: 'No meat, fish or eggs' },
-  eggetarian: { label: 'Eggetarian', hint: 'Vegetarian, plus eggs' },
-  jain: { label: 'Jain', hint: 'Vegetarian, no onion, garlic or root vegetables' },
-  vegan: { label: 'Vegan', hint: 'No animal products, including dairy' },
-  pescatarian: { label: 'Pescatarian', hint: 'Vegetarian, plus fish and seafood' },
-  non_vegetarian: { label: 'Non-vegetarian', hint: 'Meat, fish, eggs and vegetarian' },
-  no_preference: { label: 'No preference', hint: 'Show me everything' },
+  vegan: { label: 'Vegan', hint: 'No animal-derived ingredients, including dairy and eggs.' },
+  jain: { label: 'Jain', hint: 'Vegetarian meals without onion, garlic or root vegetables.' },
+  vegetarian: { label: 'Vegetarian', hint: 'No meat, fish or eggs.' },
+  eggetarian: { label: 'Eggetarian', hint: 'Vegetarian meals that include eggs.' },
+  pescatarian: { label: 'Pescatarian', hint: 'Vegetarian meals plus fish and seafood.' },
+  non_vegetarian: { label: 'Non-vegetarian', hint: 'Meals that may include meat, fish and eggs.' },
+  no_preference: { label: 'No preference', hint: 'Show me recipes across all food categories.' },
 };
 
 export const ALLERGEN_LABELS: Record<Allergen, string> = {
-  dairy: 'Dairy',
+  dairy: 'Dairy / Milk',
   peanuts: 'Peanuts',
   tree_nuts: 'Tree nuts (cashew, almond…)',
   eggs: 'Eggs',
   fish: 'Fish',
   shellfish: 'Shellfish (prawns, crab…)',
   soy: 'Soy',
-  gluten: 'Gluten (wheat, maida, rava…)',
+  gluten: 'Gluten / Wheat (maida, rava…)',
   sesame: 'Sesame (til)',
+  mustard: 'Mustard (rai, sarson)',
 };
 
 export const CUISINE_LABELS: Record<Cuisine, string> = {
   andhra: 'Andhra',
   telangana: 'Telangana',
-  tamil: 'Tamil',
+  tamil: 'Tamil Nadu',
   kerala: 'Kerala',
   karnataka: 'Karnataka',
   north_indian: 'North Indian',
@@ -45,37 +49,87 @@ export const CUISINE_LABELS: Record<Cuisine, string> = {
   bengali: 'Bengali',
   maharashtrian: 'Maharashtrian',
   gujarati: 'Gujarati',
+  goan: 'Goan',
+  kashmiri: 'Kashmiri',
+  assamese: 'Assamese',
+  odia: 'Odisha',
   indian_fusion: 'Indian fusion',
   italian: 'Italian',
   mediterranean: 'Mediterranean',
   middle_eastern: 'Middle Eastern',
   mexican: 'Mexican',
   asian: 'Asian',
+  chinese: 'Chinese',
+  japanese: 'Japanese',
+  thai: 'Thai',
+  korean: 'Korean',
   american: 'American',
   continental: 'Continental',
+  french: 'French',
+  greek: 'Greek',
   other: 'Other cuisines',
 };
 
 export const GOAL_LABELS: Record<Goal, string> = {
   balanced_eating: 'Balanced eating',
-  higher_protein: 'More protein',
-  meal_planning: 'Help planning meals',
-  portion_awareness: 'Portion awareness',
-  more_vegetables: 'More vegetables',
+  higher_protein: 'Eat more protein',
+  more_vegetables: 'Eat more vegetables',
+  portion_awareness: 'Manage portions',
+  more_fibre: 'Eat more fibre',
+  less_added_sugar: 'Reduce added sugar',
+  weight_management: 'Weight management',
+  meal_planning: 'Plan my meals',
   general_wellness: 'General wellness',
 };
 
+/** One-line descriptions for the goals step (general guidance, no medical claims). */
+export const GOAL_HINTS: Record<Goal, string> = {
+  balanced_eating: 'Enjoy a balanced variety of everyday meals.',
+  higher_protein: 'Discover protein-rich recipes.',
+  more_vegetables: 'Add more vegetables to everyday meals.',
+  portion_awareness: 'Explore recipes with portion guidance.',
+  more_fibre: 'Explore fibre-rich ingredients and meals.',
+  less_added_sugar: 'Discover recipes with less added sugar.',
+  weight_management: 'Explore recipes aligned with your food preferences and personal goals.',
+  meal_planning: 'Make everyday meal planning easier.',
+  general_wellness: 'Make healthier everyday food choices.',
+};
+
 export const COOKING_TIME_LABELS: Record<CookingTimePreference, string> = {
-  under_15: 'Under 15 minutes',
-  under_30: 'Under 30 minutes',
-  under_60: 'Under an hour',
-  any: 'Time is not an issue',
+  under_15: '15 minutes or less',
+  under_30: '30 minutes or less',
+  under_60: 'Up to 60 minutes',
+  any: 'No time limit',
 };
 
 export const BUDGET_LABELS: Record<BudgetBand, { label: string; hint: string }> = {
-  low: { label: '₹ Budget', hint: 'Everyday, economical ingredients' },
-  medium: { label: '₹₹ Moderate', hint: 'A mix of everyday and premium' },
-  high: { label: '₹₹₹ Flexible', hint: 'Happy to use premium ingredients' },
+  low: { label: '₹ Budget-friendly', hint: 'Simple, affordable everyday ingredients.' },
+  medium: { label: '₹₹ Moderate', hint: 'A mix of everyday and premium ingredients.' },
+  high: { label: '₹₹₹ Flexible', hint: 'Open to a wider variety of ingredients.' },
+};
+
+export const COOKING_SKILL_LABELS: Record<CookingSkill, { label: string; hint: string }> = {
+  beginner: { label: 'Beginner', hint: 'Simple recipes with step-by-step instructions.' },
+  intermediate: { label: 'Intermediate', hint: 'Comfortable with everyday cooking.' },
+  advanced: { label: 'Advanced', hint: 'Enjoy experimenting with cooking techniques.' },
+};
+
+export const EQUIPMENT_LABELS: Record<KitchenEquipment, string> = {
+  gas_stove: 'Gas stove',
+  induction: 'Induction cooktop',
+  microwave: 'Microwave',
+  oven: 'Oven',
+  air_fryer: 'Air fryer',
+  pressure_cooker: 'Pressure cooker',
+  mixer_grinder: 'Mixer / Blender',
+  rice_cooker: 'Rice cooker',
+};
+
+export const SPICE_LABELS: Record<SpiceLevel, string> = {
+  mild: 'Mild',
+  medium: 'Medium',
+  spicy: 'Spicy',
+  very_spicy: 'Very spicy',
 };
 
 export const MEAL_TYPE_LABELS: Record<MealType, string> = {

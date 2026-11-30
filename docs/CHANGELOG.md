@@ -1,5 +1,14 @@
 # Changelog
 
+## Onboarding improvements and deeper personalisation
+
+- **Onboarding (web + mobile, also used to edit preferences from Profile)**: clearer diet descriptions; allergy step with new wording, **mustard** added, custom allergies as removable chips, and an allergy disclaimer; cuisines grouped (Indian / International) with search and "Explore more cuisines", 10 new cuisines (Goan, Kashmiri, Assamese, Odisha, Chinese, Japanese, Thai, Korean, French, Greek; Tamil → Tamil Nadu); goals step renamed "What would you like to focus on?" with descriptions and 3 new goals (more fibre, reduce added sugar, weight management); kitchen step with clearer questions, disliked ingredients as chips with quick-add suggestions, and new optional **cooking skill, kitchen equipment and spice level**.
+- **Progress is kept**: web keeps the unfinished draft and step in the browser (survives refresh); both apps also save progress to the profile after each step.
+- **Personalisation** (deterministic recommender `rec-v1`, priority order): allergies and diet are hard filters → dislikes → goals → cuisines (a preference, never a filter) → equipment → skill → time → budget; spice level adds tips. Custom allergies and dislikes are matched to ingredients by whole word, Hindi name and aliases (brinjal → eggplant, coconut → coconut milk/oil…). New derived recipe facts: equipment (essential vs. optional alternatives), vegetable count, added sugar, chilli ingredients.
+- **Recipe pages**: equipment line; notes for missing equipment, beginner tips, spice tips, disliked ingredients and the allergy disclaimer; ingredient quantities start at the user's household size; nutrition labelled "estimated".
+- **Database**: migration `20261202000000_onboarding_preferences.sql` (new optional columns `cooking_skill`, `kitchen_equipment`, `spice_level`; extended cuisine/goal/allergy lists). Backward compatible.
+- Tests: core (matching, scoring, warnings, profile mapping), content (mustard, equipment, aliases), SQL (new columns and values), e2e (full new onboarding incl. refresh, profile and recipe notes).
+
 ## Free testing period and honest prices
 
 - **Everything free while testing**: new `app_settings` table (migration `20261201000000_free_testing_period.sql`, readable by everyone, changeable only from the dashboard). While `everyone_premium` is on, `is_premium()` is true for every user, so the database lifts the 10-save and plan-ahead limits; web and mobile read the same flag and unlock every feature, even signed out. Premium page and profile say "free during testing". Switch off at launch: `update public.app_settings set everyone_premium = false;`

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChefHat, Clock, Flame, Users } from "lucide-react";
-import { ALLERGEN_LABELS, BUDGET_LABELS, CUISINE_LABELS, DIET_LABELS, HEALTH_TAG_RULES, brand } from "@tasty365/core";
+import { ALLERGEN_LABELS, ALLERGENS, BUDGET_LABELS, CUISINE_LABELS, DIET_LABELS, EQUIPMENT_NEED_LABELS, HEALTH_TAG_RULES, brand } from "@tasty365/core";
 import { RECIPES, getRecipe, photoCredit, photoFor } from "@tasty365/content";
 import { IngredientsScaler } from "@/components/recipe/ingredients-scaler";
 import { NutritionPanel } from "@/components/recipe/nutrition-panel";
@@ -107,6 +107,11 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
           </dl>
           {recipe.soakHours ? <p className="text-sm text-text-muted">Plus {recipe.soakHours} hours soaking.</p> : null}
           <p className="text-sm text-text-muted">Cost: {BUDGET_LABELS[recipe.costBand].label}</p>
+          {recipe.equipment.uses.length > 0 && (
+            <p className="text-sm text-text-muted">
+              Equipment: {recipe.equipment.uses.map((n) => EQUIPMENT_NEED_LABELS[n] + (recipe.equipment.essential.includes(n) ? "" : " (optional)")).join(" · ")}
+            </p>
+          )}
           <div className="flex flex-wrap gap-3">
             <Link href={`/recipes/${recipe.slug}/cook`} className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
               Start cooking
@@ -164,7 +169,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
           <section aria-labelledby="allergens" className="rounded-lg bg-surface p-5 ring-1 ring-border">
             <h2 id="allergens" className="text-lg font-semibold">Allergens</h2>
             <p className="mt-2 text-sm">
-              {recipe.allergens.length ? `Contains: ${recipe.allergens.map((a) => ALLERGEN_LABELS[a]).join(", ")}.` : "None of the 9 common allergens we track."}
+              {recipe.allergens.length ? `Contains: ${recipe.allergens.map((a) => ALLERGEN_LABELS[a]).join(", ")}.` : `None of the ${ALLERGENS.length} common allergens we track.`}
             </p>
             <p className="mt-2 text-xs text-text-subtle">
               {recipe.allergensReviewed ? "Reviewed by our team." : "Worked out automatically from the ingredients; not yet reviewed by our team."} Always check

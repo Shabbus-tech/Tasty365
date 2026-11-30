@@ -75,6 +75,28 @@ exception when check_violation then null; end $$;
 
 update public.profiles set allergies = array['peanuts'], allergy_data_consent_at = now();
 
+-- Onboarding preferences (migration 20261202000000): new values and optional columns.
+update public.profiles set allergies = array['mustard', 'peanuts'], cuisines = array['goan', 'thai', 'odia'],
+  goals = array['more_fibre', 'less_added_sugar', 'weight_management'],
+  cooking_skill = 'beginner', kitchen_equipment = array['pressure_cooker', 'air_fryer'], spice_level = 'mild';
+do $$ begin
+  assert (select cooking_skill from public.profiles) = 'beginner', 'cooking skill saved';
+  assert (select kitchen_equipment from public.profiles) = array['pressure_cooker', 'air_fryer'], 'equipment saved';
+end $$;
+update public.profiles set cooking_skill = null, spice_level = null, kitchen_equipment = '{}';
+do $$ begin
+  update public.profiles set kitchen_equipment = array['teleporter'];
+  raise exception 'FAIL: unknown equipment should be rejected';
+exception when check_violation then null; end $$;
+do $$ begin
+  update public.profiles set spice_level = 'nuclear';
+  raise exception 'FAIL: unknown spice level should be rejected';
+exception when check_violation then null; end $$;
+do $$ begin
+  update public.profiles set cooking_skill = 'wizard';
+  raise exception 'FAIL: unknown cooking skill should be rejected';
+exception when check_violation then null; end $$;
+
 do $$ begin
   insert into public.user_roles (user_id, role) values ('00000000-0000-0000-0000-00000000000a', 'admin');
   raise exception 'FAIL: users must not grant themselves roles';

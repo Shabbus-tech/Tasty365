@@ -36,3 +36,11 @@ Free-plan limits are RLS insert policies: `saved_recipes` (≤ 10 unless premium
 Single-row table (`id = true`). `everyone_premium` makes `is_premium()` true for every user, lifting
 the free-plan limits during the testing period. Readable by `anon` and `authenticated` (the apps use
 it to unlock features); no write grants, so it can only be changed from the dashboard / SQL Editor.
+
+## Profile preferences added in onboarding v2
+
+`profiles.cooking_skill` (`beginner|intermediate|advanced`, nullable), `profiles.kitchen_equipment`
+(text[] of `gas_stove, induction, microwave, oven, air_fryer, pressure_cooker, mixer_grinder,
+rice_cooker`, default `{}`), `profiles.spice_level` (`mild|medium|spicy|very_spicy`, nullable).
+Null/empty means "not answered". `allergies` now also accepts `mustard`; `cuisines` and `goals`
+accept the new values. All sync-tested against `packages/core/src/vocabulary.ts`.

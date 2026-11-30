@@ -8,9 +8,12 @@ import { deleteMyAccount, signOut } from "@tasty365/api";
 import {
   ALLERGEN_LABELS,
   BUDGET_LABELS,
+  COOKING_SKILL_LABELS,
   COOKING_TIME_LABELS,
   CUISINE_LABELS,
+  EQUIPMENT_LABELS,
   GOAL_LABELS,
+  SPICE_LABELS,
   USER_DIET_LABELS,
   profileFromRow,
 } from "@tasty365/core";
@@ -113,6 +116,12 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
             <dd>{BUDGET_LABELS[p.budget].label}</dd>
             <dt className="text-text-muted">Dislikes</dt>
             <dd>{list(p.dislikedIngredients)}</dd>
+            <dt className="text-text-muted">Cooking skill</dt>
+            <dd>{p.cookingSkill ? COOKING_SKILL_LABELS[p.cookingSkill].label : "Not set"}</dd>
+            <dt className="text-text-muted">Equipment</dt>
+            <dd>{p.kitchenEquipment.length ? list(p.kitchenEquipment.map((e) => EQUIPMENT_LABELS[e])) : "Not set"}</dd>
+            <dt className="text-text-muted">Spice level</dt>
+            <dd>{p.spiceLevel ? SPICE_LABELS[p.spiceLevel] : "Not set"}</dd>
           </dl>
         ) : (
           <p className="text-text-muted">Tell us how you eat so we can filter recipes for you.</p>

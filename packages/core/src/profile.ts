@@ -3,9 +3,12 @@ import type { UserConstraints } from './diet';
 import {
   ALLERGENS,
   BUDGET_BANDS,
+  COOKING_SKILLS,
   COOKING_TIME_PREFERENCES,
   CUISINES,
   GOALS,
+  KITCHEN_EQUIPMENT,
+  SPICE_LEVELS,
   USER_DIETS,
 } from './vocabulary';
 
@@ -32,6 +35,10 @@ export const profileSchema = z
     cookingTime: z.enum(COOKING_TIME_PREFERENCES),
     budget: z.enum(BUDGET_BANDS),
     householdSize: z.number().int().min(1).max(20),
+    /** Optional cooking-style preferences (null / empty = not answered). */
+    cookingSkill: z.enum(COOKING_SKILLS).nullable(),
+    kitchenEquipment: z.array(z.enum(KITCHEN_EQUIPMENT)).transform(unique),
+    spiceLevel: z.enum(SPICE_LEVELS).nullable(),
     /** Explicit consent to store allergy information (DPDP Act 2023). */
     allergyDataConsent: z.boolean(),
   })
@@ -55,6 +62,9 @@ export const DEFAULT_PROFILE: Profile = {
   cookingTime: 'under_30',
   budget: 'medium',
   householdSize: 2,
+  cookingSkill: null,
+  kitchenEquipment: [],
+  spiceLevel: null,
   allergyDataConsent: false,
 };
 
@@ -63,8 +73,12 @@ export const ONBOARDING_STEPS = [
   { key: 'diet', title: 'How do you eat?', fields: ['diet'] },
   { key: 'allergies', title: 'Any food allergies?', fields: ['allergies', 'customAllergies', 'allergyDataConsent'] },
   { key: 'cuisines', title: 'Which cuisines do you love?', fields: ['cuisines'] },
-  { key: 'goals', title: 'What are your goals?', fields: ['goals'] },
-  { key: 'household', title: 'Your kitchen', fields: ['householdSize', 'cookingTime', 'budget', 'dislikedIngredients'] },
+  { key: 'goals', title: 'What would you like to focus on?', fields: ['goals'] },
+  {
+    key: 'household',
+    title: 'Your kitchen',
+    fields: ['householdSize', 'cookingTime', 'budget', 'dislikedIngredients', 'cookingSkill', 'kitchenEquipment', 'spiceLevel'],
+  },
 ] as const satisfies readonly { key: string; title: string; fields: readonly (keyof Profile)[] }[];
 
 export type OnboardingStepKey = (typeof ONBOARDING_STEPS)[number]['key'];
@@ -94,6 +108,9 @@ export interface ProfileRow {
   cooking_time: string | null;
   budget: string | null;
   household_size: number | null;
+  cooking_skill: string | null;
+  kitchen_equipment: string[];
+  spice_level: string | null;
   allergy_data_consent_at: string | null;
   onboarding_completed_at: string | null;
   created_at: string;
@@ -113,6 +130,8 @@ export const needsOnboarding = (row: Pick<ProfileRow, 'onboarding_completed_at'>
 export function profileFromRow(row: ProfileRow): Profile {
   const pick = <T extends string>(values: readonly T[], v: string | null, fallback: T): T =>
     v && (values as readonly string[]).includes(v) ? (v as T) : fallback;
+  const pickOrNull = <T extends string>(values: readonly T[], v: string | null | undefined): T | null =>
+    v && (values as readonly string[]).includes(v) ? (v as T) : null;
   const keep = <T extends string>(values: readonly T[], vs: string[]): T[] =>
     vs.filter((v): v is T => (values as readonly string[]).includes(v));
   return {
@@ -126,6 +145,10 @@ export function profileFromRow(row: ProfileRow): Profile {
     cookingTime: pick(COOKING_TIME_PREFERENCES, row.cooking_time, DEFAULT_PROFILE.cookingTime),
     budget: pick(BUDGET_BANDS, row.budget, DEFAULT_PROFILE.budget),
     householdSize: row.household_size ?? DEFAULT_PROFILE.householdSize,
+    cookingSkill: pickOrNull(COOKING_SKILLS, row.cooking_skill),
+    // Rows saved before these columns existed (or mocked in tests) may lack them.
+    kitchenEquipment: keep(KITCHEN_EQUIPMENT, row.kitchen_equipment ?? []),
+    spiceLevel: pickOrNull(SPICE_LEVELS, row.spice_level),
     allergyDataConsent: row.allergy_data_consent_at !== null,
   };
 }
@@ -150,6 +173,9 @@ export function profileToUpdate(
     cooking_time: p.cookingTime,
     budget: p.budget,
     household_size: p.householdSize,
+    cooking_skill: p.cookingSkill,
+    kitchen_equipment: p.kitchenEquipment,
+    spice_level: p.spiceLevel,
     allergy_data_consent_at: consentAt,
     onboarding_completed_at: opts.completeOnboarding
       ? (opts.existingCompletedAt ?? opts.now.toISOString())
@@ -158,9 +184,10 @@ export function profileToUpdate(
 }
 
 /**
- * Constraints for checkSuitability. Custom allergies (free text) cannot be matched
- * reliably yet, so users with any custom allergy are treated as having allergies:
- * unreviewed recipes stay hidden from them (fail closed).
+ * Constraints for checkSuitability. Custom allergies (free text) are matched against
+ * ingredient names and aliases; because a match can be missed (an unusual name, a
+ * hidden ingredient), users with any custom allergy are also treated as having
+ * allergies: unreviewed recipes stay hidden from them (fail closed).
  */
 export function toUserConstraints(p: Profile, dislikedIngredientIds: readonly string[] = []): UserConstraints {
   return {
@@ -168,6 +195,7 @@ export function toUserConstraints(p: Profile, dislikedIngredientIds: readonly st
     allergies: p.allergies,
     dislikedIngredientIds,
     hasCustomAllergies: p.customAllergies.length > 0,
+    customAllergies: p.customAllergies,
   };
 }
 

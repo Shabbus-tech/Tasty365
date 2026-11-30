@@ -12,7 +12,7 @@
 | 5 | Personal, explainable recommendations (cuisines, goals, time, budget, dislikes, saved, ratings, recency, plan); picks pinned for the day with "show me something else"; personalised "fill empty slots" (web + mobile) | ✅ Built |
 | 6 | Free vs Premium rules enforced in the database; subscriptions table + RevenueCat webhook (server-verified); Premium page, paywalls and waitlist (web + mobile); store listing and privacy answers | ✅ Built — payments need store/RevenueCat accounts |
 | 6b | In-app purchases: RevenueCat SDK in a development build, store products, sandbox testing, first store submission; Sign in with Apple | Next (needs your accounts) |
-| 7 | AI features (ingredient-to-recipe, substitutions, meal-plan generator) | |
+| 7 | AI features (ingredient-to-recipe, substitutions, meal-plan generator). Onboarding v2 preferences and their priority order are ready to feed generation; outputs must pass `checkSuitability` and the nutrition engine (AI_RULES). | |
 | 8 | Launch audit: security, accessibility, performance, SEO | |
 | Later | Regional languages, quick-commerce links, fasting modes, household sharing, community, videos | |
 

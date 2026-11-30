@@ -39,6 +39,8 @@ export interface IngredientInfo {
   id: string;
   name: string;
   hindi?: string;
+  /** Other names people use (e.g. brinjal, baingan for eggplant), for matching allergies and dislikes. */
+  aliases?: string[];
   /** Composition per 100 g; null for ingredients with no nutritional contribution (water). */
   per100g: Record<NutrientKey, number | null> | null;
   source: { dataset: string; fdcId: number; description: string } | null;

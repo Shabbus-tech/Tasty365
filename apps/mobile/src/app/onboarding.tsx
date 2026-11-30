@@ -1,29 +1,39 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { saveMyProfile } from '@tasty365/api';
 import {
   ALLERGEN_LABELS,
   ALLERGENS,
+  ALLERGY_DISCLAIMER,
   BUDGET_BANDS,
   BUDGET_LABELS,
   brand,
+  COOKING_SKILL_LABELS,
+  COOKING_SKILLS,
   COOKING_TIME_LABELS,
   COOKING_TIME_PREFERENCES,
   CUISINE_LABELS,
-  CUISINES,
   DEFAULT_PROFILE,
+  EQUIPMENT_LABELS,
+  GOAL_HINTS,
   GOAL_LABELS,
   GOALS,
+  INDIAN_CUISINES,
+  INTERNATIONAL_CUISINES,
+  KITCHEN_EQUIPMENT,
   ONBOARDING_STEPS,
+  SPICE_LABELS,
+  SPICE_LEVELS,
   USER_DIET_LABELS,
   USER_DIETS,
   profileFromRow,
-  splitList,
   validateStep,
+  type Cuisine,
   type Profile,
 } from '@tasty365/core';
 import { Screen } from '@/components/screen';
+import { TagInput } from '@/components/tag-input';
 import { Button, Choice, Field, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { track } from '@/lib/analytics';
@@ -31,15 +41,18 @@ import { supabase } from '@/lib/supabase';
 import { colors, radius, spacing, type } from '@/theme';
 
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
+const FEATURED_INTERNATIONAL = 6;
+const DISLIKE_SUGGESTIONS = ['Brinjal', 'Bitter gourd', 'Mushrooms', 'Coriander', 'Capsicum', 'Coconut'];
 
 export default function OnboardingScreen() {
   const { state, reload } = useAccount();
   const existing = state.status === 'signed_in' ? state.profile : null;
   const editing = !!existing?.onboarding_completed_at;
   const [draft, setDraft] = useState<Profile>(() => (existing ? profileFromRow(existing) : DEFAULT_PROFILE));
-  const [customAllergyText, setCustomAllergyText] = useState(draft.customAllergies.join(', '));
-  const [dislikedText, setDislikedText] = useState(draft.dislikedIngredients.join(', '));
   const [index, setIndex] = useState(0);
+  const [cuisineQuery, setCuisineQuery] = useState('');
+  const [moreCuisines, setMoreCuisines] = useState(false);
+  const progressSave = useRef<Promise<unknown>>(Promise.resolve());
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -58,15 +71,31 @@ export default function OnboardingScreen() {
     setError(null);
     setDraft((d) => ({ ...d, ...patch }));
   };
-  const hasAllergies = draft.allergies.length > 0 || splitList(customAllergyText).length > 0;
+  const hasAllergies = draft.allergies.length > 0 || draft.customAllergies.length > 0;
+  const q = cuisineQuery.trim().toLowerCase();
+  const matches = (c: Cuisine) => !q || CUISINE_LABELS[c].toLowerCase().includes(q);
+  const indian = INDIAN_CUISINES.filter(matches);
+  const international = INTERNATIONAL_CUISINES.filter(
+    (c, i) => matches(c) && (q || moreCuisines || i < FEATURED_INTERNATIONAL || draft.cuisines.includes(c)),
+  );
+  const hiddenInternational = INTERNATIONAL_CUISINES.length - international.length;
+  const cuisineCell = (c: Cuisine) => (
+    <View key={c} style={styles.cell}>
+      <Choice multi selected={draft.cuisines.includes(c)} onPress={() => set({ cuisines: toggle(draft.cuisines, c) })} label={CUISINE_LABELS[c]} />
+    </View>
+  );
 
   async function next() {
-    const value: Profile = { ...draft, customAllergies: splitList(customAllergyText), dislikedIngredients: splitList(dislikedText) };
-    const problem = validateStep(step.key, value);
+    const problem = validateStep(step.key, draft);
     if (problem) return setError(problem);
-    if (!isLast) return setIndex(index + 1);
+    if (!isLast) {
+      // Save progress as we go (first-time onboarding) so closing the app keeps the answers.
+      if (!editing) progressSave.current = progressSave.current.then(() => saveMyProfile(client, draft, { completeOnboarding: false }));
+      return setIndex(index + 1);
+    }
     setBusy(true);
-    const r = await saveMyProfile(client, value, { completeOnboarding: true });
+    await progressSave.current; // never let an earlier progress save land after the final one
+    const r = await saveMyProfile(client, draft, { completeOnboarding: true });
     if (!r.ok) {
       setBusy(false);
       return setError(r.error);
@@ -115,7 +144,7 @@ export default function OnboardingScreen() {
 
       {step.key === 'allergies' && (
         <View style={styles.list}>
-          <Text style={type.muted}>We’ll never show you recipes containing these. Skip if none.</Text>
+          <Text style={type.muted}>Select ingredients you’re allergic to. We’ll try to exclude them from your recipes. Skip if none.</Text>
           <View style={styles.grid}>
             {ALLERGENS.map((a) => (
               <View key={a} style={styles.cell}>
@@ -123,15 +152,13 @@ export default function OnboardingScreen() {
               </View>
             ))}
           </View>
-          <Field
-            label="Other allergies (comma separated)"
-            value={customAllergyText}
-            onChangeText={(t) => {
-              setError(null);
-              setCustomAllergyText(t);
-            }}
-            placeholder="e.g. mustard, coconut"
-            help="We can’t check these automatically yet, so we’ll remind you to check ingredients."
+          <TagInput
+            label="Other allergies"
+            help="Type an ingredient and tap Add. We match it against recipe ingredients, but please always double-check."
+            values={draft.customAllergies}
+            onChange={(customAllergies) => set({ customAllergies })}
+            placeholder="e.g. coconut, celery"
+            max={20}
           />
           {hasAllergies && (
             <Pressable
@@ -150,55 +177,110 @@ export default function OnboardingScreen() {
               />
             </Pressable>
           )}
+          <Text style={[type.small, styles.note]}>Please note: {ALLERGY_DISCLAIMER}</Text>
         </View>
       )}
 
       {step.key === 'cuisines' && (
         <View style={styles.list}>
-          <Text style={type.muted}>Pick as many as you like — optional.</Text>
-          <View style={styles.grid}>
-            {CUISINES.map((c) => (
-              <View key={c} style={styles.cell}>
-                <Choice multi selected={draft.cuisines.includes(c)} onPress={() => set({ cuisines: toggle(draft.cuisines, c) })} label={CUISINE_LABELS[c]} />
-              </View>
-            ))}
-          </View>
+          <Text style={type.muted}>Pick as many as you like — optional. We’ll show these more often, alongside some variety.</Text>
+          <TextInput
+            accessibilityLabel="Search cuisines"
+            value={cuisineQuery}
+            onChangeText={setCuisineQuery}
+            placeholder="Search cuisines"
+            placeholderTextColor={colors.textSubtle}
+            style={styles.search}
+          />
+          {indian.length > 0 && (
+            <>
+              <Text style={styles.group}>INDIAN</Text>
+              <View style={styles.grid}>{indian.map(cuisineCell)}</View>
+            </>
+          )}
+          {international.length > 0 && (
+            <>
+              <Text style={styles.group}>INTERNATIONAL</Text>
+              <View style={styles.grid}>{international.map(cuisineCell)}</View>
+            </>
+          )}
+          {!q && hiddenInternational > 0 ? (
+            <Button title={`Explore more cuisines (${hiddenInternational})`} variant="ghost" onPress={() => setMoreCuisines(true)} />
+          ) : null}
+          {!q || 'other cuisines'.includes(q) ? <View style={styles.grid}>{cuisineCell('other')}</View> : null}
         </View>
       )}
 
       {step.key === 'goals' && (
         <View style={styles.list}>
-          <Text style={type.muted}>This shapes your daily picks — optional.</Text>
+          <Text style={type.muted}>Choose what matters most to you. These preferences will help personalise your daily recipes.</Text>
           {GOALS.map((g) => (
-            <Choice key={g} multi selected={draft.goals.includes(g)} onPress={() => set({ goals: toggle(draft.goals, g) })} label={GOAL_LABELS[g]} />
+            <Choice key={g} multi selected={draft.goals.includes(g)} onPress={() => set({ goals: toggle(draft.goals, g) })} label={GOAL_LABELS[g]} hint={GOAL_HINTS[g]} />
           ))}
         </View>
       )}
 
       {step.key === 'household' && (
         <View style={styles.list}>
-          <Text style={type.label}>How many people do you usually cook for?</Text>
+          <Text style={type.title}>How many people do you usually cook for?</Text>
+          <Text style={type.small}>We’ll scale ingredient quantities to this. Nutrition is always shown per serving.</Text>
           <View style={styles.stepper}>
-            <Button title="−" variant="secondary" onPress={() => set({ householdSize: Math.max(1, draft.householdSize - 1) })} />
+            <Button title="−" variant="secondary" disabled={draft.householdSize <= 1} onPress={() => set({ householdSize: Math.max(1, draft.householdSize - 1) })} />
             <Text style={[type.display, { minWidth: 40, textAlign: 'center' }]} accessibilityLiveRegion="polite">
               {draft.householdSize}
             </Text>
-            <Button title="+" variant="secondary" onPress={() => set({ householdSize: Math.min(20, draft.householdSize + 1) })} />
+            <Button title="+" variant="secondary" disabled={draft.householdSize >= 20} onPress={() => set({ householdSize: Math.min(20, draft.householdSize + 1) })} />
           </View>
-          <Text style={type.label}>Time to cook on a typical day</Text>
-          {COOKING_TIME_PREFERENCES.map((t) => (
-            <Choice key={t} selected={draft.cookingTime === t} onPress={() => set({ cookingTime: t })} label={COOKING_TIME_LABELS[t]} />
-          ))}
-          <Text style={type.label}>Budget</Text>
+
+          <Text style={type.title}>How much time do you usually have to cook?</Text>
+          <View style={styles.grid}>
+            {COOKING_TIME_PREFERENCES.map((t) => (
+              <View key={t} style={styles.cell}>
+                <Choice selected={draft.cookingTime === t} onPress={() => set({ cookingTime: t })} label={COOKING_TIME_LABELS[t]} />
+              </View>
+            ))}
+          </View>
+
+          <Text style={type.title}>What’s your cooking budget?</Text>
+          <Text style={type.small}>We’ll prioritise recipes using ingredients that fit your budget.</Text>
           {BUDGET_BANDS.map((b) => (
             <Choice key={b} selected={draft.budget === b} onPress={() => set({ budget: b })} {...BUDGET_LABELS[b]} />
           ))}
-          <Field
-            label="Ingredients you don’t like (optional)"
-            value={dislikedText}
-            onChangeText={setDislikedText}
-            placeholder="e.g. karela, baingan"
+
+          <Text style={type.title}>Any ingredients you don’t enjoy?</Text>
+          <TagInput
+            label="Ingredients to avoid"
+            help="Add ingredients you’d prefer to avoid. These are preferences, not allergies."
+            values={draft.dislikedIngredients}
+            onChange={(dislikedIngredients) => set({ dislikedIngredients })}
+            placeholder="e.g. brinjal"
+            suggestions={DISLIKE_SUGGESTIONS}
           />
+
+          <View style={styles.optional}>
+            <Text style={styles.group}>OPTIONAL — HELPS US SUIT YOUR KITCHEN</Text>
+            <Text style={type.title}>How comfortable are you with cooking?</Text>
+            {COOKING_SKILLS.map((k) => (
+              <Choice key={k} selected={draft.cookingSkill === k} onPress={() => set({ cookingSkill: draft.cookingSkill === k ? null : k })} {...COOKING_SKILL_LABELS[k]} />
+            ))}
+            <Text style={type.title}>What equipment do you have in your kitchen?</Text>
+            <Text style={type.small}>Select the equipment you commonly use.</Text>
+            <View style={styles.grid}>
+              {KITCHEN_EQUIPMENT.map((k) => (
+                <View key={k} style={styles.cell}>
+                  <Choice multi selected={draft.kitchenEquipment.includes(k)} onPress={() => set({ kitchenEquipment: toggle(draft.kitchenEquipment, k) })} label={EQUIPMENT_LABELS[k]} />
+                </View>
+              ))}
+            </View>
+            <Text style={type.title}>How spicy do you like your food?</Text>
+            <View style={styles.grid}>
+              {SPICE_LEVELS.map((k) => (
+                <View key={k} style={styles.cell}>
+                  <Choice selected={draft.spiceLevel === k} onPress={() => set({ spiceLevel: draft.spiceLevel === k ? null : k })} label={SPICE_LABELS[k]} />
+                </View>
+              ))}
+            </View>
+          </View>
         </View>
       )}
 
@@ -240,5 +322,18 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
   },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
+  note: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: spacing.md },
+  group: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, color: colors.textMuted },
+  optional: { gap: spacing.md, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.xl, marginTop: spacing.md },
+  search: {
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.lg,
+    color: colors.text,
+    backgroundColor: colors.surface,
+    fontSize: 16,
+  },
   footer: { flexDirection: 'row', gap: spacing.md, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.xl },
 });

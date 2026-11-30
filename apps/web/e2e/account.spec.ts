@@ -140,3 +140,86 @@ test("an expired dashboard link explains what happened", async ({ page }) => {
   await page.goto("/auth/callback#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired");
   await expect(page.getByText(/expired or was already used/)).toBeVisible();
 });
+
+test("onboarding: allergy chips, cuisine search, goals and optional kitchen questions; a refresh keeps progress", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const sb = await mockSupabase(page);
+  await signIn(page, "/onboarding");
+
+  await expect(page.getByRole("heading", { name: "How do you eat?" })).toBeVisible();
+  await expect(page.getByText("Vegetarian meals that include eggs.")).toBeVisible();
+  await page.getByRole("radio", { name: /Eggetarian/ }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  // Allergies: listed (incl. mustard) + custom chips that can be removed.
+  await expect(page.getByText(/We’ll try to exclude them from your recipes/)).toBeVisible();
+  await expect(page.getByText(/Always check ingredient labels and preparation methods/)).toBeVisible();
+  await page.getByRole("checkbox", { name: /Mustard/ }).click();
+  const other = page.getByLabel("Other allergies", { exact: true });
+  await other.fill("Coconut");
+  await other.press("Enter");
+  await other.fill("celery");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByRole("button", { name: "Remove celery" }).click();
+  await expect(page.getByRole("button", { name: "Remove coconut" })).toBeVisible();
+  await page.getByRole("checkbox", { name: /storing my allergy information/ }).check();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  // Cuisines: grouped, searchable, more behind "Explore more".
+  await expect(page.getByRole("checkbox", { name: "Korean" })).toHaveCount(0);
+  await page.getByRole("button", { name: /Explore more cuisines/ }).click();
+  await page.getByRole("checkbox", { name: "Korean" }).click();
+  await page.getByLabel("Search cuisines").fill("goa");
+  await expect(page.getByRole("checkbox", { name: "Andhra" })).toHaveCount(0);
+  await page.getByRole("checkbox", { name: "Goan" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  await expect(page.getByRole("heading", { name: "What would you like to focus on?" })).toBeVisible();
+  await page.getByRole("checkbox", { name: /Eat more fibre/ }).click();
+  await page.getByRole("checkbox", { name: /Reduce added sugar/ }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  // Refresh mid-way: answers and step are kept.
+  await page.reload();
+  await expect(page.getByText("Step 5 of 5")).toBeVisible();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page.getByRole("checkbox", { name: /Eat more fibre/ })).toBeChecked();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  await page.getByRole("button", { name: "Fewer people" }).click();
+  await expect(page.getByRole("button", { name: "Fewer people" })).toBeDisabled(); // minimum is 1
+  await page.getByRole("radio", { name: "15 minutes or less" }).click();
+  await page.getByRole("radio", { name: /₹ Budget-friendly/ }).click();
+  await page.getByRole("button", { name: "+ Brinjal" }).click();
+  await page.getByRole("radio", { name: /Beginner/ }).click();
+  await page.getByRole("checkbox", { name: "Pressure cooker" }).click();
+  await page.getByRole("checkbox", { name: "Gas stove" }).click();
+  await page.getByRole("radio", { name: "Mild" }).click();
+  await page.getByRole("button", { name: "Finish" }).click();
+  await expect(page).toHaveURL("/");
+
+  expect(sb.patch).toMatchObject({
+    diet: "eggetarian",
+    allergies: ["mustard"],
+    custom_allergies: ["coconut"],
+    cuisines: ["korean", "goan"],
+    goals: ["more_fibre", "less_added_sugar"],
+    household_size: 1,
+    cooking_time: "under_15",
+    budget: "low",
+    disliked_ingredients: ["brinjal"],
+    cooking_skill: "beginner",
+    kitchen_equipment: ["pressure_cooker", "gas_stove"],
+    spice_level: "mild",
+  });
+  expect(sb.patch!.onboarding_completed_at).toBeTruthy();
+
+  // Preferences show on the profile, and a recipe reflects them.
+  await page.goto("/profile");
+  await expect(page.getByText("Pressure cooker, Gas stove").or(page.getByText("Pressure cooker and Gas stove"))).toBeVisible();
+  await page.goto("/recipes/tandoori-chicken");
+  await expect(page.getByText(/This recipe needs an oven, which isn’t in your kitchen list/)).toBeVisible();
+  await expect(page.getByText("1 serving", { exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
+});

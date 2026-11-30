@@ -77,7 +77,7 @@ export function CookMode({ slug }: { slug: string }) {
       </div>
 
       {!done && (
-        <footer className="sticky bottom-20 flex gap-3 bg-background py-3 md:bottom-0">
+        <footer className="sticky bottom-[calc(3.625rem+env(safe-area-inset-bottom))] flex gap-3 bg-background py-3 md:bottom-0">
           <Button variant="secondary" className="flex-1" disabled={step === -1} onClick={() => setStep(step - 1)}>
             Back
           </Button>

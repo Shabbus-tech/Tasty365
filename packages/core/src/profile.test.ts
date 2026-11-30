@@ -63,6 +63,9 @@ describe('database mapping', () => {
     cooking_time: 'under_15',
     budget: 'low',
     household_size: 4,
+    cooking_skill: 'beginner',
+    kitchen_equipment: ['pressure_cooker', 'removed_gadget'],
+    spice_level: 'mild',
     allergy_data_consent_at: '2026-01-01T00:00:00.000Z',
     onboarding_completed_at: null,
     created_at: '',
@@ -74,6 +77,21 @@ describe('database mapping', () => {
     expect(p.diet).toBe('jain');
     expect(p.cuisines).toEqual(['gujarati']);
     expect(p.allergyDataConsent).toBe(true);
+    expect(p.cookingSkill).toBe('beginner');
+    expect(p.kitchenEquipment).toEqual(['pressure_cooker']);
+    expect(p.spiceLevel).toBe('mild');
+  });
+
+  it('reads rows saved before the cooking-style columns existed', () => {
+    const old = { ...row, cooking_skill: null, spice_level: null } as Partial<ProfileRow>;
+    delete old.kitchen_equipment;
+    const p = profileFromRow(old as ProfileRow);
+    expect(p).toMatchObject({ cookingSkill: null, kitchenEquipment: [], spiceLevel: null });
+  });
+
+  it('writes the cooking-style preferences', () => {
+    const u = profileToUpdate(profileFromRow(row), { now: new Date(), existingConsentAt: null, completeOnboarding: false });
+    expect(u).toMatchObject({ cooking_skill: 'beginner', kitchen_equipment: ['pressure_cooker'], spice_level: 'mild' });
   });
 
   it('falls back to defaults for empty rows', () => {

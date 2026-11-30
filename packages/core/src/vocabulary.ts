@@ -26,6 +26,7 @@ export const ALLERGENS = [
   'soy',
   'gluten',
   'sesame',
+  'mustard',
 ] as const;
 export type Allergen = (typeof ALLERGENS)[number];
 
@@ -46,7 +47,8 @@ export const HEALTH_TAGS = [
 ] as const;
 export type HealthTag = (typeof HEALTH_TAGS)[number];
 
-export const CUISINES = [
+/** Indian regional cuisines, shown first in onboarding. */
+export const INDIAN_CUISINES = [
   'andhra',
   'telangana',
   'tamil',
@@ -57,16 +59,30 @@ export const CUISINES = [
   'maharashtrian',
   'gujarati',
   'punjabi',
-  'indian_fusion',
+  'goan',
+  'kashmiri',
+  'assamese',
+  'odia',
+] as const;
+
+export const INTERNATIONAL_CUISINES = [
   'italian',
   'mediterranean',
   'middle_eastern',
   'mexican',
   'asian',
+  'chinese',
+  'japanese',
+  'thai',
+  'korean',
   'american',
   'continental',
-  'other',
+  'french',
+  'greek',
+  'indian_fusion',
 ] as const;
+
+export const CUISINES = [...INDIAN_CUISINES, ...INTERNATIONAL_CUISINES, 'other'] as const;
 export type Cuisine = (typeof CUISINES)[number];
 
 export const COOKING_TIME_PREFERENCES = ['under_15', 'under_30', 'under_60', 'any'] as const;
@@ -76,12 +92,16 @@ export type CookingTimePreference = (typeof COOKING_TIME_PREFERENCES)[number];
 export const BUDGET_BANDS = ['low', 'medium', 'high'] as const;
 export type BudgetBand = (typeof BUDGET_BANDS)[number];
 
+/** Food focus areas. General cooking guidance only — never medical targets (docs/AI_RULES.md). */
 export const GOALS = [
   'balanced_eating',
   'higher_protein',
-  'meal_planning',
-  'portion_awareness',
   'more_vegetables',
+  'portion_awareness',
+  'more_fibre',
+  'less_added_sugar',
+  'weight_management',
+  'meal_planning',
   'general_wellness',
 ] as const;
 export type Goal = (typeof GOALS)[number];
@@ -93,6 +113,24 @@ export type DishType = (typeof DISH_TYPES)[number];
 /** Non-veg sub-filters; derived from ingredients (see ingredients.json "protein"). */
 export const NON_VEG_PROTEINS = ['egg', 'chicken', 'mutton', 'fish', 'prawn'] as const;
 export type NonVegProtein = (typeof NON_VEG_PROTEINS)[number];
+
+export const COOKING_SKILLS = ['beginner', 'intermediate', 'advanced'] as const;
+export type CookingSkill = (typeof COOKING_SKILLS)[number];
+
+export const KITCHEN_EQUIPMENT = [
+  'gas_stove',
+  'induction',
+  'microwave',
+  'oven',
+  'air_fryer',
+  'pressure_cooker',
+  'mixer_grinder',
+  'rice_cooker',
+] as const;
+export type KitchenEquipment = (typeof KITCHEN_EQUIPMENT)[number];
+
+export const SPICE_LEVELS = ['mild', 'medium', 'spicy', 'very_spicy'] as const;
+export type SpiceLevel = (typeof SPICE_LEVELS)[number];
 
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
