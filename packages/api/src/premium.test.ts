@@ -41,7 +41,7 @@ describe('waitlist', () => {
     expect((await joinPremiumWaitlist(fake({ error: null }).c, 'weekly' as never, 'x')).ok).toBe(false);
     const { c, q } = fake({ error: null });
     expect(await joinPremiumWaitlist(c, 'annual', 'paywall')).toEqual({ ok: true });
-    expect(q.upsert).toHaveBeenCalledWith({ user_id: 'u1', plan: 'annual', source: 'paywall' }, { onConflict: 'user_id' });
+    expect(q.upsert).toHaveBeenCalledWith({ plan: 'annual', source: 'paywall' }, { onConflict: 'user_id' });
   });
 });
 

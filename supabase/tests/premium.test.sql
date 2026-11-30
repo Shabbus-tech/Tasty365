@@ -37,7 +37,19 @@ do $$ begin
   raise exception 'FAIL: users must not call the webhook function';
 exception when insufficient_privilege then null; end $$;
 
-insert into public.premium_waitlist (plan, source) values ('annual', 'paywall');
+-- The exact statements PostgREST runs for the app's upsert: join, then switch plan.
+insert into public.premium_waitlist (plan, source) values ('annual', 'paywall')
+  on conflict (user_id) do update set plan = excluded.plan, source = excluded.source;
+insert into public.premium_waitlist (plan, source) values ('monthly', 'premium_page')
+  on conflict (user_id) do update set plan = excluded.plan, source = excluded.source;
+do $$ begin
+  if (select plan from public.premium_waitlist) <> 'monthly' then raise exception 'FAIL: switching the waitlist plan'; end if;
+end $$;
+do $$ begin
+  insert into public.premium_waitlist (user_id, plan, source) values ('00000000-0000-0000-0000-0000000000e1', 'annual', 'x')
+    on conflict (user_id) do update set plan = excluded.plan;
+  raise exception 'FAIL: clients must not send user_id (only plan and source are granted)';
+exception when insufficient_privilege then null; end $$;
 do $$ begin
   insert into public.premium_waitlist (user_id, plan) values ('00000000-0000-0000-0000-0000000000e2', 'monthly');
   raise exception 'FAIL: joining the waitlist for someone else must be denied';

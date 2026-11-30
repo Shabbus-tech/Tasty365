@@ -31,7 +31,8 @@ export async function joinPremiumWaitlist(client: SupabaseClient, plan: PlanId, 
   if (!PLANS.some((p) => p.id === plan)) return { ok: false, error: 'Unknown plan.' };
   const { data } = await client.auth.getUser();
   if (!data.user) return { ok: false, error: 'Please sign in to join the waitlist.' };
-  const { error } = await client.from('premium_waitlist').upsert({ user_id: data.user.id, plan, source: source.slice(0, 40) }, { onConflict: 'user_id' });
+  const { error } = await client.from('premium_waitlist').upsert({ plan, source: source.slice(0, 40) }, { onConflict: 'user_id' });
+  // user_id is filled in by the database (default auth.uid()); clients may only write plan and source.
   return error ? { ok: false, error: friendlyDataError(error, 'Could not join the waitlist. Please try again.') } : { ok: true };
 }
 

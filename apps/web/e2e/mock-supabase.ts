@@ -85,7 +85,13 @@ export async function mockSupabase(
     if (p === "/rest/v1/subscriptions" && m === "GET")
       return json(200, opts.premium ? [{ plan: "annual", status: "active", store: "play_store", expires_at: "2099-01-01T00:00:00Z", will_renew: true }] : []);
     if (p === "/rest/v1/premium_waitlist" && m === "GET") return json(200, state.waitlist ? [state.waitlist] : []);
-    if (p === "/rest/v1/premium_waitlist" && m === "POST") { state.waitlist = req.postDataJSON(); return json(201); }
+    if (p === "/rest/v1/premium_waitlist" && m === "POST") {
+      // Mirrors the column grants: only plan and source may be written.
+      const body = req.postDataJSON();
+      if (Object.keys(body).some((k) => k !== "plan" && k !== "source")) return json(401, { code: "42501", message: "permission denied for table premium_waitlist" });
+      state.waitlist = body;
+      return json(201);
+    }
     // Free-plan limits, as enforced by the database policies.
     if (p === "/rest/v1/saved_recipes" && m === "POST" && !opts.premium && state.saved.length >= 10) return denied();
     if (p === "/rest/v1/meal_plan_entries" && m === "POST" && !opts.premium && opts.today) {
