@@ -223,3 +223,31 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
   await expect(page.getByText("1 serving", { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("footer links to About, FAQ, Contact and legal pages; the contact form sends a message @phone", async ({ page }) => {
+  const sb = await mockSupabase(page);
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByText(/^© \d{4} Tasty365\. All rights reserved\.$/)).toBeVisible();
+  for (const name of ["About us", "FAQ", "Terms & conditions", "Privacy policy"]) await expect(footer.getByRole("link", { name })).toBeVisible();
+
+  await footer.getByRole("link", { name: "FAQ" }).click();
+  await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
+  await page.getByText("How is the nutrition calculated?").click();
+  await expect(page.getByText(/USDA FoodData Central/)).toBeVisible();
+
+  await page.getByRole("contentinfo").getByRole("link", { name: "Contact us" }).click();
+  await expect(page.getByRole("heading", { name: "Contact us" })).toBeVisible();
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Please tell us your name.")).toBeVisible();
+  await page.getByLabel("Your name").fill("Asha");
+  await page.getByLabel("Email address").fill("Asha@Example.com");
+  await page.getByLabel("What is it about?").selectOption("recipe_idea");
+  await page.getByLabel("Message").fill("Please add more millet recipes!");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Thank you — your message has been sent.")).toBeVisible();
+  expect(sb.contact).toEqual({ name: "Asha", email: "asha@example.com", topic: "recipe_idea", message: "Please add more millet recipes!" });
+
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1, name: "About Tasty365" })).toBeVisible();
+});

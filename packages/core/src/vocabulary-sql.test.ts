@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { CONTACT_TOPICS } from './contact';
 import { ALLERGENS, BUDGET_BANDS, COOKING_SKILLS, COOKING_TIME_PREFERENCES, CUISINES, GOALS, KITCHEN_EQUIPMENT, MEAL_TYPES, SPICE_LEVELS, USER_DIETS } from './vocabulary';
 
 // The database CHECK constraints must accept exactly the values the apps can send.
@@ -27,6 +28,7 @@ describe('vocabulary matches database constraints', () => {
     ['cooking_skill', COOKING_SKILLS],
     ['kitchen_equipment', KITCHEN_EQUIPMENT],
     ['spice_level', SPICE_LEVELS],
+    ['topic', CONTACT_TOPICS],
   ] as const)('%s', (column, values) => {
     expect(listFor(column)).toEqual([...values].sort());
   });

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { brand } from "@tasty365/core";
 import { colors, cssVariables } from "@tasty365/design";
 import { SiteHeader, MobileTabBar } from "@/components/navigation";
+import { SiteFooter } from "@/components/site-footer";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -34,9 +35,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto w-full max-w-[1120px] flex-1 px-4 pb-28 pt-6 md:px-6 md:pb-12">
+        <main id="main" className="mx-auto w-full max-w-[1120px] flex-1 px-4 pb-6 pt-6 md:px-6 md:pb-12">
           {children}
         </main>
+        <SiteFooter />
         <MobileTabBar />
       </body>
     </html>

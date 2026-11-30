@@ -43,10 +43,10 @@ export function SiteHeader() {
   const sections = useSections();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-6 px-4 md:px-6">
+      <div className="mx-auto flex h-20 max-w-[1120px] items-center gap-6 px-4 md:px-6">
         <Link href="/" className="flex items-center" aria-label={`${brand.name} home`}>
           {/* The brand logo exactly as designed (tagline omitted at this size). */}
-          <Image src="/brand/logo-header.png" alt={brand.name} width={206} height={128} priority className="h-12 w-auto" />
+          <Image src="/brand/logo-header.png" alt={brand.name} width={206} height={128} priority className="h-16 w-auto" />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden md:block">
           <ul className="flex items-center gap-1">

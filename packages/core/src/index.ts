@@ -13,3 +13,4 @@ export * from './recommend';
 export * from './premium';
 export * from './match';
 export * from './kitchen';
+export * from './contact';

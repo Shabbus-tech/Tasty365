@@ -32,6 +32,7 @@ export async function mockSupabase(
     oauthProvider: null as string | null,
     otpChallenge: "" as string | undefined,
     patch: null as ProfileRow | null,
+    contact: null as Record<string, string> | null,
     deleted: false,
   };
 
@@ -68,6 +69,7 @@ export async function mockSupabase(
       const auth = req.headers()["authorization"] ?? "";
       return auth.includes("expired") ? json(401, { msg: "invalid JWT" }) : json(200, user);
     }
+    if (p === "/rest/v1/contact_messages" && m === "POST") { state.contact = req.postDataJSON(); return json(201); }
     if (p === "/rest/v1/app_settings" && m === "GET") return json(200, opts.testingPeriod ? [{ everyone_premium: true }] : []);
     if (p === "/auth/v1/settings") return json(200, { external: { email: true, google: !!opts.google, apple: false }, disable_signup: false });
     if (p === "/auth/v1/authorize") {

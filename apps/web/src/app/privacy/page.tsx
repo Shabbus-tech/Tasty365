@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "@tasty365/core";
 import { LegalPage } from "@/components/legal-page";
@@ -15,6 +16,7 @@ export default function PrivacyPage() {
       <h2>What we collect</h2>
       <ul>
         <li><strong>Account:</strong> your email address, used to sign you in with a one-time link or code. If you continue with Google, we receive your name, email address and profile picture from Google; we use only your email address and, if you choose, your first name.</li>
+        <li><strong>Messages you send us:</strong> if you use the contact form, your name, email address, the topic and your message, used only to reply to you and improve the app.</li>
         <li><strong>Name (optional):</strong> the first name you give us, used to greet you.</li>
         <li><strong>Food preferences:</strong> diet, cuisines, goals, household size, cooking time, budget and ingredients you dislike.</li>
         <li><strong>Allergy information</strong> — only with your explicit consent, and only to hide recipes that may not be safe for you.</li>
@@ -49,7 +51,7 @@ export default function PrivacyPage() {
           <strong>Delete your account</strong> at any time from Profile → Delete account. This permanently removes
           your account and preferences.
         </li>
-        <li>Contact us with questions or complaints (contact details to be added before launch).</li>
+        <li>Contact us with questions or complaints through our <Link className="underline" href="/contact">contact page</Link> (choose “Privacy or my data”).</li>
       </ul>
 
       <h2>Children</h2>

@@ -7,3 +7,4 @@ export * from './recommend';
 export * from './errors';
 export * from './oauth';
 export * from './premium';
+export * from './contact';

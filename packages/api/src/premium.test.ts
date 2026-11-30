@@ -74,3 +74,15 @@ describe('free testing period', () => {
     expect(await isFreeTestingPeriod(fake({ data: null, error: { code: '42P01', message: 'relation does not exist' } }).c)).toBe(false);
   });
 });
+
+describe('contact form', () => {
+  it('validates before sending and sends only the form fields', async () => {
+    const { sendContactMessage } = await import('./contact');
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    const c = { from: vi.fn(() => ({ insert })) } as unknown as SupabaseClient;
+    expect(await sendContactMessage(c, { name: '', email: 'x', topic: 'general', message: 'hello there' })).toMatchObject({ ok: false });
+    expect(insert).not.toHaveBeenCalled();
+    expect(await sendContactMessage(c, { name: 'Asha', email: 'Asha@Example.com', topic: 'feedback', message: 'Lovely recipes!' })).toEqual({ ok: true });
+    expect(insert).toHaveBeenCalledWith({ name: 'Asha', email: 'asha@example.com', topic: 'feedback', message: 'Lovely recipes!' });
+  });
+});

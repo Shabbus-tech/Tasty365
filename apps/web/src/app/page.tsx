@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Clock, Leaf, Search, Sparkles, Wheat } from "lucide-react";
-import { brand } from "@tasty365/core";
 import { RECIPES } from "@tasty365/content";
 import { Greeting } from "@/components/greeting";
 import { BannerCarousel, type Banner } from "@/components/home/banner-carousel";
@@ -34,12 +32,9 @@ export default function HomePage() {
       {/* Hero: greeting + search, then banners and categories on a curved royal-blue band. */}
       <section className="-mx-4 -mt-6 md:mx-0 md:mt-0">
         <div className="space-y-4 px-4 pt-6 md:px-0 md:pt-0">
-          <div className="flex items-center justify-between gap-4">
-            <div className="space-y-1">
-              <Greeting />
-              <h1 className="text-2xl font-bold tracking-tight md:text-4xl">What shall we cook today?</h1>
-            </div>
-            <Image src="/brand/logo.png" alt={`${brand.name} — ${brand.tagline}`} width={1200} height={829} className="hidden h-24 w-auto md:block" priority />
+          <div className="space-y-1">
+            <Greeting />
+            <h1 className="text-2xl font-bold tracking-tight md:text-4xl">What shall we cook today?</h1>
           </div>
           <form action="/discover" role="search" className="relative">
             <label htmlFor="home-search" className="sr-only">Search recipes</label>
