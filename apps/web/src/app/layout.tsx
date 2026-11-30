@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { brand } from "@tasty365/core";
 import { colors, cssVariables } from "@tasty365/design";
 import { SiteHeader, MobileTabBar } from "@/components/navigation";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,6 +10,8 @@ export const metadata: Metadata = {
   description:
     "Healthy Indian recipes with honest nutrition, daily picks, weekly meal plans and grocery lists.",
   applicationName: brand.name,
+  metadataBase: new URL(SITE_URL),
+  openGraph: { siteName: brand.name, images: [{ url: "/brand/logo.png", width: 1200, height: 829, alt: brand.name }] },
 };
 
 export const viewport: Viewport = {

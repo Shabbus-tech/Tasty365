@@ -28,8 +28,8 @@
 - [ ] Final app name: trademark clearance (India Class 9/41/43), domain, store name availability
 - [ ] Apple Developer Program ($99/yr) and Google Play Console ($25 one-time) accounts
 - [ ] Expo account (EAS builds)
-- [ ] **Logo file**: add the original logo (PNG/SVG, ideally also a bowl-only version) to the repo so it can be used for the header, favicon, app icon and splash screen
-- [ ] App icon and splash artwork (from the logo)
+- [x] Logo added (`docs/brand/`); header, favicon, app icons and splash generated from it
+- [ ] Optional: a vector (SVG) version of the logo from the designer for the sharpest results at every size
 - [ ] Privacy policy and terms: legal review of the drafts at /privacy and /terms, plus contact details
 - [x] Supabase project created
 - [ ] Migrations applied; redirect URLs allow-listed (`supabase/README.md`)

@@ -2,7 +2,7 @@ import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, Text, View } from 'react-native';
 import { completeEmailLink, getEnabledProviders, getOAuthUrl, parseAuthRedirect, readSupabaseConfig, sendEmailCode, verifyEmailCode } from '@tasty365/api';
 import { brand } from '@tasty365/core';
 import { afterSignIn } from '@/lib/after-sign-in';
@@ -100,6 +100,9 @@ export default function LoginScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen hasHeader>
+        {step === 'email' && (
+          <Image source={require('@/assets/images/logo.png')} style={{ width: 200, height: 138, alignSelf: 'center' }} resizeMode="contain" accessibilityLabel={`${brand.name} — ${brand.tagline}`} />
+        )}
         <View style={{ gap: spacing.sm }}>
           <Text style={type.display}>{step === 'email' ? 'Sign in or create an account' : 'Check your email'}</Text>
           <Text style={type.muted}>

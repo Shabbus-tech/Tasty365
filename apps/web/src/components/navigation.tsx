@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, Heart, Home, LogIn, Search, ShoppingBasket, User, type LucideIcon } from "lucide-react";
@@ -44,7 +45,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center gap-6 px-4 md:px-6">
-        <Link href="/" className="text-2xl" aria-label={`${brand.name} home`}>
+        <Link href="/" className="flex items-center gap-2 text-2xl" aria-label={`${brand.name} home`}>
+          <Image src="/brand/mark.png" alt="" width={40} height={40} priority className="h-10 w-10" />
           <Wordmark />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden md:block">

@@ -1,5 +1,11 @@
 # Changelog
 
+## Logo in the apps
+
+- Original logo files moved to `docs/brand/`; `scripts/build-brand-assets.py` extracts the bowl artwork (removing the baked-in tile and shadow), makes the background transparent while keeping the white smile, and generates every size.
+- Web: bowl icon + two-colour wordmark in the header, full logo on the sign-in page, new favicon / app icon / Apple touch icon, logo as the social-share preview image.
+- Mobile: new iOS and Android icons (adaptive foreground/background and monochrome themed icon), splash screen, bowl icon on Home, full logo on the sign-in screen. Removed the Expo template icon.
+
 ## Logo colours and tagline
 
 - Palette updated to the Tasty365 logo: royal blue primary, amber→orange accent, leaf green; contrast tests cover the new pairs (leaf green darkened to pass with white text).

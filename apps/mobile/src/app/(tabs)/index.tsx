@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { brand, MEAL_TYPE_LABELS, MEAL_TYPES, PICK_SLOTS, profileFromRow, type PickSlot } from '@tasty365/core';
 import { Chip } from '@/components/chip';
 import { RecipeCard } from '@/components/recipe/recipe-card';
@@ -27,10 +27,13 @@ export default function HomeScreen() {
 
   return (
     <Screen>
+      <View style={styles.brandRow}>
+      <Image source={require('@/assets/images/mark.png')} style={styles.mark} accessibilityIgnoresInvertColors />
       <Text style={styles.wordmark} accessibilityRole="header" accessibilityLabel={brand.name}>
         <Text style={{ color: colors.primary }}>{brand.name.replace(/\d+$/, '')}</Text>
         <Text style={{ color: colors.accent }}>{brand.name.match(/\d+$/)?.[0] ?? ''}</Text>
       </Text>
+      </View>
       <View style={styles.hero}>
         <Text style={styles.greeting}>{greeting}</Text>
         <Text style={type.display}>What shall we cook today?</Text>
@@ -87,6 +90,8 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   hero: { gap: spacing.sm },
   wordmark: { fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
+  brandRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  mark: { width: 40, height: 40 },
   greeting: { color: colors.accentText, fontWeight: '500' },
   section: { gap: spacing.md },
   why: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, paddingHorizontal: spacing.xs },
