@@ -14,7 +14,7 @@
 | 6b | In-app purchases: RevenueCat SDK in a development build, store products, sandbox testing, first store submission; Sign in with Apple | Next (needs your accounts) |
 | 7 | AI features (ingredient-to-recipe, substitutions, meal-plan generator). Onboarding v2 preferences and their priority order are ready to feed generation; outputs must pass `checkSuitability` and the nutrition engine (AI_RULES). | |
 | 8 | Launch audit: security, accessibility, performance, SEO | |
-| Later | Regional languages, quick-commerce links, fasting modes, household sharing, community, videos | |
+| Later | Regional languages for the whole app (the cook's menu is done), quick-commerce links, fasting modes, household sharing, community, videos | |
 
 ## Content tasks (owner)
 

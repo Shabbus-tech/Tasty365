@@ -20,7 +20,7 @@ test("plan meals, change servings, remove, fill the week and share with the cook
   const sb = await mockSupabase(page, { profile: onboarded, ...premium });
   await signIn(page, "/planner");
   await expect(page).toHaveURL("/planner");
-  await expect(page.getByText("30 Nov – 6 Dec")).toBeVisible();
+  await expect(page.getByText("30 Nov – 6 Dec").first()).toBeVisible();
   await expect(page.getByText("Today")).toBeVisible();
 
   await page.getByRole("button", { name: "Add lunch on Thu 3 Dec" }).click();

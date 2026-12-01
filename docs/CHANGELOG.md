@@ -1,5 +1,11 @@
 # Changelog
 
+## Cook's menu in Indian languages, festivals & seasons, and the app catches up (brief step 3)
+
+- **Cook's menu in 9 languages** (planner → Share with your cook, web and app): English, Hindi, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Bengali. Meal names, heading and "for N people" are translated; weekday names come from the device; dish names use the Hindi title in Hindi and Marathi where we have one, otherwise English. Message preview on web; the choice is remembered on that device. Labels in `core/menu-languages.ts` — **should be checked by native speakers**.
+- **Festivals & seasons** (`/seasonal`, home strip, app screen): what's in season now (the four Indian seasons, with a produce list per season) and recipes using it; upcoming festivals in the next 120 days with suggested recipes. Suggestions are derived from recipe facts (cuisine, diet, ingredients, dish type) — e.g. Navratri = vegetarian with no onion or garlic. Festival dates for Dec 2026 – Dec 2027 checked against several published calendars; lunar festivals are shown as "around". Diet and allergy filters apply. No festival sweets in the catalogue yet. Logic in `core/seasons.ts`, tested. **Add 2028 dates before December 2027.**
+- **App catch-up**: Today's plate on the home screen (hero recipe, Why this recipe?, Start cooking / View recipe / Something else, two alternatives); Add to planner and I cooked this on recipe screens; What can I cook? with time and meal filters; shortcuts to What can I cook? and Festivals & seasons on the home screen.
+
 ## My 365 Journey, swap and move in the planner, filters in "What can I cook?" (brief step 2)
 
 - **My 365 Journey** (`/journey` on web, Profile → My 365 Journey in the app): meals logged this year towards 365, current and best cooking streak, different recipes cooked, vegetables and fruit used, share of meat-free meals, average Balance score, cuisines explored, a 12-week cooking calendar, 8 milestones with progress (First dish → 365 club) and recently cooked meals. Built only from what the user logs with "I cooked this" — nothing estimated. Logic in `core/journey.ts` (`journeySummary`, `streaks`), tested. Linked after "I cooked this" on the recipe page and in cooking mode.
