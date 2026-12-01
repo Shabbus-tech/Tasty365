@@ -16,6 +16,9 @@ import {
   planSuggestions,
   formatDay,
   menuShareText,
+  MENU_LANGUAGES,
+  MENU_LANGUAGE_CODES,
+  type MenuLanguageCode,
   profileFromRow,
   weekDates,
   type MealType,
@@ -26,6 +29,7 @@ import { Button, NotConfigured, Notice, Spinner } from "@/components/ui";
 import { constraintsFor } from "@/lib/account-hooks";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
+import { useMenuLanguage } from "@/lib/use-menu-language";
 import { useWeek } from "@/lib/use-week";
 import { Paywall } from "@/components/premium/paywall";
 import { useEntitlement } from "@/lib/use-entitlement";
@@ -66,6 +70,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
   const [error, setError] = useState<string | null>(null);
   const [picker, setPicker] = useState<{ date: string; mealType: MealType; replace?: PlanEntry } | null>(null);
   const [moving, setMoving] = useState<PlanEntry | null>(null);
+  const [lang, setLang] = useMenuLanguage();
   const [busy, setBusy] = useState(false);
   const { entitlement } = useEntitlement();
   const [paywall, setPaywall] = useState<PaywallReason | null>(null);
@@ -211,8 +216,25 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
 
       <section className="space-y-3 rounded-xl bg-secondary-soft p-5">
         <h2 className="font-semibold text-primary">Share this week’s menu with your cook</h2>
-        <p className="text-sm text-text-muted">Sends the menu on WhatsApp with Hindi dish names and servings for each meal.</p>
-        <ShareButtons text={menuShareText(entries, getRecipe, week.start, brand.name)} label="Share on WhatsApp" />
+        <p className="text-sm text-text-muted">Sends the menu on WhatsApp with the servings for each meal, in the language your cook reads.</p>
+        <label className="block text-sm font-medium">
+          Menu language
+          <select value={lang} onChange={(e) => setLang(e.target.value as MenuLanguageCode)} className="ml-2 rounded-md border border-border bg-surface px-3 py-2">
+            {MENU_LANGUAGE_CODES.map((c) => (
+              <option key={c} value={c}>{MENU_LANGUAGES[c].label}{c === "en" ? "" : ` · ${MENU_LANGUAGES[c].native}`}</option>
+            ))}
+          </select>
+        </label>
+        {lang !== "en" && (
+          <p className="text-xs text-text-subtle">
+            Meal names and days are translated; dish names stay in English{MENU_LANGUAGES[lang].devanagari ? " unless we have the Hindi name" : ""}.
+          </p>
+        )}
+        <details className="text-sm">
+          <summary className="cursor-pointer font-semibold text-primary">Preview message</summary>
+          <pre className="mt-2 whitespace-pre-wrap rounded-md bg-surface p-3 font-sans text-sm ring-1 ring-border">{menuShareText(entries, getRecipe, week.start, brand.name, lang)}</pre>
+        </details>
+        <ShareButtons text={menuShareText(entries, getRecipe, week.start, brand.name, lang)} label="Share on WhatsApp" />
       </section>
 
       {paywall && <Paywall reason={paywall} onClose={() => setPaywall(null)} />}

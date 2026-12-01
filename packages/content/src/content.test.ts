@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkSuitability, cookWith, discoverRecipes, isVegDiet, journeySummary } from '@tasty365/core';
+import { FESTIVALS, SEASONS, checkSuitability, cookWith, discoverRecipes, festivalRecipes, isVegDiet, journeySummary, noOnionGarlic, seasonalRecipes, type Season } from '@tasty365/core';
 import { ALLOWED_PHOTO_LICENSES, INGREDIENTS, PHOTO_SLUGS, RECIPES, getRecipe, photoCredit, photoFor } from './index';
 
 describe('ingredient catalogue', () => {
@@ -283,5 +283,27 @@ describe('my 365 journey', () => {
     expect(s.milestones.find((m) => m.id === 'first')).toMatchObject({ done: true, progress: 1 });
     expect(s.milestones.find((m) => m.id === 'week')).toMatchObject({ done: false, progress: 5, target: 7 });
     expect(journeySummary([], getRecipe, '2026-12-04')).toMatchObject({ total: 0, meatFreeShare: null, avgBalance: null, currentStreak: 0 });
+  });
+});
+
+describe('festival and seasonal calendar', () => {
+  it('uses real ingredient ids for seasonal produce', () => {
+    for (const s of Object.values(SEASONS)) for (const id of s.produce) expect(INGREDIENTS.has(id), id).toBe(true);
+  });
+  it('suggests at least 4 recipes for every festival and 10 for every season', () => {
+    for (const f of FESTIVALS) expect(festivalRecipes(RECIPES, f).length, f.name).toBeGreaterThanOrEqual(4);
+    for (const s of Object.keys(SEASONS) as Season[]) expect(seasonalRecipes(RECIPES, s).length, s).toBeGreaterThanOrEqual(10);
+  });
+  it('keeps festival rules honest: Navratri has no onion or garlic, Eid suggestions contain meat', () => {
+    const navratri = FESTIVALS.find((f) => f.id === 'navratri-2027')!;
+    expect(festivalRecipes(RECIPES, navratri).every((r) => noOnionGarlic(r) && isVegDiet(r.diet))).toBe(true);
+    expect(festivalRecipes(RECIPES, navratri).some((r) => r.slug === 'rajma')).toBe(false);
+    const eid = FESTIVALS.find((f) => f.id === 'eid-fitr-2027')!;
+    expect(festivalRecipes(RECIPES, eid).every((r) => r.proteins.includes('chicken') || r.proteins.includes('mutton'))).toBe(true);
+  });
+  it('reports which seasonal produce each recipe uses', () => {
+    const winter = seasonalRecipes(RECIPES, 'winter');
+    expect(winter[0]!.produce.length).toBeGreaterThanOrEqual(winter.at(-1)!.produce.length);
+    expect(winter.every((m) => m.produce.length > 0)).toBe(true);
   });
 });

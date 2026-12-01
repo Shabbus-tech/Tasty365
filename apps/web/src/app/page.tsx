@@ -4,6 +4,7 @@ import { RECIPES } from "@tasty365/content";
 import { Greeting } from "@/components/greeting";
 import { BannerCarousel, type Banner } from "@/components/home/banner-carousel";
 import { CategoryBubbles } from "@/components/home/category-bubbles";
+import { ComingUp } from "@/components/home/coming-up";
 import { TodayPlate } from "@/components/home/today-plate";
 
 const count = (pred: (r: (typeof RECIPES)[number]) => boolean) => RECIPES.filter(pred).length;
@@ -70,6 +71,11 @@ export default function HomePage() {
           <Link href="/what-can-i-cook" className="text-sm font-semibold text-primary">Cook with what I have →</Link>
         </div>
         <TodayPlate />
+      </section>
+
+      <section aria-labelledby="festive" className="space-y-4">
+        <h2 id="festive" className="text-xl font-bold">Seasons &amp; festivals</h2>
+        <ComingUp />
       </section>
 
       <section aria-labelledby="shortcuts" className="space-y-4">

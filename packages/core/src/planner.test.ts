@@ -14,6 +14,8 @@ import {
   whatsappShareUrl,
 } from './planner';
 import type { Recipe } from './recipe';
+import { MENU_LANGUAGES, MENU_LANGUAGE_CODES } from './menu-languages';
+import { MEAL_TYPES } from './vocabulary';
 
 const info = (id: string, o: Partial<IngredientInfo> = {}): IngredientInfo => ({
   id, name: id[0]!.toUpperCase() + id.slice(1), per100g: null, source: null, gramsPer: {}, animal: 'none', aisle: 'vegetables', allergens: [], jainExcluded: false, ...o,
@@ -121,6 +123,23 @@ describe('sharing', () => {
     expect(menuShareText(entries, get, '2026-11-30', 'Tasty365')).toBe(
       '🍽️ *Tasty365 menu: 30 Nov – 6 Dec*\n\n*Tuesday 1 Dec*\nLunch: A (ए) — for 4\nDinner: B — for 2',
     );
+  });
+  it('writes the menu in Hindi (Hindi dish names first) and Tamil (English dish names)', () => {
+    const hi = menuShareText(entries, get, '2026-11-30', 'Tasty365', 'hi');
+    expect(hi).toContain('*इस हफ़्ते का मेन्यू: 30 Nov – 6 Dec*');
+    expect(hi).toContain('दोपहर का खाना: ए (A) — 4 लोगों के लिए');
+    expect(hi).toContain('रात का खाना: B — 2 लोगों के लिए');
+    const ta = menuShareText(entries, get, '2026-11-30', 'Tasty365', 'ta');
+    expect(ta).toContain('மதிய உணவு: A — 4 பேருக்கு');
+    expect(ta).toMatch(/\*[^*]*செவ்வாய்[^*]*\*/); // Tuesday from Intl
+  });
+  it('has every label in every menu language', () => {
+    for (const code of MENU_LANGUAGE_CODES) {
+      const L = MENU_LANGUAGES[code];
+      expect(Object.keys(L.meals).sort()).toEqual([...MEAL_TYPES].sort());
+      expect(L.forPeople(3)).toContain('3');
+      expect(L.heading.length).toBeGreaterThan(2);
+    }
   });
   it('lists only unticked grocery items plus custom ones', () => {
     const list = buildGroceryList(entries, get, catalogue);

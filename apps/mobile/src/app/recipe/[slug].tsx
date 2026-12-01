@@ -17,6 +17,7 @@ import {
   profileFromRow,
 } from '@tasty365/core';
 import { getRecipe, photoCredit, photoFor } from '@tasty365/content';
+import { RecipeActions } from '@/components/recipe/recipe-actions';
 import { RecipePhoto } from '@/components/recipe/recipe-photo';
 import { VegMark } from '@/components/recipe/veg-mark';
 import { Screen } from '@/components/screen';
@@ -112,6 +113,7 @@ export default function RecipeScreen() {
         </View>
       </View>
       {error ? <Notice tone="error">{error}</Notice> : null}
+      <RecipeActions recipe={recipe} />
 
       {!recipe.review.kitchenTested && (
         <Notice>Draft recipe: not yet kitchen-tested by the {brand.name} team. Quantities and timings may change.</Notice>

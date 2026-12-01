@@ -13,6 +13,9 @@ import {
   planSuggestions,
   formatDay,
   menuShareText,
+  MENU_LANGUAGES,
+  MENU_LANGUAGE_CODES,
+  type MenuLanguageCode,
   profileFromRow,
   weekDates,
   type MealType,
@@ -59,6 +62,7 @@ function Planner() {
   const [entries, setEntries] = useState<PlanEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [lang, setLang] = useState<MenuLanguageCode>('en');
   const [moving, setMoving] = useState<{ entry: PlanEntry; date: string; meal: MealType } | null>(null);
   const { entitlement } = useEntitlement();
   const dates = weekDates(week.start);
@@ -210,11 +214,19 @@ function Planner() {
           ))}
           <Button title="✨ Fill empty slots" variant="secondary" disabled={busy || fill.length === 0} onPress={fillWeek} />
           <Button title="🛒 Grocery list" variant="secondary" onPress={() => router.navigate('/grocery')} />
+          <Text style={type.label}>Menu language for your cook</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
+            {MENU_LANGUAGE_CODES.map((c) => (
+              <Chip key={c} label={c === 'en' ? 'English' : MENU_LANGUAGES[c].native} active={c === lang} onPress={() => setLang(c)} />
+            ))}
+          </ScrollView>
           <Button
             title="Share menu with my cook"
-            onPress={() => Share.share({ message: menuShareText(entries, getRecipe, week.start, brand.name) })}
+            onPress={() => Share.share({ message: menuShareText(entries, getRecipe, week.start, brand.name, lang) })}
           />
-          <Text style={type.small}>Opens your share sheet — pick WhatsApp. Dish names include Hindi.</Text>
+          <Text style={type.small}>
+            Opens your share sheet — pick WhatsApp. {lang === 'en' ? 'Dish names include Hindi.' : 'Meal names and days are translated; dish names stay in English unless we have the Hindi name.'}
+          </Text>
         </>
       )}
     </Screen>

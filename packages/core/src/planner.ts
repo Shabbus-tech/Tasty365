@@ -5,6 +5,7 @@ import { MEAL_TYPE_LABELS } from './labels';
 import { formatAmount, toGrams, type Aisle, type IngredientInfo, type Unit } from './nutrition';
 import type { Recipe } from './recipe';
 import { MEAL_TYPES, type MealType } from './vocabulary';
+import { MENU_LANGUAGES, type MenuLanguageCode } from './menu-languages';
 
 /** Planner and grocery list (blueprint §4 weekly planning, §5 grocery lists). */
 
@@ -142,28 +143,38 @@ export function buildGroceryList(
 
 const MEAL_ORDER = MEAL_TYPES;
 
-/** Week menu for the household cook. Hindi names help cooks who read Hindi. */
+/**
+ * Week menu for the household cook. In English, Hindi names are added for cooks who read Hindi;
+ * in another language the menu's words are translated (see menu-languages.ts).
+ */
 export function menuShareText(
   entries: readonly PlanEntryInput[],
   getRecipe: (slug: string) => Recipe | undefined,
   start: string,
   brandName: string,
+  lang: MenuLanguageCode = 'en',
 ): string {
-  const lines = [`🍽️ *${brandName} menu: ${formatWeek(start)}*`];
+  const L = MENU_LANGUAGES[lang];
+  const lines = [lang === 'en' ? `🍽️ *${brandName} menu: ${formatWeek(start)}*` : `🍽️ *${L.heading}: ${formatWeek(start)}*`];
   for (const date of weekDates(start)) {
     const day = entries
       .filter((e) => e.date === date)
       .sort((a, b) => MEAL_ORDER.indexOf(a.mealType) - MEAL_ORDER.indexOf(b.mealType));
     if (!day.length) continue;
-    lines.push('', `*${formatDay(date, { weekday: 'long' })}*`);
+    const dayName =
+      lang === 'en'
+        ? formatDay(date, { weekday: 'long' })
+        : new Intl.DateTimeFormat(L.locale, { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(`${date}T00:00:00Z`));
+    lines.push('', `*${dayName}*`);
     for (const e of day) {
       const r = getRecipe(e.recipeSlug);
       if (!r) continue;
-      const name = r.hindiTitle ? `${r.title} (${r.hindiTitle})` : r.title;
-      lines.push(`${MEAL_TYPE_LABELS[e.mealType]}: ${name} — for ${e.servings}`);
+      const name =
+        lang === 'en' ? (r.hindiTitle ? `${r.title} (${r.hindiTitle})` : r.title) : L.devanagari && r.hindiTitle ? `${r.hindiTitle} (${r.title})` : r.title;
+      lines.push(`${lang === 'en' ? MEAL_TYPE_LABELS[e.mealType] : L.meals[e.mealType]}: ${name} — ${L.forPeople(e.servings)}`);
     }
   }
-  if (lines.length === 1) lines.push('', 'Nothing planned yet.');
+  if (lines.length === 1) lines.push('', lang === 'en' ? 'Nothing planned yet.' : '—');
   return lines.join('\n');
 }
 
