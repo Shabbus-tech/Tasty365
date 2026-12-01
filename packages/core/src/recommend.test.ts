@@ -63,7 +63,7 @@ describe('safety is a hard filter', () => {
     const draft = r('draft', { allergensReviewed: false });
     const c = ctx({ diet: 'vegetarian', allergies: ['peanuts'], allergyDataConsent: true, cuisines: ['gujarati'] }, { saved: new Set(['chicken', 'peanut', 'draft']) });
     expect(rankRecipes([chicken, peanut, draft, r('dal')], 'nonVeg', c, DAY)).toEqual([]);
-    expect(rankRecipes([chicken, peanut, draft, r('dal')], 'veg', c, DAY).map((s) => s.recipe.slug)).toEqual(['dal']);
+    expect(rankRecipes([chicken, peanut, draft, r('dal')], 'veg', c, DAY).map((s) => s.recipe.slug).sort()).toEqual(['dal', 'draft']); // unreviewed drafts show with a warning
   });
 });
 

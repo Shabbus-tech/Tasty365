@@ -26,6 +26,7 @@ import {
   type HealthTag,
   type MealType,
   type RecipeFilters,
+  ALLERGY_FILTER_NOTE,
 } from "@tasty365/core";
 import { RECIPES } from "@tasty365/content";
 import { constraintsFor } from "@/lib/account-hooks";
@@ -223,6 +224,7 @@ export function DiscoverClient() {
           {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
           {hiddenForUser > 0 && ` · ${hiddenForUser} hidden based on your diet and allergies`}
         </p>
+        {user && (user.allergies.length > 0 || user.hasCustomAllergies) && <p className="w-full text-xs text-text-subtle">{ALLERGY_FILTER_NOTE}</p>}
         {anyFilter && (
           <button
             className="font-semibold text-primary"

@@ -77,9 +77,21 @@ describe('recipes', () => {
     expect(getRecipe('kerala-fish-curry')!.allergens).toEqual(expect.arrayContaining(['fish', 'tree_nuts']));
   });
 
-  it('hides draft recipes from users with allergies (unreviewed allergens)', () => {
+  it('shows draft recipes to users with allergies unless a derived allergen matches', () => {
     const user = { diet: 'no_preference' as const, allergies: ['peanuts' as const], dislikedIngredientIds: [] };
-    for (const r of RECIPES.filter((x) => !x.allergensReviewed)) expect(checkSuitability(r, user).ok).toBe(false);
+    for (const r of RECIPES) expect(checkSuitability(r, user).ok, r.slug).toBe(!r.allergens.includes('peanuts'));
+  });
+
+  // Regression: users who ticked any allergy once saw no recipes at all.
+  it('leaves plenty of recipes for every diet with any single allergy or a custom allergy', () => {
+    for (const diet of ['vegan', 'vegetarian', 'eggetarian', 'pescatarian', 'non_vegetarian', 'no_preference'] as const) {
+      for (const allergy of ['dairy', 'peanuts', 'tree_nuts', 'eggs', 'fish', 'shellfish', 'soy', 'gluten', 'sesame', 'mustard'] as const) {
+        const n = RECIPES.filter((r) => checkSuitability(r, { diet, allergies: [allergy], dislikedIngredientIds: [] }).ok).length;
+        expect(n, `${diet} + ${allergy}`).toBeGreaterThanOrEqual(15);
+      }
+      const custom = RECIPES.filter((r) => checkSuitability(r, { diet, allergies: [], dislikedIngredientIds: [], hasCustomAllergies: true, customAllergies: ['kiwi'] }).ok).length;
+      expect(custom, `${diet} + custom`).toBeGreaterThanOrEqual(50);
+    }
   });
 
   it('has both vegetarian and non-vegetarian recipes for daily picks', () => {

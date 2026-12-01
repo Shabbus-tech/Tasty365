@@ -24,7 +24,7 @@ tasty365/
 2. **Shared packages ship TypeScript source.** No build step: Next.js (Turbopack) and Metro both compile workspace packages directly. Packages must stay platform-neutral (no DOM, no React Native imports).
 3. **Design tokens are defined once** in `packages/design`. Web injects them as `--t-*` CSS variables (root layout) mapped to Tailwind utilities in `globals.css`; mobile imports them directly via `apps/mobile/src/theme`.
 4. **Security is server-side.** Supabase Row Level Security on every table; admin roles and premium entitlements checked on the server; AI and other API keys never in client bundles.
-5. **Fail closed on safety.** If the app cannot confirm a recipe is safe for a user's allergies or diet, it is not shown.
+5. **Safety first.** A recipe outside the user's diet or containing their allergens is never shown; recipes whose allergens haven't been checked by a person carry a clear warning for users with allergies.
 6. **Honest UI.** Unbuilt features show a "Coming in Phase N" placeholder, never fake data.
 
 ## Web (apps/web)

@@ -1,5 +1,11 @@
 # Changelog
 
+## Fix: users with allergies saw no recipes
+
+- **Bug**: anyone who ticked an allergy (or typed a custom one) saw no recipes, because none of the 131 recipes has had its allergen information checked by the team yet and unchecked recipes were hidden from allergy users.
+- **Fix (founder decision)**: recipes containing the user's allergens are still never shown (allergens derived from ingredients; custom allergies matched to ingredient names). Unchecked recipes are now shown with a clear warning on the recipe page and a note above Discover lists (web and app). Spec D9, AI rule 6 and the FAQ updated.
+- Regression test: every diet with any single allergy, or a custom allergy, still gets plenty of recipes.
+
 ## Cook's menu in Indian languages, festivals & seasons, and the app catches up (brief step 3)
 
 - **Cook's menu in 9 languages** (planner → Share with your cook, web and app): English, Hindi, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Bengali. Meal names, heading and "for N people" are translated; weekday names come from the device; dish names use the Hindi title in Hindi and Marathi where we have one, otherwise English. Message preview on web; the choice is remembered on that device. Labels in `core/menu-languages.ts` — **should be checked by native speakers**.

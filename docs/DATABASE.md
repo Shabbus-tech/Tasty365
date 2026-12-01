@@ -15,7 +15,7 @@ All tables get primary keys, foreign keys, indexes on lookup columns, `created_a
 | `ingredients` | id, name, canonical_name, category, food_composition_ref, allergen_tags[], is_root_vegetable | `is_root_vegetable` supports the Jain flag. |
 | `recipe_ingredients` | recipe_id, ingredient_id, quantity, unit, grams, preparation_note, optional | `grams` is the normalised quantity used by the nutrition engine. |
 | `recipe_nutrition` | recipe_id, serving_size_g, calories, protein, carbohydrates, fat, fibre, sugar, sodium, saturated_fat, data_source, calculation_version, is_estimate | Calculated, never AI-generated. |
-| `recipe_allergens` | recipe_id, allergen, reviewed_by, reviewed_at | Unreviewed ⇒ hidden from users with allergies. |
+| `recipe_allergens` | recipe_id, allergen, reviewed_by, reviewed_at | Unreviewed ⇒ shown to users with allergies with a warning. |
 | `recipe_steps` | recipe_id, step_number, instruction, image_url, estimated_duration | |
 | `tags`, `recipe_tags` | | Health and lifestyle tags. |
 | `saved_recipes` | user_id, recipe_id | Owner-only. |

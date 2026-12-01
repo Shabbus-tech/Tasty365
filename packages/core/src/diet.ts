@@ -29,8 +29,8 @@ export interface UserConstraints {
   allergies: readonly Allergen[];
   /**
    * True when the user listed allergies outside our allergen vocabulary (e.g. mustard).
-   * These cannot be matched automatically, so unreviewed recipes stay hidden and the
-   * recipe page must tell the user to check ingredients themselves.
+   * Matching by ingredient name can miss things, so the recipe page tells the user to
+   * check the ingredients themselves.
    */
   hasCustomAllergies?: boolean;
   /** Custom allergies as typed (e.g. "coconut"); recipes with a matching ingredient are never shown. */
@@ -38,17 +38,17 @@ export interface UserConstraints {
   dislikedIngredientIds: readonly string[];
 }
 
-export type ExclusionReason = 'diet' | 'jain' | 'allergen' | 'custom_allergen' | 'allergens_unreviewed' | 'disliked_ingredient';
+export type ExclusionReason = 'diet' | 'jain' | 'allergen' | 'custom_allergen' | 'disliked_ingredient';
 
 export type Suitability = { ok: true } | { ok: false; reason: ExclusionReason };
 
 /**
  * Hard filter applied before any ranking or recommendation. Safety rules:
  * - a recipe outside the user's diet is never shown;
- * - a recipe containing any of the user's allergens is never shown, including custom
- *   allergies that match an ingredient name or alias;
- * - a user with any allergy (listed or custom) never sees a recipe whose allergens are
- *   unreviewed (fail closed).
+ * - a recipe containing any of the user's allergens (derived from its ingredients) is never
+ *   shown, including custom allergies that match an ingredient name or alias.
+ * Recipes whose allergens haven't been checked by the team are shown to users with allergies
+ * with a clear warning on the recipe and above lists (spec D9, revised Dec 2026).
  */
 export function checkSuitability(recipe: RecipeSafetyFacts, user: UserConstraints): Suitability {
   if (!ALLOWED[user.diet].includes(recipe.diet)) return { ok: false, reason: 'diet' };
@@ -56,10 +56,9 @@ export function checkSuitability(recipe: RecipeSafetyFacts, user: UserConstraint
   if (user.customAllergies?.length && matchingTerms(recipe.ingredients ?? [], user.customAllergies).length > 0) {
     return { ok: false, reason: 'custom_allergen' };
   }
-  if (user.allergies.length > 0 || user.hasCustomAllergies) {
-    if (!recipe.allergensReviewed) return { ok: false, reason: 'allergens_unreviewed' };
-    if (recipe.allergens.some((a) => user.allergies.includes(a))) return { ok: false, reason: 'allergen' };
-  }
+  // Allergens are derived from the ingredients for every recipe. Recipes not yet checked by the team
+  // are shown with a clear warning (spec D9, revised Dec 2026) rather than hidden.
+  if (recipe.allergens.some((a) => user.allergies.includes(a))) return { ok: false, reason: 'allergen' };
   if (recipe.ingredientIds.some((id) => user.dislikedIngredientIds.includes(id))) {
     return { ok: false, reason: 'disliked_ingredient' };
   }

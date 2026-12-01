@@ -6,7 +6,7 @@ import { toUserConstraints, type Profile } from './profile';
 import type { Recipe } from './recipe';
 
 export interface PersonalWarnings {
-  /** Safety problems: diet, allergies, unreviewed allergens, custom allergies. */
+  /** Safety problems: diet, allergies, allergens not yet checked by the team, custom allergies. */
   warnings: string[];
   /** Softer notes: disliked ingredients, equipment, skill and spice tips, allergy reminder. */
   notes: string[];
@@ -19,6 +19,14 @@ export const ALLERGY_DISCLAIMER =
 const list = (xs: readonly string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 
 /** Messages shown on a recipe for a signed-in, onboarded user. Shared by web and mobile. */
+/** Shown on a recipe to users with allergies when its allergens haven't been checked by a person yet. */
+export const UNREVIEWED_ALLERGENS_WARNING =
+  'Allergens for this recipe were worked out automatically from its ingredients and haven’t been checked by our team yet. Please read every ingredient and packaged label before cooking.';
+
+/** Shown above recipe lists to users with allergies. */
+export const ALLERGY_FILTER_NOTE =
+  'Recipes containing your allergens are hidden, using allergens worked out from the ingredients. Most haven’t been checked by our team yet — always read the ingredients and labels.';
+
 export function personalWarnings(recipe: Recipe, profile: Profile): PersonalWarnings {
   const user = toUserConstraints(profile);
   const warnings: string[] = [];
@@ -35,7 +43,7 @@ export function personalWarnings(recipe: Recipe, profile: Profile): PersonalWarn
   }
   // Independent of which rule excluded the recipe first, so a custom-allergy match doesn't hide it.
   if ((user.allergies.length > 0 || user.hasCustomAllergies) && !recipe.allergensReviewed)
-    warnings.push('The allergen information for this recipe hasn’t been checked by our team yet, so we can’t confirm it’s suitable for your allergies.');
+    warnings.push(UNREVIEWED_ALLERGENS_WARNING);
   const customHits = matchingTerms(recipe.ingredients, profile.customAllergies);
   for (const a of customHits) warnings.push(`Contains ${a}, which you listed as an allergy.`);
   const unmatched = profile.customAllergies.filter((a) => !customHits.includes(a));

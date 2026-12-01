@@ -27,7 +27,7 @@ Run everything: `pnpm check` (lint + typecheck + unit tests across the monorepo)
 
 ## Phase 3 verification
 
-- Unit: 68 core (incl. nutrition hand-calculation, unit conversion, health-tag thresholds, search/filter/daily picks, personal warnings), 26 content (every recipe compiles; energy sanity check vs macros; derived diet/allergens/Jain for known dishes; unreviewed recipes hidden from allergy users), 15 api, 12 design.
+- Unit: 68 core (incl. nutrition hand-calculation, unit conversion, health-tag thresholds, search/filter/daily picks, personal warnings), 26 content (every recipe compiles; energy sanity check vs macros; derived diet/allergens/Jain for known dishes; allergy users always have recipes; unreviewed ones carry a warning), 15 api, 12 design.
 - Database: saved recipes and cooking log RLS, constraints and cascade on account deletion.
 - Browser: 9 Playwright tests — daily picks, discover filters/search, recipe page scaling and structured data, cooking mode, save → Saved → cooked with rating, allergy/diet warnings and hiding, sitemap.
 

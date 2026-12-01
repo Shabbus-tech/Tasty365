@@ -46,14 +46,15 @@ describe('allergy rules', () => {
     expect(checkSuitability(r, user({ allergies: ['tree_nuts'] }))).toEqual({ ok: false, reason: 'allergen' });
     expect(checkSuitability(r, user({ allergies: ['peanuts'] })).ok).toBe(true);
   });
-  it('fails closed when allergens are unreviewed and the user has allergies', () => {
+  it('shows unreviewed recipes to users with allergies unless they contain a derived allergen', () => {
     const r = recipe({ allergensReviewed: false });
-    expect(checkSuitability(r, user({ allergies: ['peanuts'] }))).toEqual({ ok: false, reason: 'allergens_unreviewed' });
+    expect(checkSuitability(r, user({ allergies: ['peanuts'] }))).toEqual({ ok: true });
+    expect(checkSuitability(recipe({ allergensReviewed: false, allergens: ['peanuts'] }), user({ allergies: ['peanuts'] }))).toEqual({ ok: false, reason: 'allergen' });
     expect(checkSuitability(r, user()).ok).toBe(true);
   });
-  it('also fails closed for users with only custom allergies', () => {
+  it('shows unreviewed recipes to users with only custom allergies when no ingredient matches', () => {
     const r = recipe({ allergensReviewed: false });
-    expect(checkSuitability(r, user({ hasCustomAllergies: true }))).toEqual({ ok: false, reason: 'allergens_unreviewed' });
+    expect(checkSuitability(r, user({ hasCustomAllergies: true }))).toEqual({ ok: true });
     expect(checkSuitability(recipe(), user({ hasCustomAllergies: true })).ok).toBe(true);
   });
 });

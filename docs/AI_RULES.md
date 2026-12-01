@@ -10,7 +10,7 @@ These rules apply to all code, content and AI features. They are not optional.
 
 ## Allergies and diet
 5. Every recipe list, search result, recommendation, meal plan and AI suggestion passes through `checkSuitability` (`packages/core`).
-6. **Fail closed:** recipes with unreviewed allergen data are hidden from users who have any allergy.
+6. Recipes containing a user's allergens (derived from ingredients, plus custom allergies matched to ingredient names) are never shown. Recipes whose allergens haven't been checked by a person are shown to users with allergies **only with a clear warning** on the recipe and above lists (changed Dec 2026 — previously hidden, which left allergy users with no recipes).
 7. AI-generated or modified recipes are re-checked against the user's constraints before display.
 
 ## Health claims

@@ -86,11 +86,12 @@ test.describe("signed in", () => {
     await mockSupabase(page, { profile: ONBOARDED });
     await signIn(page, "/discover");
     await expect(page).toHaveURL("/discover");
-    // Draft recipes have unreviewed allergens, so nothing is shown to a user with allergies.
-    await expect(page.getByText(/0 recipes · 131 hidden based on your diet and allergies/)).toBeVisible();
+    // Recipes with dairy, mustard or meat are hidden; unchecked recipes are shown with a note.
+    await expect(page.getByText(/^\d+ recipes · \d+ hidden based on your diet and allergies/)).toBeVisible();
+    await expect(page.getByRole("link", { name: /Paneer/ })).toHaveCount(0);
 
     await page.goto("/recipes/vegetable-upma");
-    await expect(page.getByText(/hasn’t been checked by our team yet/)).toBeVisible();
+    await expect(page.getByText(/haven’t been checked by our team yet/)).toBeVisible();
     await expect(page.getByText("Contains mustard, which you listed as an allergy.")).toBeVisible();
 
     await page.goto("/recipes/chicken-curry");

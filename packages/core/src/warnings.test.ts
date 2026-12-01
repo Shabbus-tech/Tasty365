@@ -25,7 +25,7 @@ describe('personalWarnings', () => {
     expect(personalWarnings(recipe, p({ customAllergies: ['celery'], allergyDataConsent: true })).warnings[0]).toMatch(/couldn’t find it in this recipe, but please read the ingredients/);
   });
   it('warns on unreviewed allergens and diet mismatch', () => {
-    expect(personalWarnings({ ...recipe, allergensReviewed: false }, p({ customAllergies: ['celery'], allergyDataConsent: true })).warnings[0]).toMatch(/hasn’t been checked/);
+    expect(personalWarnings({ ...recipe, allergensReviewed: false }, p({ customAllergies: ['celery'], allergyDataConsent: true })).warnings[0]).toMatch(/haven’t been checked by our team/);
     expect(personalWarnings({ ...recipe, diet: 'non_vegetarian' } as Recipe, p({ diet: 'vegetarian' })).warnings[0]).toMatch(/Vegetarian/);
     expect(personalWarnings(recipe, p({ diet: 'jain' })).warnings[0]).toMatch(/Jain/);
   });

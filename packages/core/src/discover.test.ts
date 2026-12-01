@@ -53,8 +53,8 @@ describe('discoverRecipes', () => {
   });
   it('always applies user safety constraints and reports how many were hidden', () => {
     const res = discoverRecipes(all, {}, { diet: 'vegetarian', allergies: ['peanuts'], dislikedIngredientIds: [] });
-    expect(res.recipes.map((x) => x.slug)).toEqual(['dal', 'rice', 'poha']);
-    expect(res.hiddenForUser).toBe(4); // chicken, fish, peanut-chaat, unreviewed draft
+    expect(res.recipes.map((x) => x.slug)).toEqual(['dal', 'rice', 'poha', 'draft']);
+    expect(res.hiddenForUser).toBe(3); // chicken, fish, peanut-chaat (unreviewed drafts are shown with a warning)
   });
 });
 
@@ -80,7 +80,7 @@ describe('dailyPicks', () => {
     for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) {
       const p = dailyPicks(all, d, { diet: 'vegetarian', allergies: ['peanuts'], dislikedIngredientIds: [] });
       expect(p.nonVeg).toBeUndefined();
-      expect(['dal', 'rice']).toContain(p.veg?.slug);
+      expect(['dal', 'rice', 'draft']).toContain(p.veg?.slug); // never peanut-chaat
     }
   });
 });

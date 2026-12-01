@@ -18,6 +18,7 @@ import {
   type NonVegProtein,
   type SmartCollection,
   type RecipeFilters,
+  ALLERGY_FILTER_NOTE,
 } from '@tasty365/core';
 import { RECIPES } from '@tasty365/content';
 import { Chip } from '@/components/chip';
@@ -124,6 +125,7 @@ export default function DiscoverScreen() {
         {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'}
         {hiddenForUser > 0 ? ` · ${hiddenForUser} hidden based on your diet and allergies` : ''}
       </Text>
+      {user && (user.allergies.length > 0 || user.hasCustomAllergies) ? <Text style={type.small}>{ALLERGY_FILTER_NOTE}</Text> : null}
     </View>
   );
 

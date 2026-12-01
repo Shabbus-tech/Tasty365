@@ -19,7 +19,7 @@
 ## Content tasks (owner)
 
 - [ ] **Kitchen-test the 16 draft recipes**, adjust quantities, then set `review.kitchenTested: true`.
-- [ ] **Review allergens** of each recipe and set `review.allergensReviewed: true` — until then, users with any allergy see no recipes (fail-closed).
+- [ ] **Review allergens** of each recipe and set `review.allergensReviewed: true` — reviewed recipes lose the "not yet checked" warning shown to users with allergies.
 - [x] Freely licensed photos from Wikimedia Commons (credited) for all recipes.
 - [ ] Own food photography of the kitchen-tested dishes to replace the Commons photos over time.
 - [ ] Grow the library (target 50–100 at launch); paneer and poha need non-USDA composition data.

@@ -192,8 +192,8 @@ export function profileToUpdate(
 /**
  * Constraints for checkSuitability. Custom allergies (free text) are matched against
  * ingredient names and aliases; because a match can be missed (an unusual name, a
- * hidden ingredient), users with any custom allergy are also treated as having
- * allergies: unreviewed recipes stay hidden from them (fail closed).
+ * hidden ingredient), users with any custom allergy also get the "not yet checked"
+ * warning on unreviewed recipes.
  */
 export function toUserConstraints(p: Profile, dislikedIngredientIds: readonly string[] = []): UserConstraints {
   return {
