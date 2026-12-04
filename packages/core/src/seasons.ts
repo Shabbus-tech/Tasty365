@@ -100,7 +100,7 @@ export interface Festival {
 
 const rules = {
   christmas: (r: Recipe) => ['continental', 'french', 'italian', 'american', 'mediterranean', 'greek'].includes(r.cuisine) && ['soup', 'main', 'salad', 'side'].includes(r.dishType ?? ''),
-  harvest: (r: Recipe) => isIndian(r) && (uses(r, 'sesame_seeds', 'jaggery', 'peanuts', 'sweet_corn') || (uses(r, 'rice') && uses(r, 'moong_dal')) || r.dishType === 'rice'),
+  harvest: (r: Recipe) => isIndian(r) && isVeg(r) && (uses(r, 'sesame_seeds', 'jaggery', 'peanuts', 'sweet_corn') || (uses(r, 'rice') && uses(r, 'moong_dal')) || r.dishType === 'rice'),
   eid: (r: Recipe) => (isIndian(r) || r.cuisine === 'middle_eastern') && (r.proteins.includes('mutton') || r.proteins.includes('chicken')),
   holi: (r: Recipe) => isIndian(r) && isVeg(r) && (r.mealTypes.includes('snack') || r.dishType === 'snack'),
   newYearSouthWest: (r: Recipe) => ['andhra', 'telangana', 'karnataka', 'maharashtrian', 'tamil', 'kerala'].includes(r.cuisine) && isVeg(r),
