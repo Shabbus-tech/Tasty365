@@ -55,6 +55,54 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "wedge yields": 5.9
     }
   },
+  "167762": {
+    "description": "Strawberries, raw",
+    "per100g": {
+      "kcal": 32.0,
+      "protein": 0.67,
+      "carbs": 7.68,
+      "fat": 0.3,
+      "fibre": 2.0,
+      "sugar": 4.89,
+      "sodiumMg": 1.0,
+      "satFat": 0.015
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.043,
+      "polyFat": 0.155,
+      "potassiumMg": 153.0,
+      "calciumMg": 16.0,
+      "ironMg": 0.41,
+      "magnesiumMg": 13.0,
+      "phosphorusMg": 24.0,
+      "zincMg": 0.14,
+      "vitaminAUg": 1.0,
+      "vitaminCMg": 58.8,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.29,
+      "vitaminKUg": 2.2,
+      "thiaminMg": 0.024,
+      "riboflavinMg": 0.022,
+      "niacinMg": 0.386,
+      "vitaminB6Mg": 0.047,
+      "folateUg": 24.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup, halves": 152.0,
+      "cup, pureed": 232.0,
+      "cup, sliced": 166.0,
+      "cup, whole": 144.0,
+      "extra large (1-5/8\" dia)": 27.0,
+      "large (1-3/8\" dia)": 18.0,
+      "medium (1-1/4\" dia)": 12.0,
+      "pint as purchased, yields": 357.0,
+      "small (1\" dia)": 7.0,
+      "NLEA serving": 147.0
+    }
+  },
   "167763": {
     "description": "Tamarinds, raw",
     "per100g": {
@@ -93,6 +141,91 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "cup, pulp": 120.0,
       "fruit (3\" x 1\")": 2.0
+    }
+  },
+  "167765": {
+    "description": "Watermelon, raw",
+    "per100g": {
+      "kcal": 30.0,
+      "protein": 0.61,
+      "carbs": 7.55,
+      "fat": 0.15,
+      "fibre": 0.4,
+      "sugar": 6.2,
+      "sodiumMg": 1.0,
+      "satFat": 0.016
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.037,
+      "polyFat": 0.05,
+      "potassiumMg": 112.0,
+      "calciumMg": 7.0,
+      "ironMg": 0.24,
+      "magnesiumMg": 10.0,
+      "phosphorusMg": 11.0,
+      "zincMg": 0.1,
+      "vitaminAUg": 28.0,
+      "vitaminCMg": 8.1,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.05,
+      "vitaminKUg": 0.1,
+      "thiaminMg": 0.033,
+      "riboflavinMg": 0.021,
+      "niacinMg": 0.178,
+      "vitaminB6Mg": 0.045,
+      "folateUg": 3.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup, balls": 154.0,
+      "cup, diced": 152.0,
+      "melon (15\" long x 7-1/2\" dia)": 4518.0,
+      "wedge (approx 1/16 of melon)": 286.0,
+      "watermelon balls": 12.2,
+      "NLEA serving": 280.0
+    }
+  },
+  "168153": {
+    "description": "Kiwifruit, green, raw",
+    "per100g": {
+      "kcal": 61.0,
+      "protein": 1.14,
+      "carbs": 14.66,
+      "fat": 0.52,
+      "fibre": 3.0,
+      "sugar": 8.99,
+      "sodiumMg": 3.0,
+      "satFat": 0.029
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.047,
+      "polyFat": 0.287,
+      "potassiumMg": 312.0,
+      "calciumMg": 34.0,
+      "ironMg": 0.31,
+      "magnesiumMg": 17.0,
+      "phosphorusMg": 34.0,
+      "zincMg": 0.14,
+      "vitaminAUg": 4.0,
+      "vitaminCMg": 92.7,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 1.46,
+      "vitaminKUg": 40.3,
+      "thiaminMg": 0.027,
+      "riboflavinMg": 0.025,
+      "niacinMg": 0.341,
+      "vitaminB6Mg": 0.063,
+      "folateUg": 25.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup, sliced": 180.0,
+      "fruit (2\" dia)": 69.0,
+      "NLEA serving": 148.0
     }
   },
   "168156": {
@@ -134,6 +267,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cup": 242.0,
       "fl oz": 30.8,
       "lime yields": 44.0
+    }
+  },
+  "168191": {
+    "description": "Dates, medjool",
+    "per100g": {
+      "kcal": 277.0,
+      "protein": 1.81,
+      "carbs": 74.97,
+      "fat": 0.15,
+      "fibre": 6.7,
+      "sugar": 66.47,
+      "sodiumMg": 1.0,
+      "satFat": null
+    },
+    "micros": {
+      "cholesterolMg": null,
+      "transFat": 0.0,
+      "monoFat": null,
+      "polyFat": null,
+      "potassiumMg": 696.0,
+      "calciumMg": 64.0,
+      "ironMg": 0.9,
+      "magnesiumMg": 54.0,
+      "phosphorusMg": 62.0,
+      "zincMg": 0.44,
+      "vitaminAUg": 7.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": 2.7,
+      "thiaminMg": 0.05,
+      "riboflavinMg": 0.06,
+      "niacinMg": 1.61,
+      "vitaminB6Mg": 0.249,
+      "folateUg": 15.0,
+      "vitaminB12Ug": null
+    },
+    "portions": {
+      "date, pitted": 24.0
     }
   },
   "168409": {
@@ -1244,6 +1416,89 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cup, cubes": 140.0
     }
   },
+  "169414": {
+    "description": "Seeds, flaxseed",
+    "per100g": {
+      "kcal": 534.0,
+      "protein": 18.29,
+      "carbs": 28.88,
+      "fat": 42.16,
+      "fibre": 27.3,
+      "sugar": 1.55,
+      "sodiumMg": 30.0,
+      "satFat": 3.663
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": null,
+      "monoFat": 7.527,
+      "polyFat": 28.73,
+      "potassiumMg": 813.0,
+      "calciumMg": 255.0,
+      "ironMg": 5.73,
+      "magnesiumMg": 392.0,
+      "phosphorusMg": 642.0,
+      "zincMg": 4.34,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 0.6,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.31,
+      "vitaminKUg": 4.3,
+      "thiaminMg": 1.644,
+      "riboflavinMg": 0.161,
+      "niacinMg": 3.08,
+      "vitaminB6Mg": 0.473,
+      "folateUg": 87.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "tbsp, whole": 10.3,
+      "cup, whole": 168.0,
+      "tbsp, ground": 7.0,
+      "tsp, whole": 3.4,
+      "tsp, ground": 2.5
+    }
+  },
+  "169593": {
+    "description": "Cocoa, dry powder, unsweetened",
+    "per100g": {
+      "kcal": 228.0,
+      "protein": 19.6,
+      "carbs": 57.9,
+      "fat": 13.7,
+      "fibre": 37.0,
+      "sugar": 1.75,
+      "sodiumMg": 21.0,
+      "satFat": 8.07
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": null,
+      "monoFat": 4.57,
+      "polyFat": 0.44,
+      "potassiumMg": 1524.0,
+      "calciumMg": 128.0,
+      "ironMg": 13.86,
+      "magnesiumMg": 499.0,
+      "phosphorusMg": 734.0,
+      "zincMg": 6.81,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.1,
+      "vitaminKUg": 2.5,
+      "thiaminMg": 0.078,
+      "riboflavinMg": 0.241,
+      "niacinMg": 2.185,
+      "vitaminB6Mg": 0.118,
+      "folateUg": 32.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 86.0,
+      "tbsp": 5.4
+    }
+  },
   "169640": {
     "description": "Honey",
     "per100g": {
@@ -1650,6 +1905,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     },
     "portions": {
       "oz": 28.5
+    }
+  },
+  "169910": {
+    "description": "Mangos, raw",
+    "per100g": {
+      "kcal": 60.0,
+      "protein": 0.82,
+      "carbs": 14.98,
+      "fat": 0.38,
+      "fibre": 1.6,
+      "sugar": 13.66,
+      "sodiumMg": 1.0,
+      "satFat": 0.092
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.14,
+      "polyFat": 0.071,
+      "potassiumMg": 168.0,
+      "calciumMg": 11.0,
+      "ironMg": 0.16,
+      "magnesiumMg": 10.0,
+      "phosphorusMg": 14.0,
+      "zincMg": 0.09,
+      "vitaminAUg": 54.0,
+      "vitaminCMg": 36.4,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.9,
+      "vitaminKUg": 4.2,
+      "thiaminMg": 0.028,
+      "riboflavinMg": 0.038,
+      "niacinMg": 0.669,
+      "vitaminB6Mg": 0.119,
+      "folateUg": 43.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup pieces": 165.0,
+      "fruit without refuse": 336.0
     }
   },
   "169926": {
@@ -2844,6 +3139,50 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "oz": 28.35
     }
   },
+  "170567": {
+    "description": "Nuts, almonds",
+    "per100g": {
+      "kcal": 579.0,
+      "protein": 21.15,
+      "carbs": 21.55,
+      "fat": 49.93,
+      "fibre": 12.5,
+      "sugar": 4.35,
+      "sodiumMg": 1.0,
+      "satFat": 3.802
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.015,
+      "monoFat": 31.551,
+      "polyFat": 12.329,
+      "potassiumMg": 733.0,
+      "calciumMg": 269.0,
+      "ironMg": 3.71,
+      "magnesiumMg": 270.0,
+      "phosphorusMg": 481.0,
+      "zincMg": 3.12,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 25.63,
+      "vitaminKUg": 0.0,
+      "thiaminMg": 0.205,
+      "riboflavinMg": 1.138,
+      "niacinMg": 3.618,
+      "vitaminB6Mg": 0.137,
+      "folateUg": 44.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup, whole": 143.0,
+      "cup, sliced": 92.0,
+      "cup, slivered": 108.0,
+      "cup, ground": 95.0,
+      "oz (23 whole kernels)": 28.35,
+      "almond": 1.2
+    }
+  },
   "170688": {
     "description": "Bulgur, dry",
     "per100g": {
@@ -2962,6 +3301,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "tsp, crumbled": 0.6,
       "tbsp, crumbled": 1.8
+    }
+  },
+  "170919": {
+    "description": "Spices, cardamom",
+    "per100g": {
+      "kcal": 311.0,
+      "protein": 10.76,
+      "carbs": 68.47,
+      "fat": 6.7,
+      "fibre": 28.0,
+      "sugar": null,
+      "sodiumMg": 18.0,
+      "satFat": 0.68
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.87,
+      "polyFat": 0.43,
+      "potassiumMg": 1119.0,
+      "calciumMg": 383.0,
+      "ironMg": 13.97,
+      "magnesiumMg": 229.0,
+      "phosphorusMg": 178.0,
+      "zincMg": 7.47,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 21.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.198,
+      "riboflavinMg": 0.182,
+      "niacinMg": 1.102,
+      "vitaminB6Mg": 0.23,
+      "folateUg": null,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "tsp, ground": 2.0,
+      "tbsp, ground": 5.8
     }
   },
   "170922": {
@@ -4022,6 +4401,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cup, sliced": 146.0,
       "avocado, NS as to Florida or California": 201.0,
       "NLEA Serving": 50.0
+    }
+  },
+  "171711": {
+    "description": "Blueberries, raw",
+    "per100g": {
+      "kcal": 57.0,
+      "protein": 0.74,
+      "carbs": 14.49,
+      "fat": 0.33,
+      "fibre": 2.4,
+      "sugar": 9.96,
+      "sodiumMg": 1.0,
+      "satFat": 0.028
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.047,
+      "polyFat": 0.146,
+      "potassiumMg": 77.0,
+      "calciumMg": 6.0,
+      "ironMg": 0.28,
+      "magnesiumMg": 6.0,
+      "phosphorusMg": 12.0,
+      "zincMg": 0.16,
+      "vitaminAUg": 3.0,
+      "vitaminCMg": 9.7,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.57,
+      "vitaminKUg": 19.3,
+      "thiaminMg": 0.037,
+      "riboflavinMg": 0.041,
+      "niacinMg": 0.418,
+      "vitaminB6Mg": 0.052,
+      "folateUg": 6.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 148.0,
+      "berries": 1.36
     }
   },
   "171952": {

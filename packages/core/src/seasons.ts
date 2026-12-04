@@ -24,9 +24,9 @@ export const SEASONS: Record<Season, { label: string; months: string; produce: r
   summer: {
     label: 'Summer',
     months: 'Mar–May',
-    produce: ['cucumber', 'bottle_gourd', 'okra', 'mint_leaves', 'grapes', 'pumpkin', 'eggplant', 'papaya', 'pineapple'],
-    dishTypes: ['salad', 'side'],
-    note: 'Cooling cucumber, gourds and mint — lighter salads and sides.',
+    produce: ['cucumber', 'bottle_gourd', 'okra', 'mint_leaves', 'grapes', 'pumpkin', 'eggplant', 'papaya', 'pineapple', 'mango', 'watermelon'],
+    dishTypes: ['salad', 'side', 'smoothie'],
+    note: 'Cooling cucumber, gourds, mint, mangoes and watermelon — lighter salads, sides and smoothies.',
   },
   monsoon: {
     label: 'Monsoon',
@@ -134,7 +134,7 @@ export function upcomingFestivals(today: string, days = 60, list: readonly Festi
   return list.filter((f) => (f.endDate ?? f.date) >= today && f.date <= until).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-const COURSE_ORDER = ['main', 'curry', 'rice', 'dal', 'soup', 'snack', 'side', 'salad', 'breakfast'];
+const COURSE_ORDER = ['main', 'curry', 'rice', 'dal', 'soup', 'snack', 'side', 'salad', 'breakfast', 'smoothie'];
 const courseRank = (r: Recipe) => (r.dishType ? COURSE_ORDER.indexOf(r.dishType) : COURSE_ORDER.length);
 
 /** Recipes suggested for a festival: main dishes first. */

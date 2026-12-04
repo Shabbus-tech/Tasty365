@@ -1,5 +1,17 @@
 # Changelog
 
+## Smoothie collection (20 recipes)
+
+- **New "Smoothies" dish type**: in Discover (`?type=smoothie`), as an Explore tile and as a chip in the app's Discover screen. Summer now also suggests smoothies and lists mango and watermelon as seasonal produce.
+- **20 original smoothie recipes** (173 recipes in total), all drafts:
+  - Mango Lassi, Banana Oat, Mixed Berry Curd, Green Spinach Pineapple, Strawberry Banana, Chocolate Peanut Butter, Papaya Orange Ginger.
+  - Date and Almond, Beetroot Berry, Carrot Orange Ginger, Watermelon Mint, Avocado Cocoa, Apple Cinnamon Oat, Mango Coconut.
+  - Kiwi Cucumber Green, Blueberry Oat, Pineapple Turmeric, Pomegranate Strawberry, Tofu Berry Protein and Pumpkin Spice.
+- **Photos**: 13 smoothies have credited Wikimedia Commons photos. Chocolate Peanut Butter, Date and Almond, Watermelon Mint, Apple Cinnamon Oat, Pomegranate Strawberry, Tofu Berry Protein and Pumpkin Spice have none yet.
+- No added refined sugar: sweetness comes from fruit and dates, with honey optional in two recipes. 11 are vegan.
+- **10 new ingredients** from USDA SR Legacy: mango, strawberries, blueberries, dates, almonds, cocoa powder, kiwi, watermelon, cardamom and flax seeds.
+- Recipes were written for this app; nothing was copied from third-party recipe sites.
+
 ## Breakfast collection (22 recipes)
 
 - **22 new original breakfast recipes** (153 recipes in total), all drafts awaiting review:

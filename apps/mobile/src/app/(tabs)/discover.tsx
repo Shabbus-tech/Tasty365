@@ -38,6 +38,7 @@ const PROTEIN_COUNTS = Object.fromEntries(NON_VEG_PROTEINS.map((p) => [p, RECIPE
 const COLLECTIONS: [DishType, string][] = [
   ['salad', '🥗 Salads'],
   ['soup', '🍲 Soups'],
+  ['smoothie', '🥤 Smoothies'],
 ];
 export default function DiscoverScreen() {
   const params = useLocalSearchParams<{ meal?: string; type?: string }>();

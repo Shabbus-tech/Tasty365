@@ -2157,6 +2157,178 @@
         "tsp": 2.6
       },
       "aisle": "spices_pantry"
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "aliases": [
+        "aam"
+      ],
+      "hindi": "आम",
+      "fdcId": 169910,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "cup": 165
+      },
+      "piece": 200,
+      "pieceName": "medium (flesh only)",
+      "aisle": "vegetables"
+    },
+    {
+      "id": "strawberries",
+      "name": "Strawberries",
+      "aliases": [
+        "strawberry"
+      ],
+      "hindi": "स्ट्रॉबेरी",
+      "fdcId": 167762,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "cup": 152
+      },
+      "piece": 12,
+      "pieceName": "medium berry",
+      "aisle": "vegetables"
+    },
+    {
+      "id": "blueberries",
+      "name": "Blueberries",
+      "aliases": [
+        "blueberry"
+      ],
+      "hindi": "ब्लूबेरी",
+      "fdcId": 171711,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "cup": 148
+      },
+      "aisle": "vegetables"
+    },
+    {
+      "id": "dates",
+      "name": "Dates (pitted)",
+      "aliases": [
+        "khajur",
+        "medjool dates"
+      ],
+      "hindi": "खजूर",
+      "fdcId": 168191,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "piece": 24,
+      "pieceName": "pitted date",
+      "aisle": "oils_nuts"
+    },
+    {
+      "id": "almonds",
+      "name": "Almonds",
+      "aliases": [
+        "badam",
+        "almond"
+      ],
+      "hindi": "बादाम",
+      "fdcId": 170567,
+      "animal": "none",
+      "allergens": [
+        "tree_nuts"
+      ],
+      "jainExcluded": false,
+      "overrides": {
+        "tbsp": 9,
+        "cup": 143
+      },
+      "piece": 1.2,
+      "pieceName": "almond",
+      "aisle": "oils_nuts"
+    },
+    {
+      "id": "cocoa_powder",
+      "name": "Cocoa powder (unsweetened)",
+      "aliases": [
+        "cocoa"
+      ],
+      "hindi": "कोको पाउडर",
+      "fdcId": 169593,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 1.8
+      },
+      "aisle": "spices_pantry"
+    },
+    {
+      "id": "kiwi",
+      "name": "Kiwi",
+      "aliases": [
+        "kiwifruit"
+      ],
+      "hindi": "कीवी",
+      "fdcId": 168153,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "piece": 69,
+      "pieceName": "medium",
+      "overrides": {
+        "cup": 180
+      },
+      "aisle": "vegetables"
+    },
+    {
+      "id": "watermelon",
+      "name": "Watermelon",
+      "aliases": [
+        "tarbooz"
+      ],
+      "hindi": "तरबूज",
+      "fdcId": 167765,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "cup": 152
+      },
+      "aisle": "vegetables"
+    },
+    {
+      "id": "cardamom",
+      "name": "Cardamom (ground)",
+      "aliases": [
+        "elaichi"
+      ],
+      "hindi": "इलायची",
+      "fdcId": 170919,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "spices_pantry"
+    },
+    {
+      "id": "flax_seeds",
+      "name": "Flax seeds (ground)",
+      "aliases": [
+        "alsi",
+        "flaxseed",
+        "linseed"
+      ],
+      "hindi": "अलसी",
+      "fdcId": 169414,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 2.5,
+        "tbsp": 7
+      },
+      "aisle": "oils_nuts"
     }
   ]
 }

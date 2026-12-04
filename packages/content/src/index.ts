@@ -156,6 +156,27 @@ import sweet_potato_hash from './recipes/sweet-potato-hash';
 import apple_cinnamon_baked_oats from './recipes/apple-cinnamon-baked-oats';
 import egg_veggie_muffins from './recipes/egg-veggie-muffins';
 import masala_dalia from './recipes/masala-dalia';
+// Smoothie collection (Dec 2026)
+import mango_lassi_smoothie from './recipes/mango-lassi-smoothie';
+import banana_oat_smoothie from './recipes/banana-oat-smoothie';
+import berry_curd_smoothie from './recipes/berry-curd-smoothie';
+import green_pineapple_smoothie from './recipes/green-pineapple-smoothie';
+import strawberry_banana_smoothie from './recipes/strawberry-banana-smoothie';
+import chocolate_peanut_butter_smoothie from './recipes/chocolate-peanut-butter-smoothie';
+import papaya_orange_smoothie from './recipes/papaya-orange-smoothie';
+import date_almond_smoothie from './recipes/date-almond-smoothie';
+import beetroot_berry_smoothie from './recipes/beetroot-berry-smoothie';
+import carrot_orange_ginger_smoothie from './recipes/carrot-orange-ginger-smoothie';
+import watermelon_mint_smoothie from './recipes/watermelon-mint-smoothie';
+import avocado_cocoa_smoothie from './recipes/avocado-cocoa-smoothie';
+import apple_cinnamon_oat_smoothie from './recipes/apple-cinnamon-oat-smoothie';
+import mango_coconut_smoothie from './recipes/mango-coconut-smoothie';
+import kiwi_green_smoothie from './recipes/kiwi-green-smoothie';
+import blueberry_oat_smoothie from './recipes/blueberry-oat-smoothie';
+import pineapple_turmeric_smoothie from './recipes/pineapple-turmeric-smoothie';
+import pomegranate_berry_smoothie from './recipes/pomegranate-berry-smoothie';
+import tofu_berry_protein_smoothie from './recipes/tofu-berry-protein-smoothie';
+import pumpkin_spice_smoothie from './recipes/pumpkin-spice-smoothie';
 
 const SOURCES = [
   protein_power_salad,
@@ -311,6 +332,26 @@ const SOURCES = [
   apple_cinnamon_baked_oats,
   egg_veggie_muffins,
   masala_dalia,
+  mango_lassi_smoothie,
+  banana_oat_smoothie,
+  berry_curd_smoothie,
+  green_pineapple_smoothie,
+  strawberry_banana_smoothie,
+  chocolate_peanut_butter_smoothie,
+  papaya_orange_smoothie,
+  date_almond_smoothie,
+  beetroot_berry_smoothie,
+  carrot_orange_ginger_smoothie,
+  watermelon_mint_smoothie,
+  avocado_cocoa_smoothie,
+  apple_cinnamon_oat_smoothie,
+  mango_coconut_smoothie,
+  kiwi_green_smoothie,
+  blueberry_oat_smoothie,
+  pineapple_turmeric_smoothie,
+  pomegranate_berry_smoothie,
+  tofu_berry_protein_smoothie,
+  pumpkin_spice_smoothie,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

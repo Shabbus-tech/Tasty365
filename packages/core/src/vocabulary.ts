@@ -107,7 +107,7 @@ export const GOALS = [
 export type Goal = (typeof GOALS)[number];
 
 /** Kind of dish, for browsing (e.g. a "Salads" collection). */
-export const DISH_TYPES = ['salad', 'soup', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry'] as const;
+export const DISH_TYPES = ['salad', 'soup', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry', 'smoothie'] as const;
 export type DishType = (typeof DISH_TYPES)[number];
 
 /** Non-veg sub-filters; derived from ingredients (see ingredients.json "protein"). */

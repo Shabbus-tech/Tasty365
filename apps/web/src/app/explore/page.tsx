@@ -21,6 +21,7 @@ const GROUPS = [
     { label: DISH_TYPE_LABELS.dal, href: "/discover?type=dal", match: (r) => r.dishType === "dal", photo: "palak-dal" },
     { label: DISH_TYPE_LABELS.curry, href: "/discover?type=curry", match: (r) => r.dishType === "curry", photo: "chana-masala" },
     { label: DISH_TYPE_LABELS.rice, href: "/discover?type=rice", match: (r) => r.dishType === "rice", photo: "jeera-rice" },
+    { label: DISH_TYPE_LABELS.smoothie, href: "/discover?type=smoothie", match: (r) => r.dishType === "smoothie", photo: "mango-lassi-smoothie" },
   ]),
   G(
     "Smart collections",

@@ -31,6 +31,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ju_Xiang_Yuan,_Ottawa_-_Jellyfish_and_Cabbage_Salad_(6453804387).jpg"
     },
+    "avocado-cocoa-smoothie": {
+      "author": "Anna Powell",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_Green_Smoothie_Bowl.jpg"
+    },
     "avocado-egg-toast": {
       "author": "Andy Li",
       "license": "CC0",
@@ -61,10 +67,28 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_on_pancake.jpg"
     },
+    "banana-oat-smoothie": {
+      "author": "Ourlibrary",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_Smoothie.jpg"
+    },
+    "beetroot-berry-smoothie": {
+      "author": "cyclonebill",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Juice_af_appelsin,_%C3%A6ble,_gulerod,_r%C3%B8dbede_og_ingef%C3%A6r.jpg"
+    },
     "beetroot-soup": {
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "berry-curd-smoothie": {
+      "author": "Personal Creations",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kid_friendly_green_smoothie_in_a_personalized_glass_with_spinach,_Greek_yogurt,_frozen_blueberries,_blackberries_and_strawberries_and_berries,_banana_in_a_glass_bowl_on_a_wood_table_(16225943125).jpg"
     },
     "besan-chilla": {
       "author": "Mdsmds0",
@@ -82,6 +106,12 @@
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "blueberry-oat-smoothie": {
+      "author": "Ryan Snyder",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blueberry_Cacao_Coconut_Smoothie_(12912829224).jpg"
     },
     "breakfast-burrito": {
       "author": "Cajsa Lilliehook from Portland",
@@ -126,6 +156,12 @@
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "carrot-orange-ginger-smoothie": {
+      "author": "Ka23 13",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juice_smoothie_compote_20250430_073919.jpg"
     },
     "cauliflower-soup": {
       "author": "Tasty365",
@@ -355,6 +391,12 @@
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
     },
+    "green-pineapple-smoothie": {
+      "author": "Lablascovegmenu from London",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_smoothie_(8222465502).jpg"
+    },
     "grilled-chicken-salad": {
       "author": "Prayitno",
       "license": "CC BY 2.0",
@@ -426,6 +468,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Khaman_Dhokla_with_Chutney.jpg"
     },
+    "kiwi-green-smoothie": {
+      "author": "rawpixel.com",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiwi_Smoothie.jpg"
+    },
     "konkan-surmai-curry": {
       "author": "Joegoaukfishcurry2",
       "license": "CC BY-SA 2.0",
@@ -473,6 +521,18 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alu_diye_bhola_machher_jhol.jpg"
+    },
+    "mango-coconut-smoothie": {
+      "author": "RekhaY07",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mango_Chia_Smoothie.jpg"
+    },
+    "mango-lassi-smoothie": {
+      "author": "Nithyasrm",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tasty_Mango_lassi_picture.JPG"
     },
     "masala-oats": {
       "author": "Dr. Raju Kasambe",
@@ -603,6 +663,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/de/deed.en",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panir_Tikka_Indian_cheese_grilled.jpg"
     },
+    "papaya-orange-smoothie": {
+      "author": "El Mono Español",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batido_de_papaya.jpg"
+    },
     "peanut-butter-banana-toast": {
       "author": "Daderot",
       "license": "CC0",
@@ -620,6 +686,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pesarattu_with_ginger_pickel.JPG"
+    },
+    "pineapple-turmeric-smoothie": {
+      "author": "El Mono Español",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batido_de_pi%C3%B1a.jpg"
     },
     "potato-leek-soup": {
       "author": "Tasty365",
@@ -722,6 +794,12 @@
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "strawberry-banana-smoothie": {
+      "author": "Mx. Granger",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Innocent_Smoothie.jpg"
     },
     "sweet-corn-soup": {
       "author": "Tasty365",

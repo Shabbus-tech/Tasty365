@@ -17,7 +17,7 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^153 recipes/)).toBeVisible();
+    await expect(page.getByText(/^173 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
     await expect(page.getByText(/^55 recipes/)).toBeVisible();
