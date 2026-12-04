@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'french-toast',
+  emoji: '🍞',
+  title: 'Cinnamon French Toast with Banana',
+  description: 'Whole-wheat bread soaked in egg, milk and cinnamon, pan-fried in a little butter and topped with banana and honey.',
+  cuisine: 'french',
+  dishType: 'breakfast',
+  mealTypes: ['breakfast'],
+  servings: 2,
+  prepMinutes: 5,
+  cookMinutes: 10,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['beginner_friendly', 'family'],
+  ingredients: [
+    { ingredient: 'wholewheat_bread', quantity: 4, unit: 'piece' },
+    { ingredient: 'egg', quantity: 2, unit: 'piece' },
+    { ingredient: 'milk', quantity: 80, unit: 'ml' },
+    { ingredient: 'cinnamon', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'ghee', quantity: 2, unit: 'tsp', note: 'or butter' },
+    { ingredient: 'banana', quantity: 1, unit: 'piece', note: 'sliced' },
+    { ingredient: 'honey', quantity: 2, unit: 'tsp' },
+  ],
+  steps: [
+    { text: 'Whisk the eggs, milk and cinnamon in a shallow dish.' },
+    { text: 'Heat half the ghee in a pan on medium heat.', minutes: 1 },
+    { text: 'Dip two slices of bread in the egg mixture for a few seconds on each side and cook until golden, about 2 minutes a side.', minutes: 4 },
+    { text: 'Repeat with the rest of the ghee and bread.', minutes: 4 },
+    { text: 'Serve topped with banana slices and a drizzle of honey.' },
+  ],
+  tips: ['Slightly stale bread soaks up the egg without falling apart.'],
+  substitutions: [{ ingredient: 'milk', with: 'Plant-based milk', note: 'Dairy-free; cook in oil instead of ghee.' }],
+  review: DRAFT,
+});

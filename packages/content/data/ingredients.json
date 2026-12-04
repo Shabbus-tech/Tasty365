@@ -2010,6 +2010,153 @@
       "overrides": {
         "tbsp": 4.8
       }
+    },
+    {
+      "id": "urad_dal",
+      "name": "Urad dal (split black gram)",
+      "aliases": [
+        "urad",
+        "black gram"
+      ],
+      "hindi": "उड़द दाल",
+      "fdcId": 174259,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
+    },
+    {
+      "id": "green_moong",
+      "name": "Whole green moong",
+      "aliases": [
+        "green gram",
+        "sabut moong"
+      ],
+      "hindi": "साबुत मूंग",
+      "fdcId": 174256,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
+    },
+    {
+      "id": "sabudana",
+      "name": "Sabudana (tapioca pearls)",
+      "aliases": [
+        "tapioca",
+        "sago"
+      ],
+      "hindi": "साबूदाना",
+      "fdcId": 169717,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "note": "Made from tapioca (cassava) root, which many Jains avoid.",
+      "aisle": "grains_pulses"
+    },
+    {
+      "id": "jowar_flour",
+      "name": "Jowar flour (sorghum)",
+      "aliases": [
+        "jowar",
+        "sorghum"
+      ],
+      "hindi": "ज्वार का आटा",
+      "fdcId": 168943,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
+    },
+    {
+      "id": "vermicelli",
+      "name": "Vermicelli (wheat seviyan)",
+      "aliases": [
+        "seviyan",
+        "semiya"
+      ],
+      "hindi": "सेवइयां",
+      "fdcId": 169736,
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "note": "USDA dry enriched pasta used for wheat vermicelli.",
+      "aisle": "grains_pulses"
+    },
+    {
+      "id": "fresh_coconut",
+      "name": "Fresh coconut (grated)",
+      "aliases": [
+        "coconut",
+        "nariyal"
+      ],
+      "hindi": "नारियल",
+      "fdcId": 170169,
+      "animal": "none",
+      "allergens": [
+        "tree_nuts"
+      ],
+      "jainExcluded": false,
+      "overrides": {
+        "tbsp": 5,
+        "cup": 80
+      },
+      "note": "Grated fresh coconut: 1 cup ≈ 80 g.",
+      "aisle": "oils_nuts"
+    },
+    {
+      "id": "peanut_butter",
+      "name": "Peanut butter (unsalted)",
+      "aliases": [
+        "peanut butter"
+      ],
+      "hindi": "पीनट बटर",
+      "fdcId": 172470,
+      "animal": "none",
+      "allergens": [
+        "peanuts"
+      ],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 5.3,
+        "tbsp": 16
+      },
+      "aisle": "oils_nuts"
+    },
+    {
+      "id": "baking_soda",
+      "name": "Baking soda",
+      "aliases": [
+        "soda",
+        "eno"
+      ],
+      "hindi": "मीठा सोडा",
+      "fdcId": 175040,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 4.6
+      },
+      "aisle": "spices_pantry"
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cinnamon (ground)",
+      "aliases": [
+        "dalchini"
+      ],
+      "hindi": "दालचीनी",
+      "fdcId": 171320,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "tsp": 2.6
+      },
+      "aisle": "spices_pantry"
     }
   ]
 }

@@ -1,0 +1,38 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'sweet-potato-hash',
+  emoji: '🍠',
+  title: 'Sweet Potato Hash with Eggs',
+  hindiTitle: 'शकरकंद हैश',
+  description: 'Diced sweet potato, peppers and onion pan-roasted with paprika, then topped with eggs cooked right in the pan.',
+  cuisine: 'american',
+  dishType: 'breakfast',
+  mealTypes: ['breakfast', 'dinner'],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['one_pot'],
+  ingredients: [
+    { ingredient: 'sweet_potato', quantity: 2, unit: 'piece', note: 'peeled and diced small' },
+    { ingredient: 'olive_oil', quantity: 1, unit: 'tbsp' },
+    { ingredient: 'onion', quantity: 1, unit: 'piece', note: 'diced' },
+    { ingredient: 'capsicum', quantity: 1, unit: 'piece', note: 'diced' },
+    { ingredient: 'paprika', quantity: 1, unit: 'tsp' },
+    { ingredient: 'salt', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'black_pepper', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'egg', quantity: 4, unit: 'piece' },
+    { ingredient: 'spring_onion', quantity: 1, unit: 'tbsp', optional: true, note: 'sliced' },
+  ],
+  steps: [
+    { text: 'Heat the oil in a wide pan, add the sweet potato and cook covered on medium heat, stirring now and then, until almost tender.', minutes: 8 },
+    { text: 'Add the onion, capsicum, paprika, salt and pepper and cook uncovered until the potato is browned at the edges.', minutes: 6 },
+    { text: 'Make four wells, crack an egg into each, cover and cook until the whites are set.', minutes: 5 },
+    { text: 'Scatter with spring onion and serve straight from the pan.' },
+  ],
+  tips: ['Cut the sweet potato into small, even cubes so it cooks through before it burns.'],
+  substitutions: [{ ingredient: 'egg', with: 'Crumbled paneer or tofu', note: 'Stir in at the end instead of the eggs.' }],
+  review: DRAFT,
+});

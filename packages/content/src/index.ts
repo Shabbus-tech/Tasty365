@@ -133,6 +133,30 @@ import thai_chicken_coconut_soup from './recipes/thai-chicken-coconut-soup';
 import tomato_cheese_soup from './recipes/tomato-cheese-soup';
 
 /** To add a recipe: create src/recipes/<slug>.ts and list it here. */
+// Breakfast collection (Dec 2026)
+import idli from './recipes/idli';
+import dosa_coconut_chutney from './recipes/dosa-coconut-chutney';
+import rava_idli from './recipes/rava-idli';
+import khaman_dhokla from './recipes/khaman-dhokla';
+import vermicelli_upma from './recipes/vermicelli-upma';
+import aloo_paratha from './recipes/aloo-paratha';
+import palak_paratha from './recipes/palak-paratha';
+import sabudana_khichdi from './recipes/sabudana-khichdi';
+import pesarattu from './recipes/pesarattu';
+import rava_appe from './recipes/rava-appe';
+import thalipeeth from './recipes/thalipeeth';
+import anda_paratha from './recipes/anda-paratha';
+import chia_pudding from './recipes/chia-pudding';
+import breakfast_burrito from './recipes/breakfast-burrito';
+import french_toast from './recipes/french-toast';
+import peanut_butter_banana_toast from './recipes/peanut-butter-banana-toast';
+import tofu_scramble from './recipes/tofu-scramble';
+import chickpea_avocado_toast from './recipes/chickpea-avocado-toast';
+import sweet_potato_hash from './recipes/sweet-potato-hash';
+import apple_cinnamon_baked_oats from './recipes/apple-cinnamon-baked-oats';
+import egg_veggie_muffins from './recipes/egg-veggie-muffins';
+import masala_dalia from './recipes/masala-dalia';
+
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -265,6 +289,28 @@ const SOURCES = [
   prawn_tom_yum,
   thai_chicken_coconut_soup,
   tomato_cheese_soup,
+  idli,
+  dosa_coconut_chutney,
+  rava_idli,
+  khaman_dhokla,
+  vermicelli_upma,
+  aloo_paratha,
+  palak_paratha,
+  sabudana_khichdi,
+  pesarattu,
+  rava_appe,
+  thalipeeth,
+  anda_paratha,
+  chia_pudding,
+  breakfast_burrito,
+  french_toast,
+  peanut_butter_banana_toast,
+  tofu_scramble,
+  chickpea_avocado_toast,
+  sweet_potato_hash,
+  apple_cinnamon_baked_oats,
+  egg_veggie_muffins,
+  masala_dalia,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

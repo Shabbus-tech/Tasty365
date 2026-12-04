@@ -1,5 +1,15 @@
 # Changelog
 
+## Breakfast collection (22 recipes)
+
+- **22 new original breakfast recipes** (153 recipes in total), all drafts awaiting review:
+  - Indian: Idli, Dosa with Coconut Chutney, Rava Idli, Khaman Dhokla, Vermicelli Upma, Aloo Paratha, Palak Paratha, Sabudana Khichdi, Pesarattu, Rava Appe, Thalipeeth, Anda Paratha, Masala Dalia.
+  - International: Chia Pudding, Breakfast Burrito, French Toast, Peanut Butter Banana Toast, Tofu Scramble, Chickpea Avocado Toast, Sweet Potato Hash, Apple Cinnamon Baked Oats, Egg Veggie Muffins.
+- **9 new ingredients** from USDA SR Legacy: urad dal, green moong, sabudana, jowar flour, vermicelli, fresh coconut, peanut butter, baking soda and cinnamon.
+- Nutrition, diet, allergens and Jain suitability are derived as usual. Several of the new recipes are Jain-friendly.
+- **Photos**: 18 recipes have credited Wikimedia Commons photos. Rava Appe, Anda Paratha, Masala Dalia and Egg Veggie Muffins have no suitable freely licensed photo yet.
+- Recipes were written for this app; nothing was copied from third-party recipe sites.
+
 ## Fix: users with allergies saw no recipes
 
 - **Bug**: anyone who ticked an allergy (or typed a custom one) saw no recipes, because none of the 131 recipes has had its allergen information checked by the team yet and unchecked recipes were hidden from allergy users.

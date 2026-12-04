@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'apple-cinnamon-baked-oats',
+  emoji: '🍎',
+  title: 'Apple Cinnamon Baked Oats',
+  description: 'Oats, apple, egg and milk baked with cinnamon and walnuts — slice it like cake and keep it for the week.',
+  cuisine: 'american',
+  dishType: 'breakfast',
+  mealTypes: ['breakfast', 'snack'],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 30,
+  difficulty: 'easy',
+  costBand: 'medium',
+  lifestyle: ['meal_prep', 'family'],
+  ingredients: [
+    { ingredient: 'oats', quantity: 160, unit: 'g' },
+    { ingredient: 'milk', quantity: 300, unit: 'ml' },
+    { ingredient: 'egg', quantity: 1, unit: 'piece' },
+    { ingredient: 'apple', quantity: 1, unit: 'piece', note: 'grated, plus a few slices for the top' },
+    { ingredient: 'honey', quantity: 2, unit: 'tbsp' },
+    { ingredient: 'cinnamon', quantity: 1, unit: 'tsp' },
+    { ingredient: 'walnuts', quantity: 30, unit: 'g', note: 'chopped' },
+    { ingredient: 'salt', quantity: 1, unit: 'pinch' },
+  ],
+  steps: [
+    { text: 'Heat the oven to 180 °C and grease a small baking dish.' },
+    { text: 'Whisk the milk, egg, honey, cinnamon and salt. Stir in the oats, grated apple and most of the walnuts.' },
+    { text: 'Pour into the dish, top with apple slices and the remaining walnuts.' },
+    { text: 'Bake until set in the middle and golden on top.', minutes: 30 },
+    { text: 'Cool for 10 minutes before cutting. Keeps in the fridge for 4 days; warm slices before eating.' },
+  ],
+  tips: ['No oven? Cook it covered in a heavy pan on very low heat for 20–25 minutes.'],
+  substitutions: [{ ingredient: 'egg', with: '1 mashed banana', note: 'Egg-free version.' }],
+  review: DRAFT,
+});

@@ -536,6 +536,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cup": 120.0
     }
   },
+  "168943": {
+    "description": "Sorghum flour, whole-grain",
+    "per100g": {
+      "kcal": 359.0,
+      "protein": 8.43,
+      "carbs": 76.64,
+      "fat": 3.34,
+      "fibre": 6.6,
+      "sugar": 1.94,
+      "sodiumMg": 3.0,
+      "satFat": 0.528
+    },
+    "micros": {
+      "cholesterolMg": null,
+      "transFat": 0.004,
+      "monoFat": 0.943,
+      "polyFat": 1.403,
+      "potassiumMg": 324.0,
+      "calciumMg": 12.0,
+      "ironMg": 3.14,
+      "magnesiumMg": 123.0,
+      "phosphorusMg": 278.0,
+      "zincMg": 1.63,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 0.8,
+      "vitaminDUg": null,
+      "vitaminEMg": 0.5,
+      "vitaminKUg": 6.4,
+      "thiaminMg": 0.329,
+      "riboflavinMg": 0.061,
+      "niacinMg": 4.496,
+      "vitaminB6Mg": 0.325,
+      "folateUg": 25.0,
+      "vitaminB12Ug": null
+    },
+    "portions": {
+      "cup": 121.0
+    }
+  },
   "169094": {
     "description": "Olives, ripe, canned (small-extra large)",
     "per100g": {
@@ -1444,6 +1483,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cup": 167.0
     }
   },
+  "169717": {
+    "description": "Tapioca, pearl, dry",
+    "per100g": {
+      "kcal": 358.0,
+      "protein": 0.19,
+      "carbs": 88.69,
+      "fat": 0.02,
+      "fibre": 0.9,
+      "sugar": 3.35,
+      "sodiumMg": 1.0,
+      "satFat": 0.005
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": null,
+      "monoFat": 0.005,
+      "polyFat": 0.003,
+      "potassiumMg": 11.0,
+      "calciumMg": 20.0,
+      "ironMg": 1.58,
+      "magnesiumMg": 1.0,
+      "phosphorusMg": 7.0,
+      "zincMg": 0.12,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.0,
+      "vitaminKUg": 0.0,
+      "thiaminMg": 0.004,
+      "riboflavinMg": 0.0,
+      "niacinMg": 0.0,
+      "vitaminB6Mg": 0.008,
+      "folateUg": 4.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 152.0
+    }
+  },
   "169736": {
     "description": "Pasta, dry, enriched",
     "per100g": {
@@ -2211,6 +2289,47 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     },
     "portions": {
       "oz": 28.35
+    }
+  },
+  "170169": {
+    "description": "Nuts, coconut meat, raw",
+    "per100g": {
+      "kcal": 354.0,
+      "protein": 3.33,
+      "carbs": 15.23,
+      "fat": 33.49,
+      "fibre": 9.0,
+      "sugar": 6.23,
+      "sodiumMg": 20.0,
+      "satFat": 29.698
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": null,
+      "monoFat": 1.425,
+      "polyFat": 0.366,
+      "potassiumMg": 356.0,
+      "calciumMg": 14.0,
+      "ironMg": 2.43,
+      "magnesiumMg": 32.0,
+      "phosphorusMg": 113.0,
+      "zincMg": 1.1,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 3.3,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.24,
+      "vitaminKUg": 0.2,
+      "thiaminMg": 0.066,
+      "riboflavinMg": 0.02,
+      "niacinMg": 0.54,
+      "vitaminB6Mg": 0.054,
+      "folateUg": 26.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup, shredded": 80.0,
+      "medium": 397.0,
+      "piece (2\" x 2\" x 1/2\")": 45.0
     }
   },
   "170172": {
@@ -4386,6 +4505,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "fl oz": 30.6
     }
   },
+  "172470": {
+    "description": "Peanut butter, smooth style, without salt",
+    "per100g": {
+      "kcal": 598.0,
+      "protein": 22.21,
+      "carbs": 22.31,
+      "fat": 51.36,
+      "fibre": 5.0,
+      "sugar": 10.49,
+      "sodiumMg": 17.0,
+      "satFat": 10.325
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.075,
+      "monoFat": 25.941,
+      "polyFat": 12.535,
+      "potassiumMg": 558.0,
+      "calciumMg": 49.0,
+      "ironMg": 1.74,
+      "magnesiumMg": 168.0,
+      "phosphorusMg": 335.0,
+      "zincMg": 2.51,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 9.1,
+      "vitaminKUg": 0.3,
+      "thiaminMg": 0.15,
+      "riboflavinMg": 0.192,
+      "niacinMg": 13.112,
+      "vitaminB6Mg": 0.441,
+      "folateUg": 87.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "tbsp": 16.0,
+      "cup": 258.0
+    }
+  },
   "172475": {
     "description": "Tofu, raw, firm, prepared with calcium sulfate",
     "per100g": {
@@ -5080,6 +5239,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 13.0
     }
   },
+  "174259": {
+    "description": "Mungo beans, mature seeds, raw",
+    "per100g": {
+      "kcal": 341.0,
+      "protein": 25.21,
+      "carbs": 58.99,
+      "fat": 1.64,
+      "fibre": 18.3,
+      "sugar": null,
+      "sodiumMg": 38.0,
+      "satFat": 0.114
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.085,
+      "polyFat": 1.071,
+      "potassiumMg": 983.0,
+      "calciumMg": 138.0,
+      "ironMg": 7.57,
+      "magnesiumMg": 267.0,
+      "phosphorusMg": 379.0,
+      "zincMg": 3.35,
+      "vitaminAUg": 1.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.273,
+      "riboflavinMg": 0.254,
+      "niacinMg": 1.447,
+      "vitaminB6Mg": 0.281,
+      "folateUg": 216.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 207.0
+    }
+  },
   "174277": {
     "description": "Soy sauce made from soy and wheat (shoyu)",
     "per100g": {
@@ -5279,6 +5477,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "pita, large (6-1/2\" dia)": 60.0,
       "pita, small  (4\" dia)": 28.0
+    }
+  },
+  "175040": {
+    "description": "Leavening agents, baking soda",
+    "per100g": {
+      "kcal": 0.0,
+      "protein": 0.0,
+      "carbs": 0.0,
+      "fat": 0.0,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 27360.0,
+      "satFat": 0.0
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": null,
+      "monoFat": 0.0,
+      "polyFat": 0.0,
+      "potassiumMg": 0.0,
+      "calciumMg": 0.0,
+      "ironMg": 0.0,
+      "magnesiumMg": 0.0,
+      "phosphorusMg": 0.0,
+      "zincMg": 0.0,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.0,
+      "vitaminKUg": 0.0,
+      "thiaminMg": 0.0,
+      "riboflavinMg": 0.0,
+      "niacinMg": 0.0,
+      "vitaminB6Mg": 0.0,
+      "folateUg": 0.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "tsp": 4.6
     }
   },
   "175122": {

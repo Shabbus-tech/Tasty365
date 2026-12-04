@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'idli',
+  emoji: '⚪',
+  title: 'Soft Idli',
+  hindiTitle: 'इडली',
+  description: 'Steamed rice and urad dal cakes from a naturally fermented batter — light, soft and easy on the stomach.',
+  cuisine: 'tamil',
+  dishType: 'breakfast',
+  mealTypes: ['breakfast'],
+  servings: 4,
+  prepMinutes: 20,
+  cookMinutes: 15,
+  soakHours: 5,
+  difficulty: 'medium',
+  costBand: 'low',
+  lifestyle: ['meal_prep', 'tiffin', 'family'],
+  ingredients: [
+    { ingredient: 'rice', quantity: 200, unit: 'g', note: 'idli or parboiled rice' },
+    { ingredient: 'urad_dal', quantity: 70, unit: 'g' },
+    { ingredient: 'salt', quantity: 1, unit: 'tsp' },
+    { ingredient: 'water', quantity: 300, unit: 'ml', note: 'for grinding, as needed' },
+    { ingredient: 'cooking_oil', quantity: 1, unit: 'tsp', note: 'to grease the moulds' },
+  ],
+  steps: [
+    { text: 'Wash the rice and urad dal separately and soak each in plenty of water for 4–5 hours.' },
+    { text: 'Grind the urad dal with a little water until light and fluffy. Grind the rice to a slightly coarse paste. Mix both with the salt.', minutes: 15 },
+    { text: 'Cover and leave in a warm place for 8–12 hours, until the batter has risen and smells slightly sour.' },
+    { text: 'Grease the idli moulds, fill them three-quarters full and steam for 10–12 minutes, until a toothpick comes out clean.', minutes: 12 },
+    { text: 'Rest for 2 minutes, then run a wet spoon around each idli to release it. Serve hot with sambar or chutney.' },
+  ],
+  tips: ['In cold weather, keep the batter in a switched-off oven with the light on so it ferments.'],
+  substitutions: [{ ingredient: 'rice', with: 'Idli rava', note: 'Use the same weight; soak for 1 hour instead of grinding.' }],
+  review: DRAFT,
+});

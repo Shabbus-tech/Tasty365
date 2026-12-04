@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'chickpea-avocado-toast',
+  emoji: '🥑',
+  title: 'Smashed Chickpea & Avocado Toast',
+  description: 'Chickpeas and avocado mashed with lemon and chilli flakes on whole-wheat toast — vegan, filling and ready in 10 minutes.',
+  cuisine: 'mediterranean',
+  dishType: 'breakfast',
+  mealTypes: ['breakfast', 'snack'],
+  servings: 2,
+  prepMinutes: 10,
+  cookMinutes: 3,
+  difficulty: 'easy',
+  costBand: 'medium',
+  lifestyle: ['beginner_friendly'],
+  ingredients: [
+    { ingredient: 'wholewheat_bread', quantity: 4, unit: 'piece' },
+    { ingredient: 'canned_chickpeas', quantity: 120, unit: 'g', note: 'drained' },
+    { ingredient: 'avocado', quantity: 1, unit: 'piece' },
+    { ingredient: 'lemon_juice', quantity: 15, unit: 'ml' },
+    { ingredient: 'olive_oil', quantity: 1, unit: 'tsp' },
+    { ingredient: 'salt', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'black_pepper', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'red_chili_flakes', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'tomato', quantity: 1, unit: 'piece', note: 'sliced, optional', optional: true },
+  ],
+  steps: [
+    { text: 'Toast the bread.', minutes: 3 },
+    { text: 'Mash the chickpeas roughly with a fork, then mash in the avocado, lemon juice, olive oil, salt and pepper.' },
+    { text: 'Spread thickly on the toast, add tomato slices if you like and finish with chilli flakes.' },
+  ],
+  tips: ['Leave some chickpeas whole for texture.'],
+  substitutions: [{ ingredient: 'avocado', with: 'Hummus', note: 'When avocados aren’t ripe.' }],
+  review: DRAFT,
+});

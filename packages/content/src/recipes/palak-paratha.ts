@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'palak-paratha',
+  emoji: '🥬',
+  title: 'Palak Paratha',
+  hindiTitle: 'पालक पराठा',
+  description: 'Soft green flatbreads with spinach kneaded into the dough — an easy way to add greens to breakfast or the lunch box.',
+  cuisine: 'punjabi',
+  dishType: 'breakfast',
+  mealTypes: ['breakfast', 'lunch'],
+  servings: 4,
+  prepMinutes: 20,
+  cookMinutes: 20,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['tiffin', 'family'],
+  ingredients: [
+    { ingredient: 'wheat_flour', quantity: 2, unit: 'cup' },
+    { ingredient: 'spinach', quantity: 150, unit: 'g', note: 'blanched and puréed' },
+    { ingredient: 'green_chili', quantity: 1, unit: 'piece' },
+    { ingredient: 'cumin_seeds', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'salt', quantity: 0.75, unit: 'tsp' },
+    { ingredient: 'water', quantity: 40, unit: 'ml', note: 'only if needed' },
+    { ingredient: 'ghee', quantity: 1.5, unit: 'tbsp', note: 'for cooking' },
+  ],
+  steps: [
+    { text: 'Blanch the spinach in boiling water for 1 minute, cool in cold water and blend with the green chilli to a smooth purée.', minutes: 3 },
+    { text: 'Knead the flour, cumin, salt and spinach purée into a soft dough, adding water only if needed. Rest for 15 minutes.' },
+    { text: 'Divide into 8 balls and roll each into a 6-inch circle.' },
+    { text: 'Cook on a hot tawa, turning once, then brush with a little ghee and cook until light brown spots appear.', minutes: 2 },
+    { text: 'Serve warm with curd, pickle or a dal.' },
+  ],
+  tips: ['Blanching keeps the colour bright green; don’t cook the spinach longer than a minute.'],
+  substitutions: [{ ingredient: 'ghee', with: 'Cooking oil', note: 'Dairy-free.' }],
+  review: DRAFT,
+});
