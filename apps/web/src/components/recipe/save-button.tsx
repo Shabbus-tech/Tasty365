@@ -44,7 +44,7 @@ export function SaveButton({ slug, title, compact = false }: { slug: string; tit
   }
   if (!signedIn) {
     return (
-      <Link href={`/login?next=/recipes/${slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
+      <Link href={`/login?next=/recipes/${slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
         <Heart size={18} aria-hidden /> Sign in to save
       </Link>
     );
@@ -60,7 +60,7 @@ export function SaveButton({ slug, title, compact = false }: { slug: string; tit
           const r = await toggle(slug);
           if (r && !r.ok && r.limit) setPaywall(true);
         }}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-sm font-semibold ring-1 transition-colors ${
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold ring-1 transition-colors ${
           isSaved ? "bg-secondary-soft text-primary ring-primary" : "bg-surface text-primary ring-border hover:bg-surface-muted"
         }`}
       >

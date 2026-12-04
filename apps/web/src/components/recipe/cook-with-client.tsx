@@ -47,7 +47,7 @@ export function CookWithClient() {
     : PICKABLE.filter((i) => POPULAR.includes(i.id));
 
   const chip = (active: boolean) =>
-    `inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition-colors ${active ? "bg-primary text-on-primary ring-primary" : "bg-surface ring-border hover:ring-secondary"}`;
+    `inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition-colors ${active ? "bg-primary text-on-primary ring-primary" : "bg-surface ring-border hover:ring-text-subtle"}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[22rem_1fr]">
@@ -70,7 +70,7 @@ export function CookWithClient() {
         <label className="relative block">
           <span className="sr-only">Search ingredients</span>
           <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-subtle" size={18} aria-hidden />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: lauki, paneer, chicken…" className="w-full rounded-full border border-border bg-surface py-3 pl-11 pr-4 outline-none focus:border-primary" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: lauki, paneer, chicken…" className="w-full rounded-full border border-border bg-surface py-3 pl-11 pr-4 outline-none focus:border-text" />
         </label>
         {query ? (
           <ul className="flex flex-wrap gap-2" aria-label="Matching ingredients">
@@ -90,7 +90,7 @@ export function CookWithClient() {
               </ul>
             </div>
             {GROUPS.map((g) => (
-              <details key={g} className="rounded-lg bg-surface-muted p-3">
+              <details key={g} className="rounded-2xl bg-surface-muted p-3">
                 <summary className="cursor-pointer text-sm font-semibold">{AISLE_LABELS[g as keyof typeof AISLE_LABELS]}</summary>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {PICKABLE.filter((i) => i.aisle === g).map((i) => (

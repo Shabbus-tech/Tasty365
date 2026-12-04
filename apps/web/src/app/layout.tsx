@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter } from "next/font/google";
 import { brand } from "@tasty365/core";
 import { colors, cssVariables } from "@tasty365/design";
 import { SiteHeader, MobileTabBar } from "@/components/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
 
 export const metadata: Metadata = {
   title: { default: `${brand.name} — ${brand.tagline}`, template: `%s · ${brand.name}` },
@@ -23,19 +27,19 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`h-full antialiased ${inter.variable} ${fraunces.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: cssVariables() }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2"
         >
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto w-full max-w-[1120px] flex-1 px-4 pb-6 pt-6 md:px-6 md:pb-12">
+        <main id="main" className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-8 pt-4 md:px-8 md:pb-16 md:pt-8">
           {children}
         </main>
         <SiteFooter />

@@ -1,23 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Clock, Leaf, Refrigerator, Search, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Refrigerator, Search, Sparkles } from "lucide-react";
 import { RECIPES } from "@tasty365/content";
 import { Greeting } from "@/components/greeting";
-import { BannerCarousel, type Banner } from "@/components/home/banner-carousel";
 import { CategoryBubbles } from "@/components/home/category-bubbles";
 import { ComingUp } from "@/components/home/coming-up";
+import { RecipeRow, pickRecipes } from "@/components/home/recipe-row";
 import { TodayPlate } from "@/components/home/today-plate";
 
-const count = (pred: (r: (typeof RECIPES)[number]) => boolean) => RECIPES.filter(pred).length;
-
-const HERO: Banner[] = [
-  { title: "Healthy food, made at home", text: `${RECIPES.length} recipes with honest, calculated nutrition.`, href: "/discover", image: "/recipe-photos/mediterranean-chickpea-salad.jpg", cta: "Explore recipes" },
-  { title: "Soups for every diet", text: `${count((r) => r.dishType === "soup")} soups — vegan, veg and non-veg.`, href: "/discover?type=soup", image: "/recipe-photos/tomato-basil-soup.jpg", cta: "See soups" },
-  { title: "Diet & healthy salads", text: `${count((r) => r.dishType === "salad")} fresh salads from India and the world.`, href: "/discover?type=salad", image: "/recipe-photos/greek-salad.jpg", cta: "See salads" },
-];
-
-const SPOTLIGHT: Banner[] = [
-  { title: "Plan your week in minutes", text: "Meal plans with an automatic grocery list to share on WhatsApp.", href: "/planner", image: "/recipe-photos/vegetable-khichdi.jpg", cta: "Open planner" },
-  { title: "High-protein dinners", text: "Tikka, dal, paneer and more — all with protein per serving.", href: "/discover?tag=high_protein&meal=dinner", image: "/recipe-photos/chicken-tikka.jpg", cta: "Get inspired" },
+const ROWS = [
+  { id: "row-quick", title: "Quick weeknight dinners", subtitle: "On the table in 30 minutes or less", href: "/discover?meal=dinner&time=30", match: (r: (typeof RECIPES)[number]) => r.mealTypes.includes("dinner") && r.totalMinutes <= 30 },
+  { id: "row-protein", title: "High in protein", subtitle: "Dal, paneer, eggs, chicken and more", href: "/discover?tag=high_protein", match: (r: (typeof RECIPES)[number]) => r.healthTags.includes("high_protein") },
+  { id: "row-breakfast", title: "Good morning", subtitle: "Idli, parathas, oats and eggs", href: "/discover?meal=breakfast", match: (r: (typeof RECIPES)[number]) => r.dishType === "breakfast" },
+  { id: "row-smoothies", title: "Smoothies", subtitle: "Blended fruit, no added sugar", href: "/discover?type=smoothie", match: (r: (typeof RECIPES)[number]) => r.dishType === "smoothie" },
+  { id: "row-soups", title: "Bowls of comfort", subtitle: "Soups for every diet", href: "/discover?type=soup", match: (r: (typeof RECIPES)[number]) => r.dishType === "soup" },
 ];
 
 const SHORTCUTS = [
@@ -28,77 +24,74 @@ const SHORTCUTS = [
 ];
 
 export default function HomePage() {
+  const [first, second, ...rest] = ROWS.map((row) => ({ ...row, recipes: pickRecipes(RECIPES, row.match) }));
   return (
-    <div className="space-y-8">
-      {/* Hero: greeting + search, then banners and categories on a curved royal-blue band. */}
-      <section className="-mx-4 -mt-6 md:mx-0 md:mt-0">
-        <div className="space-y-4 px-4 pt-6 md:px-0 md:pt-0">
-          <div className="space-y-1">
-            <Greeting />
-            <h1 className="text-2xl font-bold tracking-tight md:text-4xl">What shall we cook today?</h1>
-          </div>
-          <form action="/discover" role="search" className="relative">
-            <label htmlFor="home-search" className="sr-only">Search recipes</label>
-            <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-subtle" size={18} aria-hidden />
-            <input
-              id="home-search"
-              name="q"
-              type="search"
-              placeholder="Search dal, paneer, soup, chicken…"
-              className="w-full rounded-full border border-border bg-surface py-3 pl-11 pr-4 shadow-sm outline-none focus:border-primary"
-            />
-          </form>
+    <div className="space-y-14 md:space-y-20">
+      <section className="space-y-6 pt-2 md:pt-6">
+        <div className="space-y-2">
+          <Greeting />
+          <h1 className="max-w-3xl text-[34px] leading-[1.08] text-text md:text-6xl">What shall we cook today?</h1>
+          <p className="max-w-xl text-text-muted md:text-lg">{RECIPES.length} healthy recipes from India and around the world, with honest nutrition.</p>
         </div>
-
-        <div className="relative mt-4">
-          {/* The curved band sits behind the lower half of the banner and the category circles. */}
-          <div aria-hidden className="absolute inset-x-0 bottom-0 top-16 rounded-t-[50%_2.5rem] rounded-b-[50%_2.5rem] bg-primary md:top-24 md:rounded-2xl" />
-          <div className="relative space-y-5 px-4 pb-8 md:px-6">
-            <BannerCarousel banners={HERO} label="Featured collections" onDark />
-            <CategoryBubbles />
-            <p className="text-center">
-              <Link href="/explore" className="inline-block rounded-full bg-surface/15 px-4 py-1.5 text-sm font-semibold text-on-primary ring-1 ring-on-primary/40 hover:bg-surface/25">
-                All categories →
-              </Link>
-            </p>
-          </div>
-        </div>
+        <form action="/discover" role="search" className="relative max-w-2xl">
+          <label htmlFor="home-search" className="sr-only">Search recipes</label>
+          <Search className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-text-subtle" size={20} aria-hidden />
+          <input
+            id="home-search"
+            name="q"
+            type="search"
+            placeholder="Search dal, paneer, smoothies, chicken…"
+            className="h-14 w-full rounded-full bg-surface-muted pl-13 pr-5 text-base outline-none ring-1 ring-transparent transition focus:bg-surface focus:ring-text"
+          />
+        </form>
+        <CategoryBubbles />
       </section>
 
-      <section aria-labelledby="plate" className="space-y-4">
+      <section aria-labelledby="plate" className="space-y-5">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="plate" className="text-xl font-bold">Today&rsquo;s plate</h2>
-          <Link href="/what-can-i-cook" className="text-sm font-semibold text-primary">Cook with what I have →</Link>
+          <h2 id="plate" className="font-display text-2xl text-text md:text-[28px]">Today&rsquo;s plate</h2>
+          <Link href="/what-can-i-cook" className="text-sm font-semibold text-text hover:underline">Cook with what I have →</Link>
         </div>
         <TodayPlate />
       </section>
 
-      <section aria-labelledby="festive" className="space-y-4">
-        <h2 id="festive" className="text-xl font-bold">Seasons &amp; festivals</h2>
+      <RecipeRow {...first!} />
+      <RecipeRow {...second!} />
+
+      <section aria-labelledby="planner-feature">
+        <Link href="/planner" className="group relative block overflow-hidden rounded-3xl">
+          <Image src="/recipe-photos/vegetable-khichdi.jpg" alt="" fill sizes="(min-width: 1200px) 1136px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+          <span className="relative flex min-h-72 flex-col justify-end gap-3 p-6 text-on-primary md:min-h-96 md:max-w-lg md:p-12">
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] opacity-90">Meal planner</span>
+            <span id="planner-feature" className="font-display text-3xl leading-tight md:text-5xl">Plan your week in minutes</span>
+            <span className="opacity-90">Drag recipes into your week and get a grocery list to share on WhatsApp.</span>
+            <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-surface px-5 py-2.5 text-sm font-semibold text-text">
+              Open planner <ArrowRight size={16} aria-hidden />
+            </span>
+          </span>
+        </Link>
+      </section>
+
+      {rest.map((row) => <RecipeRow key={row.id} {...row} />)}
+
+      <section aria-labelledby="festive" className="space-y-5">
+        <h2 id="festive" className="font-display text-2xl text-text md:text-[28px]">Seasons &amp; festivals</h2>
         <ComingUp />
       </section>
 
-      <section aria-labelledby="shortcuts" className="space-y-4">
-        <h2 id="shortcuts" className="text-xl font-bold">Healthy shortcuts</h2>
-        <ul className="grid grid-cols-4 gap-2 md:gap-4">
+      <section aria-labelledby="shortcuts" className="space-y-5">
+        <h2 id="shortcuts" className="font-display text-2xl text-text md:text-[28px]">Healthy shortcuts</h2>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {SHORTCUTS.map(({ label, icon: Icon, href }) => (
             <li key={label}>
-              <Link href={href} className="flex h-full flex-col items-center gap-2 rounded-2xl bg-surface p-3 text-center shadow-sm ring-1 ring-border hover:ring-secondary md:p-4">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent-text">
-                  <Icon size={20} aria-hidden />
-                </span>
-                <span className="text-xs font-semibold md:text-sm">{label}</span>
+              <Link href={href} className="flex h-full items-center gap-3 rounded-2xl bg-surface-muted p-4 transition-colors hover:bg-secondary-soft">
+                <Icon size={20} className="shrink-0 text-text" aria-hidden />
+                <span className="text-sm font-semibold">{label}</span>
               </Link>
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="spotlight" className="space-y-4">
-        <h2 id="spotlight" className="flex items-center gap-2 text-xl font-bold">
-          <Leaf size={20} className="text-fresh" aria-hidden /> In the spotlight
-        </h2>
-        <BannerCarousel banners={SPOTLIGHT} label="In the spotlight" />
       </section>
     </div>
   );

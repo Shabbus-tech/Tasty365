@@ -10,7 +10,7 @@ export default function SeasonalPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Festivals &amp; seasons</h1>
+        <h1 className="text-4xl text-text md:text-5xl">Festivals &amp; seasons</h1>
         <p className="text-text-muted">Cook with what&rsquo;s fresh in the market, and plan ahead for the next festival.</p>
       </header>
       <SeasonalClient />

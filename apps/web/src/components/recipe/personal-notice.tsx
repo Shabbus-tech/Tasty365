@@ -12,10 +12,10 @@ export function PersonalNotice({ recipe }: { recipe: Recipe }) {
   return (
     <div className="space-y-2">
       {warnings.map((w) => (
-        <p key={w} role="alert" className="rounded-md bg-danger-soft px-4 py-3 text-sm font-medium text-danger">{w}</p>
+        <p key={w} role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-medium text-danger">{w}</p>
       ))}
       {notes.map((w) => (
-        <p key={w} className="rounded-md bg-secondary-soft px-4 py-3 text-sm text-primary">{w}</p>
+        <p key={w} className="rounded-xl bg-secondary-soft px-4 py-3 text-sm text-primary">{w}</p>
       ))}
     </div>
   );

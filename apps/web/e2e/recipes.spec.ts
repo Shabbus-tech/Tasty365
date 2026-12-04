@@ -102,7 +102,7 @@ test.describe("signed in", () => {
 test("salads collection: international salads with calculated nutrition", async ({ page }) => {
   await mockSupabase(page);
   await page.goto("/");
-  await page.getByRole("link", { name: /Diet & healthy salads/ }).click();
+  await page.getByRole("navigation", { name: "Browse categories" }).getByRole("link", { name: "Salads", exact: true }).click();
   await expect(page).toHaveURL(/type=salad/);
   await expect(page.getByText(/^22 recipes/)).toBeVisible();
   for (const name of ["Greek Salad", "Caprese Salad", "Tabbouleh", "Protein Power Salad", "Fattoush"]) {
@@ -116,7 +116,7 @@ test("salads collection: international salads with calculated nutrition", async 
 test("soups collection and a new international recipe", async ({ page }) => {
   await mockSupabase(page);
   await page.goto("/discover");
-  await page.getByRole("button", { name: "🍲 Soups" }).click();
+  await page.getByRole("button", { name: "Soups", exact: true }).click();
   await expect(page).toHaveURL(/type=soup/);
   await expect(page.getByText(/^48 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Miso Tofu Soup/ })).toBeVisible();

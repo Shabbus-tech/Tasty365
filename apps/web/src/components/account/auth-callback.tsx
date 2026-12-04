@@ -57,7 +57,7 @@ export function AuthCallback() {
       {error ? (
         <>
           <Notice tone="error">{error}</Notice>
-          <Link href="/login" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary">
+          <Link href="/login" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">
             Back to sign in
           </Link>
         </>

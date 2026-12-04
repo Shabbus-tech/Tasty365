@@ -19,7 +19,7 @@ export function JourneyClient() {
     return (
       <div className="space-y-3 rounded-xl bg-surface p-6 ring-1 ring-border">
         <p className="text-text-muted">Sign in to track the meals you cook, your streaks and milestones.</p>
-        <Link href="/login?next=/journey" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary">Sign in</Link>
+        <Link href="/login?next=/journey" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">Sign in</Link>
       </div>
     );
   return <Journey />;

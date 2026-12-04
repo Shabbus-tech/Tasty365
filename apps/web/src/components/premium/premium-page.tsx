@@ -56,7 +56,7 @@ export function PremiumPage() {
         <p className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent-text">
           <Crown size={16} aria-hidden /> {brand.name} Premium
         </p>
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">Plan your whole week, effortlessly</h1>
+        <h1 className="text-4xl text-text md:text-5xl">Plan your whole week, effortlessly</h1>
         <p className="text-text-muted">Personal weekly meal plans, unlimited saved recipes and nutrition filters — for less than a cup of chai a week.</p>
       </header>
 
@@ -94,7 +94,7 @@ export function PremiumPage() {
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setPlan(p.id)}
-                    className={`relative rounded-xl p-5 text-left ring-1 transition-colors ${selected ? "bg-secondary-soft ring-2 ring-primary" : "bg-surface ring-border hover:ring-secondary"}`}
+                    className={`relative rounded-xl p-5 text-left ring-1 transition-colors ${selected ? "bg-secondary-soft ring-2 ring-primary" : "bg-surface ring-border hover:ring-text-subtle"}`}
                   >
                     {p.id === "annual" && (
                       <span className="absolute -top-3 right-4 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-on-accent">Best value</span>
@@ -116,12 +116,12 @@ export function PremiumPage() {
             ) : !signedIn ? (
               <Link
                 href="/login?next=/premium"
-                className="flex min-h-12 w-full items-center justify-center rounded-md bg-primary text-sm font-semibold text-on-primary hover:bg-primary-pressed"
+                className="flex min-h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary hover:bg-primary-pressed"
               >
                 Sign in to join the Premium waitlist
               </Link>
             ) : joined === plan ? (
-              <p role="status" className="flex items-center justify-center gap-2 rounded-md bg-secondary-soft p-4 font-semibold text-primary">
+              <p role="status" className="flex items-center justify-center gap-2 rounded-xl bg-secondary-soft p-4 font-semibold text-primary">
                 <Check size={18} aria-hidden /> You’re on the waitlist for the {PLANS.find((p) => p.id === plan)?.label.toLowerCase()} plan. We’ll email you when Premium launches.
               </p>
             ) : (

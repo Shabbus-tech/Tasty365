@@ -9,7 +9,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Contact us</h1>
+        <h1 className="text-4xl text-text md:text-5xl">Contact us</h1>
         <p className="text-text-muted">
           Questions, feedback, a recipe idea or a problem? Send us a message and we&rsquo;ll reply by email. You might find a quick
           answer in the <Link href="/faq" className="font-semibold text-primary underline">FAQ</Link>.

@@ -49,7 +49,7 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
   return (
     <section aria-labelledby="ingredients" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="ingredients" className="text-xl font-semibold">
+        <h2 id="ingredients" className="font-display text-3xl text-text">
           Ingredients
         </h2>
         <div className="flex items-center gap-2" role="group" aria-label="Servings">
@@ -84,13 +84,13 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
             <ShoppingBasket size={16} aria-hidden /> {adding ? "Adding…" : "Add to grocery list"}
           </Button>
         ) : (
-          <Link href={`/login?next=/recipes/${recipe.slug}`} className="inline-flex min-h-9 items-center gap-2 rounded-md px-3 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
+          <Link href={`/login?next=/recipes/${recipe.slug}`} className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
             <ShoppingBasket size={16} aria-hidden /> Sign in to add to your list
           </Link>
         )}
       </div>
       {added && (
-        <p role="status" className={`rounded-md px-4 py-2 text-sm ${"error" in added ? "bg-danger-soft text-danger" : "bg-secondary-soft text-primary"}`}>
+        <p role="status" className={`rounded-xl px-4 py-2 text-sm ${"error" in added ? "bg-danger-soft text-danger" : "bg-secondary-soft text-primary"}`}>
           {"error" in added ? (
             added.error
           ) : (
@@ -101,9 +101,9 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
           )}
         </p>
       )}
-      <ul className="divide-y divide-border rounded-lg bg-surface ring-1 ring-border">
+      <ul className="divide-y divide-border border-y border-border">
         {recipe.ingredients.map((l, i) => (
-          <li key={i} className="grid grid-cols-[7rem_1fr] gap-3 px-4 py-3 text-sm sm:grid-cols-[9rem_1fr]">
+          <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3.5 text-[15px] sm:grid-cols-[8rem_1fr]">
             <span className="font-semibold tabular-nums">{amount(l)}</span>
             <span>
               {l.name}

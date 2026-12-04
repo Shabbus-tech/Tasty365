@@ -1,41 +1,44 @@
 /**
  * Tasty365 design tokens — the single source of truth for web and mobile.
  * Web turns these into CSS variables (see cssVariables); mobile reads them directly.
- * Brand colours from the Tasty365 logo: royal blue, amber-orange and leaf green (decision D24). Dark mode is deferred.
+ *
+ * Design direction (decision D29, Dec 2026): calm, photo-led and editorial. Warm
+ * near-black ink on white with soft warm greys; the logo's royal blue and amber are
+ * kept as small brand accents rather than large fills. Dark mode is deferred.
  */
 
 export const palette = {
-  // From the Tasty365 logo (bowl and "Tasty" wordmark).
-  royal900: '#0E1F6B',
-  royal700: '#17309A', // primary — logo deep royal blue
-  royal500: '#3654D1', // lighter royal for highlights, borders, icons
-  royal100: '#E4E9FB',
-  royal50: '#F4F6FE',
-  // From the logo's steam and "365" (amber → orange).
-  amber400: '#F7B21A',
-  orange500: '#F29111', // accent — decorative fills only (fails contrast as text)
-  amber800: '#A04F05', // amber-toned text that passes AA on white
-  amber50: '#FFF6E5',
-  // From the logo's leaves.
-  leaf600: '#357A1A',
+  // Ink and warm neutrals (the main UI colours).
+  ink900: '#1D1B18', // text and primary buttons
+  ink700: '#3B3833', // pressed / hover on primary
+  ink600: '#57534C', // muted text
+  ink400: '#6B665E', // subtle text (passes AA on white and cream)
+  line: '#ECE8E1',
+  cream100: '#F1EEE8', // chips, selected rows
+  cream50: '#F8F6F2', // soft sections and panels
   white: '#FFFFFF',
-  line: '#E2E6F2',
-  ink900: '#101A3D',
-  ink600: '#475273',
-  ink400: '#5F6A88',
+  // Brand accents from the Tasty365 logo.
+  royal700: '#17309A',
+  royal500: '#3654D1',
+  amber400: '#F7B21A',
+  orange500: '#F29111', // decorative fills only (fails contrast as text)
+  amber800: '#A04F05', // amber-toned text that passes AA
+  amber50: '#FDF5E7',
+  leaf600: '#357A1A',
   red600: '#B3261E',
   red50: '#FCEEEE',
   vegGreen: '#2E8B3A', // Indian veg mark (regulatory convention, not brand)
   nonVegRed: '#A0352B', // Indian non-veg mark
 } as const;
 
-/** Brand: white, deep royal blue (primary) and amber-orange (accent), from the logo. */
+/** Calm neutral UI with brand accents (see header). */
 export const colors = {
-  primary: palette.royal700,
-  primaryPressed: palette.royal900,
+  primary: palette.ink900,
+  primaryPressed: palette.ink700,
   onPrimary: palette.white,
+  brand: palette.royal700,
   secondary: palette.royal500,
-  secondarySoft: palette.royal100,
+  secondarySoft: palette.cream100,
   accent: palette.orange500,
   accentLight: palette.amber400,
   accentSoft: palette.amber50,
@@ -44,7 +47,7 @@ export const colors = {
   fresh: palette.leaf600,
   background: palette.white,
   surface: palette.white,
-  surfaceMuted: palette.royal50,
+  surfaceMuted: palette.cream50,
   border: palette.line,
   text: palette.ink900,
   textMuted: palette.ink600,
@@ -71,8 +74,9 @@ export const spacing = {
 export const radius = {
   sm: 8,
   md: 12,
-  lg: 16, // cards
-  xl: 24,
+  lg: 16,
+  xl: 20, // photo cards
+  '2xl': 28,
   pill: 999,
 } as const;
 

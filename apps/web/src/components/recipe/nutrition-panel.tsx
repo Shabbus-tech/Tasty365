@@ -5,9 +5,9 @@ const pct = (v: number | null) => (v === null ? "–" : `${v}%`);
 export function NutritionPanel({ recipe }: { recipe: Recipe }) {
   const n = recipe.nutrition;
   return (
-    <section aria-labelledby="nutrition" className="rounded-lg bg-surface p-5 ring-1 ring-border">
-      <h2 id="nutrition" className="text-lg font-semibold">
-        Nutrition <span className="text-sm font-normal text-text-muted">estimated · per serving · serves {n.servings}{n.approximations.length > 0 ? " · approximate" : ""}</span>
+    <section aria-labelledby="nutrition" className="rounded-3xl bg-surface-muted p-6">
+      <h2 id="nutrition" className="font-display text-2xl text-text">
+        Nutrition <span className="mt-1 block font-sans text-xs font-normal tracking-normal text-text-muted">estimated · per serving · serves {n.servings}{n.approximations.length > 0 ? " · approximate" : ""}</span>
       </h2>
       <table className="mt-3 w-full text-sm">
         <thead className="sr-only">
@@ -31,7 +31,7 @@ export function NutritionPanel({ recipe }: { recipe: Recipe }) {
         </tbody>
       </table>
 
-      <details className="mt-3 rounded-md bg-surface-muted p-3">
+      <details className="mt-3 rounded-2xl bg-surface p-3">
         <summary className="cursor-pointer text-sm font-semibold text-primary">View all nutrients</summary>
         <table className="mt-2 w-full text-sm">
           <thead>

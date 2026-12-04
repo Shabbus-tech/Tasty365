@@ -170,13 +170,13 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
       </div>
 
       {mode === "onboarding" && index === 0 && (
-        <p className="rounded-lg bg-secondary-soft px-4 py-3 text-primary">
+        <p className="rounded-2xl bg-secondary-soft px-4 py-3 text-primary">
           <strong>Welcome to {brand.name}! 🎉</strong> Let&rsquo;s set up your kitchen — it takes about a minute, and you can change
           anything later.
         </p>
       )}
 
-      <h1 className="text-3xl font-bold tracking-tight">{step.title}</h1>
+      <h1 className="text-4xl text-text md:text-5xl">{step.title}</h1>
 
       {step.key === "diet" && (
         <>
@@ -188,7 +188,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
               maxLength={60}
               autoComplete="given-name"
               placeholder="First name"
-              className="w-full rounded-md border border-border bg-surface px-4 py-3 outline-none focus:border-primary"
+              className="w-full rounded-xl border border-border bg-surface px-4 py-3 outline-none focus:border-text"
             />
           </label>
           <div role="radiogroup" aria-label="How do you eat?" className="grid gap-3 sm:grid-cols-2">
@@ -216,7 +216,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
             max={20}
           />
           {hasAllergies && (
-            <label className="flex items-start gap-3 rounded-lg bg-surface-muted p-4">
+            <label className="flex items-start gap-3 rounded-2xl bg-surface-muted p-4">
               <input
                 type="checkbox"
                 className="mt-1 h-5 w-5 accent-[var(--t-color-primary)]"
@@ -229,7 +229,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
               </span>
             </label>
           )}
-          <p className="rounded-lg border border-border px-4 py-3 text-sm text-text-muted" role="note">
+          <p className="rounded-2xl border border-border px-4 py-3 text-sm text-text-muted" role="note">
             <strong className="text-text">Please note:</strong> {ALLERGY_DISCLAIMER}
           </p>
         </div>
@@ -246,7 +246,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
               value={cuisineQuery}
               onChange={(e) => setCuisineQuery(e.target.value)}
               placeholder="Search cuisines"
-              className="w-full rounded-md border border-border bg-surface py-3 pl-11 pr-4 outline-none focus:border-primary"
+              className="w-full rounded-xl border border-border bg-surface py-3 pl-11 pr-4 outline-none focus:border-text"
             />
           </label>
           {indian.length > 0 && (
@@ -267,7 +267,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
             </Button>
           )}
           {(!q || "other cuisines".includes(q)) && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{cuisineChoice("other")}</div>}
-          <details className="rounded-lg bg-surface-muted p-4" open={draft.avoidCuisines.length > 0}>
+          <details className="rounded-2xl bg-surface-muted p-4" open={draft.avoidCuisines.length > 0}>
             <summary className="cursor-pointer text-sm font-semibold text-primary">
               Any cuisines you&rsquo;d rather skip? (optional){draft.avoidCuisines.length ? ` · ${draft.avoidCuisines.length} selected` : ""}
             </summary>
@@ -282,7 +282,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
                     role="checkbox"
                     aria-checked={on}
                     onClick={() => set({ avoidCuisines: toggle(draft.avoidCuisines, c) })}
-                    className={`rounded-full px-3 py-1.5 text-sm ring-1 ${on ? "bg-danger-soft font-semibold text-danger ring-danger/40" : "bg-surface ring-border hover:ring-secondary"}`}
+                    className={`rounded-full px-3 py-1.5 text-sm ring-1 ${on ? "bg-danger-soft font-semibold text-danger ring-danger/40" : "bg-surface ring-border hover:ring-text-subtle"}`}
                   >
                     {on ? "✕ " : ""}
                     {CUISINE_LABELS[c]}

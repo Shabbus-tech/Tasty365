@@ -121,7 +121,7 @@ export function LoginForm() {
       <div className="space-y-6 rounded-xl bg-surface p-6 ring-1 ring-border md:p-8">
         <header className="space-y-3 text-center">
           <MailCheck size={40} className="mx-auto text-primary" aria-hidden />
-          <h1 className="text-2xl font-bold tracking-tight">Check your email</h1>
+          <h1 className="text-3xl text-text md:text-4xl">Check your email</h1>
           <p className="text-text-muted">
             We sent a sign-in link to <strong className="text-text">{email.trim()}</strong>. Open the email{" "}
             <strong className="text-text">in this browser</strong> and tap <strong className="text-text">Sign in</strong>.
@@ -141,7 +141,7 @@ export function LoginForm() {
           </Button>
         </div>
 
-        <details className="rounded-lg bg-surface-muted p-4">
+        <details className="rounded-2xl bg-surface-muted p-4">
           <summary className="cursor-pointer text-sm font-semibold text-primary">Have a code instead?</summary>
           <form onSubmit={onVerify} className="mt-4 space-y-3">
             <label className="block space-y-2">
@@ -154,7 +154,7 @@ export function LoginForm() {
                 maxLength={10}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                className="w-full rounded-md border border-border bg-surface px-4 py-3 text-center text-2xl tracking-[0.4em] outline-none focus:border-primary"
+                className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-center text-2xl tracking-[0.4em] outline-none focus:border-text"
               />
             </label>
             <Button type="submit" disabled={busy} className="w-full">
@@ -182,7 +182,7 @@ export function LoginForm() {
   return (
     <div className="space-y-6 rounded-xl bg-surface p-6 ring-1 ring-border md:p-8">
       <header className="space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight">Sign in or create an account</h1>
+        <h1 className="text-3xl text-text md:text-4xl">Sign in or create an account</h1>
         <p className="text-text-muted">
           New to {brand.name}? Your account is created the first time you continue — no password needed.
         </p>
@@ -211,7 +211,7 @@ export function LoginForm() {
             inputMode="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-md border border-border bg-surface px-4 py-3 outline-none focus:border-primary"
+            className="w-full rounded-xl border border-border bg-surface px-4 py-3 outline-none focus:border-text"
             placeholder="you@example.com"
           />
         </label>

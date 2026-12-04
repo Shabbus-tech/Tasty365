@@ -19,7 +19,7 @@ export default function AboutPage() {
     <article className="mx-auto max-w-3xl space-y-10">
       <header className="space-y-4 text-center">
         <Image src="/brand/logo.png" alt={`${brand.name} — ${brand.tagline}`} width={1200} height={829} className="mx-auto h-32 w-auto" priority />
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">About {brand.name}</h1>
+        <h1 className="text-4xl text-text md:text-5xl">About {brand.name}</h1>
         <p className="mx-auto max-w-prose text-lg text-text-muted">{brand.positioning}</p>
       </header>
 

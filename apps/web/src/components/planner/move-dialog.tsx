@@ -28,7 +28,7 @@ export function MoveDialog({
     ref.current?.showModal();
   }, []);
   const unchanged = date === entry.date && meal === entry.mealType;
-  const field = "mt-1 block w-full rounded-md border border-border bg-surface px-3 py-2.5";
+  const field = "mt-1 block w-full rounded-xl border border-border bg-surface px-3 py-2.5";
 
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="move-title" className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-xl bg-surface p-0 text-text shadow-xl backdrop:bg-black/40">
@@ -42,7 +42,7 @@ export function MoveDialog({
       >
         <div className="flex items-center justify-between border-b border-border p-4">
           <h2 id="move-title" className="font-semibold">Move {title}</h2>
-          <button type="button" onClick={() => ref.current?.close()} aria-label="Close" className="rounded-md p-1 hover:bg-surface-muted">
+          <button type="button" onClick={() => ref.current?.close()} aria-label="Close" className="rounded-xl p-1 hover:bg-surface-muted">
             <X size={20} aria-hidden />
           </button>
         </div>

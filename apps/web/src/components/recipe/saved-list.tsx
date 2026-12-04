@@ -15,7 +15,7 @@ export function SavedList() {
     return (
       <div className="space-y-3 rounded-xl bg-surface p-6 ring-1 ring-border">
         <p className="text-text-muted">Sign in to save recipes and find them here on any device.</p>
-        <Link href="/login?next=/saved" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary">
+        <Link href="/login?next=/saved" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">
           Sign in
         </Link>
       </div>
@@ -25,7 +25,7 @@ export function SavedList() {
   const recipes = [...saved].map(getRecipe).filter((r): r is Recipe => !!r);
   if (!recipes.length)
     return (
-      <p className="rounded-lg bg-surface-muted p-8 text-center text-text-muted">
+      <p className="rounded-2xl bg-surface-muted p-8 text-center text-text-muted">
         Nothing saved yet. Tap <strong>Save</strong> on any recipe. <Link href="/discover" className="font-semibold text-primary">Discover recipes</Link>
       </p>
     );

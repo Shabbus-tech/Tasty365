@@ -29,10 +29,10 @@ export function GroceryClient() {
   if (state.status === "signed_out")
     return (
       <div className="space-y-4">
-        <h1 className="text-3xl font-bold tracking-tight">Grocery List</h1>
+        <h1 className="text-4xl text-text md:text-5xl">Grocery List</h1>
         <div className="space-y-3 rounded-xl bg-surface p-6 ring-1 ring-border">
           <p className="text-text-muted">Sign in to get a grocery list built automatically from your meal plan.</p>
-          <Link href="/login?next=/grocery" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary">Sign in</Link>
+          <Link href="/login?next=/grocery" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">Sign in</Link>
         </div>
       </div>
     );
@@ -102,7 +102,7 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight">Grocery List</h1>
+          <h1 className="text-4xl text-text md:text-5xl">Grocery List</h1>
           <WeekNav week={week} />
         </div>
         <Link href={`/planner${week.query}`} className="text-sm font-semibold text-primary">Back to planner</Link>
@@ -110,7 +110,7 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
       {error && <Notice tone="error">{error}</Notice>}
 
       {items.length === 0 && (
-        <p className="rounded-lg bg-surface-muted p-6 text-text-muted">
+        <p className="rounded-2xl bg-surface-muted p-6 text-text-muted">
           Nothing planned for this week yet. <Link href={`/planner${week.query}`} className="font-semibold text-primary">Plan some meals</Link> and your list fills in automatically.
         </p>
       )}
@@ -127,7 +127,7 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
         return (
           <section key={aisle} aria-labelledby={`aisle-${aisle}`} className="space-y-2">
             <h2 id={`aisle-${aisle}`} className="text-sm font-semibold uppercase tracking-wide text-text-muted">{AISLE_LABELS[aisle]}</h2>
-            <ul className="divide-y divide-border rounded-lg bg-surface ring-1 ring-border">
+            <ul className="divide-y divide-border rounded-2xl bg-surface ring-1 ring-border">
               {group.map((i) => {
                 const on = gs.checked.has(i.key);
                 return (
@@ -153,7 +153,7 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
       <section aria-labelledby="extra" className="space-y-2">
         <h2 id="extra" className="text-sm font-semibold uppercase tracking-wide text-text-muted">Also buy</h2>
         {gs.custom.length > 0 && (
-          <ul className="divide-y divide-border rounded-lg bg-surface ring-1 ring-border">
+          <ul className="divide-y divide-border rounded-2xl bg-surface ring-1 ring-border">
             {gs.custom.map((c) => {
               const on = gs.checked.has(c.key);
               return (
@@ -175,7 +175,7 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
             placeholder="Add an item, e.g. bread"
             aria-label="Add an item"
             maxLength={80}
-            className="flex-1 rounded-md border border-border px-4 py-2.5 outline-none focus:border-primary"
+            className="flex-1 rounded-xl border border-border px-4 py-2.5 outline-none focus:border-text"
           />
           <Button type="submit" variant="secondary" disabled={!newItem.trim()}>Add</Button>
         </form>

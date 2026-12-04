@@ -53,7 +53,7 @@ export function TagInput({
           }}
           placeholder={placeholder}
           maxLength={40}
-          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-4 py-3 outline-none focus:border-primary"
+          className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-4 py-3 outline-none focus:border-text"
         />
         <Button type="button" variant="secondary" onClick={() => text.trim() && add(text)} disabled={!text.trim()}>
           Add
@@ -80,7 +80,7 @@ export function TagInput({
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-text-subtle">Quick add:</span>
           {remaining.map((s) => (
-            <button key={s} type="button" onClick={() => add(s)} className="rounded-full px-3 py-1 text-text-muted ring-1 ring-border hover:ring-secondary">
+            <button key={s} type="button" onClick={() => add(s)} className="rounded-full px-3 py-1 text-text-muted ring-1 ring-border hover:ring-text-subtle">
               + {s}
             </button>
           ))}

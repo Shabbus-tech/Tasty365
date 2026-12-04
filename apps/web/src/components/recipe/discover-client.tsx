@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Lock, Search } from "lucide-react";
+import { Lock, Search, SlidersHorizontal, X } from "lucide-react";
 import {
   CUISINE_LABELS,
   CUISINES,
@@ -64,9 +64,26 @@ const PROTEIN_COUNTS = Object.fromEntries(NON_VEG_PROTEINS.map((p) => [p, RECIPE
 
 /** Dish-type collections offered as quick chips. */
 const COLLECTIONS: [DishType, string][] = [
-  ["salad", "🥗 Salads"],
-  ["soup", "🍲 Soups"],
+  ["salad", "Salads"],
+  ["soup", "Soups"],
+  ["smoothie", "Smoothies"],
+  ["breakfast", "Breakfast dishes"],
+  ["curry", "Curries"],
+  ["dal", "Dals"],
+  ["rice", "Rice"],
 ];
+
+/** URL keys that live in the Filters panel (rather than the quick-chip row). */
+const PANEL_KEYS = ["meal", "time", "col", "tag", "cuisine", "level"] as const;
+
+function PanelSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="space-y-2.5">
+      <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-subtle">{title}</h2>
+      {children}
+    </div>
+  );
+}
 export function DiscoverClient() {
   const params = useSearchParams();
   const router = useRouter();
@@ -96,45 +113,59 @@ export function DiscoverClient() {
     router.replace(`${pathname}${p.size ? `?${p}` : ""}`, { scroll: false });
   };
   const chip = (active: boolean) =>
-    `rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition-colors ${active ? "bg-primary text-on-primary ring-primary" : "bg-surface text-text ring-border hover:ring-secondary"}`;
+    `inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${active ? "bg-primary text-on-primary" : "bg-surface-muted text-text hover:bg-secondary-soft"}`;
   const anyFilter = [...params.keys()].length > 0;
+  const panelCount = PANEL_KEYS.filter((k) => params.has(k)).length;
+  const [panelOpen, setPanelOpen] = useState(panelCount > 0);
+  const select = "h-10 rounded-full bg-surface px-4 text-sm ring-1 ring-border";
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Discover</h1>
-        <p className="text-text-muted">Healthy recipes from India and around the world, with honest, calculated nutrition.</p>
+      <header className="space-y-2 pt-2">
+        <h1 className="text-4xl text-text md:text-5xl">Discover</h1>
+        <p className="text-text-muted md:text-lg">Healthy recipes from India and around the world, with honest, calculated nutrition.</p>
       </header>
 
-      <label className="relative block">
+      <label className="relative block max-w-2xl">
         <span className="sr-only">Search recipes</span>
-        <Search size={18} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-subtle" />
+        <Search size={20} aria-hidden className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-text-subtle" />
         <input
           type="search"
           defaultValue={filters.query}
           onChange={(e) => set("q", e.target.value.trim() || undefined)}
           placeholder="Search dal, paneer, salad, chicken…"
-          className="w-full rounded-full border border-border bg-surface py-3 pl-11 pr-4 outline-none focus:border-primary"
+          className="h-13 w-full rounded-full bg-surface-muted pl-13 pr-5 outline-none ring-1 ring-transparent transition focus:bg-surface focus:ring-text"
         />
       </label>
 
       <div className="space-y-3">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Veg or non-veg">
-          <button className={chip(!filters.veg)} aria-pressed={!filters.veg} onClick={() => { set("meat", undefined); set("diet", undefined); }}>All</button>
-          <button className={chip(filters.veg === "veg")} aria-pressed={filters.veg === "veg"} onClick={() => { set("meat", undefined); set("diet", "veg"); }}>Veg</button>
-          <button className={chip(filters.veg === "vegan")} aria-pressed={filters.veg === "vegan"} onClick={() => { set("meat", undefined); set("diet", "vegan"); }}>Vegan</button>
-          <button className={chip(filters.veg === "non_veg")} aria-pressed={filters.veg === "non_veg"} onClick={() => set("diet", "non_veg")}>Non-veg</button>
-          <span className="mx-1 w-px bg-border" aria-hidden />
-          <button className={chip(!!filters.jainOnly)} aria-pressed={!!filters.jainOnly} onClick={() => set("jain", filters.jainOnly ? undefined : "1")}>Jain</button>
-          <span className="mx-1 w-px bg-border" aria-hidden />
-          {COLLECTIONS.map(([t, label]) => (
-            <button key={t} className={chip(filters.dishType === t)} aria-pressed={filters.dishType === t} onClick={() => set("type", filters.dishType === t ? undefined : t)}>
-              {label}
-            </button>
-          ))}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-expanded={panelOpen}
+            aria-controls="discover-filters"
+            onClick={() => setPanelOpen((o) => !o)}
+            className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold ring-1 transition-colors ${panelOpen || panelCount ? "bg-surface text-text ring-text" : "bg-surface text-text ring-border hover:ring-text-subtle"}`}
+          >
+            <SlidersHorizontal size={16} aria-hidden /> Filters
+            {panelCount > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] text-on-primary">{panelCount}</span>}
+          </button>
+          <span className="h-6 w-px shrink-0 bg-border" aria-hidden />
+          <div className="no-scrollbar -mr-4 flex gap-2 overflow-x-auto pr-4 md:mr-0 md:flex-wrap md:pr-0" role="group" aria-label="Veg or non-veg">
+            <button className={chip(!filters.veg)} aria-pressed={!filters.veg} onClick={() => { set("meat", undefined); set("diet", undefined); }}>All</button>
+            <button className={chip(filters.veg === "veg")} aria-pressed={filters.veg === "veg"} onClick={() => { set("meat", undefined); set("diet", "veg"); }}>Veg</button>
+            <button className={chip(filters.veg === "vegan")} aria-pressed={filters.veg === "vegan"} onClick={() => { set("meat", undefined); set("diet", "vegan"); }}>Vegan</button>
+            <button className={chip(filters.veg === "non_veg")} aria-pressed={filters.veg === "non_veg"} onClick={() => set("diet", "non_veg")}>Non-veg</button>
+            <button className={chip(!!filters.jainOnly)} aria-pressed={!!filters.jainOnly} onClick={() => set("jain", filters.jainOnly ? undefined : "1")}>Jain</button>
+            {COLLECTIONS.map(([t, label]) => (
+              <button key={t} className={chip(filters.dishType === t)} aria-pressed={filters.dishType === t} onClick={() => set("type", filters.dishType === t ? undefined : t)}>
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
         {filters.veg === "non_veg" && (
-          <div className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-muted p-2" role="group" aria-label="Non-veg type">
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto" role="group" aria-label="Non-veg type">
             <button className={chip(!filters.protein)} aria-pressed={!filters.protein} onClick={() => set("meat", undefined)}>
               All non-veg
             </button>
@@ -144,82 +175,86 @@ export function DiscoverClient() {
                   {NON_VEG_PROTEIN_LABELS[p]}
                 </button>
               ) : (
-                <span key={p} className="rounded-full px-3 py-1.5 text-sm text-text-subtle ring-1 ring-border" title={`${NON_VEG_PROTEIN_LABELS[p]} recipes are coming soon`}>
+                <span key={p} className="inline-flex h-10 shrink-0 items-center rounded-full px-4 text-sm text-text-subtle ring-1 ring-border" title={`${NON_VEG_PROTEIN_LABELS[p]} recipes are coming soon`}>
                   {NON_VEG_PROTEIN_LABELS[p]} · soon
                 </span>
               ),
             )}
           </div>
         )}
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Meal">
-          {MEAL_TYPES.map((m) => (
-            <button key={m} className={chip(filters.mealType === m)} aria-pressed={filters.mealType === m} onClick={() => set("meal", filters.mealType === m ? undefined : m)}>
-              {MEAL_TYPE_LABELS[m]}
-            </button>
-          ))}
-          <span className="mx-1 w-px bg-border" aria-hidden />
-          {TIMES.map((t) => (
-            <button key={t} className={chip(filters.maxMinutes === t)} aria-pressed={filters.maxMinutes === t} onClick={() => set("time", filters.maxMinutes === t ? undefined : String(t))}>
-              ≤ {t} min
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Collections">
-          {SMART_COLLECTION_KEYS.map((c) => (
-            <button
-              key={c}
-              className={chip(filters.collection === c)}
-              aria-pressed={filters.collection === c}
-              title={SMART_COLLECTIONS[c].hint}
-              onClick={() => set("col", filters.collection === c ? undefined : c)}
-            >
-              {SMART_COLLECTIONS[c].label}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Health">
-          {HEALTH_TAGS.map((t) => (
-            <button
-              key={t}
-              className={chip(filters.healthTag === t)}
-              aria-pressed={filters.healthTag === t}
-              title={HEALTH_TAG_RULES[t].rule}
-              onClick={() => (nutritionFilters ? set("tag", filters.healthTag === t ? undefined : t) : setPaywall(true))}
-            >
-              {!nutritionFilters && <Lock size={12} aria-label="Premium" className="mr-1 inline" />}
-              {HEALTH_TAG_RULES[t].label}
-            </button>
-          ))}
-          <select
-            aria-label="Cuisine"
-            value={filters.cuisine ?? ""}
-            onChange={(e) => set("cuisine", e.target.value || undefined)}
-            className="rounded-full bg-surface px-3 py-1.5 text-sm ring-1 ring-border"
-          >
-            <option value="">All cuisines</option>
-            {CUISINES.map((c) => <option key={c} value={c}>{CUISINE_LABELS[c]}</option>)}
-          </select>
-          <select
-            aria-label="Difficulty"
-            value={filters.difficulty ?? ""}
-            onChange={(e) => set("level", e.target.value || undefined)}
-            className="rounded-full bg-surface px-3 py-1.5 text-sm ring-1 ring-border"
-          >
-            <option value="">Any difficulty</option>
-            {DIFFICULTIES.map((d) => <option key={d} value={d}>{d[0]!.toUpperCase() + d.slice(1)}</option>)}
-          </select>
-        </div>
+
+        {panelOpen && (
+          <div id="discover-filters" className="grid gap-6 rounded-3xl bg-surface-muted p-5 md:grid-cols-2 md:p-7">
+            <PanelSection title="Meal & time">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Meal">
+                {MEAL_TYPES.map((m) => (
+                  <button key={m} className={chip(filters.mealType === m).replace("bg-surface-muted", "bg-surface")} aria-pressed={filters.mealType === m} onClick={() => set("meal", filters.mealType === m ? undefined : m)}>
+                    {MEAL_TYPE_LABELS[m]}
+                  </button>
+                ))}
+                {TIMES.map((t) => (
+                  <button key={t} className={chip(filters.maxMinutes === t).replace("bg-surface-muted", "bg-surface")} aria-pressed={filters.maxMinutes === t} onClick={() => set("time", filters.maxMinutes === t ? undefined : String(t))}>
+                    ≤ {t} min
+                  </button>
+                ))}
+              </div>
+            </PanelSection>
+            <PanelSection title="Collections">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Collections">
+                {SMART_COLLECTION_KEYS.map((c) => (
+                  <button
+                    key={c}
+                    className={chip(filters.collection === c).replace("bg-surface-muted", "bg-surface")}
+                    aria-pressed={filters.collection === c}
+                    title={SMART_COLLECTIONS[c].hint}
+                    onClick={() => set("col", filters.collection === c ? undefined : c)}
+                  >
+                    {SMART_COLLECTIONS[c].label}
+                  </button>
+                ))}
+              </div>
+            </PanelSection>
+            <PanelSection title="Health goals">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Health">
+                {HEALTH_TAGS.map((t) => (
+                  <button
+                    key={t}
+                    className={chip(filters.healthTag === t).replace("bg-surface-muted", "bg-surface")}
+                    aria-pressed={filters.healthTag === t}
+                    title={HEALTH_TAG_RULES[t].rule}
+                    onClick={() => (nutritionFilters ? set("tag", filters.healthTag === t ? undefined : t) : setPaywall(true))}
+                  >
+                    {!nutritionFilters && <Lock size={12} aria-label="Premium" className="mr-1.5 inline" />}
+                    {HEALTH_TAG_RULES[t].label}
+                  </button>
+                ))}
+              </div>
+            </PanelSection>
+            <PanelSection title="Cuisine & difficulty">
+              <div className="flex flex-wrap gap-2">
+                <select aria-label="Cuisine" value={filters.cuisine ?? ""} onChange={(e) => set("cuisine", e.target.value || undefined)} className={select}>
+                  <option value="">All cuisines</option>
+                  {CUISINES.map((c) => <option key={c} value={c}>{CUISINE_LABELS[c]}</option>)}
+                </select>
+                <select aria-label="Difficulty" value={filters.difficulty ?? ""} onChange={(e) => set("level", e.target.value || undefined)} className={select}>
+                  <option value="">Any difficulty</option>
+                  {DIFFICULTIES.map((d) => <option key={d} value={d}>{d[0]!.toUpperCase() + d.slice(1)}</option>)}
+                </select>
+              </div>
+            </PanelSection>
+          </div>
+        )}
       </div>
 
       {lockedTag && (
-        <p className="rounded-md bg-accent-soft px-4 py-3 text-sm text-accent-text">
+        <p className="rounded-2xl bg-accent-soft px-4 py-3 text-sm text-accent-text">
           Filtering by “{HEALTH_TAG_RULES[lockedTag].label}” is a Premium feature — showing all recipes instead.{" "}
           <button className="font-semibold underline" onClick={() => setPaywall(true)}>See Premium</button>
         </p>
       )}
       {paywall && <Paywall reason="nutrition_filters" onClose={() => setPaywall(false)} />}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-5 text-sm text-text-muted">
         <p aria-live="polite">
           {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
           {hiddenForUser > 0 && ` · ${hiddenForUser} hidden based on your diet and allergies`}
@@ -227,23 +262,23 @@ export function DiscoverClient() {
         {user && (user.allergies.length > 0 || user.hasCustomAllergies) && <p className="w-full text-xs text-text-subtle">{ALLERGY_FILTER_NOTE}</p>}
         {anyFilter && (
           <button
-            className="font-semibold text-primary"
+            className="inline-flex items-center gap-1 font-semibold text-text hover:underline"
             onClick={() => {
               pending.current = "";
               router.replace(pathname, { scroll: false });
             }}
           >
-            Clear filters
+            <X size={14} aria-hidden /> Clear filters
           </button>
         )}
       </div>
 
       {recipes.length ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
           {recipes.map((r) => <li key={r.slug}><RecipeCard recipe={r} /></li>)}
         </ul>
       ) : (
-        <p className="rounded-lg bg-surface-muted p-8 text-center text-text-muted">
+        <p className="rounded-3xl bg-surface-muted p-10 text-center text-text-muted">
           {hiddenForUser > 0
             ? "Every matching recipe is hidden for your safety: either it doesn’t fit your diet or allergies, or our team hasn’t finished reviewing its allergen information yet. Reviewed recipes will appear here automatically."
             : "No recipes match these filters yet. We’re adding more every week."}

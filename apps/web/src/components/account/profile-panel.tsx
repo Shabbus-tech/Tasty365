@@ -27,7 +27,7 @@ export function ProfilePanel() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold tracking-tight">Profile</h1>
+      <h1 className="text-4xl text-text md:text-5xl">Profile</h1>
       {state.status === "unconfigured" && <NotConfigured />}
       {state.status === "loading" && <Spinner />}
       {state.status === "error" && <Notice tone="error">{state.message}</Notice>}
@@ -35,14 +35,14 @@ export function ProfilePanel() {
         <section className="space-y-4 rounded-xl bg-surface p-6 ring-1 ring-border">
           <h2 className="text-xl font-semibold">Personalise your recipes</h2>
           <p className="text-text-muted">Sign in to save your diet, allergies and favourite cuisines.</p>
-          <Link href="/login?next=/profile" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
+          <Link href="/login?next=/profile" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
             Sign in or create account
           </Link>
         </section>
       )}
       {state.status === "signed_in" && <SignedIn email={state.session.user.email ?? ""} profileRow={state.profile} />}
 
-      <nav aria-label="More" className="divide-y divide-border rounded-lg bg-surface ring-1 ring-border">
+      <nav aria-label="More" className="divide-y divide-border rounded-2xl bg-surface ring-1 ring-border">
         <Link href="/saved" className="flex items-center gap-3 p-4 font-medium hover:bg-surface-muted">
           <Heart size={20} className="text-primary" aria-hidden /> Saved recipes
         </Link>
@@ -91,7 +91,7 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
       <section className="space-y-4 rounded-xl bg-surface p-6 ring-1 ring-border">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold">Your preferences</h2>
-          <Link href="/onboarding" className="inline-flex min-h-11 items-center rounded-md px-4 text-sm font-semibold text-primary hover:bg-surface-muted">
+          <Link href="/onboarding" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-primary hover:bg-surface-muted">
             {onboarded ? "Edit" : "Set up now"}
           </Link>
         </div>
@@ -151,7 +151,7 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
               <input
                 value={confirmText}
                 onChange={(e) => setConfirmText(e.target.value)}
-                className="w-full rounded-md border border-border px-4 py-3 outline-none focus:border-danger sm:w-64"
+                className="w-full rounded-xl border border-border px-4 py-3 outline-none focus:border-danger sm:w-64"
               />
             </label>
             <div className="flex gap-3">
@@ -188,7 +188,7 @@ function PlanCard() {
         <p className="text-sm text-text-muted">Your plan</p>
         <p className="font-semibold">{entitlement.freeDuringTesting ? "Premium — free during testing 🎉" : entitlement.premium ? "Premium 👑" : "Free"}</p>
       </div>
-      <Link href="/premium" className="inline-flex min-h-11 items-center rounded-md px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
+      <Link href="/premium" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
         {entitlement.premium && !entitlement.freeDuringTesting ? "Manage" : "See Premium"}
       </Link>
     </section>

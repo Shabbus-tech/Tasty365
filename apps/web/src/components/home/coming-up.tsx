@@ -9,20 +9,20 @@ import { useToday } from "@/components/seasonal/use-today";
 /** Home strip: the season and the next festival, linking to the calendar. */
 export function ComingUp() {
   const today = useToday();
-  if (!today) return <div className="h-20 animate-pulse rounded-2xl bg-accent-soft" />;
+  if (!today) return <div className="h-20 animate-pulse rounded-3xl bg-surface-muted" />;
   const s = SEASONS[seasonFor(today)];
   const next = upcomingFestivals(today, 60)[0];
   return (
-    <Link href="/seasonal" className="grid gap-3 rounded-2xl bg-surface p-4 shadow-sm ring-1 ring-border hover:ring-secondary sm:grid-cols-2">
+    <Link href="/seasonal" className="grid gap-4 rounded-3xl bg-surface-muted p-5 transition-colors hover:bg-secondary-soft sm:grid-cols-2 md:p-6">
       <span className="flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary-soft text-fresh"><Leaf size={20} aria-hidden /></span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-fresh"><Leaf size={20} aria-hidden /></span>
         <span>
           <span className="block font-semibold">{s.label} recipes</span>
           <span className="block text-sm text-text-muted">Cook with what&rsquo;s in season</span>
         </span>
       </span>
       <span className="flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-text"><CalendarHeart size={20} aria-hidden /></span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-accent-text"><CalendarHeart size={20} aria-hidden /></span>
         <span>
           <span className="block font-semibold">{next ? `${next.name} — ${festivalDate(next)}` : "Festival calendar"}</span>
           <span className="block text-sm text-text-muted">{next ? next.idea : "Recipes for the next festival"} →</span>

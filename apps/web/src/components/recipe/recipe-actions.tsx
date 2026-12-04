@@ -23,7 +23,7 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
 
   if (state.status !== "signed_in") {
     return (
-      <Link href={`/login?next=/recipes/${recipe.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
+      <Link href={`/login?next=/recipes/${recipe.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
         <CalendarPlus size={18} aria-hidden /> Sign in to plan
       </Link>
     );
@@ -59,7 +59,7 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
           <CalendarPlus size={18} aria-hidden /> Add to planner
         </Button>
         {cooked ? (
-          <span className="inline-flex min-h-11 items-center gap-2 rounded-md bg-fresh/10 px-4 text-sm font-semibold text-fresh">
+          <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fresh/10 px-4 text-sm font-semibold text-fresh">
             <CheckCircle2 size={18} aria-hidden /> Cooked today
             <Link href="/journey" className="font-semibold underline">See your journey</Link>
           </span>
@@ -70,11 +70,11 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
         )}
       </div>
       {open && (
-        <div id="plan-form" className="space-y-3 rounded-lg bg-surface-muted p-4">
+        <div id="plan-form" className="space-y-3 rounded-2xl bg-surface-muted p-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block space-y-1 text-sm">
               <span className="font-medium">Day</span>
-              <select value={chosenDate} onChange={(e) => setDate(e.target.value)} className="w-full rounded-md border border-border bg-surface px-3 py-2">
+              <select value={chosenDate} onChange={(e) => setDate(e.target.value)} className="w-full rounded-xl border border-border bg-surface px-3 py-2">
                 {days.map((d, i) => (
                   <option key={d} value={d}>{i === 0 ? "Today" : i === 1 ? "Tomorrow" : formatDay(d, { weekday: "long" })}</option>
                 ))}
@@ -82,7 +82,7 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
             </label>
             <label className="block space-y-1 text-sm">
               <span className="font-medium">Meal</span>
-              <select value={meal} onChange={(e) => setMeal(e.target.value as MealType)} className="w-full rounded-md border border-border bg-surface px-3 py-2">
+              <select value={meal} onChange={(e) => setMeal(e.target.value as MealType)} className="w-full rounded-xl border border-border bg-surface px-3 py-2">
                 {(["breakfast", "lunch", "dinner", "snack"] as MealType[]).map((m) => (
                   <option key={m} value={m}>{MEAL_TYPE_LABELS[m]}</option>
                 ))}

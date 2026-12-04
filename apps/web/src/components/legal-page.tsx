@@ -5,9 +5,9 @@ export function LegalPage({ title, updated, children }: { title: string; updated
   return (
     <article className="mx-auto max-w-prose space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+        <h1 className="text-4xl text-text md:text-5xl">{title}</h1>
         <p className="text-sm text-text-muted">Last updated {updated}</p>
-        <p role="note" className="rounded-md bg-danger-soft px-4 py-3 text-sm text-danger">
+        <p role="note" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
           Draft — not yet reviewed by a lawyer. Must be reviewed before public launch or app store submission.
         </p>
       </header>

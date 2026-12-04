@@ -9,7 +9,7 @@ import { Button, Notice, NotConfigured } from "@/components/ui";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
 
-const field = "w-full rounded-md border border-border bg-surface px-4 py-3 outline-none focus:border-primary";
+const field = "w-full rounded-xl border border-border bg-surface px-4 py-3 outline-none focus:border-text";
 
 export function ContactForm() {
   const supabase = getSupabase();

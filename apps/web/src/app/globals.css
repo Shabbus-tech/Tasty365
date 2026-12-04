@@ -9,6 +9,7 @@
   --color-primary: var(--t-color-primary);
   --color-primary-pressed: var(--t-color-primary-pressed);
   --color-on-primary: var(--t-color-on-primary);
+  --color-brand: var(--t-color-brand);
   --color-secondary: var(--t-color-secondary);
   --color-secondary-soft: var(--t-color-secondary-soft);
   --color-accent: var(--t-color-accent);
@@ -32,7 +33,9 @@
   --radius-md: var(--t-radius-md);
   --radius-lg: var(--t-radius-lg);
   --radius-xl: var(--t-radius-xl);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius-2xl: var(--t-radius-2xl);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
 }
 
 body {
@@ -43,4 +46,20 @@ body {
 :focus-visible {
   outline: 2px solid var(--t-color-primary);
   outline-offset: 2px;
+}
+
+/* Editorial headings: serif display face for page and section titles. */
+h1,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Horizontal scrollers (recipe rows, chips) hide their scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

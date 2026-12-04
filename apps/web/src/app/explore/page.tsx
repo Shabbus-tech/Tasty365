@@ -70,7 +70,7 @@ export default function ExplorePage() {
   return (
     <div className="space-y-10">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Explore categories</h1>
+        <h1 className="text-4xl text-text md:text-5xl">Explore categories</h1>
         <p className="text-text-muted">Browse {RECIPES.length} recipes by meal, diet, health goal, time and cuisine.</p>
       </header>
       {GROUPS.map(({ title, tiles }) => {

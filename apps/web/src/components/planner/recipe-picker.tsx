@@ -41,7 +41,7 @@ export function RecipePicker({
         <h2 id="picker-title" className="font-semibold">
           {heading ?? `${MEAL_TYPE_LABELS[mealType]} · ${formatDay(date)}`}
         </h2>
-        <button onClick={() => ref.current?.close()} aria-label="Close" className="rounded-md p-1 hover:bg-surface-muted">
+        <button onClick={() => ref.current?.close()} aria-label="Close" className="rounded-xl p-1 hover:bg-surface-muted">
           <X size={20} aria-hidden />
         </button>
       </div>
@@ -53,7 +53,7 @@ export function RecipePicker({
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search recipes"
           aria-label="Search recipes"
-          className="w-full rounded-md border border-border px-4 py-2.5 outline-none focus:border-primary"
+          className="w-full rounded-xl border border-border px-4 py-2.5 outline-none focus:border-text"
         />
         <label className="flex items-center gap-2 text-sm text-text-muted">
           <input type="checkbox" checked={allMeals} onChange={(e) => setAllMeals(e.target.checked)} />

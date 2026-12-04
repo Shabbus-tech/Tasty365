@@ -34,10 +34,10 @@ export function BalanceCard({ recipe }: { recipe: Recipe }) {
   const b = balanceScore(recipe.nutrition, recipe.addedSugarG);
   const style = BAND_STYLE[b.band];
   return (
-    <section aria-labelledby="balance" className="space-y-4 overflow-hidden rounded-lg bg-surface p-5 pb-6 ring-1 ring-border">
+    <section aria-labelledby="balance" className="space-y-4 overflow-hidden rounded-3xl bg-surface-muted p-6 pb-7">
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-2">
-          <h2 id="balance" className="text-lg font-semibold">Balance score</h2>
+          <h2 id="balance" className="font-display text-2xl text-text">Balance score</h2>
           <span className={`inline-block rounded-full px-3 py-1 text-sm font-semibold ${style.pill}`}>{b.label}</span>
         </div>
         <div className="flex items-end gap-3" aria-label={`Balance score ${b.score} out of 10`} role="img">

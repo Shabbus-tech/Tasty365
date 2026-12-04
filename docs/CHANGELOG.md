@@ -1,5 +1,14 @@
 # Changelog
 
+## New look: web redesign (stage 1)
+
+- **Calmer, photo-led design** (decision D29). Warm near-black text on white with soft warm greys; the royal blue and amber of the logo are now small accents. Serif headings (Fraunces) with Inter body text, pill-shaped buttons and borderless photo cards.
+- **Header**: slimmer, text navigation with an underline for the current page and a single Sign in / Profile button. The phone tab bar is quieter, with no coloured pill.
+- **Home**: large editorial heading and search, round category photos (now including Smoothies), a cleaner Today's plate, and rows that scroll sideways (Quick weeknight dinners, High in protein, Good morning, Smoothies, Bowls of comfort). There is also a full-width Meal planner feature. The blue band and the banner carousels are gone.
+- **Discover**: one row of quick chips (diet, Jain and dish types including Smoothies). Meal, time, collections, health goals, cuisine and difficulty move into a **Filters** panel, which opens automatically when one of them is active. The grid is denser and photo-first, with 2 columns on phones and 4 on desktop.
+- **Recipe page**: editorial title block next to the photo (photo first on phones), a quiet facts row, ingredients as a clean list, large serif step numbers, and soft panels for balance, nutrition and allergens.
+- Other pages pick up the new colours, corners, buttons and serif titles automatically. Planner, grocery, profile and onboarding get a closer pass in the next stage, along with the phone app.
+
 ## Smoothie collection (20 recipes)
 
 - **New "Smoothies" dish type**: in Discover (`?type=smoothie`), as an Explore tile and as a chip in the app's Discover screen. Summer now also suggests smoothies and lists mango and watermelon as seasonal produce.

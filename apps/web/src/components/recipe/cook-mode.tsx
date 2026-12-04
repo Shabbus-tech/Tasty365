@@ -39,9 +39,9 @@ export function CookMode({ slug }: { slug: string }) {
       <header className="flex items-center justify-between gap-4">
         <div>
           <p className="text-sm text-text-muted">Cooking</p>
-          <h1 className="text-xl font-bold">{recipe.title}</h1>
+          <h1 className="text-2xl text-text">{recipe.title}</h1>
         </div>
-        <Link href={`/recipes/${slug}`} aria-label="Exit cooking mode" className="rounded-md p-2 text-text-muted hover:bg-surface-muted">
+        <Link href={`/recipes/${slug}`} aria-label="Exit cooking mode" className="rounded-xl p-2 text-text-muted hover:bg-surface-muted">
           <X aria-hidden />
         </Link>
       </header>
@@ -57,7 +57,7 @@ export function CookMode({ slug }: { slug: string }) {
             <ul className="space-y-2">
               {recipe.ingredients.map((l, i) => (
                 <li key={i}>
-                  <label className="flex items-center gap-3 rounded-md bg-surface px-4 py-3 ring-1 ring-border">
+                  <label className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3 ring-1 ring-border">
                     <input type="checkbox" className="h-5 w-5 accent-[var(--t-color-primary)]" />
                     <span className="font-semibold tabular-nums">{formatAmount(l, recipe.servings, recipe.servings)}</span>
                     <span>{l.name}{l.note ? `, ${l.note}` : ""}</span>

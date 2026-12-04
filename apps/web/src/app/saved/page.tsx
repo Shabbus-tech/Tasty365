@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Saved recipes", robots: { index: fal
 export default function SavedPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight">Saved recipes</h1>
+      <h1 className="text-4xl text-text md:text-5xl">Saved recipes</h1>
       <SavedList />
     </div>
   );

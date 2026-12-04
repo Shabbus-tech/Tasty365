@@ -48,10 +48,10 @@ export function PlannerClient() {
   if (state.status === "signed_out")
     return (
       <div className="space-y-4">
-        <h1 className="text-3xl font-bold tracking-tight">Meal Planner</h1>
+        <h1 className="text-4xl text-text md:text-5xl">Meal Planner</h1>
         <div className="space-y-3 rounded-xl bg-surface p-6 ring-1 ring-border">
           <p className="text-text-muted">Sign in to plan your week, get an automatic grocery list and share the menu with your cook.</p>
-          <Link href="/login?next=/planner" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary">
+          <Link href="/login?next=/planner" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">
             Sign in
           </Link>
         </div>
@@ -119,14 +119,14 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight">Meal Planner</h1>
+          <h1 className="text-4xl text-text md:text-5xl">Meal Planner</h1>
           <WeekNav week={week} />
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" disabled={busy || fill.length === 0} onClick={fillWeek}>
             <Sparkles size={18} aria-hidden /> Fill empty slots
           </Button>
-          <Link href={`/grocery${week.query}`} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
+          <Link href={`/grocery${week.query}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
             <ShoppingBasket size={18} aria-hidden /> Grocery list
           </Link>
         </div>
@@ -153,7 +153,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
                         <button
                           onClick={() => setPicker({ date, mealType: meal })}
                           aria-label={`Add ${MEAL_TYPE_LABELS[meal].toLowerCase()} on ${formatDay(date)}`}
-                          className="rounded-md px-2 py-1 text-sm font-semibold text-primary hover:bg-surface-muted"
+                          className="rounded-xl px-2 py-1 text-sm font-semibold text-primary hover:bg-surface-muted"
                         >
                           + Add
                         </button>
@@ -161,7 +161,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
                         <button
                           onClick={() => setPaywall("plan_ahead")}
                           aria-label={`Planning ${formatDay(date)} needs Premium`}
-                          className="rounded-md px-2 py-1 text-xs font-semibold text-accent-text hover:bg-accent-soft"
+                          className="rounded-xl px-2 py-1 text-xs font-semibold text-accent-text hover:bg-accent-soft"
                         >
                           🔒 Premium
                         </button>
@@ -172,7 +172,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
                         const r = getRecipe(e.recipeSlug);
                         const unsafe = r && user ? !checkSuitability(r, user).ok : false;
                         return (
-                          <li key={e.id} className="flex items-center gap-2 rounded-md bg-surface-muted px-2 py-1.5 text-sm">
+                          <li key={e.id} className="flex items-center gap-2 rounded-xl bg-surface-muted px-2 py-1.5 text-sm">
                             <span aria-hidden>{r?.emoji ?? "🍽️"}</span>
                             {r ? (
                               <Link href={`/recipes/${r.slug}`} className="flex-1 truncate font-medium hover:text-primary">{r.title}</Link>
@@ -219,7 +219,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
         <p className="text-sm text-text-muted">Sends the menu on WhatsApp with the servings for each meal, in the language your cook reads.</p>
         <label className="block text-sm font-medium">
           Menu language
-          <select value={lang} onChange={(e) => setLang(e.target.value as MenuLanguageCode)} className="ml-2 rounded-md border border-border bg-surface px-3 py-2">
+          <select value={lang} onChange={(e) => setLang(e.target.value as MenuLanguageCode)} className="ml-2 rounded-xl border border-border bg-surface px-3 py-2">
             {MENU_LANGUAGE_CODES.map((c) => (
               <option key={c} value={c}>{MENU_LANGUAGES[c].label}{c === "en" ? "" : ` · ${MENU_LANGUAGES[c].native}`}</option>
             ))}
@@ -232,7 +232,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
         )}
         <details className="text-sm">
           <summary className="cursor-pointer font-semibold text-primary">Preview message</summary>
-          <pre className="mt-2 whitespace-pre-wrap rounded-md bg-surface p-3 font-sans text-sm ring-1 ring-border">{menuShareText(entries, getRecipe, week.start, brand.name, lang)}</pre>
+          <pre className="mt-2 whitespace-pre-wrap rounded-xl bg-surface p-3 font-sans text-sm ring-1 ring-border">{menuShareText(entries, getRecipe, week.start, brand.name, lang)}</pre>
         </details>
         <ShareButtons text={menuShareText(entries, getRecipe, week.start, brand.name, lang)} label="Share on WhatsApp" />
       </section>

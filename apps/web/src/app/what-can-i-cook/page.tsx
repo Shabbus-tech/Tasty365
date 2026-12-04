@@ -8,7 +8,7 @@ export default function WhatCanICookPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">What can I cook?</h1>
+        <h1 className="text-4xl text-text md:text-5xl">What can I cook?</h1>
         <p className="text-text-muted">Pick what&rsquo;s in your kitchen. We&rsquo;ll find recipes that use it — salt, spices and oil are assumed.</p>
       </header>
       <Suspense>

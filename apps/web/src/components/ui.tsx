@@ -4,8 +4,8 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "danger-outline";
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-primary text-on-primary hover:bg-primary-pressed disabled:opacity-60",
-  secondary: "bg-surface text-primary ring-1 ring-border hover:bg-surface-muted disabled:opacity-60",
-  ghost: "text-primary hover:bg-surface-muted",
+  secondary: "bg-surface text-text ring-1 ring-border hover:bg-surface-muted disabled:opacity-60",
+  ghost: "text-text hover:bg-surface-muted",
   danger: "bg-danger text-on-primary hover:opacity-90 disabled:opacity-60",
   "danger-outline": "bg-surface text-danger ring-1 ring-danger/40 hover:bg-danger-soft",
 };
@@ -18,7 +18,7 @@ export function Button({
   return (
     <button
       {...props}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-colors ${VARIANTS[variant]} ${className}`}
     />
   );
 }
@@ -43,8 +43,8 @@ export function Choice({
       role={multi ? "checkbox" : "radio"}
       aria-checked={selected}
       onClick={onToggle}
-      className={`flex w-full flex-col items-start rounded-lg px-4 py-3 text-left ring-1 transition-colors ${
-        selected ? "bg-secondary-soft ring-2 ring-primary" : "bg-surface ring-border hover:ring-secondary"
+      className={`flex w-full flex-col items-start rounded-2xl px-4 py-3.5 text-left ring-1 transition-colors ${
+        selected ? "bg-surface-muted ring-2 ring-primary" : "bg-surface ring-border hover:ring-text-subtle"
       }`}
     >
       <span className="font-medium">{label}</span>
@@ -57,7 +57,7 @@ export function Notice({ tone = "info", children }: { tone?: "info" | "error"; c
   return (
     <p
       role={tone === "error" ? "alert" : "status"}
-      className={`rounded-md px-4 py-3 text-sm ${tone === "error" ? "bg-danger-soft text-danger" : "bg-secondary-soft text-primary"}`}
+      className={`rounded-2xl px-4 py-3 text-sm ${tone === "error" ? "bg-danger-soft text-danger" : "bg-surface-muted text-text"}`}
     >
       {children}
     </p>
@@ -83,7 +83,7 @@ export function NotConfigured() {
 export function Spinner({ label = "Loading" }: { label?: string }) {
   return (
     <div role="status" className="flex items-center gap-3 text-text-muted">
-      <span className="h-5 w-5 animate-spin rounded-full border-2 border-secondary border-t-transparent" aria-hidden />
+      <span className="h-5 w-5 animate-spin rounded-full border-2 border-text border-t-transparent" aria-hidden />
       {label}…
     </div>
   );

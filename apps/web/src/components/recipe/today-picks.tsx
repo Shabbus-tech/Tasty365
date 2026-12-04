@@ -16,7 +16,7 @@ export function TodayPicks() {
   if (today.mode === "loading") {
     return (
       <div className="grid gap-4 sm:grid-cols-3" aria-busy="true">
-        {[0, 1, 2].map((i) => <div key={i} className="aspect-[4/3] animate-pulse rounded-lg bg-surface-muted" />)}
+        {[0, 1, 2].map((i) => <div key={i} className="aspect-[4/3] animate-pulse rounded-2xl bg-surface-muted" />)}
       </div>
     );
   }
@@ -31,7 +31,7 @@ export function TodayPicks() {
 
   if (!items.length) {
     return (
-      <p className="rounded-lg bg-surface-muted p-6 text-text-muted">
+      <p className="rounded-2xl bg-surface-muted p-6 text-text-muted">
         No recipes match your preferences yet. <Link href="/profile" className="font-semibold text-primary">Review preferences</Link>
       </p>
     );
@@ -48,7 +48,7 @@ export function TodayPicks() {
                 <button
                   onClick={() => today.refresh(slot)}
                   aria-label={`Show something else instead of ${recipe.title}`}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-semibold text-primary hover:bg-surface-muted"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-xl px-2 py-1 font-semibold text-primary hover:bg-surface-muted"
                 >
                   <RefreshCw size={14} aria-hidden /> Other
                 </button>

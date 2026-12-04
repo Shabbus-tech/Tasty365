@@ -23,7 +23,7 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent-text">
             <Crown size={22} aria-hidden />
           </span>
-          <button onClick={() => ref.current?.close()} aria-label="Close" className="rounded-md p-1 text-text-muted hover:bg-surface-muted">
+          <button onClick={() => ref.current?.close()} aria-label="Close" className="rounded-xl p-1 text-text-muted hover:bg-surface-muted">
             <X size={20} aria-hidden />
           </button>
         </div>
@@ -42,7 +42,7 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
         </ul>
         <Link
           href={`/premium?from=${reason}`}
-          className="flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed"
+          className="flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed"
         >
           See Premium — {priceSummary()}
         </Link>

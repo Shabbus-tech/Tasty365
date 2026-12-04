@@ -35,6 +35,7 @@ test("onboarding can be skipped, keeping answers so far; cuisines to avoid are s
 test("Discover: smart collections and difficulty filter, kept in the URL", async ({ page }) => {
   await mockSupabase(page);
   await page.goto("/discover");
+  await page.getByRole("button", { name: "Filters" }).click();
   await page.getByRole("group", { name: "Collections" }).getByRole("button", { name: "One-pot" }).click();
   await expect(page).toHaveURL(/col=one_pot/);
   await page.getByLabel("Difficulty").selectOption("easy");
