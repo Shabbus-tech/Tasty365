@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "tomato-rasam",
+  emoji: "🍅",
+  title: "Tomato Rasam",
+  hindiTitle: "टमाटर रसम",
+  description: "Thin, peppery South Indian soup of tomato, tamarind and a little toor dal, tempered with mustard and cumin. Sip it or pour it over rice.",
+  cuisine: "tamil",
+  dishType: "soup",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly", "one_pot"],
+  ingredients: [
+    {"ingredient": "toor_dal", "quantity": 40, "unit": "g", "note": "rinsed"},
+    {"ingredient": "water", "quantity": 900, "unit": "ml"},
+    {"ingredient": "tomato", "quantity": 3, "unit": "piece", "note": "chopped"},
+    {"ingredient": "tamarind", "quantity": 10, "unit": "g", "note": "soaked in warm water"},
+    {"ingredient": "black_pepper", "quantity": 1, "unit": "tsp", "note": "coarsely crushed"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp", "note": "half crushed"},
+    {"ingredient": "garlic", "quantity": 4, "unit": "piece", "note": "crushed"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "ghee", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "mustard_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+  ],
+  steps: [
+    {"text": "Pressure-cook the toor dal with 300 ml water until very soft, then mash to a smooth liquid.", "minutes": 15},
+    {"text": "Squeeze the tamarind and strain its water into a pot. Add the tomato, crushed pepper, half the cumin, garlic, turmeric, salt and the remaining water. Simmer until the tomato is soft.", "minutes": 10},
+    {"text": "Add the mashed dal and heat until it just froths on top; do not let it boil hard.", "minutes": 3},
+    {"text": "Heat the ghee, crackle the mustard seeds and remaining cumin and pour over the rasam. Add the coriander and cover for a few minutes before serving.", "minutes": 2},
+  ],
+  tips: ["Add a few curry leaves to the tempering if you have them.", "Rasam tastes best freshly made; boiling it for long makes it bitter."],
+  substitutions: [
+    {"ingredient": "ghee", "with": "Oil", "note": "Makes it vegan."},
+  ],
+  review: DRAFT,
+});

@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "karela-sabzi",
+  emoji: "🥒",
+  title: "Karela Sabzi",
+  hindiTitle: "करेला सब्ज़ी",
+  description: "Thinly sliced bitter gourd sautéed with onion and a touch of jaggery and lemon to balance the bitterness.",
+  cuisine: "north_indian",
+  dishType: "side",
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 30,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {"ingredient": "bitter_gourd", "quantity": 3, "unit": "piece", "note": "thinly sliced"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp", "note": "divided"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "sliced"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_powder", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "jaggery", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 10, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Toss the sliced karela with half the salt and leave for 20 minutes. Squeeze out the bitter juice firmly.", "minutes": 20},
+    {"text": "Heat the oil, crackle the cumin and cook the karela on medium, stirring, until it starts to brown.", "minutes": 8},
+    {"text": "Add the onion and cook until soft and golden.", "minutes": 6},
+    {"text": "Add the spices, remaining salt and jaggery and cook 3 minutes more. Finish with lemon juice.", "minutes": 4},
+  ],
+  tips: ["Younger, smaller karela are less bitter."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

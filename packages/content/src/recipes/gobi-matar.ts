@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "gobi-matar",
+  emoji: "🥦",
+  title: "Gobi Matar",
+  hindiTitle: "गोभी मटर",
+  description: "Dry cauliflower and peas cooked with tomato, ginger and everyday spices. A quick, homely sabzi for roti or dal-rice.",
+  cuisine: "north_indian",
+  dishType: "side",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin", "family", "beginner_friendly"],
+  ingredients: [
+    {"ingredient": "cauliflower", "quantity": 400, "unit": "g", "note": "small florets"},
+    {"ingredient": "green_peas", "quantity": 120, "unit": "g"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tbsp", "note": "grated"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "tomato", "quantity": 2, "unit": "piece", "note": "chopped"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_powder", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "garam_masala", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+  ],
+  steps: [
+    {"text": "Heat the oil, crackle the cumin, then add the ginger and chilli.", "minutes": 2},
+    {"text": "Add the tomato and powdered spices except garam masala and cook until soft.", "minutes": 5},
+    {"text": "Add the cauliflower, peas and salt, toss well, cover and cook on low until tender, stirring a couple of times. Sprinkle water only if it sticks.", "minutes": 12},
+    {"text": "Uncover, cook off any moisture, then finish with garam masala and coriander.", "minutes": 2},
+  ],
+  tips: ["Do not add much water; the cauliflower steams in its own moisture."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

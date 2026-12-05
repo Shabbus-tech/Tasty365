@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "bombay-veg-sandwich",
+  emoji: "🥪",
+  title: "Bombay Veg Sandwich",
+  hindiTitle: "बॉम्बे वेज सैंडविच",
+  description: "Whole wheat bread spread with green chutney and layered with potato, cucumber, tomato and onion, Mumbai street style with less butter.",
+  cuisine: "maharashtrian",
+  dishType: "snack",
+  mealTypes: ["breakfast", "snack"],
+  servings: 2,
+  prepMinutes: 15,
+  cookMinutes: 15,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin", "beginner_friendly"],
+  ingredients: [
+    {"ingredient": "wholewheat_bread", "quantity": 4, "unit": "piece"},
+    {"ingredient": "butter", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 20, "unit": "g"},
+    {"ingredient": "mint_leaves", "quantity": 10, "unit": "g"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece"},
+    {"ingredient": "lemon_juice", "quantity": 5, "unit": "ml"},
+    {"ingredient": "potato", "quantity": 1, "unit": "piece", "note": "boiled and sliced"},
+    {"ingredient": "cucumber", "quantity": 0.5, "unit": "piece", "note": "sliced"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "sliced"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "sliced into rings"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp", "note": "roasted and powdered"},
+    {"ingredient": "salt", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Blend the coriander, mint, chilli, lemon juice and a pinch of salt with a spoon of water into a thick green chutney.", "minutes": 3},
+    {"text": "Boil the potato until tender, cool, peel and slice.", "minutes": 12},
+    {"text": "Spread a thin layer of butter and plenty of chutney on each bread slice.", "minutes": 2},
+    {"text": "Layer the potato, cucumber, tomato and onion, sprinkling cumin and salt on each layer. Close, cut and serve, or toast in a grill."},
+  ],
+  tips: ["Add a slice of boiled beetroot for the classic Mumbai version."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

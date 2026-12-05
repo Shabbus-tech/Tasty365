@@ -308,6 +308,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "date, pitted": 24.0
     }
   },
+  "168393": {
+    "description": "Balsam-pear (bitter gourd), pods, raw",
+    "per100g": {
+      "kcal": 17.0,
+      "protein": 1.0,
+      "carbs": 3.7,
+      "fat": 0.17,
+      "fibre": 2.8,
+      "sugar": null,
+      "sodiumMg": 5.0,
+      "satFat": null
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": null,
+      "polyFat": null,
+      "potassiumMg": 296.0,
+      "calciumMg": 19.0,
+      "ironMg": 0.43,
+      "magnesiumMg": 17.0,
+      "phosphorusMg": 31.0,
+      "zincMg": 0.8,
+      "vitaminAUg": 24.0,
+      "vitaminCMg": 84.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.04,
+      "riboflavinMg": 0.04,
+      "niacinMg": 0.4,
+      "vitaminB6Mg": 0.043,
+      "folateUg": 72.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup (1/2\" pieces)": 93.0,
+      "balsam-pear": 124.0
+    }
+  },
   "168409": {
     "description": "Cucumber, with peel, raw",
     "per100g": {
@@ -2507,6 +2547,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "ring (3\" dia., 1/4\" thick)": 10.0
     }
   },
+  "170149": {
+    "description": "Seeds, lotus seeds, dried",
+    "per100g": {
+      "kcal": 332.0,
+      "protein": 15.41,
+      "carbs": 64.47,
+      "fat": 1.97,
+      "fibre": null,
+      "sugar": null,
+      "sodiumMg": 5.0,
+      "satFat": 0.33
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": null,
+      "monoFat": 0.388,
+      "polyFat": 1.166,
+      "potassiumMg": 1368.0,
+      "calciumMg": 163.0,
+      "ironMg": 3.53,
+      "magnesiumMg": 210.0,
+      "phosphorusMg": 626.0,
+      "zincMg": 1.05,
+      "vitaminAUg": 3.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.64,
+      "riboflavinMg": 0.15,
+      "niacinMg": 1.6,
+      "vitaminB6Mg": 0.629,
+      "folateUg": 104.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 32.0,
+      "oz (42 medium seeds)": 28.35
+    }
+  },
   "170150": {
     "description": "Seeds, sesame seeds, whole, dried",
     "per100g": {
@@ -3058,6 +3138,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "wedge (1/4 of medium tomato)": 31.0,
       "slice, thin/small": 15.0,
       "NLEA serving": 148.0
+    }
+  },
+  "170483": {
+    "description": "Drumstick pods, raw",
+    "per100g": {
+      "kcal": 37.0,
+      "protein": 2.1,
+      "carbs": 8.53,
+      "fat": 0.2,
+      "fibre": 3.2,
+      "sugar": null,
+      "sodiumMg": 42.0,
+      "satFat": 0.033
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.102,
+      "polyFat": 0.003,
+      "potassiumMg": 461.0,
+      "calciumMg": 30.0,
+      "ironMg": 0.36,
+      "magnesiumMg": 45.0,
+      "phosphorusMg": 50.0,
+      "zincMg": 0.45,
+      "vitaminAUg": 4.0,
+      "vitaminCMg": 141.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.053,
+      "riboflavinMg": 0.074,
+      "niacinMg": 0.62,
+      "vitaminB6Mg": 0.12,
+      "folateUg": 44.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup slices": 100.0,
+      "pod (15-1/3\" long)": 11.0
     }
   },
   "170497": {
@@ -4073,6 +4193,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 7.8
     }
   },
+  "171323": {
+    "description": "Spices, fennel seed",
+    "per100g": {
+      "kcal": 345.0,
+      "protein": 15.8,
+      "carbs": 52.29,
+      "fat": 14.87,
+      "fibre": 39.8,
+      "sugar": null,
+      "sodiumMg": 88.0,
+      "satFat": 0.48
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": null,
+      "monoFat": 9.91,
+      "polyFat": 1.69,
+      "potassiumMg": 1694.0,
+      "calciumMg": 1196.0,
+      "ironMg": 18.54,
+      "magnesiumMg": 385.0,
+      "phosphorusMg": 487.0,
+      "zincMg": 3.7,
+      "vitaminAUg": 7.0,
+      "vitaminCMg": 21.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.408,
+      "riboflavinMg": 0.353,
+      "niacinMg": 6.05,
+      "vitaminB6Mg": 0.47,
+      "folateUg": null,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "tsp, whole": 2.0,
+      "tbsp, whole": 5.8
+    }
+  },
   "171326": {
     "description": "Spices, nutmeg, ground",
     "per100g": {
@@ -4481,6 +4641,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "oz": 28.33,
       "fillet": 218.0
+    }
+  },
+  "172023": {
+    "description": "Millet flour",
+    "per100g": {
+      "kcal": 382.0,
+      "protein": 10.75,
+      "carbs": 75.12,
+      "fat": 4.25,
+      "fibre": 3.5,
+      "sugar": 1.66,
+      "sodiumMg": 4.0,
+      "satFat": 0.536
+    },
+    "micros": {
+      "cholesterolMg": null,
+      "transFat": 0.002,
+      "monoFat": 0.924,
+      "polyFat": 2.618,
+      "potassiumMg": 224.0,
+      "calciumMg": 14.0,
+      "ironMg": 3.94,
+      "magnesiumMg": 119.0,
+      "phosphorusMg": 285.0,
+      "zincMg": 2.63,
+      "vitaminAUg": null,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": null,
+      "vitaminEMg": 0.11,
+      "vitaminKUg": 0.8,
+      "thiaminMg": 0.413,
+      "riboflavinMg": 0.073,
+      "niacinMg": 6.02,
+      "vitaminB6Mg": 0.372,
+      "folateUg": 42.0,
+      "vitaminB12Ug": null
+    },
+    "portions": {
+      "cup": 119.0
     }
   },
   "172223": {
@@ -5130,6 +5329,48 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "wedge (1.33 oz)": 38.0
     }
   },
+  "173430": {
+    "description": "Butter, without salt",
+    "per100g": {
+      "kcal": 717.0,
+      "protein": 0.85,
+      "carbs": 0.06,
+      "fat": 81.11,
+      "fibre": 0.0,
+      "sugar": 0.06,
+      "sodiumMg": 11.0,
+      "satFat": 50.489
+    },
+    "micros": {
+      "cholesterolMg": 215.0,
+      "transFat": null,
+      "monoFat": 23.43,
+      "polyFat": 3.01,
+      "potassiumMg": 24.0,
+      "calciumMg": 24.0,
+      "ironMg": 0.02,
+      "magnesiumMg": 2.0,
+      "phosphorusMg": 24.0,
+      "zincMg": 0.09,
+      "vitaminAUg": 684.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 2.32,
+      "vitaminKUg": 7.0,
+      "thiaminMg": 0.005,
+      "riboflavinMg": 0.034,
+      "niacinMg": 0.042,
+      "vitaminB6Mg": 0.003,
+      "folateUg": 3.0,
+      "vitaminB12Ug": 0.17
+    },
+    "portions": {
+      "pat (1\" sq, 1/3\" high)": 5.0,
+      "tbsp": 14.2,
+      "cup": 227.0,
+      "stick": 113.0
+    }
+  },
   "173468": {
     "description": "Salt, table",
     "per100g": {
@@ -5695,6 +5936,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     },
     "portions": {
       "cup": 207.0
+    }
+  },
+  "174275": {
+    "description": "Soy flour, defatted",
+    "per100g": {
+      "kcal": 327.0,
+      "protein": 51.46,
+      "carbs": 33.92,
+      "fat": 1.22,
+      "fibre": 17.5,
+      "sugar": 16.42,
+      "sodiumMg": 20.0,
+      "satFat": 0.136
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.208,
+      "polyFat": 0.533,
+      "potassiumMg": 2384.0,
+      "calciumMg": 241.0,
+      "ironMg": 9.24,
+      "magnesiumMg": 290.0,
+      "phosphorusMg": 674.0,
+      "zincMg": 2.46,
+      "vitaminAUg": 2.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.12,
+      "vitaminKUg": 4.1,
+      "thiaminMg": 0.698,
+      "riboflavinMg": 0.253,
+      "niacinMg": 2.612,
+      "vitaminB6Mg": 0.574,
+      "folateUg": 305.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 105.0,
+      "tbsp": 6.6
     }
   },
   "174277": {

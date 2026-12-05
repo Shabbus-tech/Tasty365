@@ -231,6 +231,35 @@ import fish_biryani from './recipes/fish-biryani';
 import paneer_biryani from './recipes/paneer-biryani';
 import mushroom_biryani from './recipes/mushroom-biryani';
 import chole_biryani from './recipes/chole-biryani';
+import kanda_poha from './recipes/kanda-poha';
+import vegetable_uttapam from './recipes/vegetable-uttapam';
+import ragi_dosa from './recipes/ragi-dosa';
+import methi_thepla from './recipes/methi-thepla';
+import ragi_porridge from './recipes/ragi-porridge';
+import oats_idli from './recipes/oats-idli';
+import bajra_roti from './recipes/bajra-roti';
+import missi_roti from './recipes/missi-roti';
+import tomato_rasam from './recipes/tomato-rasam';
+import panchmel_dal from './recipes/panchmel-dal';
+import moong_dal_kootu from './recipes/moong-dal-kootu';
+import toor_dal_fry from './recipes/toor-dal-fry';
+import paneer_butter_masala from './recipes/paneer-butter-masala';
+import avial from './recipes/avial';
+import mor_kuzhambu from './recipes/mor-kuzhambu';
+import chana_saag from './recipes/chana-saag';
+import soya_chunks_curry from './recipes/soya-chunks-curry';
+import chicken_chettinad from './recipes/chicken-chettinad';
+import kerala_chicken_stew from './recipes/kerala-chicken-stew';
+import butter_chicken from './recipes/butter-chicken';
+import goan_fish_curry from './recipes/goan-fish-curry';
+import kerala_egg_roast from './recipes/kerala-egg-roast';
+import aloo_methi from './recipes/aloo-methi';
+import gobi_matar from './recipes/gobi-matar';
+import karela_sabzi from './recipes/karela-sabzi';
+import sprouts_usal from './recipes/sprouts-usal';
+import roasted_makhana from './recipes/roasted-makhana';
+import kala_chana_chaat from './recipes/kala-chana-chaat';
+import bombay_veg_sandwich from './recipes/bombay-veg-sandwich';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -458,6 +487,35 @@ const SOURCES = [
   paneer_biryani,
   mushroom_biryani,
   chole_biryani,
+  kanda_poha,
+  vegetable_uttapam,
+  ragi_dosa,
+  methi_thepla,
+  ragi_porridge,
+  oats_idli,
+  bajra_roti,
+  missi_roti,
+  tomato_rasam,
+  panchmel_dal,
+  moong_dal_kootu,
+  toor_dal_fry,
+  paneer_butter_masala,
+  avial,
+  mor_kuzhambu,
+  chana_saag,
+  soya_chunks_curry,
+  chicken_chettinad,
+  kerala_chicken_stew,
+  butter_chicken,
+  goan_fish_curry,
+  kerala_egg_roast,
+  aloo_methi,
+  gobi_matar,
+  karela_sabzi,
+  sprouts_usal,
+  roasted_makhana,
+  kala_chana_chaat,
+  bombay_veg_sandwich,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "methi-thepla",
+  emoji: "🫓",
+  title: "Methi Thepla",
+  hindiTitle: "मेथी थेपला",
+  description: "Soft, spiced Gujarati flatbreads with fresh fenugreek leaves, whole wheat and a little besan. Keep well for travel and tiffins.",
+  cuisine: "gujarati",
+  dishType: "breakfast",
+  mealTypes: ["breakfast", "lunch", "snack"],
+  servings: 4,
+  prepMinutes: 20,
+  cookMinutes: 20,
+  difficulty: "medium",
+  costBand: "low",
+  lifestyle: ["tiffin", "family"],
+  ingredients: [
+    {"ingredient": "wheat_flour", "quantity": 180, "unit": "g"},
+    {"ingredient": "besan", "quantity": 30, "unit": "g"},
+    {"ingredient": "methi_leaves", "quantity": 60, "unit": "g", "note": "washed and finely chopped"},
+    {"ingredient": "curd", "quantity": 60, "unit": "g"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_powder", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "sesame_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "cooking_oil", "quantity": 1.5, "unit": "tbsp", "note": "1/2 tbsp in the dough"},
+    {"ingredient": "water", "quantity": 60, "unit": "ml", "note": "as needed"},
+  ],
+  steps: [
+    {"text": "Mix the flours, methi, spices, ginger, sesame, salt and half a tablespoon of oil. Add the curd and just enough water to make a soft dough.", "minutes": 8},
+    {"text": "Rest the dough covered for 10 minutes, then divide into 12 balls.", "minutes": 10},
+    {"text": "Roll each ball thin, dusting with flour.", "minutes": 8},
+    {"text": "Cook on a hot tawa, turning once, until brown spots appear. Brush lightly with oil and cook a few seconds more on each side.", "minutes": 15},
+  ],
+  tips: ["They keep for 2–3 days at room temperature in a closed box, which makes them good for travel."],
+  substitutions: [
+    {"ingredient": "methi_leaves", "with": "Spinach or a mix of spinach and dill", "note": "Milder flavour."},
+  ],
+  review: DRAFT,
+});

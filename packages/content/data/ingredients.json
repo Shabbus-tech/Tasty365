@@ -2359,6 +2359,191 @@
       "aisle": "grains_pulses",
       "approximate": true,
       "note": "No USDA entry for chana dal (split desi chickpeas); dry chickpeas are the closest reference. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "poha",
+      "name": "Poha (flattened rice)",
+      "aliases": [
+        "aval",
+        "avalakki",
+        "flattened rice",
+        "beaten rice"
+      ],
+      "hindi": "पोहा",
+      "fdcId": 168877,
+      "aisle": "grains_pulses",
+      "approximate": true,
+      "note": "No USDA entry for poha; it is flattened rice, so raw white rice is the reference. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "ragi_flour",
+      "name": "Ragi flour (finger millet)",
+      "aliases": [
+        "ragi",
+        "nachni",
+        "finger millet"
+      ],
+      "hindi": "रागी का आटा",
+      "fdcId": 172023,
+      "aisle": "grains_pulses",
+      "approximate": true,
+      "note": "No USDA entry for finger millet; millet flour is the closest reference. Ragi is much richer in calcium than this figure shows. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "bajra_flour",
+      "name": "Bajra flour (pearl millet)",
+      "aliases": [
+        "bajra",
+        "pearl millet"
+      ],
+      "hindi": "बाजरे का आटा",
+      "fdcId": 172023,
+      "aisle": "grains_pulses",
+      "approximate": true,
+      "note": "USDA millet flour (proso millet) is used for pearl millet. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "makhana",
+      "name": "Makhana (fox nuts)",
+      "aliases": [
+        "fox nuts",
+        "lotus seeds",
+        "phool makhana"
+      ],
+      "hindi": "मखाना",
+      "fdcId": 170149,
+      "aisle": "oils_nuts",
+      "approximate": true,
+      "note": "USDA dried lotus seeds are the reference for makhana (popped fox nuts). Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [
+        "soy"
+      ],
+      "jainExcluded": false,
+      "id": "soya_chunks",
+      "name": "Soya chunks",
+      "aliases": [
+        "soya nuggets",
+        "meal maker",
+        "textured soy protein"
+      ],
+      "hindi": "सोया चंक्स",
+      "fdcId": 174275,
+      "aisle": "grains_pulses",
+      "approximate": true,
+      "note": "Soya chunks are made from defatted soy flour, which is the USDA reference. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "kala_chana",
+      "name": "Kala chana (black chickpeas, dry)",
+      "aliases": [
+        "black chana",
+        "desi chana",
+        "bengal gram"
+      ],
+      "hindi": "काला चना",
+      "fdcId": 173756,
+      "aisle": "grains_pulses",
+      "approximate": true,
+      "note": "USDA has one chickpea record; it is used for the smaller desi (black) chickpea too. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "bitter_gourd",
+      "name": "Karela (bitter gourd)",
+      "aliases": [
+        "karela",
+        "bitter melon",
+        "pavakkai"
+      ],
+      "hindi": "करेला",
+      "fdcId": 168393,
+      "aisle": "vegetables",
+      "piece": 100,
+      "pieceName": "medium",
+      "note": "A medium Indian karela weighs about 100 g."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "drumstick",
+      "name": "Drumstick (moringa pods)",
+      "aliases": [
+        "moringa",
+        "murungakkai",
+        "sahjan"
+      ],
+      "hindi": "सहजन",
+      "fdcId": 170483,
+      "aisle": "vegetables",
+      "piece": 60,
+      "pieceName": "",
+      "note": "One drumstick weighs about 60 g; it is usually cut into finger-length pieces."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "methi_leaves",
+      "name": "Methi (fresh fenugreek leaves)",
+      "aliases": [
+        "methi",
+        "fenugreek leaves"
+      ],
+      "hindi": "मेथी",
+      "fdcId": 168462,
+      "aisle": "vegetables",
+      "approximate": true,
+      "note": "No USDA entry for fresh fenugreek leaves; spinach is used as the closest leafy green. Methi has somewhat more protein and fibre. Values are approximate."
+    },
+    {
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "id": "butter",
+      "name": "Butter (unsalted)",
+      "aliases": [
+        "makhan"
+      ],
+      "hindi": "मक्खन",
+      "fdcId": 173430,
+      "aisle": "dairy_eggs"
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "fennel_seeds",
+      "name": "Fennel seeds (saunf)",
+      "aliases": [
+        "saunf",
+        "sombu"
+      ],
+      "hindi": "सौंफ",
+      "fdcId": 171323,
+      "aisle": "spices_pantry"
     }
   ]
 }

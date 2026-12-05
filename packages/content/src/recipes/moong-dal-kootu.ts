@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "moong-dal-kootu",
+  emoji: "🥬",
+  title: "Vegetable Moong Dal Kootu",
+  hindiTitle: "मूंग दाल कूटू",
+  description: "Tamil-style moong dal cooked with bottle gourd and carrot in a light ground coconut-cumin paste. Mild, gentle and full of vegetables.",
+  cuisine: "tamil",
+  dishType: "dal",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 15,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["family", "one_pot"],
+  ingredients: [
+    {"ingredient": "moong_dal", "quantity": 80, "unit": "g", "note": "rinsed"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "bottle_gourd", "quantity": 250, "unit": "g", "note": "peeled and cubed"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "cubed"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "fresh_coconut", "quantity": 30, "unit": "g"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "coconut_oil", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "mustard_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 5, "unit": "g"},
+  ],
+  steps: [
+    {"text": "Cook the moong dal with 400 ml water and the turmeric until soft but holding shape.", "minutes": 12},
+    {"text": "Add the bottle gourd, carrot, remaining water and salt and simmer until the vegetables are tender.", "minutes": 8},
+    {"text": "Grind the coconut, half the cumin and the green chilli with a little water to a smooth paste. Stir into the pot and simmer 3 minutes.", "minutes": 4},
+    {"text": "Heat the coconut oil, crackle the mustard seeds, remaining cumin and urad dal and pour over the kootu.", "minutes": 1},
+  ],
+  tips: ["Chayote, ash gourd, cabbage or snake gourd all work in place of bottle gourd.", "Add a few curry leaves to the tempering if you have them."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

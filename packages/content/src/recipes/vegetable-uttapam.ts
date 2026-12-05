@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "vegetable-uttapam",
+  emoji: "🥞",
+  title: "Vegetable Uttapam",
+  hindiTitle: "वेजिटेबल उत्तपम",
+  description: "Thick, soft rice-and-urad pancakes topped with onion, tomato, capsicum and coriander, cooked with very little oil.",
+  cuisine: "tamil",
+  dishType: "breakfast",
+  mealTypes: ["breakfast", "dinner"],
+  servings: 4,
+  prepMinutes: 20,
+  cookMinutes: 25,
+  soakHours: 6,
+  difficulty: "medium",
+  costBand: "low",
+  lifestyle: ["family"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g", "note": "soaked 6 hours"},
+    {"ingredient": "urad_dal", "quantity": 60, "unit": "g", "note": "soaked 6 hours"},
+    {"ingredient": "water", "quantity": 300, "unit": "ml", "note": "for grinding"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "capsicum", "quantity": 0.5, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "grated"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "coriander_leaves", "quantity": 3, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "cooking_oil", "quantity": 1.5, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Grind the soaked urad dal to a fluffy batter with a little water, then grind the rice slightly coarse. Mix both with the salt and leave to ferment overnight in a warm place."},
+    {"text": "Mix the onion, tomato, capsicum, carrot, chilli and coriander in a bowl.", "minutes": 5},
+    {"text": "Heat a tawa, wipe with a little oil and pour a ladle of batter. Spread it gently into a thick round, about the size of your palm and a half.", "minutes": 2},
+    {"text": "Scatter the vegetables on top and press them in lightly. Drizzle a few drops of oil around the edge.", "minutes": 1},
+    {"text": "Cook on medium heat until the base is golden, flip and cook 2 minutes more. Repeat with the rest.", "minutes": 20},
+  ],
+  tips: ["Ready-made idli/dosa batter works well; thick, slightly sour batter makes the softest uttapam.", "Serve with coconut chutney or sambar."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

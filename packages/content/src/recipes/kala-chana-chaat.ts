@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "kala-chana-chaat",
+  emoji: "🥗",
+  title: "Kala Chana Chaat",
+  hindiTitle: "काला चना चाट",
+  description: "Boiled black chickpeas tossed with onion, tomato, cucumber, lemon and roasted cumin. Tangy and filling.",
+  cuisine: "north_indian",
+  dishType: "snack",
+  mealTypes: ["snack", "lunch"],
+  servings: 3,
+  prepMinutes: 15,
+  cookMinutes: 25,
+  soakHours: 8,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin", "meal_prep"],
+  ingredients: [
+    {"ingredient": "kala_chana", "quantity": 120, "unit": "g", "note": "soaked overnight"},
+    {"ingredient": "water", "quantity": 600, "unit": "ml"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "cucumber", "quantity": 0.5, "unit": "piece", "note": "diced"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp", "note": "roasted and powdered"},
+    {"ingredient": "red_chili_powder", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 20, "unit": "ml"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "pomegranate", "quantity": 40, "unit": "g", "note": "seeds", "optional": true},
+  ],
+  steps: [
+    {"text": "Pressure-cook the soaked chana with water for 5–6 whistles until soft. Drain and cool.", "minutes": 25},
+    {"text": "Toss the chana with the vegetables, spices, salt and lemon juice.", "minutes": 3},
+    {"text": "Top with coriander and pomegranate and serve right away."},
+  ],
+  tips: ["Keep cooked chana in the fridge for 3 days for quick chaat."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "oats-idli",
+  emoji: "⚪",
+  title: "Oats Idli",
+  hindiTitle: "ओट्स इडली",
+  description: "Soft steamed idlis made with roasted oats, semolina and curd, with grated carrot and a mustard seed tempering. No soaking or grinding.",
+  cuisine: "karnataka",
+  dishType: "breakfast",
+  mealTypes: ["breakfast", "snack"],
+  servings: 4,
+  prepMinutes: 20,
+  cookMinutes: 15,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin", "beginner_friendly"],
+  ingredients: [
+    {"ingredient": "oats", "quantity": 120, "unit": "g"},
+    {"ingredient": "sooji", "quantity": 60, "unit": "g"},
+    {"ingredient": "curd", "quantity": 200, "unit": "g"},
+    {"ingredient": "water", "quantity": 120, "unit": "ml"},
+    {"ingredient": "cooking_oil", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "mustard_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 5, "unit": "g"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "grated"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "baking_soda", "quantity": 0.25, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Dry-roast the oats until fragrant, cool and grind to a powder.", "minutes": 5},
+    {"text": "Heat the oil and crackle the mustard seeds and urad dal. Add the chilli, then the sooji, and roast for 2 minutes.", "minutes": 4},
+    {"text": "Mix the oat powder, sooji mixture, carrot, coriander, salt, curd and water into a thick batter. Rest for 10 minutes.", "minutes": 10},
+    {"text": "Stir in the baking soda, fill greased idli moulds and steam for 12 minutes. Rest 2 minutes before unmoulding.", "minutes": 14},
+  ],
+  tips: ["If the batter thickens while resting, loosen it with a spoon of water."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

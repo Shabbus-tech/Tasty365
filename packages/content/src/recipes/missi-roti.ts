@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "missi-roti",
+  emoji: "🫓",
+  title: "Missi Roti",
+  hindiTitle: "मिस्सी रोटी",
+  description: "Punjabi flatbread of whole wheat and besan with onion, cumin, chilli and coriander. Slightly nutty and very satisfying.",
+  cuisine: "punjabi",
+  dishType: "side",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 20,
+  cookMinutes: 15,
+  difficulty: "medium",
+  costBand: "low",
+  lifestyle: ["family", "tiffin"],
+  ingredients: [
+    {"ingredient": "besan", "quantity": 100, "unit": "g"},
+    {"ingredient": "wheat_flour", "quantity": 100, "unit": "g"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "very finely chopped"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "cooking_oil", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 100, "unit": "ml", "note": "as needed"},
+  ],
+  steps: [
+    {"text": "Mix the flours, onion, chilli, coriander, spices, salt and oil, then knead with water into a firm dough. Rest 15 minutes.", "minutes": 15},
+    {"text": "Divide into 8 balls and roll each into a thick round, dusting with flour.", "minutes": 5},
+    {"text": "Cook on a hot tawa until spotted on both sides, pressing the edges with a cloth so it cooks through.", "minutes": 10},
+  ],
+  tips: ["Lovely with plain curd and pickle, or with a dal."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

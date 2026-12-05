@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "avial",
+  emoji: "🥕",
+  title: "Avial",
+  hindiTitle: "अवियल",
+  description: "Kerala mixed vegetables simmered with a coarse coconut-cumin paste and soured with curd, finished with raw coconut oil.",
+  cuisine: "kerala",
+  dishType: "curry",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 20,
+  cookMinutes: 20,
+  difficulty: "medium",
+  costBand: "low",
+  lifestyle: ["family"],
+  ingredients: [
+    {"ingredient": "carrot", "quantity": 2, "unit": "piece", "note": "cut into batons"},
+    {"ingredient": "green_beans", "quantity": 100, "unit": "g", "note": "cut into batons"},
+    {"ingredient": "drumstick", "quantity": 2, "unit": "piece", "note": "cut into finger lengths"},
+    {"ingredient": "pumpkin", "quantity": 150, "unit": "g", "note": "cut into batons"},
+    {"ingredient": "potato", "quantity": 1, "unit": "piece", "note": "cut into batons"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 200, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "fresh_coconut", "quantity": 80, "unit": "g"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "green_chili", "quantity": 2, "unit": "piece"},
+    {"ingredient": "curd", "quantity": 100, "unit": "g", "note": "whisked, slightly sour"},
+    {"ingredient": "coconut_oil", "quantity": 1, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Cook the vegetables with turmeric, salt and the water in a covered pan until just tender; most of the water should be absorbed.", "minutes": 12},
+    {"text": "Grind the coconut, cumin and green chillies coarsely with a splash of water; it should not be a smooth paste.", "minutes": 3},
+    {"text": "Add the coconut mixture and simmer 3 minutes, stirring gently so the vegetables stay whole.", "minutes": 3},
+    {"text": "Turn off the heat, stir in the curd and drizzle the coconut oil on top. Cover for 5 minutes before serving.", "minutes": 2},
+  ],
+  tips: ["Raw banana, yam, cucumber and snake gourd are all traditional additions.", "Add a few curry leaves with the coconut oil if you have them."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

@@ -17,10 +17,10 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^226 recipes/)).toBeVisible();
+    await expect(page.getByText(/^255 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
-    await expect(page.getByText(/^66 recipes/)).toBeVisible();
+    await expect(page.getByText(/^71 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "All", exact: true }).click();
     await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
     await expect(page.getByText(/^2 recipes$/)).toBeVisible(); // Rajma, and Dal Makhani (contains rajma)
@@ -118,7 +118,7 @@ test("soups collection and a new international recipe", async ({ page }) => {
   await page.goto("/discover");
   await page.getByRole("button", { name: "Soups", exact: true }).click();
   await expect(page).toHaveURL(/type=soup/);
-  await expect(page.getByText(/^48 recipes/)).toBeVisible();
+  await expect(page.getByText(/^49 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Miso Tofu Soup/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Minestrone Soup/ })).toBeVisible();
   // Vegan narrows within the collection; Non-veg + Chicken finds the chicken soups.

@@ -1,5 +1,23 @@
 # Changelog
 
+## Breakfasts, millet rotis, South Indian curries and more (29 recipes)
+
+- **29 new original recipes** (255 in total), all drafts awaiting review.
+- **Breakfast (6)**: Kanda Poha, Vegetable Uttapam, Instant Ragi Dosa, Methi Thepla, Ragi Porridge, Oats Idli.
+- **Rotis (2)**: Bajra Roti, Missi Roti.
+- **Dals and rasam (4)**: Tomato Rasam, Panchmel Dal, Vegetable Moong Dal Kootu, Dal Fry.
+- **Vegetarian curries (6)**: Paneer Butter Masala (lighter, with milk instead of cream), Avial, Mor Kuzhambu, Chana Saag, Soya Chunks Curry, Sprouts Usal.
+- **Non-veg curries (5)**: Chicken Chettinad, Kerala Chicken Stew, Butter Chicken (lighter), Goan Fish Curry, Kerala Egg Roast.
+- **Sides (3)**: Aloo Methi, Gobi Matar, Karela Sabzi.
+- **Snacks (3)**: Masala Roasted Makhana, Kala Chana Chaat, Bombay Veg Sandwich.
+- **11 new ingredients** with USDA nutrition data: butter, fennel seeds, karela, drumstick, and the following, which use a close USDA food and are marked approximate:
+  - poha (white rice)
+  - ragi and bajra flour (millet flour; ragi's real calcium is much higher)
+  - makhana (dried lotus seeds)
+  - soya chunks (defatted soy flour)
+  - kala chana (chickpeas)
+  - fresh methi leaves (spinach)
+
 ## Photos for the new dals, curries, rice dishes and biryanis
 
 - **51 more recipe photos** (221 of 226 recipes now have one), resized to 800×600:

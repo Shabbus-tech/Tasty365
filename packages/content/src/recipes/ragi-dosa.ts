@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "ragi-dosa",
+  emoji: "🟤",
+  title: "Instant Ragi Dosa",
+  hindiTitle: "रागी डोसा",
+  description: "Lacy, crisp-edged dosas made from finger millet flour, ready without soaking or fermenting. Earthy and filling.",
+  cuisine: "karnataka",
+  dishType: "breakfast",
+  mealTypes: ["breakfast", "dinner"],
+  servings: 3,
+  prepMinutes: 15,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly"],
+  ingredients: [
+    {"ingredient": "ragi_flour", "quantity": 120, "unit": "g"},
+    {"ingredient": "sooji", "quantity": 30, "unit": "g"},
+    {"ingredient": "curd", "quantity": 60, "unit": "g"},
+    {"ingredient": "water", "quantity": 300, "unit": "ml"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Whisk the ragi flour, sooji, curd and water into a thin, pourable batter with no lumps. Rest for 15 minutes.", "minutes": 15},
+    {"text": "Stir in the onion, chilli, ginger, cumin, salt and coriander. The batter should be thinner than buttermilk; add water if needed."},
+    {"text": "Heat a tawa until hot. Pour the batter from a height in a circle from the outside in, filling gaps loosely; do not spread it.", "minutes": 2},
+    {"text": "Drizzle a few drops of oil and cook on medium until the edges lift and turn crisp. Fold and serve. Stir the batter before each dosa.", "minutes": 18},
+  ],
+  tips: ["The flour settles quickly, so stir the batter every time.", "Serve with peanut or coconut chutney."],
+  substitutions: [
+    {"ingredient": "curd", "with": "Extra water and a squeeze of lemon", "note": "Makes it vegan."},
+    {"ingredient": "sooji", "with": "Rice flour", "note": "Gives crisper edges."},
+  ],
+  review: DRAFT,
+});
