@@ -221,6 +221,16 @@ import bibimbap_bowl from './recipes/bibimbap-bowl';
 import mushroom_risotto from './recipes/mushroom-risotto';
 import vegetable_paella from './recipes/vegetable-paella';
 import teriyaki_tofu_rice_bowl from './recipes/teriyaki-tofu-rice-bowl';
+import mutton_biryani from './recipes/mutton-biryani';
+import keema_biryani from './recipes/keema-biryani';
+import kolkata_chicken_biryani from './recipes/kolkata-chicken-biryani';
+import malabar_chicken_biryani from './recipes/malabar-chicken-biryani';
+import ambur_chicken_biryani from './recipes/ambur-chicken-biryani';
+import prawn_biryani from './recipes/prawn-biryani';
+import fish_biryani from './recipes/fish-biryani';
+import paneer_biryani from './recipes/paneer-biryani';
+import mushroom_biryani from './recipes/mushroom-biryani';
+import chole_biryani from './recipes/chole-biryani';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -438,6 +448,16 @@ const SOURCES = [
   mushroom_risotto,
   vegetable_paella,
   teriyaki_tofu_rice_bowl,
+  mutton_biryani,
+  keema_biryani,
+  kolkata_chicken_biryani,
+  malabar_chicken_biryani,
+  ambur_chicken_biryani,
+  prawn_biryani,
+  fish_biryani,
+  paneer_biryani,
+  mushroom_biryani,
+  chole_biryani,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

@@ -17,10 +17,10 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^216 recipes/)).toBeVisible();
+    await expect(page.getByText(/^226 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
-    await expect(page.getByText(/^59 recipes/)).toBeVisible();
+    await expect(page.getByText(/^66 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "All", exact: true }).click();
     await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
     await expect(page.getByText(/^2 recipes$/)).toBeVisible(); // Rajma, and Dal Makhani (contains rajma)
@@ -143,7 +143,7 @@ test("non-veg shows egg / chicken / mutton / fish / prawn choices", async ({ pag
   const types = page.getByRole("group", { name: "Non-veg type" });
   for (const t of ["Egg", "Chicken", "Mutton", "Fish", "Prawn"]) await expect(types.getByRole("button", { name: t, exact: true })).toBeVisible();
   await types.getByRole("button", { name: "Mutton", exact: true }).click();
-  await expect(page.getByText(/^6 recipes/)).toBeVisible();
+  await expect(page.getByText(/^8 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Rogan Josh/ })).toBeVisible();
   await types.getByRole("button", { name: "Chicken", exact: true }).click();
   await expect(page).toHaveURL(/meat=chicken/);

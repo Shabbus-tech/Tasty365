@@ -1,5 +1,12 @@
 # Changelog
 
+## Biryani collection and an own photo
+
+- **10 new biryanis** (226 recipes, 13 biryanis in total), all drafts:
+  - Lucknowi Mutton, Keema, Kolkata Chicken (with potato and egg), Malabar Chicken, Ambur Chicken.
+  - Prawn, Fish, Paneer, Mushroom and Chole.
+- **Lemony Orzo Vegetable Soup** now uses the brand's own photo.
+
 ## Everyday Indian dishes and a rice collection (43 recipes)
 
 - **43 new original recipes** (216 in total), all drafts awaiting review.
