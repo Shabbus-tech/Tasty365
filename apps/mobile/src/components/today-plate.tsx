@@ -33,13 +33,13 @@ export function TodayPlate() {
   const why = hero!.reasons.length ? hero!.reasons.slice(0, 2).join(' · ') : 'Something different from what you’ve had lately';
 
   return (
-    <View style={{ gap: spacing.md }}>
+    <View style={{ gap: spacing.lg }}>
       <View style={styles.hero}>
         <Pressable onPress={() => router.push(`/recipe/${r.slug}`)} accessibilityRole="link" accessibilityLabel={r.title}>
           <RecipePhoto recipe={r} emojiSize={64} style={styles.photo} />
         </Pressable>
         <View style={styles.body}>
-          <Text style={styles.pill}>{LABELS[hero!.slot]}</Text>
+          <Text style={type.eyebrow}>{LABELS[hero!.slot]}</Text>
           <View style={styles.titleRow}>
             <VegMark diet={r.diet} size={16} />
             <Text style={styles.title} accessibilityRole="header">{r.title}</Text>
@@ -49,7 +49,7 @@ export function TodayPlate() {
             {r.jainFriendly ? ' · Jain-friendly' : ''}
             {tag ? ` · ${HEALTH_TAG_RULES[tag].label}` : ''}
           </Text>
-          <Text style={type.small}>⏱ {r.totalMinutes} min · 👥 Serves {r.servings} · {DIFFICULTY[r.difficulty]}</Text>
+          <Text style={type.small}>{r.totalMinutes} min · Serves {r.servings} · {DIFFICULTY[r.difficulty]}</Text>
           <View style={styles.stats}>
             {[
               ['Calories', String(n.kcal)],
@@ -101,15 +101,14 @@ export function TodayPlate() {
 }
 
 const styles = StyleSheet.create({
-  hero: { borderRadius: radius.xl, overflow: 'hidden', backgroundColor: colors.accentSoft, borderWidth: 1, borderColor: colors.accentLight },
-  photo: { width: '100%', aspectRatio: 16 / 10 },
-  body: { padding: spacing.lg, gap: spacing.sm },
-  pill: { alignSelf: 'flex-start', backgroundColor: colors.primary, color: colors.onPrimary, fontSize: 12, fontWeight: '600', paddingHorizontal: spacing.md, paddingVertical: 4, borderRadius: 999, overflow: 'hidden' },
-  titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  title: { flex: 1, fontSize: 22, fontWeight: '700', color: colors.text },
-  stats: { flexDirection: 'row', gap: spacing.sm, backgroundColor: colors.surface, borderRadius: radius.md, padding: spacing.sm },
-  stat: { flex: 1, alignItems: 'center' },
-  statValue: { fontSize: 18, fontWeight: '700', color: colors.primary },
-  buttons: { flexDirection: 'row', gap: spacing.sm },
-  link: { color: colors.primary, fontWeight: '600' },
+  hero: { borderRadius: radius['2xl'], overflow: 'hidden', backgroundColor: colors.surfaceMuted },
+  photo: { width: '100%', aspectRatio: 4 / 3 },
+  body: { padding: spacing.xl, gap: spacing.sm },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  title: { ...type.title, flex: 1, fontSize: 26, lineHeight: 32 },
+  stats: { flexDirection: 'row', marginVertical: spacing.xs, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border, paddingVertical: spacing.md },
+  stat: { flex: 1, alignItems: 'center', gap: 2 },
+  statValue: { fontSize: 18, fontWeight: '600', color: colors.text },
+  buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
+  link: { color: colors.text, fontWeight: '600', textDecorationLine: 'underline' },
 });

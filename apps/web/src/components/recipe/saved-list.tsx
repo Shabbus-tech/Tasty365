@@ -13,7 +13,7 @@ export function SavedList() {
   if (state.status === "loading" || (signedIn && !loaded)) return <Spinner label="Loading saved recipes" />;
   if (!signedIn)
     return (
-      <div className="space-y-3 rounded-xl bg-surface p-6 ring-1 ring-border">
+      <div className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-7">
         <p className="text-text-muted">Sign in to save recipes and find them here on any device.</p>
         <Link href="/login?next=/saved" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">
           Sign in
@@ -30,7 +30,7 @@ export function SavedList() {
       </p>
     );
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
       {recipes.map((r) => <li key={r.slug}><RecipeCard recipe={r} /></li>)}
     </ul>
   );

@@ -118,7 +118,7 @@ export function LoginForm() {
 
   if (step === "sent") {
     return (
-      <div className="space-y-6 rounded-xl bg-surface p-6 ring-1 ring-border md:p-8">
+      <div className="space-y-6 rounded-3xl bg-surface-muted p-6 md:p-8">
         <header className="space-y-3 text-center">
           <MailCheck size={40} className="mx-auto text-primary" aria-hidden />
           <h1 className="text-3xl text-text md:text-4xl">Check your email</h1>
@@ -180,7 +180,7 @@ export function LoginForm() {
   }
 
   return (
-    <div className="space-y-6 rounded-xl bg-surface p-6 ring-1 ring-border md:p-8">
+    <div className="space-y-6 rounded-3xl bg-surface-muted p-6 md:p-8">
       <header className="space-y-2">
         <h1 className="text-3xl text-text md:text-4xl">Sign in or create an account</h1>
         <p className="text-text-muted">

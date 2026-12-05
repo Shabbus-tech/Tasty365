@@ -85,5 +85,5 @@ export default function WhatCanICookScreen() {
 const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, alignItems: 'center' },
   link: { color: colors.primary, fontWeight: '600' },
-  search: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, fontSize: 16, color: colors.text, backgroundColor: colors.surface },
+  search: { borderRadius: radius.pill, paddingHorizontal: spacing.xl, paddingVertical: spacing.md, fontSize: 16, color: colors.text, backgroundColor: colors.surfaceMuted },
 });

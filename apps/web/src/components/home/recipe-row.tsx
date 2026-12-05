@@ -1,16 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Recipe } from "@tasty365/core";
-import { photoFor } from "@tasty365/content";
 import { RecipeCard } from "@/components/recipe/recipe-card";
-
-/** Picks up to `limit` recipes, photographed ones first, in a stable order. */
-export function pickRecipes(all: readonly Recipe[], match: (r: Recipe) => boolean, limit = 10) {
-  return all
-    .filter(match)
-    .sort((a, b) => Number(!!photoFor(b.slug)) - Number(!!photoFor(a.slug)))
-    .slice(0, limit);
-}
 
 /** A titled, horizontally scrolling row of recipe cards with a "See all" link. */
 export function RecipeRow({ id, title, subtitle, href, recipes }: { id: string; title: string; subtitle?: string; href: string; recipes: Recipe[] }) {

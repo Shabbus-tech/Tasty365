@@ -32,8 +32,8 @@ export function Button({
 
 const VARIANTS = {
   primary: { box: { backgroundColor: colors.primary }, text: { color: colors.onPrimary } },
-  secondary: { box: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }, text: { color: colors.primary } },
-  ghost: { box: { backgroundColor: 'transparent' }, text: { color: colors.primary } },
+  secondary: { box: { backgroundColor: colors.secondarySoft }, text: { color: colors.text } },
+  ghost: { box: { backgroundColor: 'transparent' }, text: { color: colors.text } },
   danger: { box: { backgroundColor: colors.danger }, text: { color: colors.onPrimary } },
   dangerOutline: { box: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.danger }, text: { color: colors.danger } },
 } as const;
@@ -83,7 +83,7 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'error'; c
   return (
     <Text
       accessibilityRole={error ? 'alert' : 'text'}
-      style={[styles.notice, error ? { backgroundColor: colors.dangerSoft, color: colors.danger } : { backgroundColor: colors.secondarySoft, color: colors.primary }]}>
+      style={[styles.notice, error ? { backgroundColor: colors.dangerSoft, color: colors.danger } : { backgroundColor: colors.surfaceMuted, color: colors.text }]}>
       {children}
     </Text>
   );
@@ -105,7 +105,7 @@ export function Card({ children }: { children: ReactNode }) {
 const styles = StyleSheet.create({
   button: {
     minHeight: 48,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     paddingHorizontal: spacing.xl,
     alignItems: 'center',
     justifyContent: 'center',
@@ -114,25 +114,23 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.5 },
   pressed: { opacity: 0.85 },
   choice: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
+    backgroundColor: colors.surfaceMuted,
+    borderRadius: radius.xl,
+    borderWidth: 1.5,
+    borderColor: colors.surfaceMuted,
     padding: spacing.lg,
     gap: 2,
   },
-  choiceSelected: { borderColor: colors.primary, borderWidth: 2, backgroundColor: colors.secondarySoft },
+  choiceSelected: { borderColor: colors.primary, backgroundColor: colors.surface },
   hint: { fontSize: fontSize.sm, color: colors.textMuted },
   input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     fontSize: fontSize.md,
     color: colors.text,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
-  notice: { borderRadius: radius.md, padding: spacing.lg, overflow: 'hidden', fontSize: fontSize.sm, lineHeight: 20 },
-  card: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: spacing.xl, gap: spacing.md },
+  notice: { borderRadius: radius.xl, padding: spacing.lg, overflow: 'hidden', fontSize: fontSize.sm, lineHeight: 20 },
+  card: { backgroundColor: colors.surfaceMuted, borderRadius: radius['2xl'], padding: spacing.xl, gap: spacing.md },
 });

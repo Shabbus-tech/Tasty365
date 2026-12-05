@@ -85,5 +85,5 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.md },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  panel: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  panel: { gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: colors.surfaceMuted },
 });

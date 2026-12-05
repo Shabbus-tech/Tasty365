@@ -57,5 +57,5 @@ export default function SeasonalScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { gap: spacing.xs, backgroundColor: colors.secondarySoft, borderRadius: radius.lg, padding: spacing.lg },
+  hero: { gap: spacing.xs, backgroundColor: colors.surfaceMuted, borderRadius: radius['2xl'], padding: spacing.xl },
 });

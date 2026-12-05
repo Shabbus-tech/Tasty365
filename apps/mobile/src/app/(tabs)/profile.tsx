@@ -138,9 +138,9 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
-  list: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+  list: { backgroundColor: colors.surfaceMuted, borderRadius: radius.xl, overflow: 'hidden' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: spacing.lg },
-  pressed: { backgroundColor: colors.surfaceMuted },
+  pressed: { backgroundColor: colors.secondarySoft },
   chevron: { fontSize: 22, color: colors.textSubtle },
   kv: { flexDirection: 'row', gap: spacing.md },
   k: { width: 110 },

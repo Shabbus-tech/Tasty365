@@ -30,7 +30,7 @@ export function GroceryClient() {
     return (
       <div className="space-y-4">
         <h1 className="text-4xl text-text md:text-5xl">Grocery List</h1>
-        <div className="space-y-3 rounded-xl bg-surface p-6 ring-1 ring-border">
+        <div className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-7">
           <p className="text-text-muted">Sign in to get a grocery list built automatically from your meal plan.</p>
           <Link href="/login?next=/grocery" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">Sign in</Link>
         </div>
@@ -126,8 +126,8 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
         if (!group.length) return null;
         return (
           <section key={aisle} aria-labelledby={`aisle-${aisle}`} className="space-y-2">
-            <h2 id={`aisle-${aisle}`} className="text-sm font-semibold uppercase tracking-wide text-text-muted">{AISLE_LABELS[aisle]}</h2>
-            <ul className="divide-y divide-border rounded-2xl bg-surface ring-1 ring-border">
+            <h2 id={`aisle-${aisle}`} className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">{AISLE_LABELS[aisle]}</h2>
+            <ul className="divide-y divide-border border-y border-border">
               {group.map((i) => {
                 const on = gs.checked.has(i.key);
                 return (
@@ -151,9 +151,9 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
       })}
 
       <section aria-labelledby="extra" className="space-y-2">
-        <h2 id="extra" className="text-sm font-semibold uppercase tracking-wide text-text-muted">Also buy</h2>
+        <h2 id="extra" className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">Also buy</h2>
         {gs.custom.length > 0 && (
-          <ul className="divide-y divide-border rounded-2xl bg-surface ring-1 ring-border">
+          <ul className="divide-y divide-border border-y border-border">
             {gs.custom.map((c) => {
               const on = gs.checked.has(c.key);
               return (
@@ -182,8 +182,8 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
       </section>
 
       {total > 0 && (
-        <section className="space-y-3 rounded-xl bg-secondary-soft p-5">
-          <h2 className="font-semibold text-primary">Send the list</h2>
+        <section className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-8">
+          <h2 className="font-display text-2xl text-text">Send the list</h2>
           <p className="text-sm text-text-muted">Shares everything not yet ticked off, grouped by shop section.</p>
           <ShareButtons text={groceryShareText(items, gs.custom, gs.checked, week.start)} label="Share on WhatsApp" />
         </section>

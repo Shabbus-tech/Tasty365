@@ -1,5 +1,30 @@
 # Changelog
 
+## New look: stage 2 (remaining web pages and the phone app)
+
+- **Phone app redesign** to match the website (decision D29):
+  - Fraunces serif headings, loaded with the splash screen. If the font fails to load, the system font is used.
+  - Pill buttons, soft cream panels instead of bordered cards, borderless chips and quieter headers.
+- **Home (app)**:
+  - Serif hero and a search pill.
+  - Round category photos and the restyled Today's plate.
+  - The same sideways-scrolling recipe rows as the website, with "See all" links into Discover.
+  - A photo Meal planner feature, plus shortcuts to What can I cook and Festivals & seasons.
+- **Discover (app)**:
+  - A two-column photo grid.
+  - Quick chips for diet, Jain and the dish collections (Salads, Soups, Smoothies, Breakfast dishes, Curries, Dals, Rice).
+  - Meal, time, collections and health goals behind a **Filters** button.
+  - Filters are kept in the screen's route, so Home links open the matching view.
+- **Recipe screen (app)**:
+  - Larger rounded photo and an editorial title.
+  - Facts row (time, serves, calories), ingredients as a ruled list and serif step numbers.
+- **Other app screens**: planner, grocery, profile, journey, seasonal, Premium, onboarding, cooking mode and Add a meal pick up the cream panels, pill inputs and serif titles.
+- **Website, remaining pages**:
+  - **Planner**: each day is a full-width row with photo thumbnails.
+  - **Grocery, profile, journey, saved, seasonal and cook-with-what-you-have** get the cream panels and denser photo grids.
+- **Shared code**: the home rows and category shortcuts now live in `@tasty365/content` (`HOME_ROWS`, `BROWSE_CATEGORIES`, `pickRecipes`), so web and app always show the same ones. They are covered by tests that check each category photo matches its filter.
+- **Dependency**: `@expo-google-fonts/fraunces` (mobile). Being a font, it needs a new app build rather than an over-the-air update.
+
 ## New look: web redesign (stage 1)
 
 - **Calmer, photo-led design** (decision D29). Warm near-black text on white with soft warm greys; the royal blue and amber of the logo are now small accents. Serif headings (Fraunces) with Inter body text, pill-shaped buttons and borderless photo cards.

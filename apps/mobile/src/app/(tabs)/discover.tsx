@@ -1,15 +1,18 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useMemo, useState, type ReactNode } from 'react';
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
+  ALLERGY_FILTER_NOTE,
+  DISH_TYPES,
   HEALTH_TAG_RULES,
+  HEALTH_TAGS,
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
   NON_VEG_PROTEINS,
+  NON_VEG_PROTEIN_LABELS,
   SMART_COLLECTIONS,
   SMART_COLLECTION_KEYS,
-  NON_VEG_PROTEIN_LABELS,
   discoverRecipes,
   hasFeature,
   type DishType,
@@ -17,8 +20,6 @@ import {
   type MealType,
   type NonVegProtein,
   type SmartCollection,
-  type RecipeFilters,
-  ALLERGY_FILTER_NOTE,
 } from '@tasty365/core';
 import { RECIPES } from '@tasty365/content';
 import { Chip } from '@/components/chip';
@@ -30,44 +31,71 @@ import { colors, radius, spacing, type } from '@/theme';
 
 const TAGS: HealthTag[] = ['high_protein', 'high_fibre', 'lighter_portion', 'lower_sodium'];
 
-
 /** Non-veg groups with recipes; the rest show as coming soon. */
 const PROTEIN_COUNTS = Object.fromEntries(NON_VEG_PROTEINS.map((p) => [p, RECIPES.filter((r) => r.proteins.includes(p)).length])) as Record<NonVegProtein, number>;
 
-/** Dish-type collections offered as quick chips. */
+/** Dish-type collections offered as quick chips (same as the website). */
 const COLLECTIONS: [DishType, string][] = [
-  ['salad', '🥗 Salads'],
-  ['soup', '🍲 Soups'],
-  ['smoothie', '🥤 Smoothies'],
+  ['salad', 'Salads'],
+  ['soup', 'Soups'],
+  ['smoothie', 'Smoothies'],
+  ['breakfast', 'Breakfast dishes'],
+  ['curry', 'Curries'],
+  ['dal', 'Dals'],
+  ['rice', 'Rice'],
 ];
+
+const DIETS = [
+  ['veg', 'Veg'],
+  ['vegan', 'Vegan'],
+  ['non_veg', 'Non-veg'],
+] as const;
+
+type Params = { q?: string; meal?: string; type?: string; time?: string; tag?: string; diet?: string; meat?: string; col?: string; jain?: string };
+
+const oneOf = <T extends string>(list: readonly T[], v: string | undefined): T | undefined => (list as readonly string[]).includes(v ?? '') ? (v as T) : undefined;
+
+/**
+ * Discover mirrors the website: search, a quick row (diet + dish collections), and the
+ * rest of the filters behind a Filters button. Filters live in the route params, so
+ * links from Home ("See all", category circles) open the right view.
+ */
 export default function DiscoverScreen() {
-  const params = useLocalSearchParams<{ meal?: string; type?: string }>();
+  const params = useLocalSearchParams<Params>();
   const insets = useSafeAreaInsets();
   const { state } = useAccount();
   const user = constraintsFor(state);
-  const [query, setQuery] = useState('');
-  const [veg, setVeg] = useState<RecipeFilters['veg']>();
-  const [time, setTime] = useState<number | undefined>();
-  const [tag, setTag] = useState<HealthTag | undefined>();
-  const [protein, setProtein] = useState<NonVegProtein | undefined>();
-  const [collection, setCollection] = useState<SmartCollection | undefined>();
-  const chooseVeg = (v: RecipeFilters['veg']) => {
-    setVeg(v);
-    if (v !== 'non_veg') setProtein(undefined);
-  };
+  const [query, setQuery] = useState(params.q ?? '');
   const { entitlement } = useEntitlement();
   const nutritionFilters = hasFeature('nutrition_filters', entitlement);
-  const meal = (MEAL_TYPES as readonly string[]).includes(params.meal ?? '') ? (params.meal as MealType) : undefined;
-  const setMeal = (m: MealType | undefined) => router.setParams({ meal: m });
-  const dishType = COLLECTIONS.find(([t]) => t === params.type)?.[0];
+
+  const veg = oneOf(['veg', 'vegan', 'non_veg'] as const, params.diet);
+  const jain = params.jain === '1';
+  const meal = oneOf<MealType>(MEAL_TYPES, params.meal);
+  const dishType = oneOf<DishType>(DISH_TYPES, params.type);
+  const minutes = Number(params.time);
+  const time = minutes > 0 ? minutes : undefined;
+  const tag = oneOf<HealthTag>(HEALTH_TAGS, params.tag);
+  const protein = veg === 'non_veg' ? oneOf<NonVegProtein>(NON_VEG_PROTEINS, params.meat) : undefined;
+  const collection = oneOf<SmartCollection>(SMART_COLLECTION_KEYS, params.col);
+  const panelCount = [meal, time, tag, collection].filter(Boolean).length;
+  const [open, setOpen] = useState(panelCount > 0);
+
+  const set = (p: Partial<Record<keyof Params, string | undefined>>) => router.setParams(p);
+  const toggle = (key: keyof Params, value: string, current: string | number | undefined) => set({ [key]: String(current) === value ? undefined : value });
 
   const { recipes, hiddenForUser } = useMemo(
-    () => discoverRecipes(RECIPES, { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType, protein: veg === 'non_veg' ? protein : undefined, collection }, user),
-    [query, veg, meal, time, tag, state, nutritionFilters, dishType, protein, collection], // eslint-disable-line react-hooks/exhaustive-deps
+    () =>
+      discoverRecipes(
+        RECIPES,
+        { query, veg, jainOnly: jain || undefined, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType, protein, collection },
+        user,
+      ),
+    [query, veg, jain, meal, time, tag, state, nutritionFilters, dishType, protein, collection], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const header = (
-    <View style={{ gap: spacing.md, paddingTop: insets.top + spacing.lg }}>
+    <View style={{ gap: spacing.lg, paddingTop: insets.top + spacing.lg, paddingBottom: spacing.sm }}>
       <Text style={type.display}>Discover</Text>
       <TextInput
         value={query}
@@ -79,23 +107,30 @@ export default function DiscoverScreen() {
         clearButtonMode="while-editing"
         style={styles.search}
       />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
-        {COLLECTIONS.map(([t, label]) => (
-          <Chip key={t} label={label} active={dishType === t} onPress={() => router.setParams({ type: dishType === t ? undefined : t })} />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} style={styles.bleed} accessibilityLabel="Veg or non-veg">
+        <Pressable
+          onPress={() => setOpen((o) => !o)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: open }}
+          style={[styles.filters, open && styles.filtersOpen]}>
+          <Text style={[styles.filtersText, open && { color: colors.onPrimary }]}>Filters{panelCount ? ` · ${panelCount}` : ''}</Text>
+        </Pressable>
+        <Chip label="All" active={!veg && !jain} onPress={() => set({ diet: undefined, meat: undefined, jain: undefined })} />
+        {DIETS.map(([v, label]) => (
+          <Chip key={v} label={label} active={veg === v} onPress={() => set({ diet: veg === v ? undefined : v, meat: undefined })} />
         ))}
-        <Chip label="Veg" active={veg === 'veg'} onPress={() => chooseVeg(veg === 'veg' ? undefined : 'veg')} />
-        <Chip label="Vegan" active={veg === 'vegan'} onPress={() => chooseVeg(veg === 'vegan' ? undefined : 'vegan')} />
-        <Chip label="Non-veg" active={veg === 'non_veg'} onPress={() => chooseVeg(veg === 'non_veg' ? undefined : 'non_veg')} />
-        {MEAL_TYPES.map((m) => (
-          <Chip key={m} label={MEAL_TYPE_LABELS[m]} active={meal === m} onPress={() => setMeal(meal === m ? undefined : m)} />
+        <Chip label="Jain" active={jain} onPress={() => set({ jain: jain ? undefined : '1' })} />
+        <View style={styles.divider} />
+        {COLLECTIONS.map(([t, label]) => (
+          <Chip key={t} label={label} active={dishType === t} onPress={() => toggle('type', t, dishType)} />
         ))}
       </ScrollView>
       {veg === 'non_veg' ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityLabel="Non-veg type">
-          <Chip label="All non-veg" active={!protein} onPress={() => setProtein(undefined)} />
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} style={styles.bleed} accessibilityLabel="Non-veg type">
+          <Chip label="All non-veg" active={!protein} onPress={() => set({ meat: undefined })} />
           {NON_VEG_PROTEINS.map((p) =>
             PROTEIN_COUNTS[p] > 0 ? (
-              <Chip key={p} label={NON_VEG_PROTEIN_LABELS[p]} active={protein === p} onPress={() => setProtein(protein === p ? undefined : p)} />
+              <Chip key={p} label={NON_VEG_PROTEIN_LABELS[p]} active={protein === p} onPress={() => toggle('meat', p, protein)} />
             ) : (
               <Text key={p} style={styles.soon}>
                 {NON_VEG_PROTEIN_LABELS[p]} · soon
@@ -104,24 +139,35 @@ export default function DiscoverScreen() {
           )}
         </ScrollView>
       ) : null}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityLabel="Collections">
-        {SMART_COLLECTION_KEYS.map((c) => (
-          <Chip key={c} label={SMART_COLLECTIONS[c].label} active={collection === c} onPress={() => setCollection(collection === c ? undefined : c)} />
-        ))}
-      </ScrollView>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
-        {[15, 30].map((t) => (
-          <Chip key={t} label={`≤ ${t} min`} active={time === t} onPress={() => setTime(time === t ? undefined : t)} />
-        ))}
-        {TAGS.map((t) => (
-          <Chip
-            key={t}
-            label={nutritionFilters ? HEALTH_TAG_RULES[t].label : `🔒 ${HEALTH_TAG_RULES[t].label}`}
-            active={tag === t}
-            onPress={() => (nutritionFilters ? setTag(tag === t ? undefined : t) : router.push('/premium?from=nutrition_filters'))}
-          />
-        ))}
-      </ScrollView>
+      {open ? (
+        <View style={styles.panel}>
+          <Group title="Meal">
+            {MEAL_TYPES.map((m) => (
+              <Chip key={m} label={MEAL_TYPE_LABELS[m]} active={meal === m} onPress={() => toggle('meal', m, meal)} />
+            ))}
+          </Group>
+          <Group title="Time">
+            {[15, 30, 45].map((t) => (
+              <Chip key={t} label={`Under ${t} min`} active={time === t} onPress={() => toggle('time', String(t), time)} />
+            ))}
+          </Group>
+          <Group title="Collections">
+            {SMART_COLLECTION_KEYS.map((c) => (
+              <Chip key={c} label={SMART_COLLECTIONS[c].label} active={collection === c} onPress={() => toggle('col', c, collection)} />
+            ))}
+          </Group>
+          <Group title="Health">
+            {TAGS.map((t) => (
+              <Chip
+                key={t}
+                label={nutritionFilters ? HEALTH_TAG_RULES[t].label : `🔒 ${HEALTH_TAG_RULES[t].label}`}
+                active={tag === t}
+                onPress={() => (nutritionFilters ? toggle('tag', t, tag) : router.push('/premium?from=nutrition_filters'))}
+              />
+            ))}
+          </Group>
+        </View>
+      ) : null}
       <Text style={type.small} accessibilityLiveRegion="polite">
         {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'}
         {hiddenForUser > 0 ? ` · ${hiddenForUser} hidden based on your diet and allergies` : ''}
@@ -135,10 +181,11 @@ export default function DiscoverScreen() {
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.list}
       data={recipes}
+      numColumns={2}
+      columnWrapperStyle={styles.columns}
       keyExtractor={(r) => r.slug}
       ListHeaderComponent={header}
-      renderItem={({ item }) => <RecipeCard recipe={item} compact />}
-      ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
+      renderItem={({ item }) => <RecipeCard recipe={item} style={styles.cell} />}
       keyboardShouldPersistTaps="handled"
       ListEmptyComponent={
         <Text style={[type.muted, styles.empty]}>
@@ -151,19 +198,35 @@ export default function DiscoverScreen() {
   );
 }
 
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View style={{ gap: spacing.sm }} accessibilityLabel={title}>
+      <Text style={type.eyebrow}>{title}</Text>
+      <View style={styles.wrap}>{children}</View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   soon: { alignSelf: 'center', paddingHorizontal: spacing.md, color: colors.textSubtle, fontSize: 14 },
-  list: { padding: spacing.lg, paddingBottom: spacing['3xl'], gap: spacing.md },
-  row: { gap: spacing.sm },
+  list: { padding: spacing.lg, paddingBottom: spacing['3xl'], gap: spacing.xl },
+  columns: { gap: spacing.md },
+  cell: { flex: 1, maxWidth: '50%' },
+  bleed: { marginHorizontal: -spacing.lg },
+  row: { gap: spacing.sm, paddingHorizontal: spacing.lg, alignItems: 'center' },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  divider: { width: 1, height: 20, backgroundColor: colors.border, marginHorizontal: spacing.xs },
+  filters: { borderRadius: radius.pill, borderWidth: 1, borderColor: colors.text, paddingHorizontal: spacing.lg, paddingVertical: 8 },
+  filtersOpen: { backgroundColor: colors.primary },
+  filtersText: { color: colors.text, fontWeight: '600', fontSize: 14 },
+  panel: { backgroundColor: colors.surfaceMuted, borderRadius: radius['2xl'], padding: spacing.lg, gap: spacing.lg },
   search: {
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radius.pill,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.xl,
+    minHeight: 52,
     fontSize: 16,
     color: colors.text,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceMuted,
   },
-  empty: { backgroundColor: colors.surfaceMuted, borderRadius: radius.lg, padding: spacing.xl, textAlign: 'center' },
+  empty: { backgroundColor: colors.surfaceMuted, borderRadius: radius.xl, padding: spacing.xl, textAlign: 'center' },
 });

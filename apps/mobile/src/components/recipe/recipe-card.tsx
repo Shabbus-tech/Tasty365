@@ -1,42 +1,84 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { HEALTH_TAG_RULES, type Recipe } from '@tasty365/core';
 import { colors, radius, spacing, type } from '@/theme';
 import { RecipePhoto } from './recipe-photo';
 import { VegMark } from './veg-mark';
 
-export function RecipeCard({ recipe, eyebrow, compact }: { recipe: Recipe; eyebrow?: string; compact?: boolean }) {
+/**
+ * Photo-first recipe card (same look as the website): a rounded photo with a quiet tag,
+ * the title and "X min · Y kcal" underneath. `compact` is a borderless thumbnail row for lists.
+ */
+export function RecipeCard({ recipe, eyebrow, compact, style }: { recipe: Recipe; eyebrow?: string; compact?: boolean; style?: StyleProp<ViewStyle> }) {
   const tag = recipe.healthTags.find((t) => t !== 'lighter_portion' && t !== 'lower_saturated_fat') ?? recipe.healthTags[0];
+  const meta = `${recipe.totalMinutes} min · ${recipe.nutrition.perServing.kcal} kcal`;
   return (
     <Pressable
       accessibilityRole="link"
       accessibilityLabel={`${recipe.title}, ${recipe.totalMinutes} minutes`}
       onPress={() => router.push(`/recipe/${recipe.slug}`)}
-      style={({ pressed }) => [styles.card, compact && styles.compact, pressed && { opacity: 0.85 }]}>
-      <RecipePhoto recipe={recipe} emojiSize={compact ? 32 : 48} style={[styles.art, compact && styles.artCompact]} />
-      <View style={styles.body}>
-        {eyebrow ? <Text style={styles.eyebrow}>{eyebrow.toUpperCase()}</Text> : null}
-        <View style={styles.titleRow}>
-          <VegMark diet={recipe.diet} />
-          <Text style={[type.label, styles.title]} numberOfLines={2}>
-            {recipe.title}
-          </Text>
-        </View>
-        <Text style={type.small}>
-          {recipe.totalMinutes} min · {recipe.nutrition.perServing.kcal} kcal{tag ? ` · ${HEALTH_TAG_RULES[tag].label}` : ''}
-        </Text>
-      </View>
+      style={({ pressed }) => [compact ? styles.row : styles.card, pressed && { opacity: 0.8 }, style]}>
+      {compact ? (
+        <>
+          <RecipePhoto recipe={recipe} emojiSize={30} style={styles.thumb} />
+          <View style={styles.rowBody}>
+            {eyebrow ? <Text style={type.eyebrow}>{eyebrow}</Text> : null}
+            <View style={styles.titleRow}>
+              <VegMark diet={recipe.diet} />
+              <Text style={[type.label, styles.title]} numberOfLines={2}>
+                {recipe.title}
+              </Text>
+            </View>
+            <Text style={type.small} numberOfLines={1}>
+              {meta}
+              {tag ? ` · ${HEALTH_TAG_RULES[tag].label}` : ''}
+            </Text>
+          </View>
+        </>
+      ) : (
+        <>
+          <View>
+            <RecipePhoto recipe={recipe} emojiSize={44} style={styles.photo} />
+            {tag ? (
+              <Text style={styles.tag} numberOfLines={1}>
+                {HEALTH_TAG_RULES[tag].label}
+              </Text>
+            ) : null}
+          </View>
+          {eyebrow ? <Text style={type.eyebrow}>{eyebrow}</Text> : null}
+          <View style={styles.titleRow}>
+            <VegMark diet={recipe.diet} />
+            <Text style={[type.label, styles.title]} numberOfLines={2}>
+              {recipe.title}
+            </Text>
+          </View>
+          <Text style={type.small}>{meta}</Text>
+        </>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
-  compact: { flexDirection: 'row' },
-  art: { aspectRatio: 16 / 9 },
-  artCompact: { aspectRatio: 1, width: 88 },
-  body: { padding: spacing.lg, gap: spacing.xs, flex: 1 },
-  eyebrow: { fontSize: 11, fontWeight: '700', color: colors.accentText, letterSpacing: 0.5 },
+  card: { gap: spacing.xs },
+  photo: { aspectRatio: 4 / 5, borderRadius: radius.xl, marginBottom: spacing.xs },
+  tag: {
+    position: 'absolute',
+    left: spacing.sm,
+    top: spacing.sm,
+    maxWidth: '85%',
+    backgroundColor: colors.surface,
+    color: colors.text,
+    fontSize: 11,
+    fontWeight: '600',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 3,
+    borderRadius: radius.pill,
+    overflow: 'hidden',
+  },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  thumb: { width: 76, height: 76, borderRadius: radius.lg },
+  rowBody: { flex: 1, gap: 3 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  title: { fontSize: 16, flex: 1 },
+  title: { fontSize: 15, flex: 1 },
 });

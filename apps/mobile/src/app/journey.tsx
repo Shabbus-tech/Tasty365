@@ -109,12 +109,12 @@ export default function JourneyScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { gap: spacing.sm, backgroundColor: colors.accentSoft, borderRadius: radius.lg, padding: spacing.lg },
-  big: { fontSize: 32, fontWeight: '700', color: colors.primary },
+  hero: { gap: spacing.sm, backgroundColor: colors.surfaceMuted, borderRadius: radius['2xl'], padding: spacing.xl },
+  big: { ...type.display, fontSize: 40, lineHeight: 46 },
   track: { height: 8, borderRadius: 4, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: colors.primary },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  stat: { flexBasis: '47%', flexGrow: 1, gap: 2, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-  value: { fontSize: 22, fontWeight: '700', color: colors.primary },
+  stat: { flexBasis: '47%', flexGrow: 1, gap: 2, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: colors.surfaceMuted },
+  value: { ...type.title, fontSize: 26, lineHeight: 32 },
   recent: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border },
 });

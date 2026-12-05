@@ -1,9 +1,20 @@
+import { Fraunces_500Medium, useFonts } from '@expo-google-fonts/fraunces';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { AccountProvider } from '@/lib/account';
-import { colors } from '@/theme';
+import { colors, serif } from '@/theme';
+
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
+  const [loaded, error] = useFonts({ Fraunces_500Medium });
+  const ready = loaded || !!error;
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync().catch(() => {});
+  }, [ready]);
+  if (!ready) return null;
   return (
     <AccountProvider>
       <StatusBar style="dark" />
@@ -11,6 +22,8 @@ export default function RootLayout() {
         screenOptions={{
           headerTintColor: colors.primary,
           headerStyle: { backgroundColor: colors.background },
+          headerShadowVisible: false,
+          headerTitleStyle: { fontFamily: serif, fontSize: 19, color: colors.text },
           contentStyle: { backgroundColor: colors.background },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

@@ -68,7 +68,9 @@ export default function RecipeScreen() {
       <View style={{ gap: spacing.sm }}>
         <View style={styles.titleRow}>
           <VegMark diet={recipe.diet} size={20} />
-          <Text style={[type.display, { flex: 1 }]}>{recipe.title}</Text>
+          <Text style={[type.display, { flex: 1 }]} accessibilityRole="header">
+            {recipe.title}
+          </Text>
         </View>
         {recipe.hindiTitle ? <Text style={type.muted}>{recipe.hindiTitle}</Text> : null}
         <Text style={type.muted}>{recipe.description}</Text>
@@ -76,15 +78,24 @@ export default function RecipeScreen() {
           <Text style={styles.tagPlain}>{DIET_LABELS[recipe.diet]}</Text>
           {recipe.jainFriendly && <Text style={styles.tagPlain}>Jain-friendly</Text>}
           {recipe.healthTags.map((t) => (
-            <Text key={t} style={styles.tag}>
+            <Text key={t} style={styles.tagPlain}>
               {HEALTH_TAG_RULES[t].label}
             </Text>
           ))}
         </View>
-        <Text style={type.small}>
-          {recipe.totalMinutes} min{recipe.soakHours ? ` + ${recipe.soakHours} h soaking` : ''} · serves {recipe.servings} · {n.perServing.kcal} kcal per serving ·{' '}
-          {BUDGET_LABELS[recipe.costBand].label}
-        </Text>
+        <View style={styles.facts}>
+          {[
+            ['Time', `${recipe.totalMinutes} min${recipe.soakHours ? ` + ${recipe.soakHours} h soak` : ''}`],
+            ['Serves', String(recipe.servings)],
+            ['Per serving', `${n.perServing.kcal} kcal`],
+          ].map(([label, value], i) => (
+            <View key={label} style={[styles.fact, i > 0 ? styles.factDivider : { paddingLeft: 0 }]}>
+              <Text style={type.small}>{label}</Text>
+              <Text style={styles.factValue}>{value}</Text>
+            </View>
+          ))}
+        </View>
+        <Text style={type.small}>{BUDGET_LABELS[recipe.costBand].label}</Text>
         {recipe.equipment.uses.length ? (
           <Text style={type.small}>
             Equipment: {recipe.equipment.uses.map((e) => EQUIPMENT_NEED_LABELS[e] + (recipe.equipment.essential.includes(e) ? '' : ' (optional)')).join(' · ')}
@@ -138,9 +149,9 @@ export default function RecipeScreen() {
             <Button title="+" variant="secondary" disabled={servings >= 12} onPress={() => setServings(servings + 1)} />
           </View>
         </View>
-        <Card>
+        <View style={styles.list}>
           {recipe.ingredients.map((l, i) => (
-            <View key={i} style={styles.ingredient}>
+            <View key={i} style={[styles.ingredient, i > 0 && styles.rule]}>
               <Text style={[type.label, styles.amount]}>{formatAmount(l, recipe.servings, servings)}</Text>
               <Text style={[type.body, { flex: 1 }]}>
                 {l.name}
@@ -149,10 +160,10 @@ export default function RecipeScreen() {
               </Text>
             </View>
           ))}
-        </Card>
+        </View>
       </View>
 
-      <View style={{ gap: spacing.md }}>
+      <View style={{ gap: spacing.lg }}>
         <Text style={type.title}>Method</Text>
         {recipe.steps.map((s, i) => (
           <View key={i} style={styles.step}>
@@ -213,17 +224,22 @@ export default function RecipeScreen() {
 }
 
 const styles = StyleSheet.create({
-  art: { aspectRatio: 16 / 9, borderRadius: radius.xl },
+  art: { aspectRatio: 4 / 3, borderRadius: radius['2xl'] },
   credit: { fontSize: 11, color: colors.textSubtle },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  tag: { backgroundColor: colors.secondarySoft, color: colors.primary, fontWeight: '600', fontSize: 13, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },
-  tagPlain: { backgroundColor: colors.surfaceMuted, color: colors.text, fontSize: 13, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },
+  tagPlain: { backgroundColor: colors.secondarySoft, color: colors.text, fontSize: 13, fontWeight: '500', paddingHorizontal: spacing.md, paddingVertical: 5, borderRadius: radius.pill, overflow: 'hidden' },
+  facts: { flexDirection: 'row', borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border, paddingVertical: spacing.md, marginTop: spacing.xs },
+  fact: { flex: 1, gap: 2, paddingHorizontal: spacing.sm },
+  factDivider: { borderLeftWidth: 1, borderColor: colors.border },
+  factValue: { fontSize: 16, fontWeight: '600', color: colors.text },
   actions: { flexDirection: 'row', gap: spacing.md },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  ingredient: { flexDirection: 'row', gap: spacing.md },
+  list: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border },
+  ingredient: { flexDirection: 'row', gap: spacing.md, paddingVertical: spacing.md },
+  rule: { borderTopWidth: 1, borderColor: colors.border },
   amount: { width: 96 },
-  step: { flexDirection: 'row', gap: spacing.md },
-  stepNo: { width: 28, height: 28, borderRadius: 14, backgroundColor: colors.primary, color: colors.onPrimary, textAlign: 'center', lineHeight: 28, fontWeight: '700', overflow: 'hidden' },
+  step: { flexDirection: 'row', gap: spacing.lg },
+  stepNo: { ...type.title, width: 28, color: colors.textSubtle },
 });

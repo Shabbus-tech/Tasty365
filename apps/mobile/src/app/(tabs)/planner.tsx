@@ -235,7 +235,7 @@ function Planner() {
 
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  meal: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, color: colors.textMuted },
+  meal: { ...type.eyebrow },
   add: { color: colors.primary, fontWeight: '600' },
   locked: { color: colors.accentText, fontWeight: '600', fontSize: 13 },
   entry: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surfaceMuted, borderRadius: radius.md, padding: spacing.md },
@@ -244,5 +244,5 @@ const styles = StyleSheet.create({
   warn: { fontSize: 12, color: colors.danger },
   actions: { flexDirection: 'row', gap: spacing.lg, paddingHorizontal: spacing.sm },
   action: { color: colors.primary, fontWeight: '600', fontSize: 13 },
-  movePanel: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border },
+  movePanel: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.xl, backgroundColor: colors.surfaceMuted },
 });

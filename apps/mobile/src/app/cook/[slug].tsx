@@ -9,7 +9,7 @@ import { Screen } from '@/components/screen';
 import { Button, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { supabase } from '@/lib/supabase';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, serif, spacing, type } from '@/theme';
 
 export default function CookScreen() {
   useKeepAwake();
@@ -118,8 +118,8 @@ export default function CookScreen() {
 const styles = StyleSheet.create({
   track: { height: 8, borderRadius: radius.pill, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: colors.primary },
-  stepLabel: { color: colors.primary, fontWeight: '700' },
-  stepText: { fontSize: 26, lineHeight: 36, color: colors.text },
+  stepLabel: { ...type.eyebrow },
+  stepText: { fontFamily: serif, fontSize: 27, lineHeight: 37, color: colors.text },
   footer: { flexDirection: 'row', gap: spacing.md, paddingTop: spacing.xl },
   stars: { flexDirection: 'row', gap: spacing.sm },
   star: { fontSize: 36, color: colors.border },

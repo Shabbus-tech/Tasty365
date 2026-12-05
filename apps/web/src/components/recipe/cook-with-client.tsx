@@ -130,7 +130,7 @@ export function CookWithClient() {
         {have.length > 0 && !matches.length && (maxMinutes || mealType) && (
           <p className="text-sm text-text-muted">Nothing matches these filters — try “Any time” or “Any meal”.</p>
         )}
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:gap-x-6">
           {matches.slice(0, 30).map((m) => (
             <li key={m.recipe.slug}>
               <RecipeCard

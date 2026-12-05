@@ -1,20 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, Refrigerator, Search, Sparkles } from "lucide-react";
-import { RECIPES } from "@tasty365/content";
+import { HOME_ROWS, RECIPES, browseQuery, pickRecipes } from "@tasty365/content";
 import { Greeting } from "@/components/greeting";
 import { CategoryBubbles } from "@/components/home/category-bubbles";
 import { ComingUp } from "@/components/home/coming-up";
-import { RecipeRow, pickRecipes } from "@/components/home/recipe-row";
+import { RecipeRow } from "@/components/home/recipe-row";
 import { TodayPlate } from "@/components/home/today-plate";
-
-const ROWS = [
-  { id: "row-quick", title: "Quick weeknight dinners", subtitle: "On the table in 30 minutes or less", href: "/discover?meal=dinner&time=30", match: (r: (typeof RECIPES)[number]) => r.mealTypes.includes("dinner") && r.totalMinutes <= 30 },
-  { id: "row-protein", title: "High in protein", subtitle: "Dal, paneer, eggs, chicken and more", href: "/discover?tag=high_protein", match: (r: (typeof RECIPES)[number]) => r.healthTags.includes("high_protein") },
-  { id: "row-breakfast", title: "Good morning", subtitle: "Idli, parathas, oats and eggs", href: "/discover?meal=breakfast", match: (r: (typeof RECIPES)[number]) => r.dishType === "breakfast" },
-  { id: "row-smoothies", title: "Smoothies", subtitle: "Blended fruit, no added sugar", href: "/discover?type=smoothie", match: (r: (typeof RECIPES)[number]) => r.dishType === "smoothie" },
-  { id: "row-soups", title: "Bowls of comfort", subtitle: "Soups for every diet", href: "/discover?type=soup", match: (r: (typeof RECIPES)[number]) => r.dishType === "soup" },
-];
 
 const SHORTCUTS = [
   { label: "Under 15 min", icon: Clock, href: "/discover?time=15" },
@@ -24,7 +16,7 @@ const SHORTCUTS = [
 ];
 
 export default function HomePage() {
-  const [first, second, ...rest] = ROWS.map((row) => ({ ...row, recipes: pickRecipes(RECIPES, row.match) }));
+  const [first, second, ...rest] = HOME_ROWS.map(({ match, filter, ...row }) => ({ ...row, href: `/discover?${browseQuery(filter)}`, recipes: pickRecipes(RECIPES, match) }));
   return (
     <div className="space-y-14 md:space-y-20">
       <section className="space-y-6 pt-2 md:pt-6">

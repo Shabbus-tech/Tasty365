@@ -251,13 +251,13 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
           </label>
           {indian.length > 0 && (
             <section className="space-y-3" aria-label="Indian cuisines">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-text-muted">Indian</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">Indian</h2>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{indian.map(cuisineChoice)}</div>
             </section>
           )}
           {international.length > 0 && (
             <section className="space-y-3" aria-label="International cuisines">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-text-muted">International</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">International</h2>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{international.map(cuisineChoice)}</div>
             </section>
           )}
@@ -358,7 +358,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
           </fieldset>
 
           <div className="space-y-8 border-t border-border pt-6">
-            <p className="text-sm font-semibold uppercase tracking-wide text-text-muted">Optional — helps us suggest recipes that suit your kitchen</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">Optional — helps us suggest recipes that suit your kitchen</p>
 
             <fieldset className="space-y-3">
               <legend className="font-semibold">How comfortable are you with cooking?</legend>

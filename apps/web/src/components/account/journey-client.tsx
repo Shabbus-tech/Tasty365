@@ -17,7 +17,7 @@ export function JourneyClient() {
   if (state.status === "error") return <Notice tone="error">{state.message}</Notice>;
   if (state.status === "signed_out")
     return (
-      <div className="space-y-3 rounded-xl bg-surface p-6 ring-1 ring-border">
+      <div className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-7">
         <p className="text-text-muted">Sign in to track the meals you cook, your streaks and milestones.</p>
         <Link href="/login?next=/journey" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">Sign in</Link>
       </div>
@@ -27,7 +27,7 @@ export function JourneyClient() {
 
 function Stat({ icon, label, value, note }: { icon: React.ReactNode; label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-2xl bg-surface p-4 ring-1 ring-border">
+    <div className="rounded-2xl bg-surface-muted p-4">
       <dt className="flex items-center gap-2 text-sm text-text-muted">{icon}{label}</dt>
       <dd className="mt-1 text-2xl font-bold text-primary">{value}</dd>
       {note && <dd className="text-xs text-text-subtle">{note}</dd>}
@@ -57,7 +57,7 @@ function Journey() {
 
   return (
     <div className="space-y-8">
-      <section aria-labelledby="year" className="space-y-3 rounded-3xl bg-gradient-to-br from-accent-light/45 via-accent-soft to-surface p-6 ring-1 ring-accent-light/50">
+      <section aria-labelledby="year" className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-8">
         <h2 id="year" className="text-lg font-semibold">{s.year} so far</h2>
         <p className="text-4xl font-bold text-primary">
           {s.yearCount} <span className="text-lg font-normal text-text-muted">of {JOURNEY_GOAL} home-cooked meals</span>
@@ -103,7 +103,7 @@ function Journey() {
         <h2 id="milestones" className="text-xl font-semibold">Milestones</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {s.milestones.map((m) => (
-            <li key={m.id} className={`space-y-2 rounded-2xl p-4 ring-1 ${m.done ? "bg-secondary-soft ring-secondary" : "bg-surface ring-border"}`}>
+            <li key={m.id} className={`space-y-2 rounded-2xl p-4 ring-1 ${m.done ? "bg-surface-muted ring-text" : "bg-surface ring-border"}`}>
               <p className="flex items-center gap-2 font-semibold">
                 {m.done ? <CheckCircle2 size={18} className="text-primary" aria-hidden /> : <Lock size={16} className="text-text-subtle" aria-hidden />}
                 {m.label}
@@ -123,7 +123,7 @@ function Journey() {
         <section aria-labelledby="explored" className="space-y-3">
           <h2 id="explored" className="text-xl font-semibold">Cuisines and produce explored</h2>
           <ul className="flex flex-wrap gap-2" aria-label="Cuisines">
-            {s.cuisines.map((c) => <li key={c} className="rounded-full bg-accent-soft px-3 py-1 text-sm font-medium">{CUISINE_LABELS[c]}</li>)}
+            {s.cuisines.map((c) => <li key={c} className="rounded-full bg-surface-muted px-3.5 py-1.5 text-sm font-medium">{CUISINE_LABELS[c]}</li>)}
           </ul>
           <ul className="flex flex-wrap gap-2" aria-label="Vegetables and fruit">
             {s.plants.map((id) => <li key={id} className="rounded-full bg-surface px-3 py-1 text-sm ring-1 ring-border">{INGREDIENTS.get(id)?.name ?? id}</li>)}
@@ -134,7 +134,7 @@ function Journey() {
       {history.length > 0 && (
         <section aria-labelledby="recent" className="space-y-3">
           <h2 id="recent" className="text-xl font-semibold">Recently cooked</h2>
-          <ul className="divide-y divide-border rounded-xl bg-surface ring-1 ring-border">
+          <ul className="divide-y divide-border border-y border-border">
             {history.slice(0, 10).map((h) => {
               const r = getRecipe(h.slug);
               return (

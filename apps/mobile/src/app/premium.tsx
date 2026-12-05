@@ -115,8 +115,8 @@ export default function PremiumScreen() {
 }
 
 const styles = StyleSheet.create({
-  badge: { backgroundColor: colors.accentSoft, color: colors.accentText, fontWeight: '700', paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },
-  plan: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: spacing.lg, backgroundColor: colors.surface },
-  planSelected: { borderColor: colors.primary, borderWidth: 2, backgroundColor: colors.secondarySoft },
-  price: { fontSize: 22, fontWeight: '800', color: colors.text },
+  badge: { backgroundColor: colors.secondarySoft, color: colors.text, fontWeight: '600', paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },
+  plan: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderWidth: 1.5, borderColor: colors.surfaceMuted, borderRadius: radius.xl, padding: spacing.lg, backgroundColor: colors.surfaceMuted },
+  planSelected: { borderColor: colors.primary, backgroundColor: colors.surface },
+  price: { ...type.title },
 });

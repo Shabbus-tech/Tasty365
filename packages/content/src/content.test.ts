@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { FESTIVALS, SEASONS, checkSuitability, cookWith, discoverRecipes, festivalRecipes, isVegDiet, journeySummary, noOnionGarlic, seasonalRecipes, type Season } from '@tasty365/core';
-import { ALLOWED_PHOTO_LICENSES, INGREDIENTS, PHOTO_SLUGS, RECIPES, getRecipe, photoCredit, photoFor } from './index';
+import { ALLOWED_PHOTO_LICENSES, BROWSE_CATEGORIES, HOME_ROWS, INGREDIENTS, PHOTO_SLUGS, RECIPES, browseQuery, getRecipe, photoCredit, photoFor, pickRecipes } from './index';
 
 describe('ingredient catalogue', () => {
   it('maps every ingredient with nutrition to a USDA record', () => {
@@ -317,5 +317,33 @@ describe('festival and seasonal calendar', () => {
     const winter = seasonalRecipes(RECIPES, 'winter');
     expect(winter[0]!.produce.length).toBeGreaterThanOrEqual(winter.at(-1)!.produce.length);
     expect(winter.every((m) => m.produce.length > 0)).toBe(true);
+  });
+});
+
+describe('home browse shortcuts', () => {
+  it('illustrates every category with a photographed recipe that matches its filter', () => {
+    for (const c of BROWSE_CATEGORIES) {
+      const r = getRecipe(c.slug);
+      expect(r, c.label).toBeDefined();
+      expect(photoFor(c.slug), `${c.label} photo`).toBeDefined();
+      const f = c.filter;
+      const filters = { mealType: f.meal, dishType: f.type, veg: f.diet, protein: f.meat };
+      expect(discoverRecipes(RECIPES, filters, null).recipes.some((x) => x.slug === c.slug), c.label).toBe(true);
+    }
+  });
+
+  it('fills every home row, photographed recipes first', () => {
+    for (const row of HOME_ROWS) {
+      const picked = pickRecipes(RECIPES, row.match);
+      expect(picked.length, row.id).toBeGreaterThanOrEqual(6);
+      expect(picked.every(row.match)).toBe(true);
+      const firstUnphotographed = picked.findIndex((r) => !photoFor(r.slug));
+      if (firstUnphotographed >= 0) expect(picked.slice(firstUnphotographed).every((r) => !photoFor(r.slug))).toBe(true);
+    }
+  });
+
+  it('builds Discover query strings', () => {
+    expect(browseQuery({ meal: 'dinner', time: 30 })).toBe('meal=dinner&time=30');
+    expect(browseQuery({ diet: 'non_veg', meat: 'chicken' })).toBe('diet=non_veg&meat=chicken');
   });
 });

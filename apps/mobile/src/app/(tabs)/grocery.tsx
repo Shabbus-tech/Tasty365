@@ -168,12 +168,12 @@ function Grocery() {
 }
 
 const styles = StyleSheet.create({
-  aisle: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, color: colors.textMuted },
-  list: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+  aisle: { ...type.eyebrow },
+  list: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border },
   item: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   boxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   tick: { color: colors.onPrimary, fontWeight: '700', fontSize: 13 },
   done: { color: colors.textSubtle, textDecorationLine: 'line-through' },
-  input: { flex: 1, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: spacing.lg, fontSize: 16, color: colors.text },
+  input: { flex: 1, backgroundColor: colors.surfaceMuted, borderRadius: radius.pill, paddingHorizontal: spacing.xl, fontSize: 16, color: colors.text },
 });

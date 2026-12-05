@@ -372,8 +372,8 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
   },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
-  note: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: spacing.md },
-  group: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, color: colors.textMuted },
+  note: { backgroundColor: colors.surfaceMuted, borderRadius: radius.xl, padding: spacing.lg },
+  group: { ...type.eyebrow },
   optional: { gap: spacing.md, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.xl, marginTop: spacing.md },
   search: {
     minHeight: 48,
