@@ -1,5 +1,13 @@
 # Changelog
 
+## Photos for the new dals, curries, rice dishes and biryanis
+
+- **51 more recipe photos** (221 of 226 recipes now have one), resized to 800×600:
+  - 49 are openly licensed Wikimedia Commons photos, each credited on the recipe page (author, licence, source).
+  - Chole Biryani and Chana Pulao use the brand's own photos.
+- Each photo was checked against its dish. One with egg on a biryani made without egg was swapped out.
+- Still on the emoji placeholder (no suitable open photo found): Yellow Moong Dal, Vegetable Paella-Style Rice, Egg & Veggie Muffins, Date-Almond Smoothie, Apple-Cinnamon Oat Smoothie.
+
 ## Biryani collection and an own photo
 
 - **10 new biryanis** (226 recipes, 13 biryanis in total), all drafts:
