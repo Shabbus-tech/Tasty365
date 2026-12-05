@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "mushroom-risotto",
+  emoji: "🍄",
+  title: "Mushroom Rice Risotto",
+  hindiTitle: "मशरूम रिसोट्टो",
+  description: "Creamy Italian-style rice slowly stirred with stock, mushrooms, garlic, thyme and a little parmesan. Works with short-grain rice you already have.",
+  cuisine: "italian",
+  dishType: "rice",
+  mealTypes: ["dinner"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 30,
+  difficulty: "medium",
+  costBand: "medium",
+  lifestyle: [],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 180, "unit": "g", "note": "short-grain, not rinsed"},
+    {"ingredient": "mushrooms", "quantity": 250, "unit": "g", "note": "sliced"},
+    {"ingredient": "olive_oil", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "thyme", "quantity": 1, "unit": "tsp", "note": "dried"},
+    {"ingredient": "water", "quantity": 800, "unit": "ml", "note": "kept hot"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "black_pepper", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "parmesan", "quantity": 30, "unit": "g", "note": "grated"},
+    {"ingredient": "parsley", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
+  ],
+  steps: [
+    {"text": "Brown the mushrooms in half the oil in a wide pan and set aside.", "minutes": 6},
+    {"text": "Add the remaining oil and cook the onion and garlic until soft. Add the rice and thyme and stir for 2 minutes.", "minutes": 5},
+    {"text": "Add the hot water a ladle at a time, stirring often and waiting until each is absorbed, until the rice is creamy and just tender.", "minutes": 18},
+    {"text": "Stir in the mushrooms, salt, pepper and parmesan. Rest 2 minutes and serve with parsley.", "minutes": 2},
+  ],
+  tips: ["Vegetable stock instead of water gives more flavour; reduce the salt if it's salted."],
+  substitutions: [
+    {"ingredient": "parmesan", "with": "Nutritional yeast", "note": "Makes it vegan."},
+  ],
+  review: DRAFT,
+});

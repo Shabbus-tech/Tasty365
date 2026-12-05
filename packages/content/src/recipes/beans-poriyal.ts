@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "beans-poriyal",
+  emoji: "🫛",
+  title: "Beans Poriyal",
+  hindiTitle: "बीन्स पोरियल",
+  description: "Finely chopped green beans stir-fried with mustard seeds and urad dal and finished with fresh coconut. A Tamil everyday side.",
+  cuisine: "tamil",
+  dishType: "side",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 15,
+  cookMinutes: 12,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {"ingredient": "green_beans", "quantity": 300, "unit": "g", "note": "finely chopped"},
+    {"ingredient": "coconut_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 5, "unit": "g", "note": "about 1 tsp"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "slit"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 40, "unit": "ml"},
+    {"ingredient": "fresh_coconut", "quantity": 40, "unit": "g", "note": "grated"},
+  ],
+  steps: [
+    {"text": "Heat the oil, crackle the mustard seeds and fry the urad dal until golden.", "minutes": 2},
+    {"text": "Add the green chilli and onion and cook until soft.", "minutes": 3},
+    {"text": "Add the beans, turmeric, salt and water. Cover and cook until tender but still bright green.", "minutes": 6},
+    {"text": "Stir in the coconut and cook a minute more.", "minutes": 1},
+  ],
+  tips: ["Chop the beans finely and evenly so they cook quickly and stay crunchy."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

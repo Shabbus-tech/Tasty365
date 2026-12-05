@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "vegetable-cutlet",
+  emoji: "🥔",
+  title: "Vegetable Cutlets",
+  hindiTitle: "वेज कटलेट",
+  description: "Potato, carrot, beans and peas patties bound with oats and shallow-fried until crisp. Good with green chutney or in a roll.",
+  cuisine: "north_indian",
+  dishType: "snack",
+  mealTypes: ["snack", "breakfast"],
+  servings: 4,
+  prepMinutes: 20,
+  cookMinutes: 25,
+  difficulty: "medium",
+  costBand: "low",
+  lifestyle: ["family", "tiffin"],
+  ingredients: [
+    {"ingredient": "potato", "quantity": 2, "unit": "piece", "note": "boiled and mashed"},
+    {"ingredient": "carrot", "quantity": 1, "unit": "piece", "note": "finely grated"},
+    {"ingredient": "green_beans", "quantity": 60, "unit": "g", "note": "finely chopped"},
+    {"ingredient": "green_peas", "quantity": 60, "unit": "g"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "garam_masala", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "oats", "quantity": 40, "unit": "g", "note": "powdered, plus extra for coating"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "cooking_oil", "quantity": 1.5, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Steam the carrot, beans and peas for 5 minutes and let them cool.", "minutes": 5},
+    {"text": "Mix the vegetables with the potato, onion, ginger, chilli, spices, salt, coriander and oats. Shape into 12 flat patties.", "minutes": 8},
+    {"text": "Coat the patties lightly in powdered oats.", "minutes": 3},
+    {"text": "Shallow-fry in a non-stick pan with the oil until golden and crisp, about 4 minutes a side.", "minutes": 10},
+  ],
+  tips: ["They hold together better if the mixture rests in the fridge for 15 minutes."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

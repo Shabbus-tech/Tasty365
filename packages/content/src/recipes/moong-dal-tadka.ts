@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "moong-dal-tadka",
+  emoji: "🥣",
+  title: "Yellow Moong Dal",
+  hindiTitle: "पीली मूंग दाल",
+  description: "Light, quick-cooking split moong with a simple cumin and ghee tadka. Gentle enough for children and anyone wanting a plain, comforting meal.",
+  cuisine: "north_indian",
+  dishType: "dal",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 5,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly", "family", "one_pot"],
+  ingredients: [
+    {"ingredient": "moong_dal", "quantity": 150, "unit": "g", "note": "rinsed"},
+    {"ingredient": "water", "quantity": 750, "unit": "ml"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "ghee", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "slit"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true},
+  ],
+  steps: [
+    {"text": "Simmer the moong dal with water and turmeric in a covered pot until completely soft, skimming any foam.", "minutes": 20},
+    {"text": "Heat the ghee, crackle the cumin, then add the ginger, green chilli and tomato and cook until soft.", "minutes": 4},
+    {"text": "Pour the tadka into the dal, add salt and simmer 2 minutes. Garnish with coriander.", "minutes": 2},
+  ],
+  tips: ["Add more water for a thin, soupy dal to have with rice."],
+  substitutions: [
+    {"ingredient": "ghee", "with": "Oil", "note": "Makes it vegan."},
+  ],
+  review: DRAFT,
+});

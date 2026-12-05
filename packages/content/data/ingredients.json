@@ -2329,6 +2329,36 @@
         "tbsp": 7
       },
       "aisle": "oils_nuts"
+    },
+    {
+      "id": "whole_urad",
+      "name": "Whole black urad (sabut urad)",
+      "aliases": [
+        "sabut urad",
+        "kali dal",
+        "whole black gram"
+      ],
+      "hindi": "साबुत उड़द",
+      "fdcId": 174259,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses"
+    },
+    {
+      "id": "chana_dal",
+      "name": "Chana dal (split Bengal gram)",
+      "aliases": [
+        "split bengal gram"
+      ],
+      "hindi": "चना दाल",
+      "fdcId": 173756,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "grains_pulses",
+      "approximate": true,
+      "note": "No USDA entry for chana dal (split desi chickpeas); dry chickpeas are the closest reference. Values are approximate."
     }
   ]
 }

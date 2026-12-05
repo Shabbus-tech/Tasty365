@@ -178,6 +178,49 @@ import pomegranate_berry_smoothie from './recipes/pomegranate-berry-smoothie';
 import tofu_berry_protein_smoothie from './recipes/tofu-berry-protein-smoothie';
 import pumpkin_spice_smoothie from './recipes/pumpkin-spice-smoothie';
 
+import dal_makhani from './recipes/dal-makhani';
+import chana_dal_tadka from './recipes/chana-dal-tadka';
+import moong_dal_tadka from './recipes/moong-dal-tadka';
+import gujarati_dal from './recipes/gujarati-dal';
+import kerala_parippu_curry from './recipes/kerala-parippu-curry';
+import palak_paneer from './recipes/palak-paneer';
+import matar_paneer from './recipes/matar-paneer';
+import kadai_paneer from './recipes/kadai-paneer';
+import dum_aloo from './recipes/dum-aloo';
+import mixed_vegetable_curry from './recipes/mixed-vegetable-curry';
+import tofu_tikka_masala from './recipes/tofu-tikka-masala';
+import lemon_rice from './recipes/lemon-rice';
+import vegetable_pulao from './recipes/vegetable-pulao';
+import tomato_rice from './recipes/tomato-rice';
+import bisi_bele_bath from './recipes/bisi-bele-bath';
+import masala_corn_chaat from './recipes/masala-corn-chaat';
+import masala_roasted_chickpeas from './recipes/masala-roasted-chickpeas';
+import vegetable_cutlet from './recipes/vegetable-cutlet';
+import paneer_tikka from './recipes/paneer-tikka';
+import cucumber_raita from './recipes/cucumber-raita';
+import jeera_aloo from './recipes/jeera-aloo';
+import beans_poriyal from './recipes/beans-poriyal';
+import cabbage_thoran from './recipes/cabbage-thoran';
+import coconut_rice from './recipes/coconut-rice';
+import tamarind_rice from './recipes/tamarind-rice';
+import ven_pongal from './recipes/ven-pongal';
+import ghee_rice from './recipes/ghee-rice';
+import pudina_rice from './recipes/pudina-rice';
+import matar_pulao from './recipes/matar-pulao';
+import veg_biryani from './recipes/veg-biryani';
+import paneer_pulao from './recipes/paneer-pulao';
+import chana_pulao from './recipes/chana-pulao';
+import mushroom_pulao from './recipes/mushroom-pulao';
+import kashmiri_pulao from './recipes/kashmiri-pulao';
+import egg_biryani from './recipes/egg-biryani';
+import chicken_pulao from './recipes/chicken-pulao';
+import prawn_pulao from './recipes/prawn-pulao';
+import mexican_rice_beans from './recipes/mexican-rice-beans';
+import pineapple_fried_rice from './recipes/pineapple-fried-rice';
+import bibimbap_bowl from './recipes/bibimbap-bowl';
+import mushroom_risotto from './recipes/mushroom-risotto';
+import vegetable_paella from './recipes/vegetable-paella';
+import teriyaki_tofu_rice_bowl from './recipes/teriyaki-tofu-rice-bowl';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -352,6 +395,49 @@ const SOURCES = [
   pomegranate_berry_smoothie,
   tofu_berry_protein_smoothie,
   pumpkin_spice_smoothie,
+  dal_makhani,
+  chana_dal_tadka,
+  moong_dal_tadka,
+  gujarati_dal,
+  kerala_parippu_curry,
+  palak_paneer,
+  matar_paneer,
+  kadai_paneer,
+  dum_aloo,
+  mixed_vegetable_curry,
+  tofu_tikka_masala,
+  lemon_rice,
+  vegetable_pulao,
+  tomato_rice,
+  bisi_bele_bath,
+  masala_corn_chaat,
+  masala_roasted_chickpeas,
+  vegetable_cutlet,
+  paneer_tikka,
+  cucumber_raita,
+  jeera_aloo,
+  beans_poriyal,
+  cabbage_thoran,
+  coconut_rice,
+  tamarind_rice,
+  ven_pongal,
+  ghee_rice,
+  pudina_rice,
+  matar_pulao,
+  veg_biryani,
+  paneer_pulao,
+  chana_pulao,
+  mushroom_pulao,
+  kashmiri_pulao,
+  egg_biryani,
+  chicken_pulao,
+  prawn_pulao,
+  mexican_rice_beans,
+  pineapple_fried_rice,
+  bibimbap_bowl,
+  mushroom_risotto,
+  vegetable_paella,
+  teriyaki_tofu_rice_bowl,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

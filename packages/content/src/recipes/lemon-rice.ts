@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "lemon-rice",
+  emoji: "🍋",
+  title: "Lemon Rice",
+  hindiTitle: "लेमन राइस",
+  description: "South Indian rice tossed with a turmeric, mustard seed and peanut tempering and plenty of lemon juice. A lunchbox classic that's good at room temperature.",
+  cuisine: "tamil",
+  dishType: "rice",
+  mealTypes: ["lunch"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin", "beginner_friendly"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 180, "unit": "g", "note": "rinsed"},
+    {"ingredient": "water", "quantity": 400, "unit": "ml"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 5, "unit": "g", "note": "about 1 tsp"},
+    {"ingredient": "chana_dal", "quantity": 5, "unit": "g", "note": "about 1 tsp"},
+    {"ingredient": "peanuts", "quantity": 30, "unit": "g"},
+    {"ingredient": "green_chili", "quantity": 2, "unit": "piece", "note": "slit"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 35, "unit": "ml"},
+    {"ingredient": "coriander_leaves", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true},
+  ],
+  steps: [
+    {"text": "Cook the rice with the water until fluffy, then spread it out to cool so the grains stay separate.", "minutes": 18},
+    {"text": "Heat the oil, crackle the mustard seeds, then fry the urad dal, chana dal and peanuts until golden.", "minutes": 3},
+    {"text": "Add the green chillies, ginger and turmeric for a few seconds, then turn off the heat.", "minutes": 1},
+    {"text": "Add the rice, salt and lemon juice and mix gently. Garnish with coriander."},
+  ],
+  tips: ["Add a few curry leaves to the tempering if you have them."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

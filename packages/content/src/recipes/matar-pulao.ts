@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "matar-pulao",
+  emoji: "🟢",
+  title: "Matar Pulao",
+  hindiTitle: "मटर पुलाव",
+  description: "Simple pea pulao with cumin, bay leaf and a few whole spices. Ready in half an hour and good with any dal or curry.",
+  cuisine: "north_indian",
+  dishType: "rice",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 5,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["one_pot", "beginner_friendly", "family"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g", "note": "rinsed and soaked 20 minutes"},
+    {"ingredient": "green_peas", "quantity": 150, "unit": "g"},
+    {"ingredient": "ghee", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "bay_leaf", "quantity": 1, "unit": "piece"},
+    {"ingredient": "cinnamon", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "cardamom", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "thinly sliced"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 420, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Heat the ghee, add the cumin, bay leaf, cinnamon and cardamom, then cook the onion until light golden.", "minutes": 6},
+    {"text": "Add the peas and drained rice and stir gently for a minute.", "minutes": 2},
+    {"text": "Add the water and salt, bring to a boil, then cover and cook on the lowest heat until done. Rest 5 minutes.", "minutes": 15},
+  ],
+  tips: [],
+  substitutions: [
+    {"ingredient": "ghee", "with": "Oil", "note": "Makes it vegan."},
+  ],
+  review: DRAFT,
+});

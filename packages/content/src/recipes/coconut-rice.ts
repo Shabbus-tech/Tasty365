@@ -1,0 +1,41 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "coconut-rice",
+  emoji: "🥥",
+  title: "Coconut Rice",
+  hindiTitle: "नारियल चावल",
+  description: "Rice tossed with freshly grated coconut, cashews and a mustard seed and dal tempering. Mild and fragrant, a South Indian festival and lunchbox favourite.",
+  cuisine: "tamil",
+  dishType: "rice",
+  mealTypes: ["lunch"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 180, "unit": "g", "note": "rinsed"},
+    {"ingredient": "water", "quantity": 400, "unit": "ml"},
+    {"ingredient": "coconut_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 5, "unit": "g", "note": "about 1 tsp"},
+    {"ingredient": "chana_dal", "quantity": 5, "unit": "g", "note": "about 1 tsp"},
+    {"ingredient": "cashews", "quantity": 20, "unit": "g"},
+    {"ingredient": "green_chili", "quantity": 2, "unit": "piece", "note": "slit"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "fresh_coconut", "quantity": 80, "unit": "g", "note": "grated"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Cook the rice with the water until fluffy and spread it out to cool.", "minutes": 18},
+    {"text": "Heat the coconut oil, crackle the mustard seeds, then fry the urad dal, chana dal and cashews until golden.", "minutes": 3},
+    {"text": "Add the green chillies and ginger, then the coconut, and stir for a minute without browning.", "minutes": 1},
+    {"text": "Add the rice and salt and mix gently."},
+  ],
+  tips: ["Add a few curry leaves to the tempering if you have them."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

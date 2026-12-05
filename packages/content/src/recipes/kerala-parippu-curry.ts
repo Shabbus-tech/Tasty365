@@ -1,0 +1,41 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "kerala-parippu-curry",
+  emoji: "🥥",
+  title: "Kerala Parippu Curry",
+  hindiTitle: "परिप्पु करी",
+  description: "Kerala-style moong dal simmered with a coconut, cumin and garlic paste and tempered with mustard seeds. Mild, creamy and eaten with rice.",
+  cuisine: "kerala",
+  dishType: "dal",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["family"],
+  ingredients: [
+    {"ingredient": "moong_dal", "quantity": 130, "unit": "g", "note": "rinsed"},
+    {"ingredient": "water", "quantity": 650, "unit": "ml"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "fresh_coconut", "quantity": 50, "unit": "g", "note": "grated"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "garlic", "quantity": 2, "unit": "piece"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "coconut_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "thinly sliced"},
+  ],
+  steps: [
+    {"text": "Cook the moong dal with water and turmeric until very soft.", "minutes": 18},
+    {"text": "Grind the coconut, cumin, garlic and green chilli to a smooth paste with a little water.", "minutes": 3},
+    {"text": "Stir the paste and salt into the dal and simmer gently for 3–4 minutes without boiling hard.", "minutes": 4},
+    {"text": "Heat the coconut oil, crackle the mustard seeds, fry the onion until golden and pour over the dal.", "minutes": 4},
+  ],
+  tips: ["Add a few curry leaves to the tempering if you have them."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

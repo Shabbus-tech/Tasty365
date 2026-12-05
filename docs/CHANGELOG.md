@@ -1,5 +1,21 @@
 # Changelog
 
+## Everyday Indian dishes and a rice collection (43 recipes)
+
+- **43 new original recipes** (216 in total), all drafts awaiting review.
+- **Dals (5)**: Dal Makhani (lighter, with milk instead of cream), Chana Dal Tadka, Yellow Moong Dal, Gujarati Khatti Meethi Dal, Kerala Parippu Curry.
+- **Curries (6)**: Palak Paneer, Matar Paneer, Kadai Paneer, Dum Aloo, Mixed Vegetable Curry, Tofu Tikka Masala.
+- **Rice (24; 30 rice dishes in all)**:
+  - South Indian: Lemon, Tomato, Coconut, Puliyogare (tamarind), Ven Pongal, Bisi Bele Bath, Kerala Ghee Rice.
+  - Pulaos and biryanis: Vegetable, Matar, Pudina, Paneer, Chana, Mushroom and Kashmiri pulao; Vegetable Biryani, Egg Biryani, Chicken Pulao, Prawn Pulao.
+  - International: Mexican Rice and Beans, Thai Pineapple Fried Rice, Vegetable Bibimbap Bowl, Mushroom Risotto, Vegetable Paella-Style Rice, Teriyaki Tofu Rice Bowl.
+- **Snacks (4)**: Masala Corn Chaat, Masala Roasted Chickpeas, Vegetable Cutlets, Paneer Tikka.
+- **Sides (4)**: Cucumber Raita, Jeera Aloo, Beans Poriyal, Cabbage Thoran.
+- **2 new ingredients**:
+  - Whole black urad uses the USDA record for urad dal (same pulse).
+  - Chana dal has no USDA entry, so it uses dry chickpeas and is marked approximate.
+- No photos yet for these recipes; they show the emoji placeholder.
+
 ## More recipe photos
 
 - **8 new credited Wikimedia Commons photos**:

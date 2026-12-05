@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "cabbage-thoran",
+  emoji: "🥬",
+  title: "Cabbage Thoran",
+  hindiTitle: "पत्तागोभी थोरन",
+  description: "Kerala-style finely shredded cabbage stir-fried with mustard seeds, turmeric and a coarse coconut-chilli mix.",
+  cuisine: "kerala",
+  dishType: "side",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 15,
+  cookMinutes: 10,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {"ingredient": "green_cabbage", "quantity": 400, "unit": "g", "note": "finely shredded"},
+    {"ingredient": "fresh_coconut", "quantity": 50, "unit": "g", "note": "grated"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece"},
+    {"ingredient": "garlic", "quantity": 2, "unit": "piece"},
+    {"ingredient": "cumin_seeds", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "coconut_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 5, "unit": "g", "note": "about 1 tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Pulse the coconut, green chilli, garlic, cumin and turmeric to a coarse mix without water.", "minutes": 2},
+    {"text": "Heat the oil, crackle the mustard seeds and fry the urad dal until golden.", "minutes": 2},
+    {"text": "Add the cabbage and salt and stir-fry on medium heat until just wilted.", "minutes": 5},
+    {"text": "Add the coconut mix, toss well and cook 2 minutes more.", "minutes": 2},
+  ],
+  tips: ["Add a few curry leaves with the mustard seeds if you have them."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

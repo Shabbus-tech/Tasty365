@@ -17,13 +17,13 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^173 recipes/)).toBeVisible();
+    await expect(page.getByText(/^216 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
-    await expect(page.getByText(/^55 recipes/)).toBeVisible();
+    await expect(page.getByText(/^59 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "All", exact: true }).click();
     await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
-    await expect(page.getByText(/^1 recipe$/)).toBeVisible();
+    await expect(page.getByText(/^2 recipes$/)).toBeVisible(); // Rajma, and Dal Makhani (contains rajma)
     await page.goto("/discover?tag=high_protein&diet=veg");
     await expect(page.getByRole("link", { name: /Moong Dal Chilla/ })).toBeVisible();
   });

@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "kashmiri-pulao",
+  emoji: "🍎",
+  title: "Kashmiri Pulao",
+  hindiTitle: "कश्मीरी पुलाव",
+  description: "Mild, fragrant rice with whole spices, cashews, apple and pomegranate. Lightly sweet and not spicy.",
+  cuisine: "kashmiri",
+  dishType: "rice",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 15,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["family"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g", "note": "rinsed and soaked 20 minutes"},
+    {"ingredient": "ghee", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cashews", "quantity": 25, "unit": "g"},
+    {"ingredient": "cinnamon", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "cardamom", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "bay_leaf", "quantity": 1, "unit": "piece"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "milk", "quantity": 100, "unit": "ml"},
+    {"ingredient": "water", "quantity": 320, "unit": "ml"},
+    {"ingredient": "apple", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "pomegranate", "quantity": 60, "unit": "g", "note": "seeds"},
+  ],
+  steps: [
+    {"text": "Heat the ghee, fry the cashews until golden and lift out.", "minutes": 2},
+    {"text": "Add the cinnamon, cardamom and bay leaf, then the drained rice, and stir gently for a minute.", "minutes": 2},
+    {"text": "Add the milk, water and salt, bring to a boil, cover and cook on the lowest heat until done.", "minutes": 15},
+    {"text": "Rest 5 minutes, then fold in the apple and cashews and scatter the pomegranate on top."},
+  ],
+  tips: ["Keep it mild: it is meant to be fragrant rather than spicy."],
+  substitutions: [
+    {"ingredient": "milk", "with": "Water or plant milk", "note": "Use oil instead of ghee as well to make it vegan."},
+  ],
+  review: DRAFT,
+});

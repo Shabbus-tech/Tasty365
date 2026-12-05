@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "paneer-tikka",
+  emoji: "🍢",
+  title: "Paneer Tikka",
+  hindiTitle: "पनीर टिक्का",
+  description: "Paneer, capsicum and onion marinated in spiced hung curd and grilled until charred at the edges.",
+  cuisine: "punjabi",
+  dishType: "snack",
+  mealTypes: ["snack", "dinner"],
+  servings: 4,
+  prepMinutes: 40,
+  cookMinutes: 15,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["family"],
+  ingredients: [
+    {"ingredient": "paneer", "quantity": 250, "unit": "g", "note": "large cubes"},
+    {"ingredient": "capsicum", "quantity": 1, "unit": "piece", "note": "squares"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "petals"},
+    {"ingredient": "hung_curd", "quantity": 100, "unit": "g"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "garlic", "quantity": 2, "unit": "piece", "note": "grated"},
+    {"ingredient": "red_chili_powder", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "garam_masala", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 10, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "mustard_oil", "quantity": 1, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Mix the hung curd with the ginger, garlic, spices, lemon juice, salt and oil.", "minutes": 3},
+    {"text": "Fold in the paneer, capsicum and onion and marinate for at least 30 minutes.", "minutes": 30},
+    {"text": "Thread onto skewers and grill or bake at 220°C, turning once, until charred at the edges.", "minutes": 12},
+    {"text": "Serve hot with lemon wedges and onion rings."},
+  ],
+  tips: ["A grill pan on the stove works too."],
+  substitutions: [
+    {"ingredient": "mustard_oil", "with": "Any cooking oil"},
+  ],
+  review: DRAFT,
+});

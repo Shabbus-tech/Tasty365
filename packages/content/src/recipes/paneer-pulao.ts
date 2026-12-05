@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "paneer-pulao",
+  emoji: "🧀",
+  title: "Paneer Pulao",
+  hindiTitle: "पनीर पुलाव",
+  description: "Golden paneer cubes, peas and capsicum folded through a lightly spiced pulao. A filling one-pot meal.",
+  cuisine: "north_indian",
+  dishType: "rice",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 15,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["one_pot", "tiffin", "family"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g", "note": "rinsed and soaked 20 minutes"},
+    {"ingredient": "paneer", "quantity": 150, "unit": "g", "note": "cubed"},
+    {"ingredient": "green_peas", "quantity": 80, "unit": "g"},
+    {"ingredient": "capsicum", "quantity": 1, "unit": "piece", "note": "diced"},
+    {"ingredient": "ghee", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "bay_leaf", "quantity": 1, "unit": "piece"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "sliced"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "garam_masala", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 420, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Sear the paneer in half the ghee until golden on a few sides. Set aside.", "minutes": 5},
+    {"text": "Add the remaining ghee, cumin and bay leaf, then cook the onion until golden. Add the ginger, peas and capsicum.", "minutes": 7},
+    {"text": "Add the drained rice, garam masala, salt and water. Bring to a boil, cover and cook on the lowest heat until done.", "minutes": 15},
+    {"text": "Fold in the paneer and rest 5 minutes."},
+  ],
+  tips: [],
+  substitutions: [
+    {"ingredient": "paneer", "with": "Tofu", "note": "Use oil instead of ghee as well to make it vegan."},
+  ],
+  review: DRAFT,
+});

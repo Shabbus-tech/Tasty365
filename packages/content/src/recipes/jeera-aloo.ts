@@ -1,0 +1,41 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "jeera-aloo",
+  emoji: "🥔",
+  title: "Jeera Aloo",
+  hindiTitle: "जीरा आलू",
+  description: "Boiled potatoes tossed in a hot pan with cumin, green chilli and dry spices until golden. Simple, quick and great with dal and roti.",
+  cuisine: "north_indian",
+  dishType: "side",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["beginner_friendly", "tiffin"],
+  ingredients: [
+    {"ingredient": "potato", "quantity": 500, "unit": "g", "note": "boiled, peeled and cubed"},
+    {"ingredient": "cooking_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1.5, "unit": "tsp"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "turmeric", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_powder", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "lemon_juice", "quantity": 10, "unit": "ml"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
+  ],
+  steps: [
+    {"text": "Boil the potatoes until just tender, cool, peel and cut into cubes.", "minutes": 12},
+    {"text": "Heat the oil, let the cumin seeds sizzle, then add the green chilli and ginger.", "minutes": 1},
+    {"text": "Add the potatoes, the powdered spices and salt. Toss on medium-high heat until golden in places.", "minutes": 6},
+    {"text": "Finish with lemon juice and coriander."},
+  ],
+  tips: ["Cooled potatoes keep their shape better."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});
