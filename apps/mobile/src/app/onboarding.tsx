@@ -32,6 +32,8 @@ import {
   SPICE_LEVELS,
   USER_DIET_LABELS,
   USER_DIETS,
+  toggleDiet,
+  toggleFoodFocus,
   profileFromRow,
   validateStep,
   type Cuisine,
@@ -85,6 +87,7 @@ export default function OnboardingScreen() {
     (c, i) => matches(c) && (q || moreCuisines || i < FEATURED_INTERNATIONAL || draft.cuisines.includes(c)),
   );
   const hiddenInternational = INTERNATIONAL_CUISINES.length - international.length;
+  const allCuisines = CUISINES.every((c) => draft.cuisines.includes(c));
   const cuisineCell = (c: Cuisine) => (
     <View key={c} style={styles.cell}>
       <Choice
@@ -162,9 +165,10 @@ export default function OnboardingScreen() {
       )}
 
       {step.key === 'diet' && (
-        <View style={styles.list} accessibilityRole="radiogroup">
+        <View style={styles.list} accessibilityLabel="How do you eat?">
+          <Text style={type.muted}>Choose all that apply — for example Non-vegetarian and Vegetarian to see both.</Text>
           {USER_DIETS.map((d) => (
-            <Choice key={d} selected={draft.diet === d} onPress={() => set({ diet: d })} {...USER_DIET_LABELS[d]} />
+            <Choice key={d} multi selected={draft.diets.includes(d)} onPress={() => set({ diets: toggleDiet(draft.diets, d) })} {...USER_DIET_LABELS[d]} />
           ))}
         </View>
       )}
@@ -219,6 +223,14 @@ export default function OnboardingScreen() {
             placeholderTextColor={colors.textSubtle}
             style={styles.search}
           />
+          {!q ? (
+            <Choice
+              multi
+              selected={allCuisines}
+              onPress={() => set(allCuisines ? { cuisines: [] } : { cuisines: [...CUISINES], avoidCuisines: [] })}
+              label="All cuisines"
+            />
+          ) : null}
           {indian.length > 0 && (
             <>
               <Text style={styles.group}>INDIAN</Text>
@@ -264,12 +276,13 @@ export default function OnboardingScreen() {
         <View style={styles.list}>
           <Text style={type.title}>What are you mainly looking for?</Text>
           <Text style={type.muted}>We’ll put matching recipes first in your daily picks and meal plans. You can change this any time.</Text>
-          <View accessibilityRole="radiogroup" accessibilityLabel="Main focus" style={styles.list}>
+          <Text style={type.small}>Choose one or more (lose weight and gain weight can’t be combined).</Text>
+          <View accessibilityLabel="Main focus" style={styles.list}>
             {FOOD_FOCUSES.map((f) => (
-              <Choice key={f} selected={draft.foodFocus === f} onPress={() => set({ foodFocus: draft.foodFocus === f ? null : f })} label={FOOD_FOCUS_LABELS[f]} hint={FOOD_FOCUS_HINTS[f]} />
+              <Choice key={f} multi selected={draft.foodFocuses.includes(f)} onPress={() => set({ foodFocuses: toggleFoodFocus(draft.foodFocuses, f) })} label={FOOD_FOCUS_LABELS[f]} hint={FOOD_FOCUS_HINTS[f]} />
             ))}
           </View>
-          {draft.foodFocus === 'lose_weight' || draft.foodFocus === 'gain_weight' ? <Text style={type.small}>{FOOD_FOCUS_NOTE}</Text> : null}
+          {draft.foodFocuses.includes('lose_weight') || draft.foodFocuses.includes('gain_weight') ? <Text style={type.small}>{FOOD_FOCUS_NOTE}</Text> : null}
           <Text style={[type.title, { marginTop: spacing.lg }]}>Anything else that matters to you?</Text>
           <Text style={type.muted}>Optional. Choose as many as you like.</Text>
           {GOALS.map((g) => (

@@ -15,7 +15,8 @@ import {
   FOOD_FOCUS_LABELS,
   GOAL_LABELS,
   SPICE_LABELS,
-  USER_DIET_LABELS,
+  CUISINES,
+  dietsLabel,
   profileFromRow,
 } from "@tasty365/core";
 import { Button, NotConfigured, Notice, Spinner } from "@/components/ui";
@@ -105,15 +106,15 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
               </>
             )}
             <dt className="text-text-muted">Diet</dt>
-            <dd>{USER_DIET_LABELS[p.diet].label}</dd>
+            <dd>{dietsLabel(p.diets)}</dd>
             <dt className="text-text-muted">Allergies</dt>
             <dd>{list([...p.allergies.map((a) => ALLERGEN_LABELS[a]), ...p.customAllergies])}</dd>
             <dt className="text-text-muted">Cuisines</dt>
-            <dd>{list(p.cuisines.map((c) => CUISINE_LABELS[c]))}</dd>
+            <dd>{p.cuisines.length === CUISINES.length ? "All cuisines" : list(p.cuisines.map((c) => CUISINE_LABELS[c]))}</dd>
             <dt className="text-text-muted">Cuisines to skip</dt>
             <dd>{p.avoidCuisines.length ? list(p.avoidCuisines.map((c) => CUISINE_LABELS[c])) : "None"}</dd>
             <dt className="text-text-muted">Main focus</dt>
-            <dd>{p.foodFocus ? FOOD_FOCUS_LABELS[p.foodFocus] : "Not set"}</dd>
+            <dd>{p.foodFocuses.length ? p.foodFocuses.map((f) => FOOD_FOCUS_LABELS[f]).join(", ") : "Not set"}</dd>
             <dt className="text-text-muted">Goals</dt>
             <dd>{list(p.goals.map((g) => GOAL_LABELS[g]))}</dd>
             <dt className="text-text-muted">Household</dt>

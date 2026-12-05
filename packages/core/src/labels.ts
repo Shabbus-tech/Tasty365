@@ -22,9 +22,13 @@ export const USER_DIET_LABELS: Record<UserDiet, { label: string; hint: string }>
   vegetarian: { label: 'Vegetarian', hint: 'No meat, fish or eggs.' },
   eggetarian: { label: 'Eggetarian', hint: 'Vegetarian meals that include eggs.' },
   pescatarian: { label: 'Pescatarian', hint: 'Vegetarian meals plus fish and seafood.' },
-  non_vegetarian: { label: 'Non-vegetarian', hint: 'Meals that may include meat, fish and eggs.' },
+  non_vegetarian: { label: 'Non-vegetarian', hint: 'Chicken, mutton, fish and egg dishes. Also tick Vegetarian to see veg dishes too.' },
   no_preference: { label: 'No preference', hint: 'Show me recipes across all food categories.' },
 };
+
+/** "Non-vegetarian + Vegetarian" style summary of a multi-select diet answer. */
+export const dietsLabel = (diets: readonly UserDiet[]): string =>
+  diets.map((d) => USER_DIET_LABELS[d].label).join(' + ') || USER_DIET_LABELS.no_preference.label;
 
 export const ALLERGEN_LABELS: Record<Allergen, string> = {
   dairy: 'Dairy / Milk',

@@ -5,20 +5,22 @@ import {
   profileFromRow,
   profileSchema,
   profileToUpdate,
+  toggleDiet,
+  toggleFoodFocus,
   splitList,
   toUserConstraints,
   validateStep,
   type ProfileRow,
 } from './profile';
 
-const valid = { ...DEFAULT_PROFILE, diet: 'vegetarian' as const };
+const valid = { ...DEFAULT_PROFILE, diets: ['vegetarian' as const] };
 
 describe('profileSchema', () => {
   it('accepts the defaults', () => {
     expect(profileSchema.safeParse(DEFAULT_PROFILE).success).toBe(true);
   });
   it('rejects unknown diets and cuisines', () => {
-    expect(profileSchema.safeParse({ ...valid, diet: 'carnivore' }).success).toBe(false);
+    expect(profileSchema.safeParse({ ...valid, diets: ['carnivore'] }).success).toBe(false);
     expect(profileSchema.safeParse({ ...valid, cuisines: ['klingon'] }).success).toBe(false);
   });
   it('requires consent before storing allergies (DPDP)', () => {
@@ -76,7 +78,7 @@ describe('database mapping', () => {
 
   it('reads rows, dropping values no longer in the vocabulary', () => {
     const p = profileFromRow(row);
-    expect(p.diet).toBe('jain');
+    expect(p.diets).toEqual(['jain']);
     expect(p.cuisines).toEqual(['gujarati']);
     expect(p.allergyDataConsent).toBe(true);
     expect(p.cookingSkill).toBe('beginner');
@@ -85,7 +87,7 @@ describe('database mapping', () => {
     expect(profileToUpdate(p, { now: new Date(), existingConsentAt: null, completeOnboarding: false }).avoid_cuisines).toEqual(['mexican']);
     expect(p.kitchenEquipment).toEqual(['pressure_cooker']);
     expect(p.spiceLevel).toBe('mild');
-    expect(p.foodFocus).toBe('gain_weight');
+    expect(p.foodFocuses).toEqual(['gain_weight']);
   });
 
   it('reads rows saved before the cooking-style columns existed', () => {
@@ -93,18 +95,19 @@ describe('database mapping', () => {
     delete old.kitchen_equipment;
     delete old.food_focus;
     const p = profileFromRow(old as ProfileRow);
-    expect(p).toMatchObject({ cookingSkill: null, kitchenEquipment: [], spiceLevel: null, foodFocus: null });
-    expect(profileFromRow({ ...row, food_focus: 'fly' }).foodFocus).toBeNull();
+    expect(p).toMatchObject({ cookingSkill: null, kitchenEquipment: [], spiceLevel: null, foodFocuses: [] });
+    expect(profileFromRow({ ...row, food_focus: 'fly' }).foodFocuses).toEqual([]);
+    expect(profileFromRow({ ...row, food_focuses: ['healthy', 'tasty', 'fly'] }).foodFocuses).toEqual(['healthy', 'tasty']);
   });
 
   it('writes the cooking-style preferences', () => {
     const u = profileToUpdate(profileFromRow(row), { now: new Date(), existingConsentAt: null, completeOnboarding: false });
-    expect(u).toMatchObject({ cooking_skill: 'beginner', kitchen_equipment: ['pressure_cooker'], spice_level: 'mild', food_focus: 'gain_weight' });
+    expect(u).toMatchObject({ cooking_skill: 'beginner', kitchen_equipment: ['pressure_cooker'], spice_level: 'mild', food_focus: 'gain_weight', food_focuses: ['gain_weight'] });
   });
 
   it('falls back to defaults for empty rows', () => {
     const p = profileFromRow({ ...row, diet: null, cooking_time: null, budget: null, household_size: null });
-    expect(p.diet).toBe(DEFAULT_PROFILE.diet);
+    expect(p.diets).toEqual(DEFAULT_PROFILE.diets);
     expect(p.householdSize).toBe(DEFAULT_PROFILE.householdSize);
   });
 
@@ -132,6 +135,12 @@ describe('database mapping', () => {
     expect(needsOnboarding(row)).toBe(true);
     expect(needsOnboarding({ onboarding_completed_at: 'x' })).toBe(false);
   });
+  it('reads the diets column, falling back to the single diet on older rows', () => {
+    expect(profileFromRow({ ...row, diets: ['non_vegetarian', 'vegetarian', 'martian'] }).diets).toEqual(['vegetarian', 'non_vegetarian']);
+    expect(profileFromRow({ ...row, diet: 'eggetarian', diets: null }).diets).toEqual(['eggetarian']);
+    const u = profileToUpdate({ ...valid, diets: ['vegetarian', 'pescatarian'] }, { now: new Date(), existingConsentAt: null, completeOnboarding: false });
+    expect(u).toMatchObject({ diet: 'pescatarian', diets: ['vegetarian', 'pescatarian'] });
+  });
 });
 
 describe('toUserConstraints', () => {
@@ -139,6 +148,39 @@ describe('toUserConstraints', () => {
     const c = toUserConstraints({ ...valid, customAllergies: ['mustard'], allergyDataConsent: true });
     expect(c.hasCustomAllergies).toBe(true);
     expect(c.diet).toBe('vegetarian');
+  });
+
+  it('accepts several focuses but not both weight directions', () => {
+    expect(profileSchema.parse({ ...valid, foodFocuses: ['healthy', 'tasty', 'healthy'] }).foodFocuses).toEqual(['healthy', 'tasty']);
+    expect(profileSchema.safeParse({ ...valid, foodFocuses: ['lose_weight', 'gain_weight'] }).success).toBe(false);
+  });
+
+  it('accepts several diets, strictest first, and filters by the widest', () => {
+    const p = profileSchema.parse({ ...valid, diets: ['non_vegetarian', 'vegetarian', 'vegetarian'] });
+    expect(p.diets).toEqual(['vegetarian', 'non_vegetarian']);
+    expect(toUserConstraints(p)).toMatchObject({ diet: 'non_vegetarian', jain: false });
+    expect(profileSchema.parse({ ...valid, diets: ['vegan', 'no_preference'] }).diets).toEqual(['no_preference']);
+    expect(profileSchema.parse({ ...valid, diets: [] }).diets).toEqual(['no_preference']);
+  });
+
+  it('keeps Jain rules when Jain is chosen with vegetarian only', () => {
+    expect(toUserConstraints({ ...valid, diets: ['jain', 'vegetarian'] })).toMatchObject({ diet: 'vegetarian', jain: true });
+    expect(toUserConstraints({ ...valid, diets: ['jain', 'eggetarian'] })).toMatchObject({ diet: 'eggetarian', jain: false });
+  });
+
+});
+
+describe('onboarding toggles', () => {
+  it('keeps No preference on its own', () => {
+    expect(toggleDiet(['no_preference'], 'non_vegetarian')).toEqual(['non_vegetarian']);
+    expect(toggleDiet(['non_vegetarian'], 'vegetarian')).toEqual(['vegetarian', 'non_vegetarian']);
+    expect(toggleDiet(['vegetarian', 'non_vegetarian'], 'no_preference')).toEqual(['no_preference']);
+    expect(toggleDiet(['vegetarian'], 'vegetarian')).toEqual(['no_preference']);
+  });
+  it('lets lose and gain weight replace each other', () => {
+    expect(toggleFoodFocus(['healthy'], 'tasty')).toEqual(['healthy', 'tasty']);
+    expect(toggleFoodFocus(['lose_weight', 'tasty'], 'gain_weight')).toEqual(['gain_weight', 'tasty']);
+    expect(toggleFoodFocus(['healthy', 'tasty'], 'tasty')).toEqual(['healthy']);
   });
 });
 

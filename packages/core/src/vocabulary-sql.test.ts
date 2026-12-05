@@ -23,6 +23,8 @@ describe('vocabulary matches database constraints', () => {
     ['avoid_cuisines', CUISINES],
     ['goals', GOALS],
     ['food_focus', FOOD_FOCUSES],
+    ['food_focuses', FOOD_FOCUSES],
+    ['diets', USER_DIETS],
     ['allergies', ALLERGENS],
     ['cooking_time', COOKING_TIME_PREFERENCES],
     ['budget', BUDGET_BANDS],

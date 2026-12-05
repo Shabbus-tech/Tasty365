@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { UserConstraints } from './diet';
+import { jainRequired, normaliseDiets, primaryDiet, type UserConstraints } from './diet';
 import {
   ALLERGENS,
   BUDGET_BANDS,
@@ -11,6 +11,8 @@ import {
   KITCHEN_EQUIPMENT,
   SPICE_LEVELS,
   USER_DIETS,
+  type FoodFocus,
+  type UserDiet,
 } from './vocabulary';
 
 /**
@@ -27,13 +29,19 @@ const freeTextList = (max: number) =>
 export const profileSchema = z
   .object({
     displayName: z.string().trim().max(60).nullable(),
-    diet: z.enum(USER_DIETS),
+    /** One or more ways of eating (e.g. non-vegetarian and vegetarian). Strictest first. */
+    diets: z.array(z.enum(USER_DIETS)).transform(normaliseDiets),
     cuisines: z.array(z.enum(CUISINES)).transform(unique),
     /** Cuisines the user would rather not see in their picks (never hidden from search). */
     avoidCuisines: z.array(z.enum(CUISINES)).transform(unique),
     goals: z.array(z.enum(GOALS)).transform(unique),
-    /** Main food focus from sign-up (null = not answered). */
-    foodFocus: z.enum(FOOD_FOCUSES).nullable(),
+    /** Main food focuses from sign-up (empty = not answered). Lose and gain weight can't both be chosen. */
+    foodFocuses: z
+      .array(z.enum(FOOD_FOCUSES))
+      .transform(unique)
+      .refine((f) => !(f.includes('lose_weight') && f.includes('gain_weight')), {
+        message: 'Choose either lose weight or gain weight, not both.',
+      }),
     allergies: z.array(z.enum(ALLERGENS)).transform(unique),
     customAllergies: freeTextList(20),
     dislikedIngredients: freeTextList(50),
@@ -58,11 +66,11 @@ export type Profile = z.output<typeof profileSchema>;
 /** Starting values for onboarding. */
 export const DEFAULT_PROFILE: Profile = {
   displayName: null,
-  diet: 'no_preference',
+  diets: ['no_preference'],
   cuisines: [],
   avoidCuisines: [],
   goals: [],
-  foodFocus: null,
+  foodFocuses: [],
   allergies: [],
   customAllergies: [],
   dislikedIngredients: [],
@@ -77,10 +85,10 @@ export const DEFAULT_PROFILE: Profile = {
 
 /** Onboarding steps in order, with the fields each one edits (progressive onboarding). */
 export const ONBOARDING_STEPS = [
-  { key: 'diet', title: 'How do you eat?', fields: ['diet'] },
+  { key: 'diet', title: 'How do you eat?', fields: ['diets'] },
   { key: 'allergies', title: 'Any food allergies?', fields: ['allergies', 'customAllergies', 'allergyDataConsent'] },
   { key: 'cuisines', title: 'Which cuisines do you love?', fields: ['cuisines', 'avoidCuisines'] },
-  { key: 'goals', title: 'What would you like to focus on?', fields: ['foodFocus', 'goals'] },
+  { key: 'goals', title: 'What would you like to focus on?', fields: ['foodFocuses', 'goals'] },
   {
     key: 'household',
     title: 'Your kitchen',
@@ -106,11 +114,17 @@ export function validateStep(step: OnboardingStepKey, draft: ProfileInput): stri
 export interface ProfileRow {
   id: string;
   display_name: string | null;
+  /** Most permissive of `diets`, kept for older clients and simple queries. */
   diet: string | null;
+  /** Added by migration 20261206000000; absent on older rows. */
+  diets?: string[] | null;
   cuisines: string[];
   avoid_cuisines: string[];
   goals: string[];
+  /** First of food_focuses, kept for older clients (migration 20261205000000). */
   food_focus?: string | null;
+  /** Added by migration 20261206000000; absent on older rows. */
+  food_focuses?: string[] | null;
   allergies: string[];
   custom_allergies: string[];
   disliked_ingredients: string[];
@@ -145,11 +159,13 @@ export function profileFromRow(row: ProfileRow): Profile {
     vs.filter((v): v is T => (values as readonly string[]).includes(v));
   return {
     displayName: row.display_name,
-    diet: pick(USER_DIETS, row.diet, DEFAULT_PROFILE.diet),
+    diets: row.diets?.length ? normaliseDiets(keep(USER_DIETS, row.diets)) : [pick(USER_DIETS, row.diet, 'no_preference')],
     cuisines: keep(CUISINES, row.cuisines),
     avoidCuisines: keep(CUISINES, row.avoid_cuisines ?? []),
     goals: keep(GOALS, row.goals),
-    foodFocus: pickOrNull(FOOD_FOCUSES, row.food_focus),
+    foodFocuses: row.food_focuses?.length
+      ? keep(FOOD_FOCUSES, row.food_focuses)
+      : keep(FOOD_FOCUSES, row.food_focus ? [row.food_focus] : []),
     allergies: keep(ALLERGENS, row.allergies),
     customAllergies: row.custom_allergies,
     dislikedIngredients: row.disliked_ingredients,
@@ -175,11 +191,13 @@ export function profileToUpdate(
   const consentAt = p.allergyDataConsent ? (opts.existingConsentAt ?? opts.now.toISOString()) : null;
   return {
     display_name: p.displayName || null,
-    diet: p.diet,
+    diet: primaryDiet(p.diets),
+    diets: p.diets,
     cuisines: p.cuisines,
     avoid_cuisines: p.avoidCuisines.filter((c) => !p.cuisines.includes(c)),
     goals: p.goals,
-    food_focus: p.foodFocus,
+    food_focus: p.foodFocuses[0] ?? null,
+    food_focuses: p.foodFocuses,
     allergies: consentAt ? p.allergies : [],
     custom_allergies: consentAt ? p.customAllergies : [],
     disliked_ingredients: p.dislikedIngredients,
@@ -196,6 +214,21 @@ export function profileToUpdate(
   };
 }
 
+/** Onboarding toggle for the multi-select diet question: "No preference" stands alone. */
+export function toggleDiet(diets: readonly UserDiet[], d: UserDiet): UserDiet[] {
+  if (d === 'no_preference') return ['no_preference'];
+  const rest = diets.filter((x) => x !== 'no_preference');
+  const next = rest.includes(d) ? rest.filter((x) => x !== d) : [...rest, d];
+  return next.length ? normaliseDiets(next) : ['no_preference'];
+}
+
+/** Onboarding toggle for food focuses: lose weight and gain weight replace each other. */
+export function toggleFoodFocus(focuses: readonly FoodFocus[], f: FoodFocus): FoodFocus[] {
+  if (focuses.includes(f)) return focuses.filter((x) => x !== f);
+  const opposite: FoodFocus | null = f === 'lose_weight' ? 'gain_weight' : f === 'gain_weight' ? 'lose_weight' : null;
+  return FOOD_FOCUSES.filter((x) => x === f || (focuses.includes(x) && x !== opposite));
+}
+
 /**
  * Constraints for checkSuitability. Custom allergies (free text) are matched against
  * ingredient names and aliases; because a match can be missed (an unusual name, a
@@ -204,7 +237,9 @@ export function profileToUpdate(
  */
 export function toUserConstraints(p: Profile, dislikedIngredientIds: readonly string[] = []): UserConstraints {
   return {
-    diet: p.diet,
+    diet: primaryDiet(p.diets),
+    diets: p.diets,
+    jain: jainRequired(p.diets),
     allergies: p.allergies,
     dislikedIngredientIds,
     hasCustomAllergies: p.customAllergies.length > 0,

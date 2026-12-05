@@ -21,7 +21,7 @@ test("Today's plate: one hero recipe with details and alternatives @phone", asyn
 test("onboarding can be skipped, keeping answers so far; cuisines to avoid are saved", async ({ page }) => {
   const sb = await mockSupabase(page);
   await signIn(page, "/onboarding");
-  await page.getByRole("radio", { name: /^Vegetarian/ }).click();
+  await page.getByRole("checkbox", { name: /^Vegetarian/ }).click();
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByText(/Any cuisines you’d rather skip/).click();

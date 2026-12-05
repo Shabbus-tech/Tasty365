@@ -34,6 +34,10 @@ export async function saveMyProfile(
   // Until migration 20261205000000 is applied the row has no food_focus column; skip it
   // rather than failing the whole save (the answer is simply not stored yet).
   if (!('food_focus' in existing)) delete (update as Partial<typeof update>).food_focus;
+  // Same for the multi-select columns from migration 20261206000000: the widest diet and first focus
+  // are still saved in diet / food_focus.
+  if (!('diets' in existing)) delete (update as Partial<typeof update>).diets;
+  if (!('food_focuses' in existing)) delete (update as Partial<typeof update>).food_focuses;
   const { error } = await client.from('profiles').update(update).eq('id', existing.id);
   return error ? { ok: false, error: friendlyDataError(error, 'Could not save your preferences. Please try again.') } : { ok: true };
 }

@@ -26,8 +26,8 @@ describe('personalWarnings', () => {
   });
   it('warns on unreviewed allergens and diet mismatch', () => {
     expect(personalWarnings({ ...recipe, allergensReviewed: false }, p({ customAllergies: ['celery'], allergyDataConsent: true })).warnings[0]).toMatch(/haven’t been checked by our team/);
-    expect(personalWarnings({ ...recipe, diet: 'non_vegetarian' } as Recipe, p({ diet: 'vegetarian' })).warnings[0]).toMatch(/Vegetarian/);
-    expect(personalWarnings(recipe, p({ diet: 'jain' })).warnings[0]).toMatch(/Jain/);
+    expect(personalWarnings({ ...recipe, diet: 'non_vegetarian' } as Recipe, p({ diets: ['vegetarian'] })).warnings[0]).toMatch(/Vegetarian/);
+    expect(personalWarnings(recipe, p({ diets: ['jain'] })).warnings[0]).toMatch(/Jain/);
   });
   it('notes disliked ingredients', () => {
     expect(personalWarnings(recipe, p({ dislikedIngredients: ['karela'] })).notes).toEqual(['Includes karela, which you said you don’t enjoy — skip or swap it if you like.']);

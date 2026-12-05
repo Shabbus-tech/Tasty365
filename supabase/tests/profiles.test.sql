@@ -94,6 +94,21 @@ do $$ begin
   raise exception 'FAIL: unknown food focus should be rejected';
 exception when check_violation then null; end $$;
 update public.profiles set food_focus = null;
+-- Several diets and focuses (migration 20261206000000).
+update public.profiles set diets = array['vegetarian', 'non_vegetarian'], food_focuses = array['healthy', 'tasty'];
+do $$ begin
+  assert (select diets from public.profiles) = array['vegetarian', 'non_vegetarian'], 'diets saved';
+  assert (select food_focuses from public.profiles) = array['healthy', 'tasty'], 'focuses saved';
+end $$;
+do $$ begin
+  update public.profiles set diets = array['vegetarian', 'carnivore'];
+  raise exception 'FAIL: unknown diet in diets should be rejected';
+exception when check_violation then null; end $$;
+do $$ begin
+  update public.profiles set food_focuses = array['lose_weight', 'gain_weight'];
+  raise exception 'FAIL: lose and gain weight together should be rejected';
+exception when check_violation then null; end $$;
+update public.profiles set diets = '{}', food_focuses = '{}';
 update public.profiles set avoid_cuisines = array['mexican', 'korean'];
 do $$ begin
   assert (select avoid_cuisines from public.profiles) = array['mexican', 'korean'], 'cuisines to avoid saved';

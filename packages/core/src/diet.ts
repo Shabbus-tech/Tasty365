@@ -1,14 +1,19 @@
 import { matchingTerms, type MatchableIngredient } from './match';
 import type { Allergen, RecipeDiet, UserDiet } from './vocabulary';
 
-/** Which recipe diets each user diet may be shown. Jain additionally needs `jainFriendly`. */
+/**
+ * Which recipe diets each user diet choice shows. Jain additionally needs `jainFriendly`.
+ * Eggetarian and pescatarian are vegetarian plus eggs / fish. Non-vegetarian means meat, fish and
+ * egg dishes only: users who also want vegetarian food tick Vegetarian as well (several diets
+ * can be chosen; the recipes shown are the union).
+ */
 const ALLOWED: Record<UserDiet, readonly RecipeDiet[]> = {
   vegan: ['vegan'],
   jain: ['vegan', 'vegetarian'],
   vegetarian: ['vegan', 'vegetarian'],
   eggetarian: ['vegan', 'vegetarian', 'egg'],
   pescatarian: ['vegan', 'vegetarian', 'egg', 'pescatarian'],
-  non_vegetarian: ['vegan', 'vegetarian', 'egg', 'pescatarian', 'non_vegetarian'],
+  non_vegetarian: ['egg', 'pescatarian', 'non_vegetarian'],
   no_preference: ['vegan', 'vegetarian', 'egg', 'pescatarian', 'non_vegetarian'],
 };
 
@@ -25,7 +30,12 @@ export interface RecipeSafetyFacts {
 }
 
 export interface UserConstraints {
+  /** Main diet (for labels and ordering). Used for filtering when `diets` is absent. */
   diet: UserDiet;
+  /** Every diet the user chose; recipes matching any of them are shown. */
+  diets?: readonly UserDiet[];
+  /** Also require Jain-friendly recipes (set when Jain is chosen alongside vegetarian/vegan only). */
+  jain?: boolean;
   allergies: readonly Allergen[];
   /**
    * True when the user listed allergies outside our allergen vocabulary (e.g. mustard).
@@ -51,8 +61,10 @@ export type Suitability = { ok: true } | { ok: false; reason: ExclusionReason };
  * with a clear warning on the recipe and above lists (spec D9, revised Dec 2026).
  */
 export function checkSuitability(recipe: RecipeSafetyFacts, user: UserConstraints): Suitability {
-  if (!ALLOWED[user.diet].includes(recipe.diet)) return { ok: false, reason: 'diet' };
-  if (user.diet === 'jain' && !recipe.jainFriendly) return { ok: false, reason: 'jain' };
+  if (!(user.diets?.length ? user.diets : [user.diet]).some((d) => ALLOWED[d].includes(recipe.diet))) {
+    return { ok: false, reason: 'diet' };
+  }
+  if ((user.jain ?? user.diet === 'jain') && !recipe.jainFriendly) return { ok: false, reason: 'jain' };
   if (user.customAllergies?.length && matchingTerms(recipe.ingredients ?? [], user.customAllergies).length > 0) {
     return { ok: false, reason: 'custom_allergen' };
   }
@@ -64,6 +76,42 @@ export function checkSuitability(recipe: RecipeSafetyFacts, user: UserConstraint
   }
   return { ok: true };
 }
+
+/** User diets from strictest to widest (order for display; non-vegetarian and no preference last). */
+const DIET_ORDER: readonly UserDiet[] = ['vegan', 'jain', 'vegetarian', 'eggetarian', 'pescatarian', 'non_vegetarian', 'no_preference'];
+
+/**
+ * Cleans a multi-select diet answer: unique, strictest first; "No preference" stands alone;
+ * empty means no preference.
+ */
+export function normaliseDiets(diets: readonly UserDiet[]): UserDiet[] {
+  const set = new Set(diets);
+  if (set.size === 0 || set.has('no_preference')) return ['no_preference'];
+  return DIET_ORDER.filter((d) => set.has(d));
+}
+
+/**
+ * The main diet when several are chosen: the widest one (e.g. non-vegetarian for
+ * non-vegetarian + vegetarian). Used for labels, the Today's Plate order and the single
+ * `diet` column older app versions read.
+ */
+export function primaryDiet(diets: readonly UserDiet[]): UserDiet {
+  const n = normaliseDiets(diets);
+  return n[n.length - 1]!;
+}
+
+/**
+ * Jain rules still apply when Jain is chosen with only vegan/vegetarian alongside it
+ * (someone ticking Jain + Vegetarian still avoids onion and garlic). Combined with egg,
+ * fish or meat diets the choice is treated as the wider diet.
+ */
+export function jainRequired(diets: readonly UserDiet[]): boolean {
+  const n = normaliseDiets(diets);
+  return n.includes('jain') && n.every((d) => d === 'vegan' || d === 'jain' || d === 'vegetarian');
+}
+
+/** Recipe diets the user's choices allow (used to favour a mix, never to filter). */
+export const allowedRecipeDiets = (d: UserDiet): readonly RecipeDiet[] => ALLOWED[d];
 
 export const isSuitable = (recipe: RecipeSafetyFacts, user: UserConstraints) =>
   checkSuitability(recipe, user).ok;

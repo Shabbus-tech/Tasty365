@@ -21,7 +21,7 @@ test("sign in, onboard, view profile and delete account", async ({ page }) => {
   await page.getByLabel("One-time code").fill("123456");
   await page.getByRole("button", { name: "Sign in with code" }).click();
   await expect(page.getByRole("heading", { name: "How do you eat?" })).toBeVisible();
-  await page.getByRole("radio", { name: /Jain/ }).click();
+  await page.getByRole("checkbox", { name: /Jain/ }).click();
   await page.getByRole("button", { name: "Continue" }).click();
 
   await page.getByRole("checkbox", { name: /Peanuts/ }).click();
@@ -37,7 +37,7 @@ test("sign in, onboard, view profile and delete account", async ({ page }) => {
   await page.getByRole("button", { name: "Finish" }).click();
   await expect(page).toHaveURL("/");
 
-  expect(sb.patch).toMatchObject({ diet: "jain", allergies: ["peanuts"], cuisines: ["gujarati"], household_size: 3 });
+  expect(sb.patch).toMatchObject({ diet: "jain", diets: ["jain"], allergies: ["peanuts"], cuisines: ["gujarati"], household_size: 3 });
   expect(sb.patch!.allergy_data_consent_at).toBeTruthy();
   expect(sb.patch).not.toHaveProperty("id");
 
@@ -149,7 +149,12 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
 
   await expect(page.getByRole("heading", { name: "How do you eat?" })).toBeVisible();
   await expect(page.getByText("Vegetarian meals that include eggs.")).toBeVisible();
-  await page.getByRole("radio", { name: /Eggetarian/ }).click();
+  // Several diets can be chosen; "No preference" clears the others.
+  await page.getByRole("checkbox", { name: /No preference/ }).click();
+  await page.getByRole("checkbox", { name: /Eggetarian/ }).click();
+  await page.getByRole("checkbox", { name: /Non-vegetarian/ }).click();
+  await expect(page.getByRole("checkbox", { name: /No preference/ })).not.toBeChecked();
+  await expect(page.getByRole("checkbox", { name: /Eggetarian/ })).toBeChecked();
   await page.getByRole("button", { name: "Continue" }).click();
 
   // Allergies: listed (incl. mustard) + custom chips that can be removed.
@@ -166,7 +171,12 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
   await page.getByRole("checkbox", { name: /storing my allergy information/ }).check();
   await page.getByRole("button", { name: "Continue" }).click();
 
-  // Cuisines: grouped, searchable, more behind "Explore more".
+  // Cuisines: "All cuisines" selects and clears every one.
+  await page.getByRole("checkbox", { name: "All cuisines" }).click();
+  await expect(page.getByRole("checkbox", { name: "Andhra" })).toBeChecked();
+  await page.getByRole("checkbox", { name: "All cuisines" }).click();
+  await expect(page.getByRole("checkbox", { name: "Andhra" })).not.toBeChecked();
+  // Grouped, searchable, more behind "Explore more".
   await expect(page.getByRole("checkbox", { name: "Korean" })).toHaveCount(0);
   await page.getByRole("button", { name: /Explore more cuisines/ }).click();
   await page.getByRole("checkbox", { name: "Korean" }).click();
@@ -176,7 +186,11 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
   await page.getByRole("button", { name: "Continue" }).click();
 
   await expect(page.getByRole("heading", { name: "What would you like to focus on?" })).toBeVisible();
-  await page.getByRole("radio", { name: /Gain weight/ }).click();
+  // Several focuses; lose and gain weight replace each other.
+  await page.getByRole("checkbox", { name: /Lose weight/ }).click();
+  await page.getByRole("checkbox", { name: /Gain weight/ }).click();
+  await expect(page.getByRole("checkbox", { name: /Lose weight/ })).not.toBeChecked();
+  await page.getByRole("checkbox", { name: /Tasty food/ }).click();
   await expect(page.getByText(/check with a doctor or dietitian/)).toBeVisible();
   await page.getByRole("checkbox", { name: /Eat more fibre/ }).click();
   await page.getByRole("checkbox", { name: /Reduce added sugar/ }).click();
@@ -202,12 +216,14 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
   await expect(page).toHaveURL("/");
 
   expect(sb.patch).toMatchObject({
-    diet: "eggetarian",
+    diet: "non_vegetarian",
+    diets: ["eggetarian", "non_vegetarian"],
     allergies: ["mustard"],
     custom_allergies: ["coconut"],
     cuisines: ["korean", "goan"],
     goals: ["more_fibre", "less_added_sugar"],
     food_focus: "gain_weight",
+    food_focuses: ["gain_weight", "tasty"],
     household_size: 1,
     cooking_time: "under_15",
     budget: "low",
@@ -220,7 +236,8 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
 
   // Preferences show on the profile, and a recipe reflects them.
   await page.goto("/profile");
-  await expect(page.getByText("Gain weight")).toBeVisible();
+  await expect(page.getByText("Gain weight, Tasty food")).toBeVisible();
+  await expect(page.getByText("Eggetarian + Non-vegetarian")).toBeVisible();
   await expect(page.getByText("Pressure cooker, Gas stove").or(page.getByText("Pressure cooker and Gas stove"))).toBeVisible();
   await page.goto("/recipes/tandoori-chicken");
   await expect(page.getByText(/This recipe needs an oven, which isn’t in your kitchen list/)).toBeVisible();

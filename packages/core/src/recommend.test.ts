@@ -39,17 +39,26 @@ describe('scoreRecipe rules', () => {
     const comfort = r('comfort', { ...nut(300, 6, 2), dishType: 'curry' });
     const balanced = r('balanced', { ...nut(300, 6, 2), healthTags: ['balanced'] });
     const all = [plain, light, hearty, comfort, balanced];
-    expect(top(all, ctx({ foodFocus: 'lose_weight' }))).toBe('light');
-    expect(scoreRecipe(light, ctx({ foodFocus: 'lose_weight' }), DAY).reasons[0]).toBe('Lighter meal: 320 kcal, 15 g protein');
-    expect(top(all, ctx({ foodFocus: 'gain_weight' }))).toBe('hearty');
-    expect(scoreRecipe(hearty, ctx({ foodFocus: 'gain_weight' }), DAY).reasons[0]).toBe('Hearty meal: 560 kcal, 25 g protein');
-    expect(top(all, ctx({ foodFocus: 'healthy' }))).toBe('balanced');
-    expect(top(all, ctx({ foodFocus: 'tasty' }))).toBe('comfort');
+    expect(top(all, ctx({ foodFocuses: ['lose_weight'] }))).toBe('light');
+    expect(scoreRecipe(light, ctx({ foodFocuses: ['lose_weight'] }), DAY).reasons[0]).toBe('Lighter meal: 320 kcal, 15 g protein');
+    expect(top(all, ctx({ foodFocuses: ['gain_weight'] }))).toBe('hearty');
+    expect(scoreRecipe(hearty, ctx({ foodFocuses: ['gain_weight'] }), DAY).reasons[0]).toBe('Hearty meal: 560 kcal, 25 g protein');
+    expect(top(all, ctx({ foodFocuses: ['healthy'] }))).toBe('balanced');
+    expect(top(all, ctx({ foodFocuses: ['tasty'] }))).toBe('comfort');
+  });
+
+  it('favours vegetarian dishes for non-vegetarians who also chose vegetarian', () => {
+    const chicken = r('chicken', { diet: 'non_vegetarian' });
+    const dal = r('dal', { diet: 'vegetarian' });
+    const mixed = ctx({ diets: ['vegetarian', 'non_vegetarian'] });
+    expect(scoreRecipe(dal, mixed, DAY).reasons).toContain('Fits your vegetarian choice');
+    expect(scoreRecipe(dal, mixed, DAY).score).toBeGreaterThan(scoreRecipe(dal, ctx({ diets: ['non_vegetarian'] }), DAY).score);
+    expect(scoreRecipe(chicken, mixed, DAY).reasons).not.toContain('Fits your vegetarian choice');
   });
   it('never words a reason as a weight outcome', () => {
     const recipes = [r('a', { nutrition: { perServing: { kcal: 320, protein: 15, fibre: 6 } } } as unknown as Partial<Recipe>), r('b', { dishType: 'curry', nutrition: { perServing: { kcal: 600, protein: 30, fibre: 6 } } } as unknown as Partial<Recipe>)];
     for (const foodFocus of ['lose_weight', 'gain_weight', 'healthy', 'tasty'] as const)
-      for (const x of recipes) for (const reason of scoreRecipe(x, ctx({ foodFocus }), DAY).reasons) expect(reason).not.toMatch(/weight|slim|burn/i);
+      for (const x of recipes) for (const reason of scoreRecipe(x, ctx({ foodFocuses: [foodFocus] }), DAY).reasons) expect(reason).not.toMatch(/weight|slim|burn/i);
   });
   it('respects cooking time', () => {
     const recipes = [r('slow', { totalMinutes: 70 }), r('quick', { totalMinutes: 12 })];
@@ -81,7 +90,7 @@ describe('safety is a hard filter', () => {
     const chicken = r('chicken', { diet: 'non_vegetarian', cuisine: 'gujarati', healthTags: ['high_protein'] });
     const peanut = r('peanut', { allergens: ['peanuts'] });
     const draft = r('draft', { allergensReviewed: false });
-    const c = ctx({ diet: 'vegetarian', allergies: ['peanuts'], allergyDataConsent: true, cuisines: ['gujarati'] }, { saved: new Set(['chicken', 'peanut', 'draft']) });
+    const c = ctx({ diets: ['vegetarian'], allergies: ['peanuts'], allergyDataConsent: true, cuisines: ['gujarati'] }, { saved: new Set(['chicken', 'peanut', 'draft']) });
     expect(rankRecipes([chicken, peanut, draft, r('dal')], 'nonVeg', c, DAY)).toEqual([]);
     expect(rankRecipes([chicken, peanut, draft, r('dal')], 'veg', c, DAY).map((s) => s.recipe.slug).sort()).toEqual(['dal', 'draft']); // unreviewed drafts show with a warning
   });
@@ -108,7 +117,7 @@ describe('personalPicks', () => {
     expect(b).not.toBe(a);
   });
   it('omits the non-veg slot for vegetarians', () => {
-    expect(personalPicks(recipes, ctx({ diet: 'vegetarian' }), DAY).nonVeg).toBeUndefined();
+    expect(personalPicks(recipes, ctx({ diets: ['vegetarian'] }), DAY).nonVeg).toBeUndefined();
   });
   it('changes from day to day', () => {
     const days = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'].map((d) => personalPicks(recipes, ctx(), d).veg!.recipe.slug);
@@ -145,7 +154,7 @@ describe('pinned picks', () => {
   });
   it('drops a pinned pick that is no longer safe', () => {
     const pinned = { nonVeg: ['nv1'], veg: ['v1'] };
-    const res = resolvePicks(recipes, ctx({ diet: 'vegetarian' }), DAY, pinned);
+    const res = resolvePicks(recipes, ctx({ diets: ['vegetarian'] }), DAY, pinned);
     expect(res.picks.nonVeg).toBeUndefined();
     expect(res.picks.veg!.recipe.slug).toBe('v1');
   });

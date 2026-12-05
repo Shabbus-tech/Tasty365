@@ -1,7 +1,7 @@
 import { LIGHTER_MEAL, isHeartyMeal, isLighterMeal, isVegDiet } from './discover';
-import { checkSuitability, type UserConstraints } from './diet';
+import { allowedRecipeDiets, checkSuitability, primaryDiet, type UserConstraints } from './diet';
 import { missingEquipment } from './kitchen';
-import { CUISINE_LABELS } from './labels';
+import { CUISINE_LABELS, USER_DIET_LABELS } from './labels';
 import { matchingTerms } from './match';
 import { HEALTH_TAG_RULES } from './nutrition';
 import { addDays, weekDates, type PlanEntryInput } from './planner';
@@ -119,7 +119,15 @@ export function scoreRecipe(recipe: Recipe, ctx: RecommendationContext, dateKey:
   // skill > time > budget. Weights decrease in that order. Spice level only adds tips.
   if (matchingTerms(recipe.ingredients, p.dislikedIngredients).length > 0) add(-10);
 
-  if (p.foodFocus) focusScore(p.foodFocus, recipe, add);
+  for (const f of p.foodFocuses) focusScore(f, recipe, add);
+
+  // Several diets chosen (e.g. non-vegetarian + vegetarian): favour recipes that fit the stricter
+  // choices too, so picks include a real mix instead of only the widest diet.
+  const primary = primaryDiet(p.diets);
+  const extra = p.diets.find(
+    (d) => d !== primary && allowedRecipeDiets(d).includes(recipe.diet) && (d !== 'jain' || recipe.jainFriendly),
+  );
+  if (extra) add(1.5, `Fits your ${USER_DIET_LABELS[extra].label.toLowerCase()} choice`);
 
   for (const g of p.goals) {
     for (const m of GOAL_TAGS[g] ?? []) if (recipe.healthTags.includes(m.tag)) add(m.weight, `${HEALTH_TAG_RULES[m.tag].label}, for your goal`);
@@ -326,7 +334,7 @@ export function refreshPick(
  * Today's Plate: which pick is the hero. Breakfast before 11 am; otherwise the main
  * matching the user's diet (non-veg first for non-vegetarians), then the rest.
  */
-export function plateOrder(hour: number, diet?: Profile['diet'] | null): PickSlot[] {
+export function plateOrder(hour: number, diet?: ReturnType<typeof primaryDiet> | null): PickSlot[] {
   const mains: PickSlot[] = diet === 'non_vegetarian' || diet === 'pescatarian' ? ['nonVeg', 'veg'] : ['veg', 'nonVeg'];
   return hour < 11 ? ['breakfast', ...mains] : [...mains, 'breakfast'];
 }

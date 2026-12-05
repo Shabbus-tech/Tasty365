@@ -34,6 +34,8 @@ import {
   SPICE_LEVELS,
   USER_DIET_LABELS,
   USER_DIETS,
+  toggleDiet,
+  toggleFoodFocus,
   profileFromRow,
   validateStep,
   type Cuisine,
@@ -145,6 +147,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
     (c, i) => matches(c) && (q || moreCuisines || i < FEATURED_INTERNATIONAL || draft.cuisines.includes(c)),
   );
   const hiddenInternational = INTERNATIONAL_CUISINES.length - international.length;
+  const allCuisines = CUISINES.every((c) => draft.cuisines.includes(c));
   const cuisineChoice = (c: Cuisine) => (
     <Choice
       key={c}
@@ -195,9 +198,10 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
               className="w-full rounded-xl border border-border bg-surface px-4 py-3 outline-none focus:border-text"
             />
           </label>
-          <div role="radiogroup" aria-label="How do you eat?" className="grid gap-3 sm:grid-cols-2">
+          <p className="text-text-muted">Choose all that apply — for example Non-vegetarian and Vegetarian to see both.</p>
+          <div role="group" aria-label="How do you eat?" className="grid gap-3 sm:grid-cols-2">
             {USER_DIETS.map((d) => (
-              <Choice key={d} selected={draft.diet === d} onToggle={() => set({ diet: d })} {...USER_DIET_LABELS[d]} />
+              <Choice key={d} multi selected={draft.diets.includes(d)} onToggle={() => set({ diets: toggleDiet(draft.diets, d) })} {...USER_DIET_LABELS[d]} />
             ))}
           </div>
         </>
@@ -253,6 +257,16 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
               className="w-full rounded-xl border border-border bg-surface py-3 pl-11 pr-4 outline-none focus:border-text"
             />
           </label>
+          {!q && (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Choice
+                multi
+                selected={allCuisines}
+                onToggle={() => set(allCuisines ? { cuisines: [] } : { cuisines: [...CUISINES], avoidCuisines: [] })}
+                label="All cuisines"
+              />
+            </div>
+          )}
           {indian.length > 0 && (
             <section className="space-y-3" aria-label="Indian cuisines">
               <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">Indian</h2>
@@ -306,12 +320,13 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
           <fieldset className="space-y-3">
             <legend className="font-semibold">What are you mainly looking for?</legend>
             <p className="text-sm text-text-muted">We&rsquo;ll put matching recipes first in your daily picks and meal plans. You can change this any time.</p>
+            <p className="text-sm text-text-muted">Choose one or more (lose weight and gain weight can&rsquo;t be combined).</p>
             <div role="group" aria-label="Main focus" className="grid gap-3 sm:grid-cols-2">
               {FOOD_FOCUSES.map((f) => (
-                <Choice key={f} selected={draft.foodFocus === f} onToggle={() => set({ foodFocus: draft.foodFocus === f ? null : f })} label={FOOD_FOCUS_LABELS[f]} hint={FOOD_FOCUS_HINTS[f]} />
+                <Choice key={f} multi selected={draft.foodFocuses.includes(f)} onToggle={() => set({ foodFocuses: toggleFoodFocus(draft.foodFocuses, f) })} label={FOOD_FOCUS_LABELS[f]} hint={FOOD_FOCUS_HINTS[f]} />
               ))}
             </div>
-            {(draft.foodFocus === "lose_weight" || draft.foodFocus === "gain_weight") && <p className="text-xs text-text-muted">{FOOD_FOCUS_NOTE}</p>}
+            {(draft.foodFocuses.includes("lose_weight") || draft.foodFocuses.includes("gain_weight")) && <p className="text-xs text-text-muted">{FOOD_FOCUS_NOTE}</p>}
           </fieldset>
           <div className="space-y-3">
             <p className="font-semibold">Anything else that matters to you?</p>

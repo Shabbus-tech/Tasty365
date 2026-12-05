@@ -1,6 +1,6 @@
 import { checkSuitability } from './diet';
 import { EQUIPMENT_NEED_LABELS, missingEquipment } from './kitchen';
-import { ALLERGEN_LABELS, USER_DIET_LABELS } from './labels';
+import { ALLERGEN_LABELS, dietsLabel } from './labels';
 import { matchingTerms } from './match';
 import { toUserConstraints, type Profile } from './profile';
 import type { Recipe } from './recipe';
@@ -34,7 +34,7 @@ export function personalWarnings(recipe: Recipe, profile: Profile): PersonalWarn
 
   const result = checkSuitability(recipe, user);
   if (!result.ok) {
-    if (result.reason === 'diet') warnings.push(`This recipe doesn’t match your diet (${USER_DIET_LABELS[profile.diet].label}).`);
+    if (result.reason === 'diet') warnings.push(`This recipe doesn’t match your diet (${dietsLabel(profile.diets)}).`);
     if (result.reason === 'jain') warnings.push('Not Jain-friendly: contains onion, garlic, root vegetables or sprouts.');
     if (result.reason === 'allergen') {
       const hits = recipe.allergens.filter((a) => user.allergies.includes(a)).map((a) => ALLERGEN_LABELS[a]);

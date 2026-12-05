@@ -139,16 +139,22 @@ describe('saveMyProfile', () => {
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } } }) },
       from: () => ({ select: () => select, update }),
     } as unknown as SupabaseClient;
-    expect(await saveMyProfile(client, { ...DEFAULT_PROFILE, foodFocus: 'gain_weight' }, { completeOnboarding: true })).toEqual({ ok: true });
+    expect(await saveMyProfile(client, { ...DEFAULT_PROFILE, diets: ['vegetarian', 'non_vegetarian'], foodFocuses: ['gain_weight', 'tasty'] }, { completeOnboarding: true })).toEqual({ ok: true });
     return update.mock.calls[0]![0] as Record<string, unknown>;
   };
   const base = { id: 'u1', allergy_data_consent_at: null, onboarding_completed_at: null };
   it('saves the main food focus', async () => {
     expect((await run({ ...base, food_focus: null })).food_focus).toBe('gain_weight');
   });
+  it('saves several diets and focuses once their columns exist', async () => {
+    const u = await run({ ...base, food_focus: null, diets: [], food_focuses: [] });
+    expect(u).toMatchObject({ diet: 'non_vegetarian', diets: ['vegetarian', 'non_vegetarian'], food_focuses: ['gain_weight', 'tasty'] });
+  });
   it('still saves everything else before the food-focus migration is applied', async () => {
     const u = await run(base);
     expect('food_focus' in u).toBe(false);
+    expect('diets' in u || 'food_focuses' in u).toBe(false);
+    expect(u.diet).toBe('non_vegetarian');
     expect(u.onboarding_completed_at).toBeTruthy();
   });
 });

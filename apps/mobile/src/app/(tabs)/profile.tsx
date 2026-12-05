@@ -12,7 +12,8 @@ import {
   FOOD_FOCUS_LABELS,
   GOAL_LABELS,
   SPICE_LABELS,
-  USER_DIET_LABELS,
+  CUISINES,
+  dietsLabel,
   profileFromRow,
   type ProfileRow,
 } from '@tasty365/core';
@@ -100,11 +101,11 @@ function SignedIn({ email, row }: { email: string; row: ProfileRow | null }) {
         {p && onboarded ? (
           <View style={{ gap: spacing.sm }}>
             {p.displayName ? <Row label="Name" value={p.displayName} /> : null}
-            <Row label="Diet" value={USER_DIET_LABELS[p.diet].label} />
+            <Row label="Diet" value={dietsLabel(p.diets)} />
             <Row label="Allergies" value={list([...p.allergies.map((a) => ALLERGEN_LABELS[a]), ...p.customAllergies])} />
-            <Row label="Cuisines" value={list(p.cuisines.map((c) => CUISINE_LABELS[c]))} />
+            <Row label="Cuisines" value={p.cuisines.length === CUISINES.length ? 'All cuisines' : list(p.cuisines.map((c) => CUISINE_LABELS[c]))} />
             <Row label="Cuisines to skip" value={p.avoidCuisines.length ? list(p.avoidCuisines.map((c) => CUISINE_LABELS[c])) : 'None'} />
-            <Row label="Main focus" value={p.foodFocus ? FOOD_FOCUS_LABELS[p.foodFocus] : 'Not set'} />
+            <Row label="Main focus" value={p.foodFocuses.length ? p.foodFocuses.map((f) => FOOD_FOCUS_LABELS[f]).join(', ') : 'Not set'} />
             <Row label="Goals" value={list(p.goals.map((g) => GOAL_LABELS[g]))} />
             <Row label="Household" value={`${p.householdSize} ${p.householdSize === 1 ? 'person' : 'people'}`} />
             <Row label="Cooking time" value={COOKING_TIME_LABELS[p.cookingTime]} />

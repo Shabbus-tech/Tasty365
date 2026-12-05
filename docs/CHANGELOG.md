@@ -1,5 +1,21 @@
 # Changelog
 
+## Choose several diets and focuses at sign-up; "All cuisines"
+
+- **How do you eat?** (web and app) is now multi-select. For example, tick *Non-vegetarian* and *Vegetarian* to see both. *No preference* stands alone and clears the other choices.
+- **Non-vegetarian now means meat, fish and egg dishes only.**
+  - Before, it also showed every vegetarian recipe, so a non-vegetarian-only profile saw everything in Discover.
+  - Users who also want veg dishes tick Vegetarian as well. The recipes shown are the union of the chosen diets.
+  - Eggetarian and pescatarian still include vegetarian food.
+  - Jain rules still apply when Jain is chosen together with Vegan or Vegetarian only.
+  - With several diets, picks favour the stricter choices too ("Fits your vegetarian choice"), so you get a real mix.
+- **What are you mainly looking for?** is now multi-select. *Lose weight* and *Gain weight* replace each other.
+- **Cuisines step**: a new *All cuisines* option selects or clears every cuisine. The profile then shows "All cuisines".
+- **Database**: migration `20261206000000_multi_select_diet_focus.sql` adds the `profiles.diets` and `profiles.food_focuses` arrays and copies existing answers into them.
+  - `diet` and `food_focus` are kept, holding the widest diet and the first focus.
+  - **Apply it in Supabase (SQL Editor)**, after `20261205000000_food_focus.sql`. Until then, only the widest diet and the first focus are saved.
+- Decision D32.
+
 ## Main food focus at sign-up: lose weight, gain weight, eat healthy, tasty food
 
 - **Sign-up** (the "What would you like to focus on?" step, web and app) now starts with **What are you mainly looking for?**:

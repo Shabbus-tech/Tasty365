@@ -33,10 +33,22 @@ describe('diet rules', () => {
     expect(checkSuitability(recipe(), user({ diet: 'jain' }))).toEqual({ ok: false, reason: 'jain' });
     expect(checkSuitability(recipe({ jainFriendly: true }), user({ diet: 'jain' })).ok).toBe(true);
   });
-  it('shows everything to non-vegetarians and no-preference users', () => {
-    for (const diet of ['non_vegetarian', 'no_preference'] as const) {
-      expect(checkSuitability(recipe({ diet: 'non_vegetarian' }), user({ diet })).ok).toBe(true);
+  it('shows everything to no-preference users', () => {
+    for (const diet of ['vegan', 'vegetarian', 'egg', 'pescatarian', 'non_vegetarian'] as const) {
+      expect(checkSuitability(recipe({ diet }), user({ diet: 'no_preference' })).ok).toBe(true);
     }
+  });
+  it('shows non-vegetarians meat, fish and egg dishes, and veg too only if they chose it', () => {
+    expect(checkSuitability(recipe({ diet: 'non_vegetarian' }), user({ diet: 'non_vegetarian' })).ok).toBe(true);
+    expect(checkSuitability(recipe({ diet: 'egg' }), user({ diet: 'non_vegetarian' })).ok).toBe(true);
+    expect(checkSuitability(recipe({ diet: 'vegetarian' }), user({ diet: 'non_vegetarian' })).ok).toBe(false);
+    const both = user({ diet: 'non_vegetarian', diets: ['vegetarian', 'non_vegetarian'] });
+    expect(checkSuitability(recipe({ diet: 'vegetarian' }), both).ok).toBe(true);
+    expect(checkSuitability(recipe({ diet: 'non_vegetarian' }), both).ok).toBe(true);
+  });
+  it('keeps Jain rules for Jain + vegetarian but not for Jain + non-vegetarian', () => {
+    expect(checkSuitability(recipe(), user({ diet: 'vegetarian', diets: ['jain', 'vegetarian'], jain: true })).ok).toBe(false);
+    expect(checkSuitability(recipe(), user({ diet: 'non_vegetarian', diets: ['jain', 'non_vegetarian'], jain: false })).ok).toBe(true);
   });
 });
 
