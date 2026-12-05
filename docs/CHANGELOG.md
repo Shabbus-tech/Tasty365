@@ -1,5 +1,14 @@
 # Changelog
 
+## 9 Kerala rice dishes; Beef filter
+
+- **New recipes (Kerala):**
+  - Biryanis: Malabar Mutton, Kerala Prawn (Chemmeen), Kerala Egg (Mutta) and Kerala Beef. All are made Malabar-style, with ghee rice layered over a green-chilli masala.
+  - Rice dishes: Kerala Vegetable Pulao and Kerala Chicken Pulao (both with coconut milk), Coconut Milk Rice, Kappa Puzhukku with Matta Rice, and Matta Rice Kanji with Cherupayar.
+- **Beef is its own non-veg type** in Discover, next to Egg, Chicken, Mutton, Fish and Prawn. People who avoid beef can also list it as a disliked food to hide those dishes everywhere.
+- **New ingredients:** beef and kappa (tapioca). Tapioca is a root, so it's excluded from Jain recipes.
+- **Already in the app, so not added again:** Malabar Chicken Biryani (Thalassery-style; Thalassery and Kozhikode biryanis are the same dish), Kerala Fish Biryani, Neychoru (Kerala Ghee Rice) and Tomato Rice.
+
 ## 13 Tamil Nadu rice dishes
 
 - **New recipes (Tamil Nadu):**

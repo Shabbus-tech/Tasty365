@@ -628,6 +628,47 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 4.8
     }
   },
+  "168668": {
+    "description": "Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8\" fat, choice, raw",
+    "per100g": {
+      "kcal": 249.0,
+      "protein": 19.14,
+      "carbs": 0.0,
+      "fat": 18.57,
+      "fibre": 0.0,
+      "sugar": 0.0,
+      "sodiumMg": 63.0,
+      "satFat": 7.492
+    },
+    "micros": {
+      "cholesterolMg": 89.0,
+      "transFat": null,
+      "monoFat": 7.95,
+      "polyFat": 0.706,
+      "potassiumMg": 290.0,
+      "calciumMg": 16.0,
+      "ironMg": 1.73,
+      "magnesiumMg": 19.0,
+      "phosphorusMg": 171.0,
+      "zincMg": 4.56,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 0.0,
+      "vitaminDUg": null,
+      "vitaminEMg": 0.41,
+      "vitaminKUg": 1.6,
+      "thiaminMg": 0.064,
+      "riboflavinMg": 0.143,
+      "niacinMg": 4.328,
+      "vitaminB6Mg": 0.425,
+      "folateUg": 10.0,
+      "vitaminB12Ug": 1.79
+    },
+    "portions": {
+      "oz": 28.25,
+      "roast": 1801.0,
+      "lb": 453.6
+    }
+  },
   "168833": {
     "description": "Sugars, brown",
     "per100g": {
@@ -2237,6 +2278,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "leaf": 23.0,
       "head, medium (about 5\" dia)": 839.0,
       "head, small (4\" dia)": 567.0
+    }
+  },
+  "169985": {
+    "description": "Cassava, raw",
+    "per100g": {
+      "kcal": 160.0,
+      "protein": 1.36,
+      "carbs": 38.06,
+      "fat": 0.28,
+      "fibre": 1.8,
+      "sugar": 1.7,
+      "sodiumMg": 14.0,
+      "satFat": 0.074
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.075,
+      "polyFat": 0.048,
+      "potassiumMg": 271.0,
+      "calciumMg": 16.0,
+      "ironMg": 0.27,
+      "magnesiumMg": 21.0,
+      "phosphorusMg": 27.0,
+      "zincMg": 0.34,
+      "vitaminAUg": 1.0,
+      "vitaminCMg": 20.6,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.19,
+      "vitaminKUg": 1.9,
+      "thiaminMg": 0.087,
+      "riboflavinMg": 0.048,
+      "niacinMg": 0.854,
+      "vitaminB6Mg": 0.088,
+      "folateUg": 27.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 206.0,
+      "root": 408.0
     }
   },
   "169986": {

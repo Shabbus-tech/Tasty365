@@ -167,6 +167,7 @@ export const NON_VEG_PROTEIN_LABELS: Record<NonVegProtein, string> = {
   egg: 'Egg',
   chicken: 'Chicken',
   mutton: 'Mutton',
+  beef: 'Beef',
   fish: 'Fish',
   prawn: 'Prawn',
 };

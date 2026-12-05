@@ -24,7 +24,7 @@ export const INGREDIENT_EMOJI: Readonly<Record<string, string>> = {
   onion: '🧅', spring_onion: '🧅', leek: LEAFY, tomato: '🍅', garlic: '🧄', ginger: '🫚', green_chili: '🌶️',
   dry_red_chili: '🌶️', spinach: LEAFY, methi_leaves: HERB, gongura: '🍃', kale: LEAFY, bok_choy: LEAFY,
   romaine_lettuce: LEAFY, iceberg_lettuce: LEAFY, green_cabbage: LEAFY, red_cabbage: LEAFY, celery: LEAFY,
-  potato: '🥔', sweet_potato: '🍠', carrot: '🥕', beetroot: '🟣', green_peas: '🫛', green_beans: '🫛', okra: '🫛',
+  potato: '🥔', sweet_potato: '🍠', tapioca: '🍠', carrot: '🥕', beetroot: '🟣', green_peas: '🫛', green_beans: '🫛', okra: '🫛',
   drumstick: '🫛', cauliflower: '🥦', broccoli: '🥦', capsicum: '🫑', red_capsicum: '🫑', cucumber: '🥒',
   zucchini: '🥒', bottle_gourd: '🥒', bitter_gourd: '🥒', ivy_gourd: '🥒', eggplant: '🍆', mushrooms: '🍄',
   pumpkin: '🎃', butternut_squash: '🎃', sweet_corn: '🌽', avocado: '🥑', black_olives: '🫒',
@@ -38,7 +38,7 @@ export const INGREDIENT_EMOJI: Readonly<Record<string, string>> = {
   // dairy, eggs, meat and fish
   ghee: '🧈', butter: '🧈', fresh_cream: '🥛', curd: '🥣', hung_curd: '🥣', milk: '🥛', plant_milk: '🥛', egg: '🥚',
   paneer: CHEESE, feta: CHEESE, parmesan: CHEESE, mozzarella: CHEESE, cheddar: CHEESE, tofu: '⬜', miso: '🥣',
-  chicken_thigh: '🍗', chicken_breast: '🍗', mutton: '🍖', prawns: '🦐', mackerel: FISH, rohu: FISH, surmai: FISH,
+  beef: '🥩', chicken_thigh: '🍗', chicken_breast: '🍗', mutton: '🍖', prawns: '🦐', mackerel: FISH, rohu: FISH, surmai: FISH,
   salmon: FISH, tilapia: FISH, tuna_canned: FISH,
   // oils, nuts and seeds
   cooking_oil: '🫗', mustard_oil: '🫗', sesame_oil: '🫗', olive_oil: '🫒', coconut_oil: '🥥', coconut_milk: '🥥',

@@ -205,6 +205,7 @@ describe('non-veg sub-filters (egg, chicken, mutton, fish, prawn)', () => {
     expect(getRecipe('chicken-tikka')!.proteins).toEqual(['chicken']);
     expect(getRecipe('kerala-fish-curry')!.proteins).toEqual(['fish']);
     expect(getRecipe('prawn-masala')!.proteins).toEqual(['prawn']);
+    expect(getRecipe('kerala-beef-biryani')!.proteins).toEqual(['beef']); // its own filter, so people who avoid beef can tell
     expect(getRecipe('egg-bhurji')!.proteins).toEqual(['egg']);
     expect(getRecipe('chana-masala')!.proteins).toEqual([]);
   });

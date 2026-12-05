@@ -2737,6 +2737,42 @@
       ],
       "jainExcluded": false,
       "aisle": "dairy_eggs"
+    },
+    {
+      "id": "beef",
+      "name": "Beef",
+      "aliases": [
+        "beef meat",
+        "erachi"
+      ],
+      "hindi": "बीफ़",
+      "fdcId": 168668,
+      "animal": "meat",
+      "protein": "beef",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "meat_fish",
+      "note": "Boneless stewing beef (chuck). Weigh boneless meat."
+    },
+    {
+      "id": "tapioca",
+      "name": "Kappa (tapioca / cassava)",
+      "aliases": [
+        "kappa",
+        "tapioca",
+        "cassava",
+        "maravalli kizhangu"
+      ],
+      "hindi": "कसावा",
+      "fdcId": 169985,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": true,
+      "overrides": {
+        "cup": 206
+      },
+      "aisle": "vegetables",
+      "note": "Fresh tapioca root. Always peel and cook it fully; never eat it raw."
     }
   ]
 }

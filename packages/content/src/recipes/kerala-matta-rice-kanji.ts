@@ -1,0 +1,41 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "kerala",
+  dishType: "rice",
+  slug: "kerala-matta-rice-kanji",
+  emoji: "🥣",
+  title: "Kerala Matta Rice Kanji with Cherupayar",
+  hindiTitle: "കഞ്ഞിയും പയറും",
+  description: "Kerala's comforting rice gruel: red matta rice simmered soft with its own starchy water, served with a simple coconut-green moong (cherupayar) side.",
+  mealTypes: ["breakfast", "dinner"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 45,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["family"],
+  ingredients: [
+    {"ingredient": "brown_rice", "quantity": 150, "unit": "g", "note": "Kerala matta (red) rice"},
+    {"ingredient": "water", "quantity": 1500, "unit": "ml", "note": "for the kanji"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "green_moong", "quantity": 80, "unit": "g", "note": "soaked 4 hours"},
+    {"ingredient": "water", "quantity": 400, "unit": "ml", "note": "for the moong"},
+    {"ingredient": "fresh_coconut", "quantity": 40, "unit": "g"},
+    {"ingredient": "green_chili", "quantity": 2, "unit": "piece"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coconut_oil", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "curry_leaves", "quantity": 2, "unit": "piece"},
+  ],
+  steps: [
+    {"text": "Wash the matta rice and pressure-cook it with the 1500 ml water for 6–7 whistles (or simmer 45 minutes) until very soft. Stir in 1/2 tsp of the salt; it should be thin and soupy.", "minutes": 40},
+    {"text": "Pressure-cook the green moong with 400 ml water and the rest of the salt for 3 whistles until soft but whole.", "minutes": 15},
+    {"text": "Crush the fresh coconut, green chillies and cumin seeds coarsely. Heat the coconut oil in a pan, add the mustard seeds and curry leaves, then the coconut mixture and cooked moong, and stir 3 minutes.", "minutes": 5},
+    {"text": "Serve the hot kanji in bowls with the cherupayar on the side."},
+  ],
+  tips: ["Kanji is easy on the stomach — a Kerala home remedy when you're unwell."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

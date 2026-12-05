@@ -342,6 +342,15 @@ import milagu_sadam from './recipes/milagu-sadam';
 import sambar_sadam from './recipes/sambar-sadam';
 import rasam_sadam from './recipes/rasam-sadam';
 import kalkandu_sadam from './recipes/kalkandu-sadam';
+import malabar_mutton_biryani from './recipes/malabar-mutton-biryani';
+import kerala_prawn_biryani from './recipes/kerala-prawn-biryani';
+import kerala_egg_biryani from './recipes/kerala-egg-biryani';
+import kerala_beef_biryani from './recipes/kerala-beef-biryani';
+import kerala_vegetable_pulao from './recipes/kerala-vegetable-pulao';
+import kerala_chicken_pulao from './recipes/kerala-chicken-pulao';
+import coconut_milk_rice from './recipes/coconut-milk-rice';
+import kappa_and_rice_meal from './recipes/kappa-and-rice-meal';
+import kerala_matta_rice_kanji from './recipes/kerala-matta-rice-kanji';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -680,6 +689,15 @@ const SOURCES = [
   sambar_sadam,
   rasam_sadam,
   kalkandu_sadam,
+  malabar_mutton_biryani,
+  kerala_prawn_biryani,
+  kerala_egg_biryani,
+  kerala_beef_biryani,
+  kerala_vegetable_pulao,
+  kerala_chicken_pulao,
+  coconut_milk_rice,
+  kappa_and_rice_meal,
+  kerala_matta_rice_kanji,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

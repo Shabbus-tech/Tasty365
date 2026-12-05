@@ -118,7 +118,7 @@ export const DISH_TYPES = ['salad', 'soup', 'main', 'breakfast', 'snack', 'side'
 export type DishType = (typeof DISH_TYPES)[number];
 
 /** Non-veg sub-filters; derived from ingredients (see ingredients.json "protein"). */
-export const NON_VEG_PROTEINS = ['egg', 'chicken', 'mutton', 'fish', 'prawn'] as const;
+export const NON_VEG_PROTEINS = ['egg', 'chicken', 'mutton', 'beef', 'fish', 'prawn'] as const;
 export type NonVegProtein = (typeof NON_VEG_PROTEINS)[number];
 
 export const COOKING_SKILLS = ['beginner', 'intermediate', 'advanced'] as const;

@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "kerala",
+  dishType: "rice",
+  slug: "coconut-milk-rice",
+  emoji: "🥥",
+  title: "Coconut Milk Rice (Thengai Paal Choru)",
+  hindiTitle: "തേങ്ങാപ്പാൽ ചോറ്",
+  description: "Fragrant rice cooked in coconut milk with whole spices, green chillies and cashews. Mild and creamy — perfect with a spicy Kerala curry.",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["family", "one_pot"],
+  ingredients: [
+    {"ingredient": "ghee", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "cashews", "quantity": 20, "unit": "g"},
+    {"ingredient": "bay_leaf", "quantity": 1, "unit": "piece"},
+    {"ingredient": "cardamom", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "cinnamon", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "thinly sliced"},
+    {"ingredient": "green_chili", "quantity": 2, "unit": "piece", "note": "slit"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "coconut_milk", "quantity": 250, "unit": "ml"},
+    {"ingredient": "water", "quantity": 200, "unit": "ml"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "rice", "quantity": 250, "unit": "g", "note": "basmati, soaked 30 minutes"},
+  ],
+  steps: [
+    {"text": "Heat the ghee in a heavy pot on low heat. Fry the cashews for 2 minutes until golden; lift out.", "minutes": 2},
+    {"text": "Add the bay leaf, cardamom and cinnamon for 20 seconds, then the onion, green chillies and ginger, and fry on medium heat for 5 minutes until soft.", "minutes": 6},
+    {"text": "Pour in the coconut milk and water, add the salt and bring to a gentle boil. Add the drained rice and stir once.", "minutes": 4},
+    {"text": "Cover and cook on the lowest heat for 15 minutes. Rest 5 minutes, fluff and top with the cashews.", "minutes": 20},
+  ],
+  tips: ["Stir the coconut milk while it heats so it doesn't split."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});
