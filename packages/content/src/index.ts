@@ -329,6 +329,19 @@ import paneer_kofta_biryani from './recipes/paneer-kofta-biryani';
 import chettinad_chicken_biryani from './recipes/chettinad-chicken-biryani';
 import hariyali_veg_dum_biryani from './recipes/hariyali-veg-dum-biryani';
 import tomato_coconut_pulao from './recipes/tomato-coconut-pulao';
+import tamil_nadu_chicken_biryani from './recipes/tamil-nadu-chicken-biryani';
+import dindigul_thalappakatti_biryani from './recipes/dindigul-thalappakatti-biryani';
+import kongunadu_chicken_biryani from './recipes/kongunadu-chicken-biryani';
+import seeraga_samba_chicken_biryani from './recipes/seeraga-samba-chicken-biryani';
+import seeraga_samba_mutton_biryani from './recipes/seeraga-samba-mutton-biryani';
+import chettinad_vegetable_biryani from './recipes/chettinad-vegetable-biryani';
+import curry_leaves_rice from './recipes/curry-leaves-rice';
+import ellu_sadam from './recipes/ellu-sadam';
+import peanut_rice from './recipes/peanut-rice';
+import milagu_sadam from './recipes/milagu-sadam';
+import sambar_sadam from './recipes/sambar-sadam';
+import rasam_sadam from './recipes/rasam-sadam';
+import kalkandu_sadam from './recipes/kalkandu-sadam';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -654,6 +667,19 @@ const SOURCES = [
   chettinad_chicken_biryani,
   hariyali_veg_dum_biryani,
   tomato_coconut_pulao,
+  tamil_nadu_chicken_biryani,
+  dindigul_thalappakatti_biryani,
+  kongunadu_chicken_biryani,
+  seeraga_samba_chicken_biryani,
+  seeraga_samba_mutton_biryani,
+  chettinad_vegetable_biryani,
+  curry_leaves_rice,
+  ellu_sadam,
+  peanut_rice,
+  milagu_sadam,
+  sambar_sadam,
+  rasam_sadam,
+  kalkandu_sadam,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

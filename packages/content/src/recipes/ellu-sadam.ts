@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "tamil",
+  dishType: "rice",
+  slug: "ellu-sadam",
+  emoji: "⚪",
+  title: "Ellu Sadam (Tamil Sesame Rice)",
+  hindiTitle: "எள்ளு சாதம்",
+  description: "Tamil sesame rice: rice mixed with a roasted sesame, urad dal and red chilli powder and a sesame-oil tadka. Often made for festivals and Saturdays.",
+  mealTypes: ["lunch"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml", "note": "for the rice"},
+    {"ingredient": "sesame_seeds", "quantity": 3, "unit": "tbsp", "note": "black or white"},
+    {"ingredient": "urad_dal", "quantity": 1, "unit": "tbsp", "note": "for the powder"},
+    {"ingredient": "dry_red_chili", "quantity": 3, "unit": "piece"},
+    {"ingredient": "sesame_oil", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "chana_dal", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "curry_leaves", "quantity": 2, "unit": "piece"},
+    {"ingredient": "hing", "quantity": 1, "unit": "pinch"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Wash the rice and cook it with 450 ml water in a covered pot on low heat for 15 minutes until soft. Spread it on a plate to cool.", "minutes": 15},
+    {"text": "Dry-roast the sesame seeds in a pan on low heat for 2–3 minutes until they pop. Remove. Roast the 1 tbsp urad dal and dry red chillies for 3 minutes. Cool and grind everything with the salt to a powder.", "minutes": 7},
+    {"text": "Heat the sesame oil in a pan on medium heat. Add the mustard seeds; when they crackle, add the 1 tsp urad dal, chana dal, curry leaves and hing and fry 1 minute.", "minutes": 2},
+    {"text": "Add the cooled rice and the sesame powder and mix gently.", "minutes": 2},
+  ],
+  tips: ["Also called sesame rice. Black sesame is traditional for festivals."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

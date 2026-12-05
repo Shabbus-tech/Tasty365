@@ -1,5 +1,13 @@
 # Changelog
 
+## 13 Tamil Nadu rice dishes
+
+- **New recipes (Tamil Nadu):**
+  - Biryanis: Tamil Nadu Chicken, Dindigul Thalappakatti, Kongunadu Chicken, Seeraga Samba Chicken, Seeraga Samba Mutton and Chettinad Vegetable. All are cooked the Tamil way, rice and masala together in one pot.
+  - Rice dishes: Curry Leaves Rice, Ellu Sadam (sesame rice), Peanut Rice, Milagu Sadam (pepper rice), Sambar Sadam, Rasam Sadam and Kalkandu Sadam.
+- **Already in the app, so not added again:** Ambur Biryani, Chettinad Chicken Biryani, Kuska, Lemon Rice, Tamarind Rice, Tomato Rice, Coconut Rice, Curd Rice, Pudina Rice, Coriander Rice (as Kothimeera Annam), Mango Rice (as Mamidikaya Pulihora) and Ven Pongal.
+- **Combined:** Sesame Rice and Ellu Sadam are one recipe, and so are Pepper Rice and Milagu Sadam.
+
 ## 12 more biryanis and pulaos
 
 - Added after checking a list of popular biryanis for dishes we were missing. The recipes are written by us; nothing was copied.

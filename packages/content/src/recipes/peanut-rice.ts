@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "tamil",
+  dishType: "rice",
+  slug: "peanut-rice",
+  emoji: "🥜",
+  title: "Peanut Rice (Verkadalai Sadam)",
+  hindiTitle: "வேர்க்கடலை சாதம்",
+  description: "Crunchy peanut rice: rice tossed with a roasted peanut, dal and chilli powder and a curry-leaf tadka. Protein-rich and quick.",
+  mealTypes: ["lunch"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml", "note": "for the rice"},
+    {"ingredient": "peanuts", "quantity": 60, "unit": "g", "note": "half for the powder, half whole"},
+    {"ingredient": "dry_red_chili", "quantity": 3, "unit": "piece"},
+    {"ingredient": "sesame_seeds", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "sesame_oil", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "chana_dal", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "curry_leaves", "quantity": 2, "unit": "piece"},
+    {"ingredient": "hing", "quantity": 1, "unit": "pinch"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Wash the rice and cook it with 450 ml water in a covered pot on low heat for 15 minutes until soft. Spread it on a plate to cool.", "minutes": 15},
+    {"text": "Dry-roast the peanuts in a pan on low heat for 5 minutes until browned. Lift out half. Roast the dry red chillies and sesame seeds with the rest for 1 minute, cool, and grind with the salt to a coarse powder.", "minutes": 7},
+    {"text": "Heat the sesame oil in a pan on medium heat. Add the mustard seeds; when they crackle, add the urad dal, chana dal, curry leaves, hing and the whole roasted peanuts and fry 2 minutes.", "minutes": 3},
+    {"text": "Add the cooled rice and the peanut powder and mix gently.", "minutes": 2},
+  ],
+  tips: [],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

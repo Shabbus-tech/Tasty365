@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "tamil",
+  dishType: "rice",
+  slug: "milagu-sadam",
+  emoji: "⚫",
+  title: "Milagu Sadam (Pepper Rice)",
+  hindiTitle: "மிளகு சாதம்",
+  description: "Comforting Tamil pepper rice: rice tossed in ghee with a freshly ground black pepper, cumin and dal powder. Warming and mild on chilli.",
+  mealTypes: ["lunch"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml", "note": "for the rice"},
+    {"ingredient": "black_pepper", "quantity": 2, "unit": "tsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "urad_dal", "quantity": 1, "unit": "tbsp", "note": "for the powder"},
+    {"ingredient": "ghee", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "chana_dal", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cashews", "quantity": 20, "unit": "g"},
+    {"ingredient": "curry_leaves", "quantity": 2, "unit": "piece"},
+    {"ingredient": "hing", "quantity": 1, "unit": "pinch"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Wash the rice and cook it with 450 ml water in a covered pot on low heat for 15 minutes until soft. Spread it on a plate to cool.", "minutes": 15},
+    {"text": "Dry-roast the black pepper, cumin seeds and 1 tbsp urad dal in a pan on low heat for 3 minutes until fragrant. Cool and grind with the salt to a powder.", "minutes": 5},
+    {"text": "Heat the ghee in a pan on medium heat. Add the mustard seeds; when they crackle, add the chana dal and cashews and fry 2 minutes. Add the curry leaves and hing.", "minutes": 3},
+    {"text": "Add the cooled rice and the pepper powder and mix gently.", "minutes": 2},
+  ],
+  tips: ["Also called pepper rice. Good on cold or rainy days."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});
