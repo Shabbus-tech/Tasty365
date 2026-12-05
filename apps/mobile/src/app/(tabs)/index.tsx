@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SEASONS, brand, indiaHour, localDateKey, profileFromRow, seasonFor, upcomingFestivals } from '@tasty365/core';
 import { BROWSE_CATEGORIES, RECIPES, getRecipe, homeRowsFor, pickRecipes, type HomeRow } from '@tasty365/content';
+import { Marquee } from '@/components/marquee';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { RecipePhoto } from '@/components/recipe/recipe-photo';
 import { Screen } from '@/components/screen';
@@ -49,7 +50,7 @@ export default function HomeScreen() {
         <Text style={styles.searchText}>Search dal, paneer, smoothies…</Text>
       </Pressable>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.bubbles} style={styles.bleed} accessibilityLabel="Browse categories">
+      <Marquee gap={spacing.md} contentStyle={styles.bubbles} style={styles.bleed} accessibilityLabel="Browse categories">
         {BROWSE_CATEGORIES.map((c) => {
           const recipe = getRecipe(c.slug);
           return (
@@ -59,7 +60,7 @@ export default function HomeScreen() {
             </Pressable>
           );
         })}
-      </ScrollView>
+      </Marquee>
 
       <View style={styles.section}>
         <Text style={type.title}>Today’s plate</Text>
