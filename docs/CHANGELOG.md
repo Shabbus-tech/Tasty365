@@ -13,7 +13,7 @@
 - **Cuisines step**: a new *All cuisines* option selects or clears every cuisine. The profile then shows "All cuisines".
 - **Database**: migration `20261206000000_multi_select_diet_focus.sql` adds the `profiles.diets` and `profiles.food_focuses` arrays and copies existing answers into them.
   - `diet` and `food_focus` are kept, holding the widest diet and the first focus.
-  - **Apply it in Supabase (SQL Editor)**, after `20261205000000_food_focus.sql`. Until then, only the widest diet and the first focus are saved.
+  - **Apply it in Supabase (SQL Editor)**. It also adds `food_focus` if `20261205000000_food_focus.sql` was never applied, so this one file is enough. Until then, only the widest diet and the first focus are saved.
 - Decision D32.
 
 ## Main food focus at sign-up: lose weight, gain weight, eat healthy, tasty food
