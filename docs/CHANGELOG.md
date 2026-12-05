@@ -1,5 +1,9 @@
 # Changelog
 
+## Photos for 26 more rice dishes
+
+- **26 more recipe photos** (openly licensed Wikimedia Commons, credited on each recipe page): Chettinad Vegetable Biryani, Curry Leaves Rice, Sambar Sadam, Malabar Mutton Biryani, Kerala Beef Biryani, Kerala Vegetable Pulao, Kerala Chicken Pulao, Donne Chicken Biryani, Karnataka Vegetable and Mutton Pulao, Capsicum Bath, Lucknowi Chicken Biryani, Mughlai Chicken and Vegetable Biryani, Soya Chunks Biryani, Shahi Pulao, Vegetable Tehri, Palak Khichdi, Chole Chawal, Kadhi Chawal, Basanti Pulao, Gobindobhog Pulao, Kolkata Egg Biryani, Bhoger Khichuri, Bengali Fish Pulao and Bengali Fried Rice.
+
 ## Photos for 25 more dishes
 
 - **25 more recipe photos** (openly licensed Wikimedia Commons, credited on each recipe page): Mirchi ka Salan Rice, Natu Kodi Biryani, Nellore Chicken Biryani, Nimmakaya Pulihora, Pakki Mutton Biryani, Kolkata Mutton Biryani, Paneer Kofta Biryani, Pappu Charu Annam, Rasam Sadam, Pulihora, Raju Gari Kodi Pulao, Raw Jackfruit Biryani, Royyala Pulao, Chingri Pulao, Tomato Pappu Annam, Dal Chawal, Vankaya Annam, Vangi Bath, Dosakaya Pappu Rice, Tamil Nadu Chicken Biryani, Dindigul Thalappakatti Biryani, Seeraga Samba Chicken and Mutton Biryani, Dry Fruit Oats Porridge and Egg Veggie Muffins.
