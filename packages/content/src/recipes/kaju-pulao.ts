@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "andhra",
+  dishType: "rice",
+  mealTypes: ["lunch", "dinner"],
+  lifestyle: ["family", "one_pot"],
+  slug: "kaju-pulao",
+  emoji: "🥜",
+  title: "Kaju Pulao (Cashew Rice)",
+  hindiTitle: "కాజు పులావ్",
+  description: "A mild, one-pot pulao with plenty of ghee-roasted cashews, whole spices and mint. Quick, rich and loved by children.",
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  ingredients: [
+    {"ingredient": "rice", "quantity": 250, "unit": "g", "note": "basmati, soaked 30 minutes"},
+    {"ingredient": "ghee", "quantity": 2, "unit": "tbsp"},
+    {"ingredient": "cashews", "quantity": 60, "unit": "g"},
+    {"ingredient": "bay_leaf", "quantity": 1, "unit": "piece"},
+    {"ingredient": "cardamom", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "cinnamon", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "sliced"},
+    {"ingredient": "green_chili", "quantity": 2, "unit": "piece", "note": "slit"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "garlic", "quantity": 3, "unit": "piece", "note": "grated"},
+    {"ingredient": "mint_leaves", "quantity": 10, "unit": "g"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Heat the ghee in a heavy pot on low heat. Fry the cashews for 3 minutes, stirring, until golden. Lift out half for the topping.", "minutes": 3},
+    {"text": "Add the bay leaf, cardamom and cinnamon for 20 seconds. Add the onion and green chillies and fry on medium heat for 6 minutes until golden.", "minutes": 7},
+    {"text": "Add the ginger, garlic and mint leaves and stir for 1 minute. Add the water and salt and bring to a boil.", "minutes": 4},
+    {"text": "Add the drained rice, stir once, cover and cook on the lowest heat for 15 minutes. Rest 5 minutes, fluff, and scatter the reserved cashews on top.", "minutes": 20},
+  ],
+  tips: [],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

@@ -3462,6 +3462,48 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "slices": 28.33
     }
   },
+  "170857": {
+    "description": "Cream, fluid, light (coffee cream or table cream)",
+    "per100g": {
+      "kcal": 195.0,
+      "protein": 2.96,
+      "carbs": 3.66,
+      "fat": 19.1,
+      "fibre": 0.0,
+      "sugar": 3.67,
+      "sodiumMg": 72.0,
+      "satFat": 10.176
+    },
+    "micros": {
+      "cholesterolMg": 59.0,
+      "transFat": 0.625,
+      "monoFat": 4.525,
+      "polyFat": 0.789,
+      "potassiumMg": 136.0,
+      "calciumMg": 91.0,
+      "ironMg": 0.05,
+      "magnesiumMg": 9.0,
+      "phosphorusMg": 92.0,
+      "zincMg": 0.32,
+      "vitaminAUg": 120.0,
+      "vitaminCMg": 0.8,
+      "vitaminDUg": 1.1,
+      "vitaminEMg": 0.12,
+      "vitaminKUg": 1.7,
+      "thiaminMg": 0.023,
+      "riboflavinMg": 0.19,
+      "niacinMg": 0.09,
+      "vitaminB6Mg": 0.044,
+      "folateUg": 2.0,
+      "vitaminB12Ug": 0.14
+    },
+    "portions": {
+      "fl oz": 30.0,
+      "tbsp": 15.0,
+      "cup": 240.0,
+      "container, individual": 11.1
+    }
+  },
   "170917": {
     "description": "Spices, bay leaf",
     "per100g": {
@@ -6295,6 +6337,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cup": 151.0,
       "grapes": 4.9,
       "NLEA serving": 126.0
+    }
+  },
+  "174687": {
+    "description": "Jackfruit, raw",
+    "per100g": {
+      "kcal": 95.0,
+      "protein": 1.72,
+      "carbs": 23.25,
+      "fat": 0.64,
+      "fibre": 1.5,
+      "sugar": 19.08,
+      "sodiumMg": 2.0,
+      "satFat": 0.195
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.155,
+      "polyFat": 0.094,
+      "potassiumMg": 448.0,
+      "calciumMg": 24.0,
+      "ironMg": 0.23,
+      "magnesiumMg": 29.0,
+      "phosphorusMg": 21.0,
+      "zincMg": 0.13,
+      "vitaminAUg": 5.0,
+      "vitaminCMg": 13.7,
+      "vitaminDUg": null,
+      "vitaminEMg": 0.34,
+      "vitaminKUg": null,
+      "thiaminMg": 0.105,
+      "riboflavinMg": 0.055,
+      "niacinMg": 0.92,
+      "vitaminB6Mg": 0.329,
+      "folateUg": 24.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup, sliced": 165.0,
+      "cup 1\" pieces": 151.0
     }
   },
   "174915": {

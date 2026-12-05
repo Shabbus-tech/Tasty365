@@ -2700,6 +2700,43 @@
       "fdcId": 170934,
       "aisle": "spices_pantry",
       "note": "A pinch is about 0.1 g."
+    },
+    {
+      "id": "raw_jackfruit",
+      "name": "Raw jackfruit (kathal / panasa)",
+      "aliases": [
+        "jackfruit",
+        "kathal",
+        "panasa",
+        "kathhal"
+      ],
+      "hindi": "कटहल",
+      "fdcId": 174687,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "overrides": {
+        "cup": 150
+      },
+      "aisle": "vegetables",
+      "approximate": true,
+      "note": "Nutrition is for ripe jackfruit, the closest food in USDA data; raw (green) jackfruit has less sugar."
+    },
+    {
+      "id": "fresh_cream",
+      "name": "Fresh cream",
+      "aliases": [
+        "cream",
+        "malai"
+      ],
+      "hindi": "मलाई",
+      "fdcId": 170857,
+      "animal": "dairy",
+      "allergens": [
+        "dairy"
+      ],
+      "jainExcluded": false,
+      "aisle": "dairy_eggs"
     }
   ]
 }

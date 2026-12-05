@@ -34,9 +34,9 @@ export const INGREDIENT_EMOJI: Readonly<Record<string, string>> = {
   // fruit
   lemon_juice: '🍋', lime_juice: '🍋', apple: '🍎', banana: '🍌', papaya: '🍈', pomegranate: '🔴', orange: '🍊',
   grapes: '🍇', pineapple: '🍍', mango: '🥭', raw_mango: '🥭', strawberries: '🍓', blueberries: '🫐', kiwi: '🥝',
-  watermelon: '🍉', dates: '🌴', fresh_coconut: '🥥', tamarind: '🌰',
+  watermelon: '🍉', raw_jackfruit: '🍈', dates: '🌴', fresh_coconut: '🥥', tamarind: '🌰',
   // dairy, eggs, meat and fish
-  ghee: '🧈', butter: '🧈', curd: '🥣', hung_curd: '🥣', milk: '🥛', plant_milk: '🥛', egg: '🥚',
+  ghee: '🧈', butter: '🧈', fresh_cream: '🥛', curd: '🥣', hung_curd: '🥣', milk: '🥛', plant_milk: '🥛', egg: '🥚',
   paneer: CHEESE, feta: CHEESE, parmesan: CHEESE, mozzarella: CHEESE, cheddar: CHEESE, tofu: '⬜', miso: '🥣',
   chicken_thigh: '🍗', chicken_breast: '🍗', mutton: '🍖', prawns: '🦐', mackerel: FISH, rohu: FISH, surmai: FISH,
   salmon: FISH, tilapia: FISH, tuna_canned: FISH,

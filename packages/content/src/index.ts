@@ -317,6 +317,18 @@ import mirchi_ka_salan_rice from './recipes/mirchi-ka-salan-rice';
 import khichdi_khatta from './recipes/khichdi-khatta';
 import til_rice from './recipes/til-rice';
 import hyderabadi_zafrani_pulao from './recipes/hyderabadi-zafrani-pulao';
+import boneless_chicken_dum_biryani from './recipes/boneless-chicken-dum-biryani';
+import kuska_rice from './recipes/kuska-rice';
+import kaju_pulao from './recipes/kaju-pulao';
+import egg_pulao from './recipes/egg-pulao';
+import raw_jackfruit_biryani from './recipes/raw-jackfruit-biryani';
+import chicken_pot_biryani from './recipes/chicken-pot-biryani';
+import white_chicken_biryani from './recipes/white-chicken-biryani';
+import avakaya_chicken_biryani from './recipes/avakaya-chicken-biryani';
+import paneer_kofta_biryani from './recipes/paneer-kofta-biryani';
+import chettinad_chicken_biryani from './recipes/chettinad-chicken-biryani';
+import hariyali_veg_dum_biryani from './recipes/hariyali-veg-dum-biryani';
+import tomato_coconut_pulao from './recipes/tomato-coconut-pulao';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -630,6 +642,18 @@ const SOURCES = [
   khichdi_khatta,
   til_rice,
   hyderabadi_zafrani_pulao,
+  boneless_chicken_dum_biryani,
+  kuska_rice,
+  kaju_pulao,
+  egg_pulao,
+  raw_jackfruit_biryani,
+  chicken_pot_biryani,
+  white_chicken_biryani,
+  avakaya_chicken_biryani,
+  paneer_kofta_biryani,
+  chettinad_chicken_biryani,
+  hariyali_veg_dum_biryani,
+  tomato_coconut_pulao,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

@@ -1,5 +1,13 @@
 # Changelog
 
+## 12 more biryanis and pulaos
+
+- Added after checking a list of popular biryanis for dishes we were missing. The recipes are written by us; nothing was copied.
+- **New recipes:**
+  - Biryanis: Boneless Chicken Dum, Raw Jackfruit (Kathal), Chicken Pot (Kunda), White Chicken (Sofiyani), Avakaya Chicken, Paneer Kofta, Chettinad Chicken and Hariyali Veg Dum.
+  - Rice dishes: Kuska, Kaju Pulao, Egg Pulao, and Tomato Coconut Pulao (no onion or garlic, so Jain-friendly).
+- **New ingredients:** raw jackfruit and fresh cream.
+
 ## 14 Telangana rice dishes; phone layout fix
 
 - **New recipes (Telangana):**
