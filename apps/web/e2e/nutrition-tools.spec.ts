@@ -90,3 +90,25 @@ test("method steps show their ingredients and amounts, follow servings, and expl
   await expect(first.getByText("75 g", { exact: true })).toBeVisible();
   await expect(method.getByText(/Simmer:/)).toBeVisible();
 });
+
+test("cook step-by-step: prepare screen, step bar, arrow keys and each step's ingredients", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/recipes/andhra-chicken-biryani/cook");
+  await expect(page.getByRole("heading", { name: "Prepare to cook" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Equipment" })).toBeVisible();
+  await expect(page.getByText("Stove", { exact: true })).toBeVisible();
+  const steps = page.getByRole("navigation", { name: "Steps" });
+  await expect(steps.getByRole("button", { name: "Go to: Prepare to cook" })).toHaveAttribute("aria-current", "step");
+  // Jumping by the step bar is safe to retry while the page finishes loading.
+  await expect(async () => {
+    await steps.getByRole("button", { name: "Go to: Step 2" }).click();
+    await expect(page.getByText("Step 2 of 8")).toBeVisible({ timeout: 500 });
+  }).toPass();
+  const side = page.getByRole("complementary", { name: "For this step" });
+  await expect(side.getByText(/Chicken/)).toBeVisible();
+  await expect(side.getByText(/Curd/)).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByText("Step 1 of 8")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByText("Step 2 of 8")).toBeVisible();
+});

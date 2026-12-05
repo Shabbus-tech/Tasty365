@@ -4,12 +4,14 @@ import { useMemo } from "react";
 import { Timer } from "lucide-react";
 import { cookingTermsIn, shortIngredientName, stepActions, stepIngredients, type Recipe } from "@tasty365/core";
 import { useServings } from "@/components/recipe/servings";
+import { Pic } from "./ingredient-pic";
 
 /** One method step: one action per line, the exact ingredients it uses, and how long it takes. */
-export function StepBody({ recipe, index, uses, large = false, showTime = true }: { recipe: Recipe; index: number; uses: number[]; large?: boolean; showTime?: boolean }) {
+export function StepBody({ recipe, index, uses, large = false, showTime = true, showIngredients = true }: { recipe: Recipe; index: number; uses: number[]; large?: boolean; showTime?: boolean; showIngredients?: boolean }) {
   const { amount } = useServings(recipe);
   const step = recipe.steps[index]!;
   const actions = stepActions(step.text);
+  const shown = showIngredients ? uses : [];
   const text = large ? "text-2xl leading-relaxed md:text-3xl" : "text-[17px] leading-relaxed";
   return (
     <div className="space-y-3">
@@ -25,18 +27,19 @@ export function StepBody({ recipe, index, uses, large = false, showTime = true }
       ) : (
         <p className={text}>{step.text}</p>
       )}
-      {(uses.length > 0 || (showTime && step.minutes)) && (
+      {(shown.length > 0 || (showTime && step.minutes)) && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {showTime && step.minutes && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 font-semibold text-accent-text">
               <Timer size={14} aria-hidden /> {step.minutes} min
             </span>
           )}
-          {uses.length > 0 && <span className="sr-only">Uses:</span>}
-          {uses.map((i) => {
+          {shown.length > 0 && <span className="sr-only">Uses:</span>}
+          {shown.map((i) => {
             const l = recipe.ingredients[i]!;
             return (
-              <span key={i} className="rounded-full bg-surface-muted px-3 py-1 text-text">
+              <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted py-1 pl-1 pr-3 text-text">
+                <Pic ingredient={l.ingredient} size="sm" />
                 <span className="font-semibold tabular-nums">{amount(l)}</span> {shortIngredientName(l.name)}
               </span>
             );

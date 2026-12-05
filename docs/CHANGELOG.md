@@ -1,5 +1,14 @@
 # Changelog
 
+## Cook step by step, with ingredient pictures (web and app)
+
+- **Ingredient pictures:** every ingredient now has a picture (an emoji tile) in the ingredient list, the step chips and cooking mode. All 177 catalogue ingredients are covered, and a test keeps it that way (`ingredient-emoji.ts` in content).
+- **"Cook step by step"** (renamed from "Start cooking") opens a new cooking mode:
+  - **Step bar:** a segment for "Prepare to cook", one for each step and one for "All done". Segments fill in as you go, and you can tap any of them to jump there.
+  - **Prepare to cook:** a servings control, the ingredients with pictures to tick off, and the equipment (stove, oven, pressure cooker and so on, with pictures).
+  - **Each step:** the step text, large, with that step's ingredients and amounts beside it (or below it on phones), its equipment, and the timer.
+  - **Changing steps:** the ← → keys on web, swiping left or right in the app.
+
 ## 32 Andhra rice dishes
 
 - **New recipes (Andhra):**

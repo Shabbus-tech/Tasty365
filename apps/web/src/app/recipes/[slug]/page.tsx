@@ -109,7 +109,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href={`/recipes/${recipe.slug}/cook`} className="inline-flex min-h-12 items-center rounded-full bg-primary px-7 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
-            Start cooking
+            Cook step by step
           </Link>
           <SaveButton slug={recipe.slug} />
           <RecipeActions recipe={recipe} />
@@ -183,7 +183,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
       <div className="fixed inset-x-0 bottom-[calc(3.625rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-border bg-background/95 px-4 py-2 backdrop-blur md:hidden">
         <SaveButton slug={recipe.slug} title={recipe.title} compact />
         <Link href={`/recipes/${recipe.slug}/cook`} className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
-          Start cooking
+          Cook step by step
         </Link>
       </div>
     </article>

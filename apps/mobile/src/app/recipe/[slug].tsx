@@ -7,6 +7,7 @@ import { RecipeActions } from '@/components/recipe/recipe-actions';
 import { RecipePhoto } from '@/components/recipe/recipe-photo';
 import { VegMark } from '@/components/recipe/veg-mark';
 import { StepBody } from '@/components/recipe/step-body';
+import { Pic } from '@/components/recipe/pic';
 import { Screen } from '@/components/screen';
 import { Button, Card, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
@@ -94,7 +95,7 @@ export default function RecipeScreen() {
 
       <View style={styles.actions}>
         <View style={{ flex: 2 }}>
-          <Button title="Start cooking" onPress={() => router.push(`/cook/${recipe.slug}`)} />
+          <Button title="Cook step by step" onPress={() => router.push(`/cook/${recipe.slug}`)} />
         </View>
         <View style={{ flex: 1 }}>
           {signedIn ? (
@@ -141,6 +142,7 @@ export default function RecipeScreen() {
         <View style={styles.list}>
           {recipe.ingredients.map((l, i) => (
             <View key={i} style={[styles.ingredient, i > 0 && styles.rule]}>
+              <Pic ingredient={l.ingredient} />
               <Text style={[type.label, styles.amount]}>{formatAmount(l, recipe.servings, servings)}</Text>
               <Text style={[type.body, { flex: 1 }]}>
                 {l.name}
@@ -237,9 +239,9 @@ const styles = StyleSheet.create({
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   list: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border },
-  ingredient: { flexDirection: 'row', gap: spacing.md, paddingVertical: spacing.md },
+  ingredient: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md },
   rule: { borderTopWidth: 1, borderColor: colors.border },
-  amount: { width: 96 },
+  amount: { width: 84 },
   step: { flexDirection: 'row', gap: spacing.md },
   stepNo: {
     width: 30,

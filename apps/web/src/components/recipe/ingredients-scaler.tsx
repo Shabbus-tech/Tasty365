@@ -7,6 +7,7 @@ import { ShoppingBasket } from "lucide-react";
 import { addCustomGroceryItem } from "@tasty365/api";
 import { localDateKey, weekStart, type Recipe } from "@tasty365/core";
 import { Button } from "@/components/ui";
+import { Pic } from "./ingredient-pic";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
 
@@ -95,7 +96,8 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
       )}
       <ul className="divide-y divide-border border-y border-border">
         {recipe.ingredients.map((l, i) => (
-          <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3.5 text-[15px] sm:grid-cols-[8rem_1fr]">
+          <li key={i} className="grid grid-cols-[2.25rem_6rem_1fr] items-center gap-3 py-3 text-[15px] sm:grid-cols-[2.25rem_8rem_1fr]">
+            <Pic ingredient={l.ingredient} />
             <span className="font-semibold tabular-nums">{amount(l)}</span>
             <span>
               {l.name}

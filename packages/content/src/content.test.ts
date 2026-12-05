@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { FESTIVALS, SEASONS, checkSuitability, cookWith, discoverRecipes, festivalRecipes, isVegDiet, journeySummary, noOnionGarlic, seasonalRecipes, stepIngredients, type Season } from '@tasty365/core';
 import { STEP_GAPS } from './step-gaps';
-import { ALLOWED_PHOTO_LICENSES, BROWSE_CATEGORIES, HOME_ROWS, INGREDIENTS, homeRowsFor, PHOTO_SLUGS, RECIPES, browseQuery, getRecipe, photoCredit, photoFor, pickRecipes } from './index';
+import { ALLOWED_PHOTO_LICENSES, BROWSE_CATEGORIES, HOME_ROWS, INGREDIENTS, INGREDIENT_EMOJI, homeRowsFor, PHOTO_SLUGS, RECIPES, browseQuery, getRecipe, photoCredit, photoFor, pickRecipes } from './index';
 
 describe('ingredient catalogue', () => {
   it('maps every ingredient with nutrition to a USDA record', () => {
@@ -318,6 +318,13 @@ describe('festival and seasonal calendar', () => {
     const winter = seasonalRecipes(RECIPES, 'winter');
     expect(winter[0]!.produce.length).toBeGreaterThanOrEqual(winter.at(-1)!.produce.length);
     expect(winter.every((m) => m.produce.length > 0)).toBe(true);
+  });
+});
+
+describe('ingredient pictures', () => {
+  it('has a picture for every catalogue ingredient', () => {
+    const missing = [...INGREDIENTS.keys()].filter((id) => !(id in INGREDIENT_EMOJI));
+    expect(missing).toEqual([]);
   });
 });
 

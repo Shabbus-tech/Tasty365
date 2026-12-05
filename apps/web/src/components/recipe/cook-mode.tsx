@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { Star, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Flag, Star, UtensilsCrossed, X } from "lucide-react";
 import { logCooked } from "@tasty365/api";
-import { formatAmount, stepIngredients, type Recipe } from "@tasty365/core";
+import { EQUIPMENT_NEED_EMOJI, EQUIPMENT_NEED_LABELS, deriveEquipment, shortIngredientName, stepIngredients, type EquipmentNeed, type Recipe } from "@tasty365/core";
 import { getRecipe } from "@tasty365/content";
 import { Button, Notice } from "@/components/ui";
 import { StepTimer } from "./step-timer";
 import { StepBody } from "./method-steps";
+import { Pic } from "./ingredient-pic";
+import { ServingsProvider, useServings } from "./servings";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
 
@@ -30,66 +32,190 @@ function useWakeLock() {
 
 export function CookMode({ slug }: { slug: string }) {
   const recipe = getRecipe(slug) as Recipe;
-  const [step, setStep] = useState(-1); // -1 = ingredients checklist
+  return (
+    <ServingsProvider recipe={recipe}>
+      <Cooking recipe={recipe} />
+    </ServingsProvider>
+  );
+}
+
+function Cooking({ recipe }: { recipe: Recipe }) {
+  const slug = recipe.slug;
+  const [step, setStep] = useState(-1); // -1 = prepare to cook, total = finished
   useWakeLock();
   const total = recipe.steps.length;
   const uses = useMemo(() => stepIngredients(recipe.steps, recipe.ingredients), [recipe]);
   const done = step === total;
+  const go = useCallback((n: number) => setStep(Math.max(-1, Math.min(total, n))), [total]);
+
+  // ← and → switch steps, unless you're typing somewhere.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement | null)?.closest("input[type=text], textarea")) return;
+      if (e.key === "ArrowRight") setStep((s) => Math.min(total, s + 1));
+      if (e.key === "ArrowLeft") setStep((s) => Math.max(-1, s - 1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [total]);
 
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-2xl flex-col gap-6">
+    <div className="mx-auto flex min-h-[70vh] max-w-5xl flex-col gap-6">
       <header className="flex items-center justify-between gap-4">
-        <div>
-          <p className="text-sm text-text-muted">Cooking</p>
-          <h1 className="text-2xl text-text">{recipe.title}</h1>
+        <div className="flex min-w-0 items-center gap-2">
+          <Link href={`/recipes/${slug}`} aria-label="Back to recipe" className="rounded-xl p-2 text-text-muted hover:bg-surface-muted">
+            <ArrowLeft aria-hidden />
+          </Link>
+          <div className="min-w-0">
+            <p className="text-sm text-text-muted">Cooking</p>
+            <h1 className="font-display truncate text-2xl text-text">{recipe.title}</h1>
+          </div>
         </div>
         <Link href={`/recipes/${slug}`} aria-label="Exit cooking mode" className="rounded-xl p-2 text-text-muted hover:bg-surface-muted">
           <X aria-hidden />
         </Link>
       </header>
 
-      <div className="h-2 overflow-hidden rounded-full bg-surface-muted" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.max(0, step)}>
-        <div className="h-full bg-primary transition-all" style={{ width: `${(Math.max(0, step) / total) * 100}%` }} />
-      </div>
+      <StepBar total={total} step={step} onPick={go} />
 
       <div className="flex-1" aria-live="polite">
-        {step === -1 && (
-          <section className="space-y-4">
-            <h2 className="text-2xl font-bold">Get your ingredients ready</h2>
-            <ul className="space-y-2">
-              {recipe.ingredients.map((l, i) => (
-                <li key={i}>
-                  <label className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3 ring-1 ring-border">
-                    <input type="checkbox" className="h-5 w-5 accent-[var(--t-color-primary)]" />
-                    <span className="font-semibold tabular-nums">{formatAmount(l, recipe.servings, recipe.servings)}</span>
-                    <span>{l.name}{l.note ? `, ${l.note}` : ""}</span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        {step === -1 && <Prepare recipe={recipe} />}
         {step >= 0 && !done && (
-          <section className="space-y-4">
-            <p className="text-sm font-semibold text-primary">Step {step + 1} of {total}</p>
-            <StepBody recipe={recipe} index={step} uses={uses[step]!} large showTime={false} />
-            {recipe.steps[step]!.minutes && <StepTimer key={step} minutes={recipe.steps[step]!.minutes!} />}
+          <section className="grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem]">
+            <div className="space-y-4">
+              <p className="text-sm font-semibold text-primary">Step {step + 1} of {total}</p>
+              <StepBody recipe={recipe} index={step} uses={uses[step]!} large showTime={false} showIngredients={false} />
+            </div>
+            <StepSide recipe={recipe} index={step} uses={uses[step]!} />
           </section>
         )}
         {done && <Finished slug={slug} />}
       </div>
 
       {!done && (
-        <footer className="sticky bottom-[calc(3.625rem+env(safe-area-inset-bottom))] flex gap-3 bg-background py-3 md:bottom-0">
-          <Button variant="secondary" className="flex-1" disabled={step === -1} onClick={() => setStep(step - 1)}>
-            Back
+        <footer className="sticky bottom-[calc(3.625rem+env(safe-area-inset-bottom))] flex items-center gap-3 bg-background py-3 md:bottom-0">
+          <Button variant="secondary" className="flex-1" disabled={step === -1} onClick={() => go(step - 1)}>
+            <ChevronLeft size={18} aria-hidden /> Back
           </Button>
-          <Button className="flex-[2]" onClick={() => setStep(step + 1)}>
-            {step === -1 ? "Start" : step === total - 1 ? "Finish" : "Next step"}
+          <p className="hidden text-xs text-text-subtle lg:block">Tip: use the ← → keys</p>
+          <Button className="flex-[2]" onClick={() => go(step + 1)}>
+            {step === -1 ? "Start" : step === total - 1 ? "Finish" : "Next step"} <ChevronRight size={18} aria-hidden />
           </Button>
         </footer>
       )}
     </div>
+  );
+}
+
+/** Segments for prepare, each step and done; filled up to where you are, and each one jumps there. */
+function StepBar({ total, step, onPick }: { total: number; step: number; onPick: (n: number) => void }) {
+  const parts = [-1, ...Array.from({ length: total }, (_, i) => i), total];
+  return (
+    <nav aria-label="Steps" className="flex gap-1 overflow-x-auto rounded-2xl">
+      {parts.map((n) => {
+        const label = n === -1 ? "Prepare to cook" : n === total ? "All done" : `Step ${n + 1}`;
+        const active = n <= step;
+        return (
+          <button
+            key={n}
+            type="button"
+            onClick={() => onPick(n)}
+            aria-label={`Go to: ${label}`}
+            aria-current={n === step ? "step" : undefined}
+            className={`flex h-12 min-w-10 flex-1 items-center justify-center text-sm font-bold transition-colors first:rounded-l-2xl last:rounded-r-2xl ${
+              active ? "bg-primary text-on-primary" : "bg-surface-muted text-text-muted hover:bg-border"
+            } ${n === step ? "ring-2 ring-inset ring-primary-pressed" : ""}`}
+          >
+            {n === -1 ? <Flag size={18} aria-hidden /> : n === total ? <UtensilsCrossed size={18} aria-hidden /> : n + 1}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
+/** Everything to get out before you start: ingredients (tick them off) and equipment. */
+function Prepare({ recipe }: { recipe: Recipe }) {
+  const { amount, servings, setServings } = useServings(recipe);
+  return (
+    <section className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-section text-3xl text-text">Prepare to cook</h2>
+        <div className="flex items-center gap-2" role="group" aria-label="Servings">
+          <Button variant="secondary" className="!min-h-9 !px-3" aria-label="Fewer servings" disabled={servings <= 1} onClick={() => setServings(servings - 1)}>−</Button>
+          <span className="min-w-24 text-center text-sm font-medium" aria-live="polite">{servings} {servings === 1 ? "serving" : "servings"}</span>
+          <Button variant="secondary" className="!min-h-9 !px-3" aria-label="More servings" disabled={servings >= 12} onClick={() => setServings(servings + 1)}>+</Button>
+        </div>
+      </div>
+      <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="space-y-3">
+          <h3 className="font-section text-xl">Ingredients</h3>
+          <ul className="space-y-2">
+            {recipe.ingredients.map((l, i) => (
+              <li key={i}>
+                <label className="flex items-center gap-3 rounded-xl bg-surface px-3 py-2.5 ring-1 ring-border has-[:checked]:opacity-60">
+                  <input type="checkbox" className="h-5 w-5 accent-[var(--t-color-primary)]" />
+                  <Pic ingredient={l.ingredient} />
+                  <span>
+                    <span className="font-semibold tabular-nums">{amount(l)}</span> {l.name}
+                    {l.note && <span className="block text-sm text-text-muted">{l.note}</span>}
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Equipment needs={recipe.equipment.uses} />
+      </div>
+    </section>
+  );
+}
+
+function Equipment({ needs, title = "Equipment" }: { needs: readonly EquipmentNeed[]; title?: string }) {
+  if (needs.length === 0) return null;
+  return (
+    <div className="space-y-3">
+      <h3 className="font-section text-xl">{title}</h3>
+      <ul className="space-y-2">
+        {needs.map((n) => (
+          <li key={n} className="flex items-center gap-3">
+            <Pic emoji={EQUIPMENT_NEED_EMOJI[n]} />
+            <span className="font-medium">{EQUIPMENT_NEED_LABELS[n]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Beside the step: just the ingredients it uses (with amounts), its equipment and its timer. */
+function StepSide({ recipe, index, uses }: { recipe: Recipe; index: number; uses: number[] }) {
+  const { amount } = useServings(recipe);
+  const step = recipe.steps[index]!;
+  const needs = deriveEquipment([step]).uses;
+  return (
+    <aside aria-label="For this step" className="space-y-6 md:border-l md:border-border md:pl-6">
+      {uses.length > 0 && (
+        <div className="space-y-3">
+          <h3 className="font-section text-xl">Ingredients</h3>
+          <ul className="space-y-2">
+            {uses.map((i) => {
+              const l = recipe.ingredients[i]!;
+              return (
+                <li key={i} className="flex items-center gap-3">
+                  <Pic ingredient={l.ingredient} />
+                  <span>
+                    <span className="font-semibold tabular-nums">{amount(l)}</span> {shortIngredientName(l.name)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      <Equipment needs={needs} />
+      {step.minutes && <StepTimer key={index} minutes={step.minutes} />}
+    </aside>
   );
 }
 

@@ -10,6 +10,16 @@ export const EQUIPMENT_NEED_LABELS: Record<EquipmentNeed, string> = {
   microwave: 'Microwave',
 };
 
+/** A picture for each piece of equipment, shown in cooking mode next to the steps that use it. */
+export const EQUIPMENT_NEED_EMOJI: Record<EquipmentNeed, string> = {
+  stove: '🔥',
+  oven: '♨️',
+  air_fryer: '💨',
+  pressure_cooker: '🍲',
+  mixer_grinder: '🌀',
+  microwave: '📟',
+};
+
 const SATISFIED_BY: Record<EquipmentNeed, readonly KitchenEquipment[]> = {
   stove: ['gas_stove', 'induction'],
   oven: ['oven'],
