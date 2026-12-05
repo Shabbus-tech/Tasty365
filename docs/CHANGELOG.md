@@ -1,5 +1,9 @@
 # Changelog
 
+## Photos for 25 more dishes
+
+- **25 more recipe photos** (openly licensed Wikimedia Commons, credited on each recipe page): Mirchi ka Salan Rice, Natu Kodi Biryani, Nellore Chicken Biryani, Nimmakaya Pulihora, Pakki Mutton Biryani, Kolkata Mutton Biryani, Paneer Kofta Biryani, Pappu Charu Annam, Rasam Sadam, Pulihora, Raju Gari Kodi Pulao, Raw Jackfruit Biryani, Royyala Pulao, Chingri Pulao, Tomato Pappu Annam, Dal Chawal, Vankaya Annam, Vangi Bath, Dosakaya Pappu Rice, Tamil Nadu Chicken Biryani, Dindigul Thalappakatti Biryani, Seeraga Samba Chicken and Mutton Biryani, Dry Fruit Oats Porridge and Egg Veggie Muffins.
+
 ## Photos for 24 rice dishes
 
 - **24 more recipe photos**, all openly licensed Wikimedia Commons photos, cropped to 800×600 and credited on each recipe page: Andhra Chicken, Mutton and Vegetable Biryani, Andhra Mutton Pulao, Andhra Tomato Rice, Avakaya Chicken Biryani, Bagara Rice, Bhuna Khichuri, Boneless Chicken Dum Biryani, Chicken Pot Biryani, Double Masala Chicken Biryani, Guntur Chicken Biryani, Gutti Vankaya Biryani, Hyderabadi Egg, Mutton Dum, Prawn and Veg Dum Biryani, Hyderabadi Zafrani Pulao, Kacchi Chicken Biryani, Kaju Biryani, Kaju Pulao, Kobbari Annam, Kodi Pulao and Kothimeera Annam.
