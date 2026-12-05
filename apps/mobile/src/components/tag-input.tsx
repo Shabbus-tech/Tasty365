@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { normaliseFreeTextList } from '@tasty365/core';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 import { Button } from './ui';
 
 /** Free-text list entered as removable chips, with optional one-tap suggestions. */
@@ -87,10 +87,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     color: colors.text,
     backgroundColor: colors.surface,
+    fontFamily: fonts.regular,
     fontSize: 16,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: { backgroundColor: colors.secondarySoft, borderRadius: radius.pill, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, minHeight: 36, justifyContent: 'center' },
-  chipText: { color: colors.primary, fontWeight: '600' },
+  chipText: { color: colors.primary, fontFamily: fonts.semibold },
   suggestion: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, borderRadius: radius.pill, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, minHeight: 36, justifyContent: 'center' },
 });

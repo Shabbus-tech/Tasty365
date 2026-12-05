@@ -144,7 +144,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
           <IngredientsScaler recipe={recipe} />
 
           <section aria-labelledby="method" className="space-y-4">
-            <h2 id="method" className="font-display text-3xl text-text">Method</h2>
+            <h2 id="method" className="font-section text-3xl text-text">Method</h2>
             <ol className="divide-y divide-border">
               {recipe.steps.map((s, i) => (
                 <li key={i} className="flex gap-5 py-5 first:pt-2">
@@ -160,7 +160,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
 
           {(recipe.tips.length > 0 || recipe.substitutions.length > 0) && (
             <section aria-labelledby="tips" className="space-y-3">
-              <h2 id="tips" className="font-display text-3xl text-text">Tips & swaps</h2>
+              <h2 id="tips" className="font-section text-3xl text-text">Tips & swaps</h2>
               <ul className="space-y-3 rounded-3xl bg-surface-muted p-6 marker:text-text-subtle [&>li]:ml-5 [&>li]:list-disc">
                 {recipe.tips.map((t) => <li key={t}>{t}</li>)}
                 {recipe.substitutions.map((s) => (
@@ -178,7 +178,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
           <BalanceCard recipe={recipe} />
           <NutritionPanel recipe={recipe} />
           <section aria-labelledby="allergens" className="rounded-3xl bg-surface-muted p-6">
-            <h2 id="allergens" className="text-lg font-semibold">Allergens</h2>
+            <h2 id="allergens" className="text-lg font-bold">Allergens</h2>
             <p className="mt-2 text-sm">
               {recipe.allergens.length ? `Contains: ${recipe.allergens.map((a) => ALLERGEN_LABELS[a]).join(", ")}.` : `None of the ${ALLERGENS.length} common allergens we track.`}
             </p>

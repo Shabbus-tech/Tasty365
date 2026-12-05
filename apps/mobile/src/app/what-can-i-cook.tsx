@@ -7,7 +7,7 @@ import { RecipeCard } from '@/components/recipe/recipe-card';
 import { Screen } from '@/components/screen';
 import { useAccount } from '@/lib/account';
 import { constraintsFor } from '@/lib/saved';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 const PICKABLE = [...INGREDIENTS.values()]
   .filter((i) => !isPantryStaple({ aisle: i.aisle, ingredient: i.id }))
@@ -84,6 +84,6 @@ export default function WhatCanICookScreen() {
 
 const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, alignItems: 'center' },
-  link: { color: colors.primary, fontWeight: '600' },
-  search: { borderRadius: radius.pill, paddingHorizontal: spacing.xl, paddingVertical: spacing.md, fontSize: 16, color: colors.text, backgroundColor: colors.surfaceMuted },
+  link: { color: colors.primary, fontFamily: fonts.semibold },
+  search: { fontFamily: fonts.regular, borderRadius: radius.pill, paddingHorizontal: spacing.xl, paddingVertical: spacing.md, fontSize: 16, color: colors.text, backgroundColor: colors.surfaceMuted },
 });

@@ -25,7 +25,7 @@ import { Button, Card, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { useEntitlement } from '@/lib/entitlement';
 import { useSaved } from '@/lib/saved';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 export default function RecipeScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -68,7 +68,7 @@ export default function RecipeScreen() {
       <View style={{ gap: spacing.sm }}>
         <View style={styles.titleRow}>
           <VegMark diet={recipe.diet} size={20} />
-          <Text style={[type.display, { flex: 1 }]} accessibilityRole="header">
+          <Text style={[type.display, { flex: 1, fontFamily: fonts.display }]} accessibilityRole="header">
             {recipe.title}
           </Text>
         </View>
@@ -225,14 +225,14 @@ export default function RecipeScreen() {
 
 const styles = StyleSheet.create({
   art: { aspectRatio: 4 / 3, borderRadius: radius['2xl'] },
-  credit: { fontSize: 11, color: colors.textSubtle },
+  credit: { fontFamily: fonts.regular, fontSize: 11, color: colors.textSubtle },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  tagPlain: { backgroundColor: colors.secondarySoft, color: colors.text, fontSize: 13, fontWeight: '500', paddingHorizontal: spacing.md, paddingVertical: 5, borderRadius: radius.pill, overflow: 'hidden' },
+  tagPlain: { backgroundColor: colors.secondarySoft, color: colors.text, fontSize: 13, fontFamily: fonts.medium, paddingHorizontal: spacing.md, paddingVertical: 5, borderRadius: radius.pill, overflow: 'hidden' },
   facts: { flexDirection: 'row', borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border, paddingVertical: spacing.md, marginTop: spacing.xs },
   fact: { flex: 1, gap: 2, paddingHorizontal: spacing.sm },
   factDivider: { borderLeftWidth: 1, borderColor: colors.border },
-  factValue: { fontSize: 16, fontWeight: '600', color: colors.text },
+  factValue: { fontSize: 16, fontFamily: fonts.semibold, color: colors.text },
   actions: { flexDirection: 'row', gap: spacing.md },
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.md },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

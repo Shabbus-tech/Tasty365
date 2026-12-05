@@ -58,7 +58,7 @@ function Journey() {
   return (
     <div className="space-y-8">
       <section aria-labelledby="year" className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-8">
-        <h2 id="year" className="text-lg font-semibold">{s.year} so far</h2>
+        <h2 id="year" className="text-lg font-bold">{s.year} so far</h2>
         <p className="text-4xl font-bold text-primary">
           {s.yearCount} <span className="text-lg font-normal text-text-muted">of {JOURNEY_GOAL} home-cooked meals</span>
         </p>
@@ -82,7 +82,7 @@ function Journey() {
       </dl>
 
       <section aria-labelledby="calendar" className="space-y-3">
-        <h2 id="calendar" className="text-xl font-semibold">Last 12 weeks</h2>
+        <h2 id="calendar" className="text-xl font-bold">Last 12 weeks</h2>
         <div
           role="img"
           aria-label={`Cooked on ${activeDays} of the last 84 days`}
@@ -100,7 +100,7 @@ function Journey() {
       </section>
 
       <section aria-labelledby="milestones" className="space-y-3">
-        <h2 id="milestones" className="text-xl font-semibold">Milestones</h2>
+        <h2 id="milestones" className="text-xl font-bold">Milestones</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {s.milestones.map((m) => (
             <li key={m.id} className={`space-y-2 rounded-2xl p-4 ring-1 ${m.done ? "bg-surface-muted ring-text" : "bg-surface ring-border"}`}>
@@ -121,7 +121,7 @@ function Journey() {
 
       {s.cuisines.length > 0 && (
         <section aria-labelledby="explored" className="space-y-3">
-          <h2 id="explored" className="text-xl font-semibold">Cuisines and produce explored</h2>
+          <h2 id="explored" className="text-xl font-bold">Cuisines and produce explored</h2>
           <ul className="flex flex-wrap gap-2" aria-label="Cuisines">
             {s.cuisines.map((c) => <li key={c} className="rounded-full bg-surface-muted px-3.5 py-1.5 text-sm font-medium">{CUISINE_LABELS[c]}</li>)}
           </ul>
@@ -133,7 +133,7 @@ function Journey() {
 
       {history.length > 0 && (
         <section aria-labelledby="recent" className="space-y-3">
-          <h2 id="recent" className="text-xl font-semibold">Recently cooked</h2>
+          <h2 id="recent" className="text-xl font-bold">Recently cooked</h2>
           <ul className="divide-y divide-border border-y border-border">
             {history.slice(0, 10).map((h) => {
               const r = getRecipe(h.slug);

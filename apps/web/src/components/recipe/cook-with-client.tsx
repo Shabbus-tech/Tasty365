@@ -52,7 +52,7 @@ export function CookWithClient() {
   return (
     <div className="grid gap-8 lg:grid-cols-[22rem_1fr]">
       <section aria-labelledby="pick" className="space-y-4">
-        <h2 id="pick" className="text-lg font-semibold">Your ingredients</h2>
+        <h2 id="pick" className="text-lg font-bold">Your ingredients</h2>
         {have.length > 0 && (
           <ul className="flex flex-wrap gap-2" aria-label="Selected ingredients">
             {have.map((id) => (
@@ -104,7 +104,7 @@ export function CookWithClient() {
       </section>
 
       <section aria-labelledby="results" className="space-y-4">
-        <h2 id="results" className="text-lg font-semibold" aria-live="polite">
+        <h2 id="results" className="text-lg font-bold" aria-live="polite">
           {have.length ? `${matches.length} ${matches.length === 1 ? "recipe" : "recipes"} you can make` : "Pick a few ingredients to start"}
         </h2>
         <div className="flex flex-wrap gap-3">

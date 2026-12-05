@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, fontWeight, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 /** Honest placeholder that always names the phase delivering the feature (blueprint §22). */
 export function ComingSoon({ phase, children }: { phase: string; children: string }) {
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     backgroundColor: colors.secondarySoft,
     color: colors.primary,
-    fontWeight: fontWeight.semibold,
+    fontFamily: fonts.semibold,
     fontSize: 12,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,

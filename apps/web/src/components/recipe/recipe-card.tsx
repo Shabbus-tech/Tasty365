@@ -27,7 +27,7 @@ export function RecipeCard({ recipe, eyebrow }: { recipe: Recipe; eyebrow?: stri
       </div>
       <div className="space-y-1 px-0.5">
         {eyebrow && <span className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-accent-text">{eyebrow}</span>}
-        <h3 className="flex items-start gap-1.5 text-[15px] font-semibold leading-snug text-text md:text-base">
+        <h3 className="flex items-start gap-1.5 font-display text-base leading-snug text-text md:text-[17px]">
           <VegMark diet={recipe.diet} size={14} />
           <span className="line-clamp-2 group-hover:underline group-hover:underline-offset-2">{recipe.title}</span>
         </h3>

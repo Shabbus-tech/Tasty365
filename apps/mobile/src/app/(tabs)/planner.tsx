@@ -31,7 +31,7 @@ import { constraintsFor } from '@/lib/saved';
 import { supabase } from '@/lib/supabase';
 import { useEntitlement } from '@/lib/entitlement';
 import { useWeek } from '@/lib/week';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 export default function PlannerScreen() {
   const { state } = useAccount();
@@ -236,13 +236,13 @@ function Planner() {
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   meal: { ...type.eyebrow },
-  add: { color: colors.primary, fontWeight: '600' },
-  locked: { color: colors.accentText, fontWeight: '600', fontSize: 13 },
+  add: { color: colors.primary, fontFamily: fonts.semibold },
+  locked: { color: colors.accentText, fontFamily: fonts.semibold, fontSize: 13 },
   entry: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surfaceMuted, borderRadius: radius.md, padding: spacing.md },
   step: { fontSize: 20, color: colors.primary, paddingHorizontal: 4 },
   remove: { fontSize: 16, color: colors.textMuted, paddingHorizontal: 4 },
-  warn: { fontSize: 12, color: colors.danger },
+  warn: { fontFamily: fonts.regular, fontSize: 12, color: colors.danger },
   actions: { flexDirection: 'row', gap: spacing.lg, paddingHorizontal: spacing.sm },
-  action: { color: colors.primary, fontWeight: '600', fontSize: 13 },
+  action: { color: colors.primary, fontFamily: fonts.semibold, fontSize: 13 },
   movePanel: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.xl, backgroundColor: colors.surfaceMuted },
 });

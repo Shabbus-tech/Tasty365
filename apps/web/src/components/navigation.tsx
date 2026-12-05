@@ -61,7 +61,7 @@ export function SiteHeader() {
                     href={s.path}
                     aria-current={active ? "page" : undefined}
                     className={`relative px-3 py-2 text-[15px] transition-colors ${
-                      active ? "font-semibold text-text" : "text-text-muted hover:text-text"
+                      active ? "font-medium text-text" : "font-medium text-text-muted hover:text-text"
                     }`}
                   >
                     {s.label}
@@ -108,7 +108,7 @@ export function MobileTabBar() {
                 href={s.path}
                 aria-current={active ? "page" : undefined}
                 className={`flex flex-col items-center gap-0.5 py-1.5 text-[11px] ${
-                  active ? "font-semibold text-text" : "font-medium text-text-subtle"
+                  active ? "font-medium text-text" : "font-medium text-text-subtle"
                 }`}
               >
                 {/* Same total height as before (58px), which sticky bars above the tab bar rely on. */}

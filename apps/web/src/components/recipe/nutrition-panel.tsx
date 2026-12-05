@@ -6,7 +6,7 @@ export function NutritionPanel({ recipe }: { recipe: Recipe }) {
   const n = recipe.nutrition;
   return (
     <section aria-labelledby="nutrition" className="rounded-3xl bg-surface-muted p-6">
-      <h2 id="nutrition" className="font-display text-2xl text-text">
+      <h2 id="nutrition" className="font-section text-2xl text-text">
         Nutrition <span className="mt-1 block font-sans text-xs font-normal tracking-normal text-text-muted">estimated · per serving · serves {n.servings}{n.approximations.length > 0 ? " · approximate" : ""}</span>
       </h2>
       <table className="mt-3 w-full text-sm">

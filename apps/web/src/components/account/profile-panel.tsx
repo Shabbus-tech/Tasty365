@@ -35,7 +35,7 @@ export function ProfilePanel() {
       {state.status === "error" && <Notice tone="error">{state.message}</Notice>}
       {state.status === "signed_out" && (
         <section className="space-y-4 rounded-3xl bg-surface-muted p-6 md:p-7">
-          <h2 className="text-xl font-semibold">Personalise your recipes</h2>
+          <h2 className="text-xl font-bold">Personalise your recipes</h2>
           <p className="text-text-muted">Sign in to save your diet, allergies and favourite cuisines.</p>
           <Link href="/login?next=/profile" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
             Sign in or create account
@@ -92,7 +92,7 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
 
       <section className="space-y-4 rounded-3xl bg-surface-muted p-6 md:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold">Your preferences</h2>
+          <h2 className="text-xl font-bold">Your preferences</h2>
           <Link href="/onboarding" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-primary hover:bg-surface-muted">
             {onboarded ? "Edit" : "Set up now"}
           </Link>
@@ -138,7 +138,7 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
       </section>
 
       <section className="space-y-4 rounded-3xl bg-surface p-6 ring-1 ring-danger/30 md:p-7">
-        <h2 className="text-lg font-semibold">Delete account</h2>
+        <h2 className="text-lg font-bold">Delete account</h2>
         <p className="text-sm text-text-muted">
           Permanently deletes your account and all your data, including preferences and allergy information. This
           cannot be undone.

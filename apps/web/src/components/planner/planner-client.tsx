@@ -140,7 +140,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
         {weekDates(week.start).map((date) => (
           <li key={date} className="grid gap-4 py-6 lg:grid-cols-[12rem_1fr] lg:gap-8">
             <h2 className="flex items-center gap-2 lg:flex-col lg:items-start lg:gap-1">
-              <span className="whitespace-nowrap font-display text-2xl text-text">{formatDay(date, { weekday: "long" })}</span>
+              <span className="whitespace-nowrap font-section text-2xl text-text">{formatDay(date, { weekday: "long" })}</span>
               {date === week.today && <span className="rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-on-primary">Today</span>}
             </h2>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -223,7 +223,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
       </ul>
 
       <section className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-8">
-        <h2 className="font-display text-2xl text-text">Share this week’s menu with your cook</h2>
+        <h2 className="font-section text-2xl text-text">Share this week’s menu with your cook</h2>
         <p className="text-sm text-text-muted">Sends the menu on WhatsApp with the servings for each meal, in the language your cook reads.</p>
         <label className="block text-sm font-medium">
           Menu language

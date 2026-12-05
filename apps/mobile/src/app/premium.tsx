@@ -8,7 +8,7 @@ import { Button, Card, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { useEntitlement } from '@/lib/entitlement';
 import { supabase } from '@/lib/supabase';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 const REASONS: PaywallReason[] = ['saves', 'plan_ahead', 'fill_week', 'nutrition_filters', 'browse'];
 
@@ -115,7 +115,7 @@ export default function PremiumScreen() {
 }
 
 const styles = StyleSheet.create({
-  badge: { backgroundColor: colors.secondarySoft, color: colors.text, fontWeight: '600', paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },
+  badge: { backgroundColor: colors.secondarySoft, color: colors.text, fontFamily: fonts.semibold, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, overflow: 'hidden' },
   plan: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderWidth: 1.5, borderColor: colors.surfaceMuted, borderRadius: radius.xl, padding: spacing.lg, backgroundColor: colors.surfaceMuted },
   planSelected: { borderColor: colors.primary, backgroundColor: colors.surface },
   price: { ...type.title },

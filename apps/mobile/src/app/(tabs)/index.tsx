@@ -9,7 +9,7 @@ import { Screen } from '@/components/screen';
 import { TodayPlate } from '@/components/today-plate';
 import { useAccount } from '@/lib/account';
 import { openDiscover } from '@/lib/discover-link';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 const PLANNER_PHOTO = getRecipe('vegetable-khichdi');
 
@@ -142,15 +142,15 @@ const styles = StyleSheet.create({
   hero: { gap: spacing.sm },
   heroTitle: { ...type.display, fontSize: 36, lineHeight: 41 },
   search: { minHeight: 52, borderRadius: radius.pill, backgroundColor: colors.surfaceMuted, justifyContent: 'center', paddingHorizontal: spacing.xl },
-  searchText: { color: colors.textSubtle, fontSize: 16 },
+  searchText: { fontFamily: fonts.regular, color: colors.textSubtle, fontSize: 16 },
   bleed: { marginHorizontal: -spacing.lg },
   bubbles: { gap: spacing.md, paddingHorizontal: spacing.lg },
   bubble: { width: 72, alignItems: 'center', gap: spacing.sm },
   bubblePhoto: { width: 68, height: 68, borderRadius: 34, backgroundColor: colors.surfaceMuted },
-  bubbleLabel: { fontSize: 13, fontWeight: '500', color: colors.text },
+  bubbleLabel: { fontSize: 13, fontFamily: fonts.medium, color: colors.text },
   section: { gap: spacing.md },
   rowHead: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md },
-  seeAll: { fontSize: 14, fontWeight: '600', color: colors.text, textDecorationLine: 'underline' },
+  seeAll: { fontSize: 14, fontFamily: fonts.semibold, color: colors.text, textDecorationLine: 'underline' },
   rowList: { gap: spacing.md, paddingHorizontal: spacing.lg },
   rowCard: { width: 168 },
   feature: { minHeight: 300, borderRadius: radius['2xl'], overflow: 'hidden', justifyContent: 'flex-end', backgroundColor: colors.primary },
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
     backgroundColor: colors.surface,
     color: colors.text,
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
     paddingHorizontal: spacing.lg,
     paddingVertical: 10,
     borderRadius: radius.pill,

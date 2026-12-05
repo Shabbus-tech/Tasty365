@@ -10,7 +10,7 @@ import { WeekNav } from '@/components/week-nav';
 import { useAccount } from '@/lib/account';
 import { supabase } from '@/lib/supabase';
 import { useWeek } from '@/lib/week';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 export default function GroceryScreen() {
   const { state } = useAccount();
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   item: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   boxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
-  tick: { color: colors.onPrimary, fontWeight: '700', fontSize: 13 },
+  tick: { color: colors.onPrimary, fontFamily: fonts.bold, fontSize: 13 },
   done: { color: colors.textSubtle, textDecorationLine: 'line-through' },
-  input: { flex: 1, backgroundColor: colors.surfaceMuted, borderRadius: radius.pill, paddingHorizontal: spacing.xl, fontSize: 16, color: colors.text },
+  input: { fontFamily: fonts.regular, flex: 1, backgroundColor: colors.surfaceMuted, borderRadius: radius.pill, paddingHorizontal: spacing.xl, fontSize: 16, color: colors.text },
 });

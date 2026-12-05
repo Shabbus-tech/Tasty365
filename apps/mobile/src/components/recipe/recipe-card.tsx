@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { HEALTH_TAG_RULES, type Recipe } from '@tasty365/core';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 import { RecipePhoto } from './recipe-photo';
 import { VegMark } from './veg-mark';
 
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     color: colors.text,
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
     paddingHorizontal: spacing.sm,
     paddingVertical: 3,
     borderRadius: radius.pill,
@@ -80,5 +80,5 @@ const styles = StyleSheet.create({
   thumb: { width: 76, height: 76, borderRadius: radius.lg },
   rowBody: { flex: 1, gap: 3 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  title: { fontSize: 15, flex: 1 },
+  title: { fontFamily: fonts.display, fontSize: 16, lineHeight: 21, flex: 1 },
 });

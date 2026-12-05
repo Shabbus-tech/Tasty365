@@ -9,7 +9,7 @@ import { Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { constraintsFor } from '@/lib/saved';
 import { supabase } from '@/lib/supabase';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 /** Pick a recipe for a planner slot. Only recipes safe for the user are offered. */
 export default function PlanAddScreen() {
@@ -76,7 +76,7 @@ export default function PlanAddScreen() {
 }
 
 const styles = StyleSheet.create({
-  search: { backgroundColor: colors.surfaceMuted, borderRadius: radius.pill, paddingHorizontal: spacing.xl, paddingVertical: spacing.md, fontSize: 16, color: colors.text },
+  search: { fontFamily: fonts.regular, backgroundColor: colors.surfaceMuted, borderRadius: radius.pill, paddingHorizontal: spacing.xl, paddingVertical: spacing.md, fontSize: 16, color: colors.text },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   item: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.surfaceMuted, borderRadius: radius.xl, padding: spacing.md },
 });

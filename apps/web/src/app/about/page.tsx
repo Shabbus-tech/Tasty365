@@ -24,7 +24,7 @@ export default function AboutPage() {
       </header>
 
       <section className="space-y-3 leading-relaxed">
-        <h2 className="text-xl font-semibold">Why we built it</h2>
+        <h2 className="text-xl font-bold">Why we built it</h2>
         <p>
           Deciding what to cook every day is hard, and eating well shouldn&rsquo;t need a nutritionist. {brand.name} helps you pick
           healthy meals that fit how you eat — your diet, allergies, favourite cuisines, time and budget — then plan the week and
@@ -37,7 +37,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="values" className="space-y-4">
-        <h2 id="values" className="text-xl font-semibold">What we stand for</h2>
+        <h2 id="values" className="text-xl font-bold">What we stand for</h2>
         <ul className="grid gap-4 sm:grid-cols-2">
           {VALUES.map(({ icon: Icon, title, text }) => (
             <li key={title} className="space-y-2 rounded-2xl bg-surface p-5 ring-1 ring-border">
@@ -52,7 +52,7 @@ export default function AboutPage() {
       </section>
 
       <section className="space-y-3 rounded-2xl bg-secondary-soft p-6">
-        <h2 className="text-lg font-semibold text-primary">Still growing</h2>
+        <h2 className="text-lg font-bold text-primary">Still growing</h2>
         <p className="text-sm">
           {brand.name} is in its testing stage. Our recipes are still being kitchen-tested and their allergen information
           reviewed, and everything is free while we test. We&rsquo;d love your feedback —{" "}

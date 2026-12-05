@@ -1,5 +1,11 @@
 # Changelog
 
+## New brand fonts: Playfair Display and DM Sans (web and app)
+
+- **Playfair Display 600**: the hero heading, page titles and recipe titles (recipe pages, cards, Today's plate).
+- **DM Sans**: section headings (700), buttons (600), navigation (500), and body text and ingredients (400). It replaces Inter and Fraunces.
+- In the app, every weight is its own font file (Android ignores `fontWeight` for custom fonts), so styles use `fonts.*` from the theme. Cooking-mode steps now use DM Sans for easier reading.
+
 ## Home page follows the time of day; category circles glide
 
 - **Home rows are ordered by the time in India** (web and app):

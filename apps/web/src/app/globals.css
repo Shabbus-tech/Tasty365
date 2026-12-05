@@ -34,8 +34,8 @@
   --radius-lg: var(--t-radius-lg);
   --radius-xl: var(--t-radius-xl);
   --radius-2xl: var(--t-radius-2xl);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, "Times New Roman", serif;
 }
 
 body {
@@ -48,12 +48,19 @@ body {
   outline-offset: 2px;
 }
 
-/* Editorial headings: serif display face for page and section titles. */
+/* Hero headings and recipe titles: Playfair Display 600. */
 h1,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
+}
+
+/* Section headings: DM Sans 700. */
+.font-section {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 /* Horizontal scrollers (recipe rows, chips) hide their scrollbar. */

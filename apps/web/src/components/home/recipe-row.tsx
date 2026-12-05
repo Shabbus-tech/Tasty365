@@ -10,7 +10,7 @@ export function RecipeRow({ id, title, subtitle, href, recipes }: { id: string; 
     <section aria-labelledby={id} className="space-y-4">
       <div className="flex items-end justify-between gap-4">
         <div className="space-y-1">
-          <h2 id={id} className="font-display text-2xl text-text md:text-[28px]">{title}</h2>
+          <h2 id={id} className="font-section text-2xl text-text md:text-[28px]">{title}</h2>
           {subtitle && <p className="text-sm text-text-muted">{subtitle}</p>}
         </div>
         <Link href={href} className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-text hover:underline">

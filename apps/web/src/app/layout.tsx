@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { DM_Sans, Playfair_Display } from "next/font/google";
 import { brand } from "@tasty365/core";
 import { colors, cssVariables } from "@tasty365/design";
 import { SiteHeader, MobileTabBar } from "@/components/navigation";
@@ -7,8 +7,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
+// Brand type: Playfair Display 600 for hero headings and recipe titles; DM Sans for everything
+// else (700 section headings, 600 buttons, 500 navigation, 400 body and ingredients).
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap", weight: ["400", "500", "600", "700"] });
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap", weight: ["600"] });
 
 export const metadata: Metadata = {
   title: { default: `${brand.name} — ${brand.tagline}`, template: `%s · ${brand.name}` },
@@ -27,7 +29,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`h-full antialiased ${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`h-full antialiased ${dmSans.variable} ${playfair.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: cssVariables() }} />
       </head>

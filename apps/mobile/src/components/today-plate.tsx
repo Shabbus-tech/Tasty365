@@ -7,7 +7,7 @@ import { VegMark } from '@/components/recipe/veg-mark';
 import { Button } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { useTodayPicks } from '@/lib/recommendations';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 const LABELS: Record<PickSlot, string> = { veg: 'Veg pick', nonVeg: 'Non-veg pick', breakfast: 'Breakfast' };
 const DIFFICULTY: Record<Recipe['difficulty'], string> = { easy: 'Easy', medium: 'Medium', hard: 'Takes effort' };
@@ -64,7 +64,7 @@ export function TodayPlate() {
           <Text style={type.small}>Per serving · estimated from ingredients</Text>
           {today.mode === 'personal' ? (
             <Text style={type.body}>
-              <Text style={{ fontWeight: '600' }}>Why this recipe? </Text>
+              <Text style={{ fontFamily: fonts.semibold }}>Why this recipe? </Text>
               <Text style={type.muted}>{why}</Text>
             </Text>
           ) : (
@@ -104,10 +104,10 @@ const styles = StyleSheet.create({
   photo: { width: '100%', aspectRatio: 4 / 3 },
   body: { padding: spacing.xl, gap: spacing.sm },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  title: { ...type.title, flex: 1, fontSize: 26, lineHeight: 32 },
+  title: { ...type.recipeTitle, flex: 1 },
   stats: { flexDirection: 'row', marginVertical: spacing.xs, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border, paddingVertical: spacing.md },
   stat: { flex: 1, alignItems: 'center', gap: 2 },
-  statValue: { fontSize: 18, fontWeight: '600', color: colors.text },
+  statValue: { fontSize: 18, fontFamily: fonts.semibold, color: colors.text },
   buttons: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
-  link: { color: colors.text, fontWeight: '600', textDecorationLine: 'underline' },
+  link: { color: colors.text, fontFamily: fonts.semibold, textDecorationLine: 'underline' },
 });

@@ -27,7 +27,7 @@ import { RecipeCard } from '@/components/recipe/recipe-card';
 import { useAccount } from '@/lib/account';
 import { useEntitlement } from '@/lib/entitlement';
 import { constraintsFor } from '@/lib/saved';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 const TAGS: HealthTag[] = ['high_protein', 'high_fibre', 'lighter_portion', 'lower_sodium'];
 
@@ -208,7 +208,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  soon: { alignSelf: 'center', paddingHorizontal: spacing.md, color: colors.textSubtle, fontSize: 14 },
+  soon: { fontFamily: fonts.regular, alignSelf: 'center', paddingHorizontal: spacing.md, color: colors.textSubtle, fontSize: 14 },
   list: { padding: spacing.lg, paddingBottom: spacing['3xl'], gap: spacing.xl },
   columns: { gap: spacing.md },
   cell: { flex: 1, maxWidth: '50%' },
@@ -218,12 +218,13 @@ const styles = StyleSheet.create({
   divider: { width: 1, height: 20, backgroundColor: colors.border, marginHorizontal: spacing.xs },
   filters: { borderRadius: radius.pill, borderWidth: 1, borderColor: colors.text, paddingHorizontal: spacing.lg, paddingVertical: 8 },
   filtersOpen: { backgroundColor: colors.primary },
-  filtersText: { color: colors.text, fontWeight: '600', fontSize: 14 },
+  filtersText: { color: colors.text, fontFamily: fonts.semibold, fontSize: 14 },
   panel: { backgroundColor: colors.surfaceMuted, borderRadius: radius['2xl'], padding: spacing.lg, gap: spacing.lg },
   search: {
     borderRadius: radius.pill,
     paddingHorizontal: spacing.xl,
     minHeight: 52,
+    fontFamily: fonts.regular,
     fontSize: 16,
     color: colors.text,
     backgroundColor: colors.surfaceMuted,

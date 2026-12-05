@@ -53,7 +53,7 @@ export function CookMode({ slug }: { slug: string }) {
       <div className="flex-1" aria-live="polite">
         {step === -1 && (
           <section className="space-y-4">
-            <h2 className="text-2xl font-semibold">Get your ingredients ready</h2>
+            <h2 className="text-2xl font-bold">Get your ingredients ready</h2>
             <ul className="space-y-2">
               {recipe.ingredients.map((l, i) => (
                 <li key={i}>

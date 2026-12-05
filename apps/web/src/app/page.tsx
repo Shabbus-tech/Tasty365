@@ -40,7 +40,7 @@ export default function HomePage() {
 
       <section aria-labelledby="plate" className="space-y-5">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="plate" className="font-display text-2xl text-text md:text-[28px]">Today&rsquo;s plate</h2>
+          <h2 id="plate" className="font-section text-2xl text-text md:text-[28px]">Today&rsquo;s plate</h2>
           <Link href="/what-can-i-cook" className="text-sm font-semibold text-text hover:underline">Cook with what I have →</Link>
         </div>
         <TodayPlate />
@@ -66,12 +66,12 @@ export default function HomePage() {
       <HomeRows part="rest" />
 
       <section aria-labelledby="festive" className="space-y-5">
-        <h2 id="festive" className="font-display text-2xl text-text md:text-[28px]">Seasons &amp; festivals</h2>
+        <h2 id="festive" className="font-section text-2xl text-text md:text-[28px]">Seasons &amp; festivals</h2>
         <ComingUp />
       </section>
 
       <section aria-labelledby="shortcuts" className="space-y-5">
-        <h2 id="shortcuts" className="font-display text-2xl text-text md:text-[28px]">Healthy shortcuts</h2>
+        <h2 id="shortcuts" className="font-section text-2xl text-text md:text-[28px]">Healthy shortcuts</h2>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {SHORTCUTS.map(({ label, icon: Icon, href }) => (
             <li key={label}>

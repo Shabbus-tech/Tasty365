@@ -137,7 +137,7 @@ export function PremiumPage() {
       )}
 
       <section aria-labelledby="compare" className="space-y-3">
-        <h2 id="compare" className="text-xl font-semibold">
+        <h2 id="compare" className="text-xl font-bold">
           Free vs Premium
         </h2>
         <div className="overflow-hidden rounded-xl ring-1 ring-border">

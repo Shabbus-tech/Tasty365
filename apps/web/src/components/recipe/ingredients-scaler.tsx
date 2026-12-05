@@ -49,7 +49,7 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
   return (
     <section aria-labelledby="ingredients" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="ingredients" className="font-display text-3xl text-text">
+        <h2 id="ingredients" className="font-section text-3xl text-text">
           Ingredients
         </h2>
         <div className="flex items-center gap-2" role="group" aria-label="Servings">

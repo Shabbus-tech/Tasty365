@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { formatWeek } from '@tasty365/core';
-import { colors, spacing, type } from '@/theme';
+import { colors, spacing, type, fonts } from '@/theme';
 
 export function WeekNav({ start, onPrev, onNext, onToday, isCurrent }: { start: string; onPrev: () => void; onNext: () => void; onToday: () => void; isCurrent: boolean }) {
   return (
@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   arrow: { paddingHorizontal: spacing.sm },
   arrowText: { fontSize: 28, color: colors.primary, lineHeight: 30 },
-  label: { fontSize: 16, minWidth: 120, textAlign: 'center' },
-  today: { color: colors.primary, fontWeight: '600' },
+  label: { fontFamily: fonts.regular, fontSize: 16, minWidth: 120, textAlign: 'center' },
+  today: { color: colors.primary, fontFamily: fonts.semibold },
 });

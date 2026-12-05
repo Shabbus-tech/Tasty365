@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
-import { colors, fontSize, fontWeight, radius, spacing, type } from '@/theme';
+import { colors, fontSize, radius, spacing, type, fonts } from '@/theme';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'dangerOutline';
 
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonText: { fontSize: fontSize.md, fontWeight: fontWeight.semibold },
+  buttonText: { fontSize: fontSize.md, fontFamily: fonts.semibold },
   disabled: { opacity: 0.5 },
   pressed: { opacity: 0.85 },
   choice: {
@@ -122,15 +122,16 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   choiceSelected: { borderColor: colors.primary, backgroundColor: colors.surface },
-  hint: { fontSize: fontSize.sm, color: colors.textMuted },
+  hint: { fontFamily: fonts.regular, fontSize: fontSize.sm, color: colors.textMuted },
   input: {
     borderRadius: radius.xl,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
+    fontFamily: fonts.regular,
     fontSize: fontSize.md,
     color: colors.text,
     backgroundColor: colors.surfaceMuted,
   },
-  notice: { borderRadius: radius.xl, padding: spacing.lg, overflow: 'hidden', fontSize: fontSize.sm, lineHeight: 20 },
+  notice: { fontFamily: fonts.regular, borderRadius: radius.xl, padding: spacing.lg, overflow: 'hidden', fontSize: fontSize.sm, lineHeight: 20 },
   card: { backgroundColor: colors.surfaceMuted, borderRadius: radius['2xl'], padding: spacing.xl, gap: spacing.md },
 });

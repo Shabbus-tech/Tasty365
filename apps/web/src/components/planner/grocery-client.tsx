@@ -183,7 +183,7 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
 
       {total > 0 && (
         <section className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-8">
-          <h2 className="font-display text-2xl text-text">Send the list</h2>
+          <h2 className="font-section text-2xl text-text">Send the list</h2>
           <p className="text-sm text-text-muted">Shares everything not yet ticked off, grouped by shop section.</p>
           <ShareButtons text={groceryShareText(items, gs.custom, gs.checked, week.start)} label="Share on WhatsApp" />
         </section>

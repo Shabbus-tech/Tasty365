@@ -1,15 +1,17 @@
-import { Fraunces_500Medium, useFonts } from '@expo-google-fonts/fraunces';
+import { DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold } from '@expo-google-fonts/dm-sans';
+import { PlayfairDisplay_600SemiBold } from '@expo-google-fonts/playfair-display';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { AccountProvider } from '@/lib/account';
-import { colors, serif } from '@/theme';
+import { colors, fonts } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({ Fraunces_500Medium });
+  const [loaded, error] = useFonts({ PlayfairDisplay_600SemiBold, DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold });
   const ready = loaded || !!error;
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
@@ -23,7 +25,7 @@ export default function RootLayout() {
           headerTintColor: colors.primary,
           headerStyle: { backgroundColor: colors.background },
           headerShadowVisible: false,
-          headerTitleStyle: { fontFamily: serif, fontSize: 19, color: colors.text },
+          headerTitleStyle: { fontFamily: fonts.semibold, fontSize: 17, color: colors.text },
           contentStyle: { backgroundColor: colors.background },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

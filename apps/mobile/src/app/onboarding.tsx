@@ -45,7 +45,7 @@ import { Button, Choice, Field, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
-import { colors, radius, spacing, type } from '@/theme';
+import { colors, radius, spacing, type, fonts } from '@/theme';
 
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
 const FEATURED_INTERNATIONAL = 6;
@@ -409,6 +409,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     color: colors.text,
     backgroundColor: colors.surface,
+    fontFamily: fonts.regular,
     fontSize: 16,
   },
   footer: { flexDirection: 'row', gap: spacing.md, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.xl },
