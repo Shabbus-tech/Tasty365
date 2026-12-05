@@ -370,6 +370,14 @@ import palak_khichdi from './recipes/palak-khichdi';
 import chole_chawal from './recipes/chole-chawal';
 import dal_chawal from './recipes/dal-chawal';
 import kadhi_chawal from './recipes/kadhi-chawal';
+import basanti_pulao from './recipes/basanti-pulao';
+import gobindobhog_pulao from './recipes/gobindobhog-pulao';
+import kolkata_egg_biryani from './recipes/kolkata-egg-biryani';
+import bhoger_khichuri from './recipes/bhoger-khichuri';
+import bhuna_khichuri from './recipes/bhuna-khichuri';
+import bengali_fish_pulao from './recipes/bengali-fish-pulao';
+import chingri_pulao from './recipes/chingri-pulao';
+import bengali_fried_rice from './recipes/bengali-fried-rice';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -736,6 +744,14 @@ const SOURCES = [
   chole_chawal,
   dal_chawal,
   kadhi_chawal,
+  basanti_pulao,
+  gobindobhog_pulao,
+  kolkata_egg_biryani,
+  bhoger_khichuri,
+  bhuna_khichuri,
+  bengali_fish_pulao,
+  chingri_pulao,
+  bengali_fried_rice,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

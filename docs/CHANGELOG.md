@@ -1,5 +1,12 @@
 # Changelog
 
+## 8 Bengali rice dishes
+
+- **New recipes (Bengali):** Basanti Pulao, Gobindobhog Ghee Pulao with Peas, Kolkata Egg Biryani, Bhoger Khichuri, Bhuna Khichuri, Bengali Fish Pulao (Machher Pulao), Chingri Pulao and Bengali Fried Rice.
+- **New ingredient:** raisins.
+- **Combined:** Basanti Pulao and Mishti Pulao are one recipe.
+- **Already in the app, so not added again:** Bengali Chicken Biryani (as Kolkata Chicken Biryani) and Bengali Mutton Biryani (as Kolkata Mutton Biryani).
+
 ## 13 North Indian rice dishes
 
 - **New recipes (North Indian):** Lucknowi Chicken Biryani, Mughlai Chicken Biryani, Mughlai Vegetable Biryani, Delhi Chicken Biryani, Soya Chunks Biryani, Shahi Pulao, Vegetable Tehri (with an Aloo Tehri tip), Matar Khichdi, Palak Khichdi, Chole Chawal, Dal Chawal and Kadhi Chawal (Punjabi kadhi pakora).

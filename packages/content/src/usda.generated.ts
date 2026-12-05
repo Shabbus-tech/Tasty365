@@ -269,6 +269,50 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "lime yields": 44.0
     }
   },
+  "168165": {
+    "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+    "per100g": {
+      "kcal": 299.0,
+      "protein": 3.3,
+      "carbs": 79.32,
+      "fat": 0.25,
+      "fibre": 4.5,
+      "sugar": 65.18,
+      "sodiumMg": 26.0,
+      "satFat": 0.094
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.001,
+      "monoFat": 0.024,
+      "polyFat": 0.053,
+      "potassiumMg": 744.0,
+      "calciumMg": 62.0,
+      "ironMg": 1.79,
+      "magnesiumMg": 36.0,
+      "phosphorusMg": 98.0,
+      "zincMg": 0.36,
+      "vitaminAUg": 0.0,
+      "vitaminCMg": 2.3,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.12,
+      "vitaminKUg": 3.5,
+      "thiaminMg": 0.106,
+      "riboflavinMg": 0.125,
+      "niacinMg": 0.766,
+      "vitaminB6Mg": 0.174,
+      "folateUg": 5.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup, packed": 165.0,
+      "cup (not packed)": 145.0,
+      "miniature box (.5 oz)": 14.0,
+      "small box (1.5 oz)": 43.0,
+      "raisins": 0.52,
+      "oz (60 raisins)": 28.35
+    }
+  },
   "168191": {
     "description": "Dates, medjool",
     "per100g": {

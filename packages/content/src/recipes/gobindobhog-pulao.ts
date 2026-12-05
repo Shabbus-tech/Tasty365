@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "bengali",
+  dishType: "rice",
+  slug: "gobindobhog-pulao",
+  emoji: "🍚",
+  title: "Gobindobhog Ghee Pulao with Peas",
+  hindiTitle: "গোবিন্দভোগ পোলাও",
+  description: "A white Bengali pulao: small, buttery-scented Gobindobhog rice cooked in ghee with whole spices, green peas and cashews. Lightly sweet, not spicy.",
+  mealTypes: ["lunch", "dinner"],
+  servings: 4,
+  prepMinutes: 25,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["family", "one_pot"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 250, "unit": "g", "note": "Gobindobhog or short-grain fragrant rice, washed and soaked 20 minutes"},
+    {"ingredient": "ghee", "quantity": 2.5, "unit": "tbsp"},
+    {"ingredient": "cashews", "quantity": 20, "unit": "g"},
+    {"ingredient": "bay_leaf", "quantity": 1, "unit": "piece"},
+    {"ingredient": "cardamom", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "cinnamon", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "green_peas", "quantity": 100, "unit": "g"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "sugar", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 500, "unit": "ml", "note": "hot"},
+  ],
+  steps: [
+    {"text": "Drain the soaked rice and spread it on a cloth for 10 minutes to dry.", "minutes": 10},
+    {"text": "Heat the ghee in a heavy pot on low heat. Fry the cashews 2 minutes until golden and lift out. Add the bay leaf, cardamom, cinnamon and cumin seeds for 20 seconds.", "minutes": 3},
+    {"text": "Add the ginger and green peas and stir 2 minutes. Add the rice and stir gently for 3 minutes until every grain is coated in ghee.", "minutes": 5},
+    {"text": "Add the hot water, sugar and salt and bring to a boil. Cover and cook on the lowest heat for 15 minutes. Rest 5 minutes, fluff and top with the cashews.", "minutes": 20},
+  ],
+  tips: ["Drying the soaked rice stops the short grains from turning sticky."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

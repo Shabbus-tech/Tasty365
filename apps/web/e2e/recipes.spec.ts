@@ -17,10 +17,10 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^365 recipes/)).toBeVisible();
+    await expect(page.getByText(/^373 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
-    await expect(page.getByText(/^120 recipes/)).toBeVisible();
+    await expect(page.getByText(/^123 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "All", exact: true }).click();
     await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
     await expect(page.getByText(/^3 recipes$/)).toBeVisible(); // Rajma, Rajma Chawal Bowl, and Dal Makhani (contains rajma)
@@ -159,9 +159,9 @@ test("lighter and hearty collections from the home page", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("navigation", { name: "Browse categories" }).getByRole("link", { name: "Hearty" }).click();
   await expect(page).toHaveURL(/col=hearty/);
-  await expect(page.getByText(/^63 recipes/)).toBeVisible();
+  await expect(page.getByText(/^65 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Rajma Chawal Bowl/ })).toBeVisible();
   await page.goto("/discover?col=lighter");
-  await expect(page.getByText(/^38 recipes/)).toBeVisible();
+  await expect(page.getByText(/^39 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Rajma Chawal Bowl/ })).toHaveCount(0);
 });

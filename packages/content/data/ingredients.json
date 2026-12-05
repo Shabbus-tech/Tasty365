@@ -2230,6 +2230,21 @@
       "aisle": "oils_nuts"
     },
     {
+      "id": "raisins",
+      "name": "Raisins",
+      "aliases": [
+        "kishmish",
+        "kismis",
+        "sultanas"
+      ],
+      "hindi": "किशमिश",
+      "fdcId": 168165,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "oils_nuts"
+    },
+    {
       "id": "almonds",
       "name": "Almonds",
       "aliases": [
