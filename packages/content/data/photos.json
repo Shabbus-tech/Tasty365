@@ -7,6 +7,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gobi-aloo_ki_sabji_by_me,_location_-_my_kitchen,_meerut,_state_-_Uttar_Pradesh,_0002.jpg"
     },
+    "aloo-methi": {
+      "author": "Fatimahope",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aloo_Methi_Bhaji.jpg"
+    },
     "aloo-paratha": {
       "author": "AjayDas",
       "license": "CC BY-SA 4.0",
@@ -43,6 +49,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ju_Xiang_Yuan,_Ottawa_-_Jellyfish_and_Cabbage_Salad_(6453804387).jpg"
     },
+    "avial": {
+      "author": "Samphotography",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aviyal,Kerala_cuisine.jpg"
+    },
     "avocado-cocoa-smoothie": {
       "author": "Anna Powell",
       "license": "CC BY-SA 4.0",
@@ -66,6 +78,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baigan_Bharta_from_Nagpur.JPG"
+    },
+    "bajra-roti": {
+      "author": "Jay87.mehta",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajra_Roti_and_Dal.JPG"
     },
     "baked-salmon-vegetables": {
       "author": "Gerda Arendt",
@@ -143,6 +161,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blueberry_Cacao_Coconut_Smoothie_(12912829224).jpg"
     },
+    "bombay-veg-sandwich": {
+      "author": "Princejain17",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bombay_Sandwich.jpg"
+    },
     "breakfast-burrito": {
       "author": "Cajsa Lilliehook from Portland",
       "license": "CC BY-SA 2.0",
@@ -159,6 +183,12 @@
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "butter-chicken": {
+      "author": "Mack Male from Edmonton, AB, Canada",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_(2446546141).jpg"
     },
     "butternut-squash-soup": {
       "author": "Tasty365",
@@ -249,6 +279,12 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Burrito_Bowl_-_La_Casa_Restaurant_-_Sarah_Stierch_-_2021-09-29.jpg"
+    },
+    "chicken-chettinad": {
+      "author": "Thamizhpparithi Maari",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Chettinad.jpg"
     },
     "chicken-curry": {
       "author": "Abhilashsnair",
@@ -480,6 +516,18 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spiced_Indian_basmati_rice_dish.jpg"
     },
+    "goan-fish-curry": {
+      "author": "Joegoaukfishcurry2",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goan_Fish_Curry_Rice.jpg"
+    },
+    "gobi-matar": {
+      "author": "RhinoMind",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cauliflower_curry.jpg"
+    },
     "greek-salad": {
       "author": "zone41 (Flickr)",
       "license": "CC BY 2.0",
@@ -551,10 +599,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer_(15913018051).jpg"
     },
+    "kala-chana-chaat": {
+      "author": "Nikitamusaddi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:DRY_KALA_CHANA_MASALA.jpg"
+    },
     "kale-potato-soup": {
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "kanda-poha": {
+      "author": "Pranit pawar",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maharastrian_Kanda_Poha.jpg"
     },
     "kashmiri-pulao": {
       "author": "Renupradhul",
@@ -573,6 +633,18 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keema_Matar_Salan.jpg"
+    },
+    "kerala-chicken-stew": {
+      "author": "Yummy O Yummy",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kerala_Chicken_Stew_(15914732695).jpg"
+    },
+    "kerala-egg-roast": {
+      "author": "Dr. Chinchu C.",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egg_roast_Kerala.jpg"
     },
     "kerala-fish-curry": {
       "author": "Kalakki at Malayalam Wikipedia",
@@ -753,6 +825,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colorful_healthy_Chickpea_Salad_-_49859083608.jpg"
     },
+    "methi-thepla": {
+      "author": "Rocky231293",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thepla_main.jpg"
+    },
     "mexican-bean-salad": {
       "author": "Daniel Sone",
       "license": "Public domain",
@@ -775,6 +853,12 @@
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
     },
+    "missi-roti": {
+      "author": "Sumit Surai",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Missi_Roti.jpg"
+    },
     "mixed-vegetable-curry": {
       "author": "Miansari66",
       "license": "CC0",
@@ -787,11 +871,23 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pesarattu_with_ginger_pickel.JPG"
     },
+    "moong-dal-kootu": {
+      "author": "Nithyacorner",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chow_chow_kootu.JPG"
+    },
     "moong-sprouts-salad": {
       "author": "Kumawat10",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sprouts_Salad_with_Corn.JPG"
+    },
+    "mor-kuzhambu": {
+      "author": "Ranjithsiji",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butter_milk_kuzhambu_aka_Moru_curry.jpg"
     },
     "moroccan-chickpea-soup": {
       "author": "Tasty365",
@@ -888,6 +984,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palak_Paratha.JPG"
     },
+    "panchmel-dal": {
+      "author": "Maccess Corporation",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:DalPanchmel.JPG"
+    },
     "paneer-bhurji": {
       "author": "Maskaravivek",
       "license": "CC BY-SA 4.0",
@@ -899,6 +1001,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paneer_Biriyani_02.jpg"
+    },
+    "paneer-butter-masala": {
+      "author": "Gannu03",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paneer_butter_masala_2.jpg"
     },
     "paneer-pulao": {
       "author": "Zeel Patel",
@@ -1029,6 +1137,12 @@
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
     },
+    "ragi-dosa": {
+      "author": "Pradeep717",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ragi_Dosa_Mumbai.jpg"
+    },
     "rajma": {
       "author": "Monali.mishra",
       "license": "CC BY-SA 4.0",
@@ -1051,6 +1165,12 @@
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "roasted-makhana": {
+      "author": "FacetsOfNonStickPans",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Foxnut_Makhana_-_Nawada_District_-_Bihar_-_1.jpg"
     },
     "roasted-red-pepper-soup": {
       "author": "Tasty365",
@@ -1081,6 +1201,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
     },
+    "soya-chunks-curry": {
+      "author": "Keerthinellikkalaya",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soya_chunks_takkali_curry.jpg"
+    },
     "spinach-mushroom-frittata": {
       "author": "Deodora333",
       "license": "CC BY-SA 4.0",
@@ -1091,6 +1217,12 @@
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
+    },
+    "sprouts-usal": {
+      "author": "Meena Kharatmal",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Matki_sprout_usal_chapati_ambehalad_pickel_taak_salad.jpg"
     },
     "strawberry-banana-smoothie": {
       "author": "Mx. Granger",
@@ -1191,6 +1323,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_soup_in_an_individual_pot.jpg"
     },
+    "tomato-rasam": {
+      "author": "Bhuvana Meenakshi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_rasam_garnished_with_coriander,_home-made,_Tamil_Nadu.jpg"
+    },
     "tomato-rice": {
       "author": "Upendra Kanda",
       "license": "CC BY 2.0",
@@ -1254,6 +1392,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Idly_upma_01.jpg"
+    },
+    "vegetable-uttapam": {
+      "author": "Ramesh NG",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mini_Uttappam.jpg"
     },
     "ven-pongal": {
       "author": "Shafana jasmine",

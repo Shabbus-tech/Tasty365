@@ -10,6 +10,7 @@
 - **Non-veg curries (5)**: Chicken Chettinad, Kerala Chicken Stew, Butter Chicken (lighter), Goan Fish Curry, Kerala Egg Roast.
 - **Sides (3)**: Aloo Methi, Gobi Matar, Karela Sabzi.
 - **Snacks (3)**: Masala Roasted Makhana, Kala Chana Chaat, Bombay Veg Sandwich.
+- **Photos for 24 of the 29**: openly licensed Wikimedia Commons photos, each credited on its recipe page. Still on the emoji placeholder: Oats Idli, Ragi Porridge, Dal Fry, Chana Saag, Karela Sabzi.
 - **11 new ingredients** with USDA nutrition data: butter, fennel seeds, karela, drumstick, and the following, which use a close USDA food and are marked approximate:
   - poha (white rice)
   - ragi and bajra flour (millet flour; ragi's real calcium is much higher)
