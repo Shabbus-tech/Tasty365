@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "north_indian",
+  dishType: "rice",
+  slug: "dal-chawal",
+  emoji: "🍚",
+  title: "Dal Chawal",
+  hindiTitle: "दाल चावल",
+  description: "India's everyday comfort plate: simple toor dal with a cumin-garlic tadka, served with steamed rice.",
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 30,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["family"],
+  ingredients: [
+    {"ingredient": "toor_dal", "quantity": 120, "unit": "g"},
+    {"ingredient": "water", "quantity": 1000, "unit": "ml", "note": "600 ml for the dal, 400 ml for the rice"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1.25, "unit": "tsp"},
+    {"ingredient": "rice", "quantity": 180, "unit": "g"},
+    {"ingredient": "ghee", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "garlic", "quantity": 4, "unit": "piece", "note": "chopped"},
+    {"ingredient": "dry_red_chili", "quantity": 2, "unit": "piece"},
+    {"ingredient": "hing", "quantity": 1, "unit": "pinch"},
+    {"ingredient": "tomato", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "red_chili_powder", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+  ],
+  steps: [
+    {"text": "Wash the toor dal and pressure-cook it with 600 ml of the water and the turmeric for 4 whistles until soft. Whisk smooth and stir in the salt.", "minutes": 18},
+    {"text": "Wash the rice and cook it with 400 ml water in a covered pot on low heat for 15 minutes.", "minutes": 15},
+    {"text": "For the tadka, heat the ghee in a small pan. Add the cumin seeds; when they sizzle, add the garlic, dry red chillies and hing and fry until the garlic is golden. Add the tomato and red chilli powder and cook 3 minutes.", "minutes": 5},
+    {"text": "Pour the tadka into the dal, simmer 2 minutes and top with the coriander leaves. Serve over the rice.", "minutes": 2},
+  ],
+  tips: [],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

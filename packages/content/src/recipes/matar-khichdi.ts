@@ -1,0 +1,41 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  cuisine: "north_indian",
+  dishType: "rice",
+  slug: "matar-khichdi",
+  emoji: "🟢",
+  title: "Matar Khichdi",
+  hindiTitle: "मटर खिचड़ी",
+  description: "A winter North Indian comfort meal: rice and moong dal cooked soft with fresh green peas, ginger and cumin, with a ghee tadka.",
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["family", "one_pot"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 120, "unit": "g"},
+    {"ingredient": "moong_dal", "quantity": 80, "unit": "g"},
+    {"ingredient": "ghee", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "hing", "quantity": 1, "unit": "pinch"},
+    {"ingredient": "ginger", "quantity": 1, "unit": "tsp", "note": "grated"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "chopped"},
+    {"ingredient": "green_peas", "quantity": 150, "unit": "g"},
+    {"ingredient": "turmeric", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 1.25, "unit": "tsp"},
+    {"ingredient": "water", "quantity": 900, "unit": "ml"},
+  ],
+  steps: [
+    {"text": "Wash the rice and moong dal together and soak for 15 minutes. Drain.", "minutes": 15},
+    {"text": "Heat the ghee in a pressure cooker on medium heat. Add the cumin seeds and hing; when they sizzle, add the ginger and green chilli and stir 30 seconds.", "minutes": 1},
+    {"text": "Add the green peas, turmeric, salt, the rice and dal and the water. Pressure-cook for 4 whistles until soft and porridge-like.", "minutes": 18},
+    {"text": "Let the pressure drop. Stir well, adding hot water if it's too thick. Serve with curd, papad and pickle."},
+  ],
+  tips: [],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

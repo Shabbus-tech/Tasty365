@@ -1,5 +1,12 @@
 # Changelog
 
+## 13 North Indian rice dishes
+
+- **New recipes (North Indian):** Lucknowi Chicken Biryani, Mughlai Chicken Biryani, Mughlai Vegetable Biryani, Delhi Chicken Biryani, Soya Chunks Biryani, Shahi Pulao, Vegetable Tehri (with an Aloo Tehri tip), Matar Khichdi, Palak Khichdi, Chole Chawal, Dal Chawal and Kadhi Chawal (Punjabi kadhi pakora).
+- **New recipe (Bengali):** Kolkata Mutton Biryani, with potato and egg.
+- **Already in the app, so not added again:** Vegetable Dum Biryani, Awadhi/Lucknowi Mutton Biryani, Kolkata Chicken Biryani, Paneer Biryani, Mushroom Biryani, Matar (Peas) Pulao, Jeera Rice, Kashmiri Pulao, Zafrani Pulao, Moong Dal Khichdi, Rajma Chawal and Punjabi Chole Biryani.
+- **Combined:** Aloo Tehri is part of Vegetable Tehri.
+
 ## 6 Karnataka rice dishes
 
 - **New recipes (Karnataka):** Bangalore Donne Chicken Biryani, Karnataka Vegetable Pulao, Karnataka Mutton Pulao, Vangi Bath, Capsicum Bath and Avarekalu Pulao.

@@ -357,6 +357,19 @@ import karnataka_mutton_pulao from './recipes/karnataka-mutton-pulao';
 import vangi_bath from './recipes/vangi-bath';
 import capsicum_bath from './recipes/capsicum-bath';
 import avarekalu_pulao from './recipes/avarekalu-pulao';
+import lucknowi_chicken_biryani from './recipes/lucknowi-chicken-biryani';
+import mughlai_chicken_biryani from './recipes/mughlai-chicken-biryani';
+import mughlai_vegetable_biryani from './recipes/mughlai-vegetable-biryani';
+import delhi_chicken_biryani from './recipes/delhi-chicken-biryani';
+import kolkata_mutton_biryani from './recipes/kolkata-mutton-biryani';
+import soya_chunks_biryani from './recipes/soya-chunks-biryani';
+import shahi_pulao from './recipes/shahi-pulao';
+import vegetable_tehri from './recipes/vegetable-tehri';
+import matar_khichdi from './recipes/matar-khichdi';
+import palak_khichdi from './recipes/palak-khichdi';
+import chole_chawal from './recipes/chole-chawal';
+import dal_chawal from './recipes/dal-chawal';
+import kadhi_chawal from './recipes/kadhi-chawal';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -710,6 +723,19 @@ const SOURCES = [
   vangi_bath,
   capsicum_bath,
   avarekalu_pulao,
+  lucknowi_chicken_biryani,
+  mughlai_chicken_biryani,
+  mughlai_vegetable_biryani,
+  delhi_chicken_biryani,
+  kolkata_mutton_biryani,
+  soya_chunks_biryani,
+  shahi_pulao,
+  vegetable_tehri,
+  matar_khichdi,
+  palak_khichdi,
+  chole_chawal,
+  dal_chawal,
+  kadhi_chawal,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */
