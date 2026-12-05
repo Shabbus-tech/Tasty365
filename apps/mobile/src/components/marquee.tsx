@@ -1,14 +1,24 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, { Easing, cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, {
+  scrollTo,
+  useAnimatedRef,
+  useAnimatedScrollHandler,
+  useFrameCallback,
+  useReducedMotion,
+  useSharedValue,
+} from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 
 /** Resume gliding this long after the user lets go. */
 const RESUME_MS = 2500;
 
 /**
- * Glides its children sideways in an endless loop (the home category circles). Touching it
- * pauses so a circle can be tapped; it resumes shortly after. With Reduce Motion or a screen
- * reader on, it is a normal swipeable row instead, and the looping copy is never announced.
+ * Glides its children sideways in an endless loop (the home category circles), and can be swiped
+ * either way. Touching or swiping pauses the glide; it resumes shortly after. The list is drawn
+ * three times and the scroll position is kept in the middle copy, so it never runs out.
+ * With Reduce Motion or a screen reader on it is a normal swipeable row, and the extra copies
+ * are never announced.
  */
 export function Marquee({
   children,
@@ -31,49 +41,77 @@ export function Marquee({
   const reduceMotion = useReducedMotion();
   const [screenReader, setScreenReader] = useState(false);
   const [width, setWidth] = useState(0);
-  const x = useSharedValue(0);
+  const ref = useAnimatedRef<Animated.ScrollView>();
+  const pos = useSharedValue(0);
+  const w = useSharedValue(0);
+  const paused = useSharedValue(true);
   const resume = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     AccessibilityInfo.isScreenReaderEnabled().then(setScreenReader).catch(() => {});
     const sub = AccessibilityInfo.addEventListener('screenReaderChanged', setScreenReader);
-    return () => sub.remove();
+    return () => {
+      sub.remove();
+      if (resume.current) clearTimeout(resume.current);
+    };
   }, []);
 
   const still = reduceMotion || screenReader;
 
-  const glide = () => {
-    if (!width) return;
-    const loopMs = (width / speed) * 1000;
-    const remaining = ((width + x.value) / width) * loopMs;
-    x.value = withTiming(-width, { duration: remaining, easing: Easing.linear }, (finished) => {
-      if (!finished) return;
-      x.value = 0;
-      x.value = withRepeat(withTiming(-width, { duration: loopMs, easing: Easing.linear }), -1);
-    });
-  };
-
-  useEffect(() => {
-    if (still || !width) return;
-    glide();
-    return () => {
-      cancelAnimation(x);
-      if (resume.current) clearTimeout(resume.current);
-    };
-    // glide reads width/speed, already listed.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [still, width, speed]);
-
-  const pause = () => {
+  const hold = () => {
     if (resume.current) clearTimeout(resume.current);
-    cancelAnimation(x);
+    paused.set(true);
   };
   const resumeLater = () => {
     if (resume.current) clearTimeout(resume.current);
-    resume.current = setTimeout(glide, RESUME_MS);
+    resume.current = setTimeout(() => {
+      paused.set(false);
+    }, RESUME_MS);
   };
 
-  const animated = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  useFrameCallback((frame) => {
+    'worklet';
+    const one = w.get();
+    if (paused.get() || !one) return;
+    let next = pos.get() + (speed * (frame.timeSincePreviousFrame ?? 16)) / 1000;
+    if (next >= 2 * one) next -= one;
+    pos.set(next);
+    scrollTo(ref, next, 0, false);
+  }, !still);
+
+  // Keep the position inside the middle copy after a swipe so there is always more to see.
+  const settle = (x: number) => {
+    'worklet';
+    const one = w.get();
+    let next = x;
+    if (one) {
+      while (next < one) next += one;
+      while (next >= 2 * one) next -= one;
+    }
+    if (next !== x) scrollTo(ref, next, 0, false);
+    pos.set(next);
+  };
+
+  const onScroll = useAnimatedScrollHandler({
+    onBeginDrag: () => {
+      paused.set(true);
+      scheduleOnRN(hold);
+    },
+    onScroll: (e) => {
+      if (paused.get()) pos.set(e.contentOffset.x);
+    },
+    onEndDrag: (e) => {
+      settle(e.contentOffset.x);
+      scheduleOnRN(resumeLater);
+    },
+    onMomentumBegin: () => {
+      scheduleOnRN(hold);
+    },
+    onMomentumEnd: (e) => {
+      settle(e.contentOffset.x);
+      scheduleOnRN(resumeLater);
+    },
+  });
 
   if (still) {
     return (
@@ -82,21 +120,44 @@ export function Marquee({
       </ScrollView>
     );
   }
-  return (
+
+  const copy = (hidden: boolean) => (
     <View
-      style={[style, { overflow: 'hidden' }]}
+      style={{ flexDirection: 'row', gap, paddingRight: gap }}
+      accessibilityElementsHidden={hidden}
+      importantForAccessibility={hidden ? 'no-hide-descendants' : 'auto'}
+      onLayout={
+        hidden
+          ? undefined
+          : (e) => {
+              const one = e.nativeEvent.layout.width;
+              if (one === width) return;
+              setWidth(one);
+              w.set(one);
+              pos.set(one); // start at the middle copy
+              ref.current?.scrollTo({ x: one, animated: false });
+              paused.set(false);
+            }
+      }>
+      {children}
+    </View>
+  );
+
+  return (
+    <Animated.ScrollView
+      ref={ref}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={style}
       accessibilityLabel={accessibilityLabel}
-      onTouchStart={pause}
+      onScroll={onScroll}
+      scrollEventThrottle={16}
+      onTouchStart={hold}
       onTouchEnd={resumeLater}
       onTouchCancel={resumeLater}>
-      <Animated.View style={[{ flexDirection: 'row', alignSelf: 'flex-start' }, animated]}>
-        <View style={{ flexDirection: 'row', gap, paddingRight: gap }} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
-          {children}
-        </View>
-        <View style={{ flexDirection: 'row', gap, paddingRight: gap }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {children}
-        </View>
-      </Animated.View>
-    </View>
+      {copy(true)}
+      {copy(false)}
+      {copy(true)}
+    </Animated.ScrollView>
   );
 }

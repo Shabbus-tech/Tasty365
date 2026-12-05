@@ -12,7 +12,7 @@
 - **Category circles (web)** now glide sideways as a marquee.
   - It pauses on hover or keyboard focus.
   - With "reduce motion" switched on, it becomes a normal scrollable row.
-  - The app does the same (`Marquee`, built on Reanimated): touching pauses it, and it resumes 2.5 s after you let go.
+  - The app does the same (`Marquee`, built on Reanimated), and you can also swipe it either way; it loops endlessly. Touching or swiping pauses it, and it resumes 2.5 s after you let go.
   - With Reduce Motion or a screen reader on, the app shows a swipeable row instead.
 - Logic is shared in `dayPart`/`indiaHour` (core) and `homeRowsFor` (content), with tests and browser tests.
 
