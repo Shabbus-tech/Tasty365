@@ -327,7 +327,7 @@ describe('home browse shortcuts', () => {
       expect(r, c.label).toBeDefined();
       expect(photoFor(c.slug), `${c.label} photo`).toBeDefined();
       const f = c.filter;
-      const filters = { mealType: f.meal, dishType: f.type, veg: f.diet, protein: f.meat };
+      const filters = { mealType: f.meal, dishType: f.type, veg: f.diet, protein: f.meat, collection: f.col };
       expect(discoverRecipes(RECIPES, filters, null).recipes.some((x) => x.slug === c.slug), c.label).toBe(true);
     }
   });
@@ -345,5 +345,6 @@ describe('home browse shortcuts', () => {
   it('builds Discover query strings', () => {
     expect(browseQuery({ meal: 'dinner', time: 30 })).toBe('meal=dinner&time=30');
     expect(browseQuery({ diet: 'non_veg', meat: 'chicken' })).toBe('diet=non_veg&meat=chicken');
+    expect(browseQuery({ col: 'hearty' })).toBe('col=hearty');
   });
 });

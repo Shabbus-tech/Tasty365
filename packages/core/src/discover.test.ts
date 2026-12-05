@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dailyPicks, discoverRecipes, localDateKey, matchesQuery } from './discover';
+import { HEARTY_MEAL, LIGHTER_MEAL, SMART_COLLECTIONS, dailyPicks, discoverRecipes, isHeartyMeal, isLighterMeal, localDateKey, matchesQuery } from './discover';
 import type { Recipe } from './recipe';
 
 const r = (slug: string, o: Partial<Recipe> = {}): Recipe =>
@@ -36,6 +36,27 @@ describe('search', () => {
     expect(matchesQuery(all[0]!, 'मसूर')).toBe(true);
     expect(matchesQuery(all[0]!, 'lentils dal')).toBe(true);
     expect(matchesQuery(all[0]!, 'lentils paneer')).toBe(false);
+  });
+});
+
+describe('calorie-based collections', () => {
+  const n = (kcal: number, protein: number, fibre: number, dishType: Recipe['dishType'] = 'main') =>
+    r('x', { dishType, nutrition: { perServing: { kcal, protein, fibre } } } as unknown as Partial<Recipe>);
+  it('lighter meals: modest calories with protein and fibre, never a side dish', () => {
+    expect(isLighterMeal(n(LIGHTER_MEAL.maxKcal, 12, 4))).toBe(true);
+    expect(isLighterMeal(n(LIGHTER_MEAL.maxKcal + 1, 12, 4))).toBe(false);
+    expect(isLighterMeal(n(250, 11.9, 8))).toBe(false); // too little protein
+    expect(isLighterMeal(n(250, 20, 3.9))).toBe(false); // too little fibre
+    expect(isLighterMeal(n(250, 20, 8, 'side'))).toBe(false);
+  });
+  it('hearty meals: more energy per serving with protein', () => {
+    expect(isHeartyMeal(n(HEARTY_MEAL.minKcal, 15, 0))).toBe(true);
+    expect(isHeartyMeal(n(HEARTY_MEAL.minKcal - 1, 30, 5))).toBe(false);
+    expect(isHeartyMeal(n(700, 14.9, 5))).toBe(false); // calories alone are not enough
+    expect(isHeartyMeal(n(300, 20, 8))).toBe(false);
+  });
+  it('never makes weight-loss or weight-gain claims', () => {
+    for (const c of Object.values(SMART_COLLECTIONS)) expect(`${c.label} ${c.hint}`).not.toMatch(/weight|slim|fat loss|burn/i);
   });
 });
 

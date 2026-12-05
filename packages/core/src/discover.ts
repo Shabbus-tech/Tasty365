@@ -9,6 +9,22 @@ export const isVegDiet = (d: RecipeDiet) => d === 'vegan' || d === 'vegetarian';
  * Practical collections, defined only from recipe data (time, difficulty, tags, cost band).
  * Shared by Discover, Explore and the apps.
  */
+/** Thresholds for the calorie-based collections (per serving). */
+export const LIGHTER_MEAL = { maxKcal: 400, minProtein: 12, minFibre: 4 } as const;
+export const HEARTY_MEAL = { minKcal: 450, minProtein: 15 } as const;
+
+/** Filling but lighter: modest calories with real protein and fibre. Side dishes don't count as a meal. */
+export function isLighterMeal(r: Recipe): boolean {
+  const n = r.nutrition.perServing;
+  return r.dishType !== 'side' && n.kcal <= LIGHTER_MEAL.maxKcal && n.protein >= LIGHTER_MEAL.minProtein && n.fibre >= LIGHTER_MEAL.minFibre;
+}
+
+/** More energy per serving, with protein, for people who want to eat more. */
+export function isHeartyMeal(r: Recipe): boolean {
+  const n = r.nutrition.perServing;
+  return n.kcal >= HEARTY_MEAL.minKcal && n.protein >= HEARTY_MEAL.minProtein;
+}
+
 export const SMART_COLLECTIONS = {
   quick_easy: { label: 'Quick & easy', hint: 'Easy recipes ready in 30 minutes or less', match: (r: Recipe) => r.difficulty === 'easy' && r.totalMinutes <= 30 },
   one_pot: { label: 'One-pot', hint: 'Cooked in a single pot or pan', match: (r: Recipe) => r.lifestyle.includes('one_pot') },
@@ -16,6 +32,18 @@ export const SMART_COLLECTIONS = {
   beginner: { label: 'Beginner-friendly', hint: 'Easy, few steps, short ingredient list', match: (r: Recipe) => r.difficulty === 'easy' && r.steps.length <= 4 && r.ingredients.filter((l) => !l.optional).length <= 10 },
   meal_prep: { label: 'Meal prep', hint: 'Keeps well — cook once, eat twice', match: (r: Recipe) => r.lifestyle.includes('meal_prep') },
   tiffin: { label: 'Tiffin-friendly', hint: 'Packs well for lunch boxes', match: (r: Recipe) => r.lifestyle.includes('tiffin') },
+  // Calorie-based collections use published per-serving thresholds on derived nutrition only.
+  // They describe the food, never an outcome: no "weight loss" or "weight gain" claims (AI_RULES §9).
+  lighter: {
+    label: 'Lighter meals',
+    hint: `Up to ${LIGHTER_MEAL.maxKcal} kcal a serving, with at least ${LIGHTER_MEAL.minProtein} g protein and ${LIGHTER_MEAL.minFibre} g fibre`,
+    match: (r: Recipe) => isLighterMeal(r),
+  },
+  hearty: {
+    label: 'Hearty meals',
+    hint: `At least ${HEARTY_MEAL.minKcal} kcal a serving, with at least ${HEARTY_MEAL.minProtein} g protein`,
+    match: (r: Recipe) => isHeartyMeal(r),
+  },
 } as const satisfies Record<string, { label: string; hint: string; match: (r: Recipe) => boolean }>;
 export type SmartCollection = keyof typeof SMART_COLLECTIONS;
 export const SMART_COLLECTION_KEYS = Object.keys(SMART_COLLECTIONS) as SmartCollection[];

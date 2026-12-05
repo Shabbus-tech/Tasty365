@@ -1,5 +1,17 @@
 # Changelog
 
+## Lighter and Hearty meal collections (+11 hearty recipes)
+
+- **Two new collections** in Discover (Filters → Collections), as home-page rows and as category circles, on web and app:
+  - **Lighter meals**: up to 400 kcal a serving, with at least 12 g protein and 4 g fibre. Side dishes are excluded. 36 recipes.
+  - **Hearty meals**: at least 450 kcal a serving, with at least 15 g protein. 16 recipes.
+- The rules (`isLighterMeal` and `isHeartyMeal` in `core/discover.ts`) use derived nutrition only, and their thresholds are shown on the collection chip.
+- Per AI_RULES §9 they describe the food, not an outcome: no "weight loss" or "weight gain" wording (D30). A test enforces this.
+- **11 new recipes** (266 in total), drafts:
+  - Rajma Chawal Bowl, Paneer Paratha, Peanut Butter Banana Oat Shake, Dry Fruit Oats Porridge, Soya Chunks Pulao.
+  - Chicken Tikka Rice Bowl, Tofu Peanut Noodles, Chickpea Quinoa Power Bowl.
+  - Egg Kathi Roll, Chicken Kathi Roll, Keema Pav.
+
 ## Breakfasts, millet rotis, South Indian curries and more (29 recipes)
 
 - **29 new original recipes** (255 in total), all drafts awaiting review.

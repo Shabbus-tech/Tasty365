@@ -26,7 +26,7 @@ test("plan meals, change servings, remove, fill the week and share with the cook
   await page.getByRole("button", { name: "Add lunch on Thu 3 Dec" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
-  await dialog.getByRole("button", { name: /Rajma/ }).click();
+  await dialog.getByRole("button", { name: /Rajma \d+ min/ }).click();
   await expect.poll(() => sb.plan).toEqual([expect.objectContaining({ plan_date: "2026-12-03", meal_type: "lunch", recipe_slug: "rajma", servings: 4 })]);
 
   const thursday = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: /Thursday 3 Dec/ }) });
@@ -54,7 +54,7 @@ test("the recipe picker never offers unsuitable recipes", async ({ page }) => {
   await signIn(page, "/planner");
   await page.getByRole("button", { name: "Add dinner on Fri 4 Dec" }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("button", { name: /Rajma/ })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: /Rajma \d+ min/ })).toBeVisible();
   await expect(dialog.getByRole("button", { name: /Chicken/ })).toHaveCount(0);
   await expect(dialog.getByText(/hidden based on your diet/)).toBeVisible();
 });

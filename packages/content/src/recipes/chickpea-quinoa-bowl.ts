@@ -1,0 +1,43 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "chickpea-quinoa-bowl",
+  emoji: "🥗",
+  title: "Chickpea Quinoa Power Bowl",
+  hindiTitle: "छोले क्विनोआ बाउल",
+  description: "Quinoa, spiced roasted chickpeas, sweet potato and greens with a lemon-tahini dressing. A big plant-based bowl.",
+  cuisine: "mediterranean",
+  dishType: "main",
+  mealTypes: ["lunch", "dinner"],
+  servings: 2,
+  prepMinutes: 15,
+  cookMinutes: 30,
+  difficulty: "easy",
+  costBand: "medium",
+  lifestyle: ["meal_prep"],
+  ingredients: [
+    {"ingredient": "quinoa", "quantity": 100, "unit": "g", "note": "rinsed"},
+    {"ingredient": "water", "quantity": 220, "unit": "ml"},
+    {"ingredient": "canned_chickpeas", "quantity": 240, "unit": "g", "note": "drained"},
+    {"ingredient": "sweet_potato", "quantity": 1, "unit": "piece", "note": "cubed"},
+    {"ingredient": "olive_oil", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "paprika", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp", "note": "ground"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "spinach", "quantity": 60, "unit": "g"},
+    {"ingredient": "cucumber", "quantity": 0.5, "unit": "piece", "note": "diced"},
+    {"ingredient": "tahini", "quantity": 2, "unit": "tbsp"},
+    {"ingredient": "lemon_juice", "quantity": 20, "unit": "ml"},
+    {"ingredient": "garlic", "quantity": 1, "unit": "piece", "note": "grated"},
+  ],
+  steps: [
+    {"text": "Simmer the quinoa in the water, covered, until absorbed. Fluff and rest.", "minutes": 15},
+    {"text": "Toss the chickpeas and sweet potato with the oil, paprika, cumin and half the salt. Roast at 220°C or air-fry until crisp and tender.", "minutes": 25},
+    {"text": "Whisk the tahini, lemon, garlic, remaining salt and a few spoons of water into a pourable dressing.", "minutes": 2},
+    {"text": "Build bowls with spinach, quinoa, chickpeas, sweet potato and cucumber, and drizzle with the dressing."},
+  ],
+  tips: ["Keeps for 3 days; store the dressing separately."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "paneer-paratha",
+  emoji: "🫓",
+  title: "Paneer Paratha",
+  hindiTitle: "पनीर पराठा",
+  description: "Whole wheat parathas stuffed with spiced crumbled paneer, onion and coriander, cooked with a little ghee and served with curd.",
+  cuisine: "punjabi",
+  dishType: "breakfast",
+  mealTypes: ["breakfast", "lunch"],
+  servings: 3,
+  prepMinutes: 25,
+  cookMinutes: 20,
+  difficulty: "medium",
+  costBand: "medium",
+  lifestyle: ["family", "tiffin"],
+  ingredients: [
+    {"ingredient": "wheat_flour", "quantity": 200, "unit": "g"},
+    {"ingredient": "water", "quantity": 120, "unit": "ml", "note": "as needed"},
+    {"ingredient": "paneer", "quantity": 200, "unit": "g", "note": "grated"},
+    {"ingredient": "onion", "quantity": 0.5, "unit": "piece", "note": "very finely chopped"},
+    {"ingredient": "green_chili", "quantity": 1, "unit": "piece", "note": "finely chopped"},
+    {"ingredient": "coriander_leaves", "quantity": 3, "unit": "tbsp", "note": "chopped"},
+    {"ingredient": "cumin_seeds", "quantity": 0.5, "unit": "tsp", "note": "roasted and crushed"},
+    {"ingredient": "garam_masala", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "red_chili_powder", "quantity": 0.25, "unit": "tsp"},
+    {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
+    {"ingredient": "ghee", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "curd", "quantity": 150, "unit": "g", "note": "to serve"},
+  ],
+  steps: [
+    {"text": "Knead the flour with a pinch of salt and the water into a soft dough. Rest 15 minutes.", "minutes": 15},
+    {"text": "Mix the paneer, onion, chilli, coriander, spices and remaining salt.", "minutes": 3},
+    {"text": "Divide the dough into 6 balls. Roll each into a small round, place a portion of filling in the centre, gather the edges, seal and roll out gently.", "minutes": 10},
+    {"text": "Cook on a hot tawa, turning, until spotted on both sides. Brush lightly with ghee and press until golden. Serve with curd.", "minutes": 18},
+  ],
+  tips: ["Squeeze any water out of the onion so the filling does not tear the dough."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

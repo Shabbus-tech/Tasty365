@@ -260,6 +260,17 @@ import sprouts_usal from './recipes/sprouts-usal';
 import roasted_makhana from './recipes/roasted-makhana';
 import kala_chana_chaat from './recipes/kala-chana-chaat';
 import bombay_veg_sandwich from './recipes/bombay-veg-sandwich';
+import rajma_chawal_bowl from './recipes/rajma-chawal-bowl';
+import paneer_paratha from './recipes/paneer-paratha';
+import peanut_butter_banana_shake from './recipes/peanut-butter-banana-shake';
+import dry_fruit_oats_porridge from './recipes/dry-fruit-oats-porridge';
+import egg_kathi_roll from './recipes/egg-kathi-roll';
+import chicken_kathi_roll from './recipes/chicken-kathi-roll';
+import soya_chunks_pulao from './recipes/soya-chunks-pulao';
+import chicken_tikka_rice_bowl from './recipes/chicken-tikka-rice-bowl';
+import keema_pav from './recipes/keema-pav';
+import tofu_peanut_noodles from './recipes/tofu-peanut-noodles';
+import chickpea_quinoa_bowl from './recipes/chickpea-quinoa-bowl';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -516,6 +527,17 @@ const SOURCES = [
   roasted_makhana,
   kala_chana_chaat,
   bombay_veg_sandwich,
+  rajma_chawal_bowl,
+  paneer_paratha,
+  peanut_butter_banana_shake,
+  dry_fruit_oats_porridge,
+  egg_kathi_roll,
+  chicken_kathi_roll,
+  soya_chunks_pulao,
+  chicken_tikka_rice_bowl,
+  keema_pav,
+  tofu_peanut_noodles,
+  chickpea_quinoa_bowl,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */
