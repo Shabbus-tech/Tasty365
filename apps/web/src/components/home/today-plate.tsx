@@ -77,7 +77,7 @@ export function TodayPlate() {
 
   return (
     <div className="space-y-8">
-      <article className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-center md:gap-10" aria-labelledby="plate-title">
+      <article className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[1.25fr_1fr] md:items-center md:gap-10" aria-labelledby="plate-title">
         <Link href={`/recipes/${r.slug}`} tabIndex={-1} aria-hidden className="group block overflow-hidden rounded-3xl">
           <Photo recipe={r} sizes="(min-width: 768px) 640px, 100vw" className="aspect-[4/3] transition-transform duration-700 group-hover:scale-[1.02]" />
         </Link>
@@ -131,7 +131,7 @@ export function TodayPlate() {
       {alternatives.length > 0 && (
         <div className="space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-text-subtle">Or try</h3>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
             {alternatives.slice(0, 2).map(({ slot, recipe, reasons }) => (
               <li key={slot} className="flex items-center gap-4 rounded-2xl p-2 pr-3 ring-1 ring-border transition-colors hover:bg-surface-muted">
                 <Photo recipe={recipe} sizes="96px" className="h-20 w-20 shrink-0 rounded-xl md:h-24 md:w-24" />

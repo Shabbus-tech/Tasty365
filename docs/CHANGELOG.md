@@ -1,5 +1,13 @@
 # Changelog
 
+## 14 Telangana rice dishes; phone layout fix
+
+- **New recipes (Telangana):**
+  - Biryanis: Hyderabadi Mutton Dum, Hyderabadi Veg Dum, Hyderabadi Egg, Hyderabadi Prawn, Kacchi Chicken, Pakki Mutton, Double Masala Chicken and Talawa Gosht.
+  - Rice dishes: Bagara Rice (also called Bagara Khana), Hyderabadi Tahari, Mirchi Ka Salan with Rice, Khichdi with Khatta, Til Rice and Hyderabadi Zafrani Pulao.
+- **Not added, because they already exist:** Hyderabadi Chicken Dum Biryani, Kheema Biryani and Jeera Rice.
+- **Fix:** on phones, a long recipe name in "Today's plate" made the home page scroll sideways and pushed part of the bottom navigation off-screen. Long names now shorten with "…". A test checks that phone pages never scroll sideways.
+
 ## Cook step by step, with ingredient pictures (web and app)
 
 - **Ingredient pictures:** every ingredient now has a picture (an emoji tile) in the ingredient list, the step chips and cooking mode. All 177 catalogue ingredients are covered, and a test keeps it that way (`ingredient-emoji.ts` in content).

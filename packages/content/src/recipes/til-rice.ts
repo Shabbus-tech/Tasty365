@@ -1,0 +1,42 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "til-rice",
+  emoji: "⚪",
+  title: "Til Rice (Nuvvula Annam)",
+  hindiTitle: "నువ్వుల అన్నం",
+  description: "Telangana sesame rice: rice tossed with a freshly roasted sesame, dal and red-chilli powder and a crunchy tadka. Nutty, simple and great for lunch boxes.",
+  servings: 3,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  cuisine: "telangana",
+  dishType: "rice",
+  mealTypes: ["lunch"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml"},
+    {"ingredient": "sesame_seeds", "quantity": 3, "unit": "tbsp"},
+    {"ingredient": "urad_dal", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "dry_red_chili", "quantity": 4, "unit": "piece"},
+    {"ingredient": "sesame_oil", "quantity": 1.5, "unit": "tbsp"},
+    {"ingredient": "mustard_seeds", "quantity": 0.5, "unit": "tsp"},
+    {"ingredient": "chana_dal", "quantity": 1, "unit": "tbsp"},
+    {"ingredient": "peanuts", "quantity": 25, "unit": "g"},
+    {"ingredient": "curry_leaves", "quantity": 2, "unit": "piece"},
+    {"ingredient": "hing", "quantity": 1, "unit": "pinch"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+  ],
+  steps: [
+    {"text": "Wash the rice and cook it with the water in a covered pot on low heat for 15 minutes. Spread it on a plate to cool.", "minutes": 15},
+    {"text": "Dry-roast the sesame seeds in a pan on low heat for 2–3 minutes until they pop and turn golden. Remove. Roast the urad dal and 2 of the dry red chillies for 3 minutes. Cool and grind everything to a coarse powder.", "minutes": 7},
+    {"text": "Heat the sesame oil in a pan on medium heat. Add the mustard seeds; when they crackle, add the chana dal, peanuts and the other 2 dry red chillies and fry for 2 minutes until golden.", "minutes": 3},
+    {"text": "Add the curry leaves and hing for 10 seconds. Add the cooled rice, the sesame powder and salt and mix gently until evenly coated.", "minutes": 2},
+  ],
+  tips: ["Roast sesame seeds on low heat — they turn bitter if they burn."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

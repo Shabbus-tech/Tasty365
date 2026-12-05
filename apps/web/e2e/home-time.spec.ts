@@ -46,3 +46,13 @@ test("category circles glide as a marquee and stay usable", async ({ page }) => 
   await nav.getByRole("link", { name: "Chicken" }).click();
   await expect(page).toHaveURL(/diet=non_veg&meat=chicken/);
 });
+
+test("phone pages never scroll sideways, even with long recipe names @phone", async ({ page }) => {
+  await mockSupabase(page);
+  for (const path of ["/", "/discover", "/recipes/kodi-pulao", "/recipes/kodi-pulao/cook"]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const [scroll, width] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(scroll, path).toBeLessThanOrEqual(width);
+  }
+});

@@ -303,6 +303,20 @@ import andhra_mutton_pulao from './recipes/andhra-mutton-pulao';
 import nimmakaya_pulihora from './recipes/nimmakaya-pulihora';
 import andhra_tomato_rice from './recipes/andhra-tomato-rice';
 import karam_podi_annam from './recipes/karam-podi-annam';
+import hyderabadi_mutton_dum_biryani from './recipes/hyderabadi-mutton-dum-biryani';
+import hyderabadi_veg_dum_biryani from './recipes/hyderabadi-veg-dum-biryani';
+import hyderabadi_egg_biryani from './recipes/hyderabadi-egg-biryani';
+import hyderabadi_prawn_biryani from './recipes/hyderabadi-prawn-biryani';
+import kacchi_chicken_biryani from './recipes/kacchi-chicken-biryani';
+import pakki_mutton_biryani from './recipes/pakki-mutton-biryani';
+import bagara_rice from './recipes/bagara-rice';
+import hyderabadi_tahari from './recipes/hyderabadi-tahari';
+import double_masala_chicken_biryani from './recipes/double-masala-chicken-biryani';
+import talawa_gosht_biryani from './recipes/talawa-gosht-biryani';
+import mirchi_ka_salan_rice from './recipes/mirchi-ka-salan-rice';
+import khichdi_khatta from './recipes/khichdi-khatta';
+import til_rice from './recipes/til-rice';
+import hyderabadi_zafrani_pulao from './recipes/hyderabadi-zafrani-pulao';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -602,6 +616,20 @@ const SOURCES = [
   nimmakaya_pulihora,
   andhra_tomato_rice,
   karam_podi_annam,
+  hyderabadi_mutton_dum_biryani,
+  hyderabadi_veg_dum_biryani,
+  hyderabadi_egg_biryani,
+  hyderabadi_prawn_biryani,
+  kacchi_chicken_biryani,
+  pakki_mutton_biryani,
+  bagara_rice,
+  hyderabadi_tahari,
+  double_masala_chicken_biryani,
+  talawa_gosht_biryani,
+  mirchi_ka_salan_rice,
+  khichdi_khatta,
+  til_rice,
+  hyderabadi_zafrani_pulao,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */
