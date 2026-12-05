@@ -13,6 +13,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aloo_paratha_served_with_daal,_curd_and_achar.jpg"
     },
+    "anda-paratha": {
+      "author": "Sd Raihan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mughlai_Paratha.jpg"
+    },
     "andhra-tomato-pappu": {
       "author": "CNEcija12345",
       "license": "CC BY-SA 4.0",
@@ -267,6 +273,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prawn_Malai_Curry.jpg"
+    },
+    "chocolate-peanut-butter-smoothie": {
+      "author": "Sonia Goyal Jaipur",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_Smoothie_Recipe_By_Sonia_Goyal.jpg"
     },
     "clear-vegetable-soup": {
       "author": "Tasty365",
@@ -534,6 +546,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tasty_Mango_lassi_picture.JPG"
     },
+    "masala-dalia": {
+      "author": "SaroPrakash",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Half_wheat_veg_upma.jpg"
+    },
     "masala-oats": {
       "author": "Dr. Raju Kasambe",
       "license": "CC BY-SA 4.0",
@@ -693,6 +711,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batido_de_pi%C3%B1a.jpg"
     },
+    "pomegranate-berry-smoothie": {
+      "author": "Miansari66",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_Fresh.JPG"
+    },
     "potato-leek-soup": {
       "author": "Tasty365",
       "license": "Tasty365 Vegan Soup Cookbook",
@@ -727,6 +751,12 @@
       "license": "Tasty365 Vegan Soup Cookbook",
       "own": true
     },
+    "pumpkin-spice-smoothie": {
+      "author": "joefoodie",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pumpkin_Milkshake_3.jpg"
+    },
     "quinoa-salad": {
       "author": "Geoff Peters from Vancouver, BC, Canada",
       "license": "CC BY 2.0",
@@ -743,6 +773,12 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rajmamasala.jpg"
+    },
+    "rava-appe": {
+      "author": "Nkb 21",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Picture_of_Paniyaram_at_Sree_Annapoorna,_R.S_Puram.jpg"
     },
     "rava-idli": {
       "author": "Upendra Kanda",
@@ -847,6 +883,12 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thalipit.JPG"
     },
+    "tofu-berry-protein-smoothie": {
+      "author": "Ryan Snyder",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blueberry_Cacao_Coconut_Smoothie_(12912829224).jpg"
+    },
     "tofu-scramble": {
       "author": "Bart Everson",
       "license": "CC BY 2.0",
@@ -921,6 +963,12 @@
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Waldorfsalat.jpg"
+    },
+    "watermelon-mint-smoothie": {
+      "author": "Yelderberry",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Watermelon_juice_2026-08-08_1.jpeg"
     },
     "white-bean-rosemary-soup": {
       "author": "Tasty365",

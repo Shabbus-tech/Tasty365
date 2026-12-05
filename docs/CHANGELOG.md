@@ -1,5 +1,12 @@
 # Changelog
 
+## More recipe photos
+
+- **8 new credited Wikimedia Commons photos**:
+  - Breakfasts: Rava Appe, Anda Paratha (Mughlai paratha) and Masala Dalia (broken-wheat upma).
+  - Smoothies: Chocolate Peanut Butter, Watermelon Mint, Pomegranate Berry, Tofu Berry Protein and Pumpkin Spice.
+- **Still without a photo**: Egg Veggie Muffins, Date and Almond Smoothie and Apple Cinnamon Oat Smoothie. No freely licensed photo matched them closely enough, so they keep the emoji placeholder.
+
 ## New look: stage 2 (remaining web pages and the phone app)
 
 - **Phone app redesign** to match the website (decision D29):
