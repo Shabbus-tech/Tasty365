@@ -15,7 +15,7 @@ These rules apply to all code, content and AI features. They are not optional.
 
 ## Health claims
 8. Health tags must come from measurable rules (e.g. "high protein" = protein ≥ a defined threshold per serving), defined in code with tests.
-9. No diagnosis, treatment or outcome claims ("cures", "heals", "for diabetes", "weight loss"). The product gives general cooking guidance, not medical advice. Keep within FSSAI and ASCI guidance on health claims.
+9. No diagnosis, treatment or outcome claims ("cures", "heals", "for diabetes", "weight loss"). The product gives general cooking guidance, not medical advice. Keep within FSSAI and ASCI guidance on health claims. A user may name their own aim at sign-up ("Lose weight", "Gain weight"); the app then matches recipes by published nutrition rules and describes the food ("Lighter meal: 320 kcal, 15 g protein"), never promising a result. Recipe titles, tags, collections and reasons never use weight wording (tested). No calorie targets.
 10. Do not collect sensitive health data unless a feature genuinely needs it, and then only with explicit consent (DPDP Act 2023).
 
 ## AI integration

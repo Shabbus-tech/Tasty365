@@ -19,6 +19,10 @@ import {
   CUISINES,
   DEFAULT_PROFILE,
   EQUIPMENT_LABELS,
+  FOOD_FOCUS_HINTS,
+  FOOD_FOCUS_LABELS,
+  FOOD_FOCUS_NOTE,
+  FOOD_FOCUSES,
   GOAL_HINTS,
   GOAL_LABELS,
   GOALS,
@@ -298,12 +302,25 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
       )}
 
       {step.key === "goals" && (
-        <div className="space-y-3">
-          <p className="text-text-muted">Choose what matters most to you. These preferences will help personalise your daily recipes.</p>
-          <div role="group" aria-label="Goals" className="grid gap-3 sm:grid-cols-2">
-            {GOALS.map((g) => (
-              <Choice key={g} multi selected={draft.goals.includes(g)} onToggle={() => set({ goals: toggle(draft.goals, g) })} label={GOAL_LABELS[g]} hint={GOAL_HINTS[g]} />
-            ))}
+        <div className="space-y-8">
+          <fieldset className="space-y-3">
+            <legend className="font-semibold">What are you mainly looking for?</legend>
+            <p className="text-sm text-text-muted">We&rsquo;ll put matching recipes first in your daily picks and meal plans. You can change this any time.</p>
+            <div role="group" aria-label="Main focus" className="grid gap-3 sm:grid-cols-2">
+              {FOOD_FOCUSES.map((f) => (
+                <Choice key={f} selected={draft.foodFocus === f} onToggle={() => set({ foodFocus: draft.foodFocus === f ? null : f })} label={FOOD_FOCUS_LABELS[f]} hint={FOOD_FOCUS_HINTS[f]} />
+              ))}
+            </div>
+            {(draft.foodFocus === "lose_weight" || draft.foodFocus === "gain_weight") && <p className="text-xs text-text-muted">{FOOD_FOCUS_NOTE}</p>}
+          </fieldset>
+          <div className="space-y-3">
+            <p className="font-semibold">Anything else that matters to you?</p>
+            <p className="text-sm text-text-muted">Optional. Choose as many as you like.</p>
+            <div role="group" aria-label="Goals" className="grid gap-3 sm:grid-cols-2">
+              {GOALS.map((g) => (
+                <Choice key={g} multi selected={draft.goals.includes(g)} onToggle={() => set({ goals: toggle(draft.goals, g) })} label={GOAL_LABELS[g]} hint={GOAL_HINTS[g]} />
+              ))}
+            </div>
           </div>
         </div>
       )}

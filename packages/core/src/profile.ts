@@ -6,6 +6,7 @@ import {
   COOKING_SKILLS,
   COOKING_TIME_PREFERENCES,
   CUISINES,
+  FOOD_FOCUSES,
   GOALS,
   KITCHEN_EQUIPMENT,
   SPICE_LEVELS,
@@ -31,6 +32,8 @@ export const profileSchema = z
     /** Cuisines the user would rather not see in their picks (never hidden from search). */
     avoidCuisines: z.array(z.enum(CUISINES)).transform(unique),
     goals: z.array(z.enum(GOALS)).transform(unique),
+    /** Main food focus from sign-up (null = not answered). */
+    foodFocus: z.enum(FOOD_FOCUSES).nullable(),
     allergies: z.array(z.enum(ALLERGENS)).transform(unique),
     customAllergies: freeTextList(20),
     dislikedIngredients: freeTextList(50),
@@ -59,6 +62,7 @@ export const DEFAULT_PROFILE: Profile = {
   cuisines: [],
   avoidCuisines: [],
   goals: [],
+  foodFocus: null,
   allergies: [],
   customAllergies: [],
   dislikedIngredients: [],
@@ -76,7 +80,7 @@ export const ONBOARDING_STEPS = [
   { key: 'diet', title: 'How do you eat?', fields: ['diet'] },
   { key: 'allergies', title: 'Any food allergies?', fields: ['allergies', 'customAllergies', 'allergyDataConsent'] },
   { key: 'cuisines', title: 'Which cuisines do you love?', fields: ['cuisines', 'avoidCuisines'] },
-  { key: 'goals', title: 'What would you like to focus on?', fields: ['goals'] },
+  { key: 'goals', title: 'What would you like to focus on?', fields: ['foodFocus', 'goals'] },
   {
     key: 'household',
     title: 'Your kitchen',
@@ -106,6 +110,7 @@ export interface ProfileRow {
   cuisines: string[];
   avoid_cuisines: string[];
   goals: string[];
+  food_focus?: string | null;
   allergies: string[];
   custom_allergies: string[];
   disliked_ingredients: string[];
@@ -144,6 +149,7 @@ export function profileFromRow(row: ProfileRow): Profile {
     cuisines: keep(CUISINES, row.cuisines),
     avoidCuisines: keep(CUISINES, row.avoid_cuisines ?? []),
     goals: keep(GOALS, row.goals),
+    foodFocus: pickOrNull(FOOD_FOCUSES, row.food_focus),
     allergies: keep(ALLERGENS, row.allergies),
     customAllergies: row.custom_allergies,
     dislikedIngredients: row.disliked_ingredients,
@@ -173,6 +179,7 @@ export function profileToUpdate(
     cuisines: p.cuisines,
     avoid_cuisines: p.avoidCuisines.filter((c) => !p.cuisines.includes(c)),
     goals: p.goals,
+    food_focus: p.foodFocus,
     allergies: consentAt ? p.allergies : [],
     custom_allergies: consentAt ? p.customAllergies : [],
     disliked_ingredients: p.dislikedIngredients,

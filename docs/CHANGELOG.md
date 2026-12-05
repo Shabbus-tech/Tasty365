@@ -1,5 +1,21 @@
 # Changelog
 
+## Main food focus at sign-up: lose weight, gain weight, eat healthy, tasty food
+
+- **Sign-up** (the "What would you like to focus on?" step, web and app) now starts with **What are you mainly looking for?**:
+  - The options are Lose weight, Gain weight, Eat healthy and Tasty food.
+  - It's optional and can be changed later; the profile shows it.
+  - Choosing a weight option shows a short not-medical-advice note.
+- **Picks follow it**: today's plate, daily picks and the planner's *Fill empty slots* rank matching recipes first, and "Why this recipe?" explains each pick.
+  - Lose weight → Lighter meals, e.g. "Lighter meal: 320 kcal, 15 g protein".
+  - Gain weight → Hearty meals.
+  - Eat healthy → Balanced and high-fibre recipes.
+  - Tasty food → comfort favourites.
+  - Safety filters (diet, allergies) still come first, and nothing is hidden.
+- **Database**: migration `20261205000000_food_focus.sql` adds the nullable `profiles.food_focus` column. **Apply it in Supabase (SQL Editor) to start saving the answer.** Until then, sign-up still saves everything else.
+- **Fix**: the planner's *Fill empty slots* now waits until the plan has loaded. Before, tapping it too early could show the upgrade screen to Premium users (web and app).
+- Decision D31; AI_RULES §9 clarified. Tests cover the rules and check that no reason uses weight wording.
+
 ## Lighter and Hearty meal collections (+11 hearty recipes)
 
 - **Two new collections** in Discover (Filters → Collections), as home-page rows and as category circles, on web and app:

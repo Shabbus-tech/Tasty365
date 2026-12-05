@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CONTACT_TOPICS } from './contact';
-import { ALLERGENS, BUDGET_BANDS, COOKING_SKILLS, COOKING_TIME_PREFERENCES, CUISINES, GOALS, KITCHEN_EQUIPMENT, MEAL_TYPES, SPICE_LEVELS, USER_DIETS } from './vocabulary';
+import { ALLERGENS, BUDGET_BANDS, COOKING_SKILLS, COOKING_TIME_PREFERENCES, CUISINES, FOOD_FOCUSES, GOALS, KITCHEN_EQUIPMENT, MEAL_TYPES, SPICE_LEVELS, USER_DIETS } from './vocabulary';
 
 // The database CHECK constraints must accept exactly the values the apps can send.
 const dir = join(__dirname, '../../../supabase/migrations');
@@ -22,6 +22,7 @@ describe('vocabulary matches database constraints', () => {
     ['cuisines', CUISINES],
     ['avoid_cuisines', CUISINES],
     ['goals', GOALS],
+    ['food_focus', FOOD_FOCUSES],
     ['allergies', ALLERGENS],
     ['cooking_time', COOKING_TIME_PREFERENCES],
     ['budget', BUDGET_BANDS],

@@ -128,3 +128,27 @@ describe('completeEmailLink', () => {
     expect((await completeEmailLink(c({ message: 'Token has expired or is invalid' }), 'abc-123-def')).ok).toBe(false);
   });
 });
+
+import { DEFAULT_PROFILE } from '@tasty365/core';
+import { saveMyProfile } from './profile';
+describe('saveMyProfile', () => {
+  const run = async (row: Record<string, unknown>) => {
+    const update = vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }) });
+    const select = { eq: () => ({ maybeSingle: () => Promise.resolve({ data: row, error: null }) }) };
+    const client = {
+      auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } } }) },
+      from: () => ({ select: () => select, update }),
+    } as unknown as SupabaseClient;
+    expect(await saveMyProfile(client, { ...DEFAULT_PROFILE, foodFocus: 'gain_weight' }, { completeOnboarding: true })).toEqual({ ok: true });
+    return update.mock.calls[0]![0] as Record<string, unknown>;
+  };
+  const base = { id: 'u1', allergy_data_consent_at: null, onboarding_completed_at: null };
+  it('saves the main food focus', async () => {
+    expect((await run({ ...base, food_focus: null })).food_focus).toBe('gain_weight');
+  });
+  it('still saves everything else before the food-focus migration is applied', async () => {
+    const u = await run(base);
+    expect('food_focus' in u).toBe(false);
+    expect(u.onboarding_completed_at).toBeTruthy();
+  });
+});

@@ -31,6 +31,9 @@ export async function saveMyProfile(
     existingCompletedAt: existing.onboarding_completed_at,
     completeOnboarding: opts.completeOnboarding,
   });
+  // Until migration 20261205000000 is applied the row has no food_focus column; skip it
+  // rather than failing the whole save (the answer is simply not stored yet).
+  if (!('food_focus' in existing)) delete (update as Partial<typeof update>).food_focus;
   const { error } = await client.from('profiles').update(update).eq('id', existing.id);
   return error ? { ok: false, error: friendlyDataError(error, 'Could not save your preferences. Please try again.') } : { ok: true };
 }

@@ -5,6 +5,7 @@ import type {
   CookingTimePreference,
   Cuisine,
   Goal,
+  FoodFocus,
   MealType,
   UserDiet,
   NonVegProtein,
@@ -81,6 +82,25 @@ export const GOAL_LABELS: Record<Goal, string> = {
   meal_planning: 'Plan my meals',
   general_wellness: 'General wellness',
 };
+
+export const FOOD_FOCUS_LABELS: Record<FoodFocus, string> = {
+  lose_weight: 'Lose weight',
+  gain_weight: 'Gain weight',
+  healthy: 'Eat healthy',
+  tasty: 'Tasty food',
+};
+
+/** What each focus changes in the user's picks (describes the food, never an outcome). */
+export const FOOD_FOCUS_HINTS: Record<FoodFocus, string> = {
+  lose_weight: 'We’ll suggest lighter meals: up to 400 kcal a serving, with protein and fibre to keep you full.',
+  gain_weight: 'We’ll suggest hearty meals: 450 kcal or more a serving, with plenty of protein.',
+  healthy: 'We’ll suggest balanced, nutrient-rich everyday meals.',
+  tasty: 'We’ll suggest comfort favourites: curries, biryanis, parathas and street-style snacks.',
+};
+
+/** Shown under the focus choices: general guidance only (AI_RULES §9). */
+export const FOOD_FOCUS_NOTE =
+  'General cooking guidance, not medical advice. If you are pregnant, under 18 or have a health condition, check with a doctor or dietitian before changing how much you eat.';
 
 /** One-line descriptions for the goals step (general guidance, no medical claims). */
 export const GOAL_HINTS: Record<Goal, string> = {

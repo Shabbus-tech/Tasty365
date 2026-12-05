@@ -17,6 +17,10 @@ import {
   CUISINES,
   DEFAULT_PROFILE,
   EQUIPMENT_LABELS,
+  FOOD_FOCUS_HINTS,
+  FOOD_FOCUS_LABELS,
+  FOOD_FOCUS_NOTE,
+  FOOD_FOCUSES,
   GOAL_HINTS,
   GOAL_LABELS,
   GOALS,
@@ -258,7 +262,16 @@ export default function OnboardingScreen() {
 
       {step.key === 'goals' && (
         <View style={styles.list}>
-          <Text style={type.muted}>Choose what matters most to you. These preferences will help personalise your daily recipes.</Text>
+          <Text style={type.title}>What are you mainly looking for?</Text>
+          <Text style={type.muted}>We’ll put matching recipes first in your daily picks and meal plans. You can change this any time.</Text>
+          <View accessibilityRole="radiogroup" accessibilityLabel="Main focus" style={styles.list}>
+            {FOOD_FOCUSES.map((f) => (
+              <Choice key={f} selected={draft.foodFocus === f} onPress={() => set({ foodFocus: draft.foodFocus === f ? null : f })} label={FOOD_FOCUS_LABELS[f]} hint={FOOD_FOCUS_HINTS[f]} />
+            ))}
+          </View>
+          {draft.foodFocus === 'lose_weight' || draft.foodFocus === 'gain_weight' ? <Text style={type.small}>{FOOD_FOCUS_NOTE}</Text> : null}
+          <Text style={[type.title, { marginTop: spacing.lg }]}>Anything else that matters to you?</Text>
+          <Text style={type.muted}>Optional. Choose as many as you like.</Text>
           {GOALS.map((g) => (
             <Choice key={g} multi selected={draft.goals.includes(g)} onPress={() => set({ goals: toggle(draft.goals, g) })} label={GOAL_LABELS[g]} hint={GOAL_HINTS[g]} />
           ))}

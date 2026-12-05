@@ -106,6 +106,13 @@ export const GOALS = [
 ] as const;
 export type Goal = (typeof GOALS)[number];
 
+/**
+ * The user's main food focus, asked first at sign-up. It is the user's own aim; recipes
+ * are matched by published nutrition rules and never promise an outcome (AI_RULES §9).
+ */
+export const FOOD_FOCUSES = ['lose_weight', 'gain_weight', 'healthy', 'tasty'] as const;
+export type FoodFocus = (typeof FOOD_FOCUSES)[number];
+
 /** Kind of dish, for browsing (e.g. a "Salads" collection). */
 export const DISH_TYPES = ['salad', 'soup', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry', 'smoothie'] as const;
 export type DishType = (typeof DISH_TYPES)[number];

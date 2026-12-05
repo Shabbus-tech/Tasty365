@@ -31,6 +31,26 @@ describe('scoreRecipe rules', () => {
     expect(top(recipes, ctx({ goals: ['higher_protein'] }))).toBe('protein');
     expect(scoreRecipe(recipes[1]!, ctx({ goals: ['higher_protein'] }), DAY).reasons[0]).toBe('High protein, for your goal');
   });
+  it('follows the main food focus from sign-up, by published nutrition rules', () => {
+    const nut = (kcal: number, protein: number, fibre: number) => ({ nutrition: { perServing: { kcal, protein, fibre } } }) as unknown as Partial<Recipe>;
+    const light = r('light', { ...nut(320, 15, 6) });
+    const hearty = r('hearty', { ...nut(560, 25, 6) });
+    const plain = r('plain', { ...nut(300, 6, 2) });
+    const comfort = r('comfort', { ...nut(300, 6, 2), dishType: 'curry' });
+    const balanced = r('balanced', { ...nut(300, 6, 2), healthTags: ['balanced'] });
+    const all = [plain, light, hearty, comfort, balanced];
+    expect(top(all, ctx({ foodFocus: 'lose_weight' }))).toBe('light');
+    expect(scoreRecipe(light, ctx({ foodFocus: 'lose_weight' }), DAY).reasons[0]).toBe('Lighter meal: 320 kcal, 15 g protein');
+    expect(top(all, ctx({ foodFocus: 'gain_weight' }))).toBe('hearty');
+    expect(scoreRecipe(hearty, ctx({ foodFocus: 'gain_weight' }), DAY).reasons[0]).toBe('Hearty meal: 560 kcal, 25 g protein');
+    expect(top(all, ctx({ foodFocus: 'healthy' }))).toBe('balanced');
+    expect(top(all, ctx({ foodFocus: 'tasty' }))).toBe('comfort');
+  });
+  it('never words a reason as a weight outcome', () => {
+    const recipes = [r('a', { nutrition: { perServing: { kcal: 320, protein: 15, fibre: 6 } } } as unknown as Partial<Recipe>), r('b', { dishType: 'curry', nutrition: { perServing: { kcal: 600, protein: 30, fibre: 6 } } } as unknown as Partial<Recipe>)];
+    for (const foodFocus of ['lose_weight', 'gain_weight', 'healthy', 'tasty'] as const)
+      for (const x of recipes) for (const reason of scoreRecipe(x, ctx({ foodFocus }), DAY).reasons) expect(reason).not.toMatch(/weight|slim|burn/i);
+  });
   it('respects cooking time', () => {
     const recipes = [r('slow', { totalMinutes: 70 }), r('quick', { totalMinutes: 12 })];
     expect(top(recipes, ctx({ cookingTime: 'under_15' }))).toBe('quick');

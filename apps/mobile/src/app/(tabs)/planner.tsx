@@ -64,7 +64,7 @@ function Planner() {
   const [busy, setBusy] = useState(false);
   const [lang, setLang] = useState<MenuLanguageCode>('en');
   const [moving, setMoving] = useState<{ entry: PlanEntry; date: string; meal: MealType } | null>(null);
-  const { entitlement } = useEntitlement();
+  const { entitlement, loading: entitlementLoading } = useEntitlement();
   const dates = weekDates(week.start);
   const selected = dates.includes(day) ? day : dates[0]!;
 
@@ -212,7 +212,7 @@ function Planner() {
                 })}
             </Card>
           ))}
-          <Button title="✨ Fill empty slots" variant="secondary" disabled={busy || fill.length === 0} onPress={fillWeek} />
+          <Button title="✨ Fill empty slots" variant="secondary" disabled={busy || entitlementLoading || fill.length === 0} onPress={fillWeek} />
           <Button title="🛒 Grocery list" variant="secondary" onPress={() => router.navigate('/grocery')} />
           <Text style={type.label}>Menu language for your cook</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>

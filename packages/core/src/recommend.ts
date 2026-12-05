@@ -1,4 +1,4 @@
-import { isVegDiet } from './discover';
+import { LIGHTER_MEAL, isHeartyMeal, isLighterMeal, isVegDiet } from './discover';
 import { checkSuitability, type UserConstraints } from './diet';
 import { missingEquipment } from './kitchen';
 import { CUISINE_LABELS } from './labels';
@@ -7,7 +7,7 @@ import { HEALTH_TAG_RULES } from './nutrition';
 import { addDays, weekDates, type PlanEntryInput } from './planner';
 import { toUserConstraints, type Profile } from './profile';
 import type { Recipe } from './recipe';
-import type { Goal, HealthTag, MealType } from './vocabulary';
+import type { FoodFocus, Goal, HealthTag, MealType } from './vocabulary';
 
 /**
  * Personal recommendation engine (blueprint §6). Deterministic and explainable:
@@ -58,6 +58,41 @@ const GOAL_TAGS: Partial<Record<Goal, { tag: HealthTag; weight: number }[]>> = {
   ],
 };
 
+/** Classic comfort dishes for the "Tasty food" focus: curries, rice dishes, parathas, rolls and street snacks. */
+export function isComfortFavourite(r: Recipe): boolean {
+  if (r.dishType === 'curry' || r.dishType === 'rice' || r.dishType === 'snack') return true;
+  return /paratha|kathi|pav|biryani|tikka|makhani|chole|rajma|bhurji|thepla/i.test(r.title);
+}
+
+/**
+ * The main food focus from sign-up is the strongest preference after safety. It lifts
+ * recipes by published nutrition rules (see SMART_COLLECTIONS) and never hides any.
+ */
+function focusScore(f: FoodFocus, r: Recipe, add: (w: number, text?: string) => void) {
+  const n = r.nutrition.perServing;
+  switch (f) {
+    case 'lose_weight':
+      if (isLighterMeal(r)) add(4, `Lighter meal: ${n.kcal} kcal, ${Math.round(n.protein)} g protein`);
+      else if (n.kcal <= LIGHTER_MEAL.maxKcal) add(1);
+      else if (n.kcal > 550) add(-3);
+      return;
+    case 'gain_weight':
+      if (isHeartyMeal(r)) add(4, `Hearty meal: ${n.kcal} kcal, ${Math.round(n.protein)} g protein`);
+      else if (n.kcal >= 380 && n.protein >= 12) add(1.5);
+      else if (n.kcal < 250) add(-3);
+      return;
+    case 'healthy':
+      if (r.healthTags.includes('balanced')) add(2.5, 'Balanced meal');
+      if (r.healthTags.includes('high_fibre')) add(1);
+      if (r.healthTags.includes('lower_saturated_fat')) add(0.5);
+      if (r.hasAddedSugar) add(-1);
+      return;
+    case 'tasty':
+      if (isComfortFavourite(r)) add(3, 'A comfort-food favourite');
+      return;
+  }
+}
+
 const TIME_LIMIT = { under_15: 15, under_30: 30, under_60: 60, any: Infinity } as const;
 
 function daysBetween(a: string, b: string): number {
@@ -80,9 +115,11 @@ export function scoreRecipe(recipe: Recipe, ctx: RecommendationContext, dateKey:
     if (text && weight > 0) reasons.push({ text, weight });
   };
 
-  // Priority (after the hard safety filter): dislikes > goals > cuisine > equipment >
+  // Priority (after the hard safety filter): dislikes > food focus > goals > cuisine > equipment >
   // skill > time > budget. Weights decrease in that order. Spice level only adds tips.
   if (matchingTerms(recipe.ingredients, p.dislikedIngredients).length > 0) add(-10);
+
+  if (p.foodFocus) focusScore(p.foodFocus, recipe, add);
 
   for (const g of p.goals) {
     for (const m of GOAL_TAGS[g] ?? []) if (recipe.healthTags.includes(m.tag)) add(m.weight, `${HEALTH_TAG_RULES[m.tag].label}, for your goal`);

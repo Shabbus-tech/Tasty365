@@ -84,6 +84,16 @@ do $$ begin
   assert (select kitchen_equipment from public.profiles) = array['pressure_cooker', 'air_fryer'], 'equipment saved';
 end $$;
 update public.profiles set cooking_skill = null, spice_level = null, kitchen_equipment = '{}';
+-- Main food focus (migration 20261205000000).
+update public.profiles set food_focus = 'lose_weight';
+do $$ begin
+  assert (select food_focus from public.profiles) = 'lose_weight', 'food focus saved';
+end $$;
+do $$ begin
+  update public.profiles set food_focus = 'starve';
+  raise exception 'FAIL: unknown food focus should be rejected';
+exception when check_violation then null; end $$;
+update public.profiles set food_focus = null;
 update public.profiles set avoid_cuisines = array['mexican', 'korean'];
 do $$ begin
   assert (select avoid_cuisines from public.profiles) = array['mexican', 'korean'], 'cuisines to avoid saved';

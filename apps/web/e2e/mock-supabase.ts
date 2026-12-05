@@ -18,7 +18,7 @@ export async function mockSupabase(
   const state = {
     profile: {
       id: uid, display_name: null, diet: null, cuisines: [], goals: [], allergies: [], custom_allergies: [], disliked_ingredients: [],
-      cooking_time: null, budget: null, household_size: null, allergy_data_consent_at: null, onboarding_completed_at: null,
+      cooking_time: null, budget: null, household_size: null, food_focus: null, allergy_data_consent_at: null, onboarding_completed_at: null,
       created_at: "", updated_at: "", ...opts.profile,
     } as ProfileRow,
     saved: [] as string[],

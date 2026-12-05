@@ -42,5 +42,6 @@ it to unlock features); no write grants, so it can only be changed from the dash
 `profiles.cooking_skill` (`beginner|intermediate|advanced`, nullable), `profiles.kitchen_equipment`
 (text[] of `gas_stove, induction, microwave, oven, air_fryer, pressure_cooker, mixer_grinder,
 rice_cooker`, default `{}`), `profiles.spice_level` (`mild|medium|spicy|very_spicy`, nullable).
+`profiles.food_focus` (`lose_weight|gain_weight|healthy|tasty`, nullable; migration `20261205000000_food_focus.sql`): the main focus asked at sign-up, used only to rank picks.
 Null/empty means "not answered". `allergies` now also accepts `mustard`; `cuisines` and `goals`
 accept the new values. All sync-tested against `packages/core/src/vocabulary.ts`.

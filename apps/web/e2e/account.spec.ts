@@ -176,6 +176,8 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
   await page.getByRole("button", { name: "Continue" }).click();
 
   await expect(page.getByRole("heading", { name: "What would you like to focus on?" })).toBeVisible();
+  await page.getByRole("radio", { name: /Gain weight/ }).click();
+  await expect(page.getByText(/check with a doctor or dietitian/)).toBeVisible();
   await page.getByRole("checkbox", { name: /Eat more fibre/ }).click();
   await page.getByRole("checkbox", { name: /Reduce added sugar/ }).click();
   await page.getByRole("button", { name: "Continue" }).click();
@@ -205,6 +207,7 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
     custom_allergies: ["coconut"],
     cuisines: ["korean", "goan"],
     goals: ["more_fibre", "less_added_sugar"],
+    food_focus: "gain_weight",
     household_size: 1,
     cooking_time: "under_15",
     budget: "low",
@@ -217,6 +220,7 @@ test("onboarding: allergy chips, cuisine search, goals and optional kitchen ques
 
   // Preferences show on the profile, and a recipe reflects them.
   await page.goto("/profile");
+  await expect(page.getByText("Gain weight")).toBeVisible();
   await expect(page.getByText("Pressure cooker, Gas stove").or(page.getByText("Pressure cooker and Gas stove"))).toBeVisible();
   await page.goto("/recipes/tandoori-chicken");
   await expect(page.getByText(/This recipe needs an oven, which isn’t in your kitchen list/)).toBeVisible();

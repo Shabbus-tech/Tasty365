@@ -12,6 +12,7 @@ import {
   COOKING_TIME_LABELS,
   CUISINE_LABELS,
   EQUIPMENT_LABELS,
+  FOOD_FOCUS_LABELS,
   GOAL_LABELS,
   SPICE_LABELS,
   USER_DIET_LABELS,
@@ -111,6 +112,8 @@ function SignedIn({ email, profileRow }: { email: string; profileRow: Parameters
             <dd>{list(p.cuisines.map((c) => CUISINE_LABELS[c]))}</dd>
             <dt className="text-text-muted">Cuisines to skip</dt>
             <dd>{p.avoidCuisines.length ? list(p.avoidCuisines.map((c) => CUISINE_LABELS[c])) : "None"}</dd>
+            <dt className="text-text-muted">Main focus</dt>
+            <dd>{p.foodFocus ? FOOD_FOCUS_LABELS[p.foodFocus] : "Not set"}</dd>
             <dt className="text-text-muted">Goals</dt>
             <dd>{list(p.goals.map((g) => GOAL_LABELS[g]))}</dd>
             <dt className="text-text-muted">Household</dt>

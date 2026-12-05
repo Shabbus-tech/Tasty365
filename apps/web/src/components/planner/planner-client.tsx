@@ -73,7 +73,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
   const [moving, setMoving] = useState<PlanEntry | null>(null);
   const [lang, setLang] = useMenuLanguage();
   const [busy, setBusy] = useState(false);
-  const { entitlement } = useEntitlement();
+  const { entitlement, loading: entitlementLoading } = useEntitlement();
   const [paywall, setPaywall] = useState<PaywallReason | null>(null);
 
   const reload = useCallback(async () => {
@@ -124,7 +124,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
           <WeekNav week={week} />
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" disabled={busy || fill.length === 0} onClick={fillWeek}>
+          <Button variant="secondary" disabled={busy || entitlementLoading || fill.length === 0} onClick={fillWeek}>
             <Sparkles size={18} aria-hidden /> Fill empty slots
           </Button>
           <Link href={`/grocery${week.query}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border hover:bg-surface-muted">
