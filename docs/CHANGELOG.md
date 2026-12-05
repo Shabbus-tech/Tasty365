@@ -1,5 +1,10 @@
 # Changelog
 
+## Photos for 24 rice dishes
+
+- **24 more recipe photos**, all openly licensed Wikimedia Commons photos, cropped to 800×600 and credited on each recipe page: Andhra Chicken, Mutton and Vegetable Biryani, Andhra Mutton Pulao, Andhra Tomato Rice, Avakaya Chicken Biryani, Bagara Rice, Bhuna Khichuri, Boneless Chicken Dum Biryani, Chicken Pot Biryani, Double Masala Chicken Biryani, Guntur Chicken Biryani, Gutti Vankaya Biryani, Hyderabadi Egg, Mutton Dum, Prawn and Veg Dum Biryani, Hyderabadi Zafrani Pulao, Kacchi Chicken Biryani, Kaju Biryani, Kaju Pulao, Kobbari Annam, Kodi Pulao and Kothimeera Annam.
+- Dishes without a photo that clearly shows them keep the emoji picture. More photos to come.
+
 ## 8 Bengali rice dishes
 
 - **New recipes (Bengali):** Basanti Pulao, Gobindobhog Ghee Pulao with Peas, Kolkata Egg Biryani, Bhoger Khichuri, Bhuna Khichuri, Bengali Fish Pulao (Machher Pulao), Chingri Pulao and Bengali Fried Rice.
