@@ -330,11 +330,25 @@ export function refreshPick(
   return { ...pinned, [slot]: [...history, pick.recipe.slug] };
 }
 
+/** Current hour (0–23) in India, where the app's day starts and ends. */
+export const indiaHour = (now: Date = new Date()): number =>
+  Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata' }).format(now)) % 24;
+
+export type DayPart = 'morning' | 'midday' | 'evening' | 'night';
+
+/** Part of the day for an hour (0–23, India time): morning 4–10, midday 11–15, evening 16–18, night 19–3. */
+export function dayPart(hour: number): DayPart {
+  if (hour >= 4 && hour < 11) return 'morning';
+  if (hour >= 11 && hour < 16) return 'midday';
+  if (hour >= 16 && hour < 19) return 'evening';
+  return 'night';
+}
+
 /**
  * Today's Plate: which pick is the hero. Breakfast before 11 am; otherwise the main
  * matching the user's diet (non-veg first for non-vegetarians), then the rest.
  */
 export function plateOrder(hour: number, diet?: ReturnType<typeof primaryDiet> | null): PickSlot[] {
   const mains: PickSlot[] = diet === 'non_vegetarian' || diet === 'pescatarian' ? ['nonVeg', 'veg'] : ['veg', 'nonVeg'];
-  return hour < 11 ? ['breakfast', ...mains] : [...mains, 'breakfast'];
+  return dayPart(hour) === 'morning' ? ['breakfast', ...mains] : [...mains, 'breakfast'];
 }

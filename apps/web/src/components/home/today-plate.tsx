@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChefHat, Clock, RefreshCw, Users } from "lucide-react";
 import { photoFor } from "@tasty365/content";
-import { DIET_LABELS, HEALTH_TAG_RULES, balanceScore, plateOrder, type PickSlot, type Recipe } from "@tasty365/core";
+import { DIET_LABELS, HEALTH_TAG_RULES, balanceScore, indiaHour, plateOrder, type PickSlot, type Recipe } from "@tasty365/core";
 import { SaveButton } from "@/components/recipe/save-button";
 import { VegMark } from "@/components/recipe/veg-mark";
 import { useTodayPicks } from "@/lib/recommendations";
@@ -14,7 +14,6 @@ const LABELS: Record<PickSlot, string> = { veg: "Veg pick", nonVeg: "Non-veg pic
 const DIFFICULTY: Record<Recipe["difficulty"], string> = { easy: "Easy", medium: "Medium", hard: "Takes effort" };
 
 /** Current hour in India time (picks follow the India date, whatever the device clock zone). */
-const indiaHour = () => Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()));
 
 interface Pick {
   slot: PickSlot;

@@ -12,7 +12,8 @@ export default defineConfig({
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
-  use: { baseURL: `http://localhost:${PORT}`, trace: "off" },
+  // Reduced motion keeps the home marquee still so tests can click circles (home-time.spec opts back in).
+  use: { baseURL: `http://localhost:${PORT}`, trace: "off", reducedMotion: "reduce" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "phone", use: { ...devices["Pixel 7"] }, grep: /@phone/ },

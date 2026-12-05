@@ -551,4 +551,4 @@ export const getRecipe = (slug: string): Recipe | undefined => BY_SLUG.get(slug)
 
 export { INGREDIENTS, NUTRITION_SOURCE_NOTE } from './catalogue';
 export { ALLOWED_PHOTO_LICENSES, PHOTO_SLUGS, photoCredit, photoFor, type RecipePhoto } from './photos';
-export { BROWSE_CATEGORIES, HOME_ROWS, browseQuery, pickRecipes, type BrowseFilter, type HomeRow } from './browse';
+export { BROWSE_CATEGORIES, HOME_ROWS, browseQuery, homeRowsFor, pickRecipes, type BrowseFilter, type HomeRow } from './browse';

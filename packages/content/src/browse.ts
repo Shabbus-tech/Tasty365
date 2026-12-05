@@ -1,4 +1,4 @@
-import { SMART_COLLECTIONS, type DishType, type HealthTag, type MealType, type NonVegProtein, type Recipe, type SmartCollection } from '@tasty365/core';
+import { SMART_COLLECTIONS, dayPart, type DayPart, type DishType, type HealthTag, type MealType, type NonVegProtein, type Recipe, type SmartCollection } from '@tasty365/core';
 import { photoFor } from './photos';
 
 /**
@@ -30,10 +30,41 @@ export const HOME_ROWS: readonly HomeRow[] = [
   { id: 'row-protein', title: 'High in protein', subtitle: 'Dal, paneer, eggs, chicken and more', filter: { tag: 'high_protein' }, match: (r) => r.healthTags.includes('high_protein') },
   { id: 'row-lighter', title: 'Lighter meals', subtitle: 'Filling, with protein and fibre, up to 400 kcal', filter: { col: 'lighter' }, match: SMART_COLLECTIONS.lighter.match },
   { id: 'row-hearty', title: 'Hearty meals', subtitle: 'More energy and protein in every serving', filter: { col: 'hearty' }, match: SMART_COLLECTIONS.hearty.match },
-  { id: 'row-breakfast', title: 'Good morning', subtitle: 'Idli, parathas, oats and eggs', filter: { meal: 'breakfast' }, match: (r) => r.dishType === 'breakfast' },
+  { id: 'row-breakfast', title: 'Breakfast ideas', subtitle: 'Idli, parathas, oats and eggs', filter: { meal: 'breakfast' }, match: (r) => r.dishType === 'breakfast' },
   { id: 'row-smoothies', title: 'Smoothies', subtitle: 'Blended fruit, no added sugar', filter: { type: 'smoothie' }, match: (r) => r.dishType === 'smoothie' },
   { id: 'row-soups', title: 'Bowls of comfort', subtitle: 'Soups for every diet', filter: { type: 'soup' }, match: (r) => r.dishType === 'soup' },
+  { id: 'row-lunch', title: 'For lunch', subtitle: 'Dal, rice, curries and bowls', filter: { meal: 'lunch' }, match: (r) => r.mealTypes.includes('lunch') && r.dishType !== 'side' && r.dishType !== 'smoothie' },
+  { id: 'row-snacks', title: 'Evening snacks', subtitle: 'Chaat, makhana, sundal and more', filter: { meal: 'snack' }, match: (r) => r.mealTypes.includes('snack') },
 ];
+
+type RowId = (typeof HOME_ROWS)[number]['id'];
+
+/** Home row order for each part of the India day: what you'd cook next comes first. */
+const ROW_ORDER: Record<DayPart, readonly string[]> = {
+  morning: ['row-breakfast', 'row-smoothies', 'row-lunch', 'row-quick', 'row-protein', 'row-lighter', 'row-hearty', 'row-soups', 'row-snacks'],
+  midday: ['row-lunch', 'row-protein', 'row-lighter', 'row-quick', 'row-hearty', 'row-soups', 'row-snacks', 'row-smoothies', 'row-breakfast'],
+  evening: ['row-snacks', 'row-quick', 'row-soups', 'row-protein', 'row-lighter', 'row-hearty', 'row-lunch', 'row-smoothies', 'row-breakfast'],
+  night: ['row-quick', 'row-soups', 'row-lighter', 'row-protein', 'row-hearty', 'row-snacks', 'row-lunch', 'row-breakfast', 'row-smoothies'],
+};
+
+const MORNING_TITLES: Partial<Record<RowId, Pick<HomeRow, 'title' | 'subtitle'>>> = {
+  'row-breakfast': { title: 'Good morning: breakfast', subtitle: 'Idli, poha, parathas, oats and eggs' },
+  'row-smoothies': { title: 'Morning smoothies', subtitle: 'Blended fruit, no added sugar' },
+};
+
+/**
+ * Home rows for an hour of the India day (0–23). Mornings lead with breakfast and smoothies,
+ * then lunch and dinner ideas; later in the day lunch, snacks or dinner come first.
+ */
+export function homeRowsFor(hour: number): HomeRow[] {
+  const part = dayPart(hour);
+  const byId = new Map(HOME_ROWS.map((r) => [r.id, r]));
+  return ROW_ORDER[part].map((id) => {
+    const row = byId.get(id)!;
+    const retitle = part === 'morning' ? MORNING_TITLES[id] : undefined;
+    return retitle ? { ...row, ...retitle } : row;
+  });
+}
 
 /** Round photo shortcuts into Discover; `slug` is the recipe whose photo illustrates the category. */
 export const BROWSE_CATEGORIES: readonly { label: string; slug: string; filter: BrowseFilter }[] = [

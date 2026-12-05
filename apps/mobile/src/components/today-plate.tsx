@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { DIET_LABELS, HEALTH_TAG_RULES, balanceScore, plateOrder, type PickSlot, type Recipe } from '@tasty365/core';
+import { DIET_LABELS, HEALTH_TAG_RULES, balanceScore, indiaHour, plateOrder, type PickSlot, type Recipe } from '@tasty365/core';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { RecipePhoto } from '@/components/recipe/recipe-photo';
 import { VegMark } from '@/components/recipe/veg-mark';
@@ -11,7 +11,6 @@ import { colors, radius, spacing, type } from '@/theme';
 
 const LABELS: Record<PickSlot, string> = { veg: 'Veg pick', nonVeg: 'Non-veg pick', breakfast: 'Breakfast' };
 const DIFFICULTY: Record<Recipe['difficulty'], string> = { easy: 'Easy', medium: 'Medium', hard: 'Takes effort' };
-const indiaHour = () => Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kolkata' }).format(new Date()));
 
 /** The signature daily recipe: one hero pick with a reason, plus two alternatives (same logic as the website). */
 export function TodayPlate() {

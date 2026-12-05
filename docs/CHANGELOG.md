@@ -1,5 +1,20 @@
 # Changelog
 
+## Home page follows the time of day; category circles glide
+
+- **Home rows are ordered by the time in India** (web and app):
+  - Morning (4–11 am): *Good morning: breakfast*, *Morning smoothies*, then *For lunch* and *Quick weeknight dinners*.
+  - Midday: lunch first.
+  - Evening (4–7 pm): *Evening snacks* first.
+  - Night: dinner first.
+  - Today's plate already leads with a breakfast pick in the morning.
+  - Two new rows: *For lunch* and *Evening snacks*.
+- **Category circles (web)** now glide sideways as a marquee.
+  - It pauses on hover or keyboard focus.
+  - With "reduce motion" switched on, it becomes a normal scrollable row.
+  - In the app they still scroll by swiping.
+- Logic is shared in `dayPart`/`indiaHour` (core) and `homeRowsFor` (content), with tests and browser tests.
+
 ## Choose several diets and focuses at sign-up; "All cuisines"
 
 - **How do you eat?** (web and app) is now multi-select. For example, tick *Non-vegetarian* and *Vegetarian* to see both. *No preference* stands alone and clears the other choices.

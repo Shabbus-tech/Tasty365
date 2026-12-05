@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SEASONS, brand, localDateKey, profileFromRow, seasonFor, upcomingFestivals } from '@tasty365/core';
-import { BROWSE_CATEGORIES, HOME_ROWS, RECIPES, getRecipe, pickRecipes, type HomeRow } from '@tasty365/content';
+import { SEASONS, brand, indiaHour, localDateKey, profileFromRow, seasonFor, upcomingFestivals } from '@tasty365/core';
+import { BROWSE_CATEGORIES, RECIPES, getRecipe, homeRowsFor, pickRecipes, type HomeRow } from '@tasty365/content';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { RecipePhoto } from '@/components/recipe/recipe-photo';
 import { Screen } from '@/components/screen';
@@ -10,7 +10,6 @@ import { useAccount } from '@/lib/account';
 import { openDiscover } from '@/lib/discover-link';
 import { colors, radius, spacing, type } from '@/theme';
 
-const ROWS = HOME_ROWS.map((row) => ({ ...row, recipes: pickRecipes(RECIPES, row.match) }));
 const PLANNER_PHOTO = getRecipe('vegetable-khichdi');
 
 export default function HomeScreen() {
@@ -20,7 +19,8 @@ export default function HomeScreen() {
   const greeting = returning ? `Welcome back${name ? `, ${name}` : ''}` : 'Namaste';
   const todayKey = localDateKey(new Date());
   const next = upcomingFestivals(todayKey, 45)[0];
-  const [first, second, ...rest] = ROWS;
+  // Rows follow the India day: breakfast and smoothies in the morning, then lunch, snacks, dinner.
+  const [first, second, ...rest] = homeRowsFor(indiaHour()).map((row) => ({ ...row, recipes: pickRecipes(RECIPES, row.match) }));
 
   return (
     <Screen>

@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, Refrigerator, Search, Sparkles } from "lucide-react";
-import { HOME_ROWS, RECIPES, browseQuery, pickRecipes } from "@tasty365/content";
+import { RECIPES } from "@tasty365/content";
 import { Greeting } from "@/components/greeting";
 import { CategoryBubbles } from "@/components/home/category-bubbles";
 import { ComingUp } from "@/components/home/coming-up";
-import { RecipeRow } from "@/components/home/recipe-row";
+import { HomeRows } from "@/components/home/home-rows";
 import { TodayPlate } from "@/components/home/today-plate";
 
 const SHORTCUTS = [
@@ -16,7 +16,6 @@ const SHORTCUTS = [
 ];
 
 export default function HomePage() {
-  const [first, second, ...rest] = HOME_ROWS.map(({ match, filter, ...row }) => ({ ...row, href: `/discover?${browseQuery(filter)}`, recipes: pickRecipes(RECIPES, match) }));
   return (
     <div className="space-y-14 md:space-y-20">
       <section className="space-y-6 pt-2 md:pt-6">
@@ -47,8 +46,7 @@ export default function HomePage() {
         <TodayPlate />
       </section>
 
-      <RecipeRow {...first!} />
-      <RecipeRow {...second!} />
+      <HomeRows part="top" />
 
       <section aria-labelledby="planner-feature">
         <Link href="/planner" className="group relative block overflow-hidden rounded-3xl">
@@ -65,7 +63,7 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {rest.map((row) => <RecipeRow key={row.id} {...row} />)}
+      <HomeRows part="rest" />
 
       <section aria-labelledby="festive" className="space-y-5">
         <h2 id="festive" className="font-display text-2xl text-text md:text-[28px]">Seasons &amp; festivals</h2>

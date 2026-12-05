@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { FESTIVALS, SEASONS, checkSuitability, cookWith, discoverRecipes, festivalRecipes, isVegDiet, journeySummary, noOnionGarlic, seasonalRecipes, type Season } from '@tasty365/core';
-import { ALLOWED_PHOTO_LICENSES, BROWSE_CATEGORIES, HOME_ROWS, INGREDIENTS, PHOTO_SLUGS, RECIPES, browseQuery, getRecipe, photoCredit, photoFor, pickRecipes } from './index';
+import { ALLOWED_PHOTO_LICENSES, BROWSE_CATEGORIES, HOME_ROWS, INGREDIENTS, homeRowsFor, PHOTO_SLUGS, RECIPES, browseQuery, getRecipe, photoCredit, photoFor, pickRecipes } from './index';
 
 describe('ingredient catalogue', () => {
   it('maps every ingredient with nutrition to a USDA record', () => {
@@ -118,7 +118,7 @@ describe('grocery list from real recipes', () => {
 import { DEFAULT_PROFILE, personalPicks, planSuggestions } from '@tasty365/core';
 describe('recommendations with real recipes', () => {
   const ctx = {
-    profile: { ...DEFAULT_PROFILE, diet: 'vegetarian' as const, cuisines: ['gujarati' as const], goals: ['higher_protein' as const], cookingTime: 'under_30' as const },
+    profile: { ...DEFAULT_PROFILE, diets: ['vegetarian' as const], cuisines: ['gujarati' as const], goals: ['higher_protein' as const], cookingTime: 'under_30' as const },
     history: [],
     saved: new Set<string>(),
     planned: [],
@@ -340,6 +340,15 @@ describe('home browse shortcuts', () => {
       const firstUnphotographed = picked.findIndex((r) => !photoFor(r.slug));
       if (firstUnphotographed >= 0) expect(picked.slice(firstUnphotographed).every((r) => !photoFor(r.slug))).toBe(true);
     }
+  });
+
+  it('orders home rows by the time of day, using every row once', () => {
+    for (const hour of [0, 6, 13, 17, 21]) expect(homeRowsFor(hour).map((r) => r.id).sort()).toEqual(HOME_ROWS.map((r) => r.id).sort());
+    expect(homeRowsFor(7).slice(0, 4).map((r) => r.title)).toEqual(['Good morning: breakfast', 'Morning smoothies', 'For lunch', 'Quick weeknight dinners']);
+    expect(homeRowsFor(13)[0]!.id).toBe('row-lunch');
+    expect(homeRowsFor(17)[0]!.id).toBe('row-snacks');
+    expect(homeRowsFor(21)[0]!.id).toBe('row-quick');
+    expect(homeRowsFor(21).find((r) => r.id === 'row-smoothies')!.title).toBe('Smoothies');
   });
 
   it('builds Discover query strings', () => {

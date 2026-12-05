@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_PROFILE, type Profile } from './profile';
 import type { Recipe } from './recipe';
-import { personalPicks, planSuggestions, plateOrder, rankRecipes, scoreRecipe, type RecommendationContext } from './recommend';
+import { dayPart, indiaHour, personalPicks, planSuggestions, plateOrder, rankRecipes, scoreRecipe, type RecommendationContext } from './recommend';
 
 const r = (slug: string, o: Partial<Recipe> = {}): Recipe =>
   ({
@@ -215,5 +215,13 @@ describe('cuisines to avoid and Today\'s Plate', () => {
     expect(plateOrder(13, 'vegetarian')[0]).toBe('veg');
     expect(plateOrder(19, 'non_vegetarian')[0]).toBe('nonVeg');
     expect(plateOrder(19, null)).toEqual(['veg', 'nonVeg', 'breakfast']);
+    expect(plateOrder(2, 'vegetarian')[0]).toBe('veg');
+  });
+});
+
+describe('dayPart', () => {
+  it('splits the India day into morning, midday, evening and night', () => {
+    expect(indiaHour(new Date('2026-12-05T02:00:00Z'))).toBe(7); // 07:30 IST
+    expect([3, 4, 10, 11, 15, 16, 18, 19, 23].map(dayPart)).toEqual(['night', 'morning', 'morning', 'midday', 'midday', 'evening', 'evening', 'night', 'night']);
   });
 });
