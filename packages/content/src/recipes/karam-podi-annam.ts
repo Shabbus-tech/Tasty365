@@ -1,0 +1,40 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: "karam-podi-annam",
+  emoji: "🌶️",
+  title: "Karam Podi Annam",
+  hindiTitle: "కారం పొడి అన్నం",
+  description: "Hot rice mixed with Andhra karam podi — a roasted dal, garlic and red-chilli powder — and a spoon of ghee. Simple, quick and very Andhra.",
+  cuisine: "andhra",
+  dishType: "rice",
+  mealTypes: ["lunch", "dinner"],
+  servings: 3,
+  prepMinutes: 5,
+  cookMinutes: 20,
+  difficulty: "easy",
+  costBand: "low",
+  lifestyle: ["tiffin"],
+  ingredients: [
+    {"ingredient": "rice", "quantity": 200, "unit": "g"},
+    {"ingredient": "water", "quantity": 450, "unit": "ml"},
+    {"ingredient": "chana_dal", "quantity": 2, "unit": "tbsp"},
+    {"ingredient": "urad_dal", "quantity": 2, "unit": "tbsp"},
+    {"ingredient": "dry_red_chili", "quantity": 8, "unit": "piece"},
+    {"ingredient": "cumin_seeds", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "garlic", "quantity": 5, "unit": "piece"},
+    {"ingredient": "curry_leaves", "quantity": 2, "unit": "piece"},
+    {"ingredient": "salt", "quantity": 1, "unit": "tsp"},
+    {"ingredient": "ghee", "quantity": 1.5, "unit": "tbsp"},
+  ],
+  steps: [
+    {"text": "Wash the rice and cook it with the water in a covered pot on low heat for 15 minutes until soft.", "minutes": 15},
+    {"text": "Meanwhile, dry-roast the chana dal and urad dal in a pan on low heat for 4–5 minutes, stirring, until golden. Add the dry red chillies, cumin seeds and curry leaves and roast for 1 more minute.", "minutes": 6},
+    {"text": "Let it cool, then grind with the garlic and salt to a coarse powder (the karam podi).", "minutes": 3},
+    {"text": "Mix the hot rice with the ghee and 2–3 tbsp of the karam podi. Serve straight away."},
+  ],
+  tips: ["Store leftover karam podi in a dry jar for up to 2 weeks."],
+  substitutions: [
+  ],
+  review: DRAFT,
+});

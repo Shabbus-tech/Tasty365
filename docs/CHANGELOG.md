@@ -1,5 +1,17 @@
 # Changelog
 
+## 32 Andhra rice dishes
+
+- **New recipes (Andhra):**
+  - Biryanis: Andhra Chicken, Andhra Mutton, Andhra Prawn, Vijayawada, Guntur, Nellore, Rayalaseema, Natu Kodi, Ulavacharu Chicken, Ulavacharu Mutton, Gongura Chicken, Gutti Vankaya, Aaku Kuralu, Andhra Vegetable and Kaju.
+  - Pulaos: Royyala, Kodi, Raju Gari Kodi and Andhra Mutton.
+  - Flavoured rice: Gongura Rice, Pulihora (tamarind), Mamidikaya Pulihora, Nimmakaya Pulihora, Kobbari Annam, Kothimeera Annam, Vankaya Annam, Dondakaya Annam, Andhra Tomato Rice and Karam Podi Annam.
+  - Dal and rice: Tomato Pappu Annam, Pappu Charu Annam and Dosakaya Pappu Rice.
+- Every one is written in the clear-step style: each step names its ingredients, heat, time and how to tell it's done.
+- **New ingredients:** curry leaves, dry red chilli, gongura, ivy gourd, raw mango, hing, horse gram and saffron.
+- **Not added, because they already exist:** Andhra Egg Biryani (the existing Egg Biryani is Andhra-style) and Paneer Biryani. Chintapandu Pulihora is the same dish as Pulihora.
+- **Plural ingredient names are now recognised** ("tomatoes", "chillies"). This helps the step chips and search, and cleared 20 recipes from the step-gap list (132 → 112).
+
 ## Clearer cooking steps (web and app)
 
 - **Every step shows exactly what goes in**: chips like "150 g Brown rice · 400 ml Water", at the servings you picked. The ingredients are worked out from the step text (`stepIngredients` in core).
@@ -9,7 +21,7 @@
 - Cooking mode (web and app) shows the same ingredient chips on each step.
 - **Rewritten:** Chicken Burrito Bowl now has 8 short steps with heat, time and doneness cues. The style guide is in `docs/CONTENT.md`.
 - **Still to rewrite:**
-  - 132 older recipes have steps that don't name every ingredient (for example "add the spices"). These are listed in `step-gaps.ts` and are being rewritten.
+  - 112 older recipes have steps that don't name every ingredient (for example "add the spices"). These are listed in `step-gaps.ts` and are being rewritten.
   - A test stops new gaps from appearing.
 
 ## New brand fonts: Playfair Display and DM Sans (web and app)

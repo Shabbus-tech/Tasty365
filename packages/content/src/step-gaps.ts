@@ -5,7 +5,6 @@
  */
 export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
   "aloo-methi": [
-    "potato",
     "coriander_powder"
   ],
   "ambur-chicken-biryani": [
@@ -19,9 +18,6 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "coriander_powder",
     "garam_masala"
   ],
-  "andhra-tomato-pappu": [
-    "green_chili"
-  ],
   "asian-sesame-salad": [
     "red_cabbage",
     "red_capsicum"
@@ -31,8 +27,7 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "green_beans",
     "drumstick",
     "pumpkin",
-    "potato",
-    "green_chili"
+    "potato"
   ],
   "machher-jhol": [
     "coriander_powder"
@@ -50,8 +45,7 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
   ],
   "black-bean-soup": [
     "cumin_seeds",
-    "paprika",
-    "tomato"
+    "paprika"
   ],
   "veg-fried-rice": [
     "carrot",
@@ -98,8 +92,7 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "cumin_seeds",
     "bay_leaf",
     "cinnamon",
-    "cardamom",
-    "green_chili"
+    "cardamom"
   ],
   "chicken-shawarma-bowl": [
     "cumin_seeds",
@@ -107,23 +100,14 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "turmeric",
     "black_pepper"
   ],
-  "chickpea-tomato-soup": [
-    "tomato"
-  ],
   "chole-biryani": [
     "red_chili_powder",
     "coriander_powder",
     "turmeric"
   ],
-  "tomato-basil-soup": [
-    "tomato"
-  ],
   "clear-vegetable-soup": [
     "green_beans",
     "green_cabbage"
-  ],
-  "coconut-rice": [
-    "green_chili"
   ],
   "coleslaw": [
     "red_cabbage"
@@ -133,7 +117,6 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "pomegranate"
   ],
   "dum-aloo": [
-    "potato",
     "turmeric",
     "red_chili_powder",
     "coriander_powder"
@@ -196,12 +179,10 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "red_chili_powder",
     "turmeric",
     "garam_masala",
-    "green_chili",
     "mint_leaves",
     "coriander_leaves"
   ],
   "jeera-aloo": [
-    "potato",
     "turmeric",
     "red_chili_powder",
     "coriander_powder"
@@ -259,14 +240,11 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "black_pepper"
   ],
   "kerala-egg-roast": [
-    "green_chili",
     "turmeric",
-    "red_chili_powder",
     "coriander_powder",
     "black_pepper"
   ],
   "kerala-fish-curry": [
-    "green_chili",
     "turmeric",
     "red_chili_powder",
     "coriander_powder"
@@ -275,12 +253,6 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "red_chili_powder",
     "turmeric",
     "black_pepper"
-  ],
-  "khaman-dhokla": [
-    "green_chili"
-  ],
-  "kolkata-chicken-biryani": [
-    "potato"
   ],
   "prawn-masala": [
     "red_chili_powder",
@@ -302,9 +274,6 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
   ],
   "lemon-garlic-baked-fish": [
     "tilapia"
-  ],
-  "lemon-rice": [
-    "green_chili"
   ],
   "lentil-soup": [
     "masoor_dal"
@@ -386,20 +355,15 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "red_chili_powder",
     "coriander_powder"
   ],
-  "mor-kuzhambu": [
-    "green_chili"
-  ],
   "moroccan-chickpea-soup": [
     "cumin_seeds",
     "coriander_powder",
-    "paprika",
-    "tomato"
+    "paprika"
   ],
   "mushroom-biryani": [
     "bay_leaf",
     "cardamom",
     "cinnamon",
-    "green_chili",
     "red_chili_powder",
     "turmeric",
     "garam_masala"
@@ -437,12 +401,6 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "garam_masala",
     "cumin_seeds",
     "turmeric"
-  ],
-  "palak-chicken": [
-    "green_chili"
-  ],
-  "palak-paneer": [
-    "green_chili"
   ],
   "panchmel-dal": [
     "coriander_powder"
@@ -483,28 +441,10 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "peanut_butter",
     "dates"
   ],
-  "pesarattu": [
-    "green_chili"
-  ],
-  "dosa-coconut-chutney": [
-    "green_chili"
-  ],
-  "potato-leek-soup": [
-    "potato"
-  ],
   "prawn-vegetable-stir-fry": [
     "broccoli",
     "red_capsicum",
     "green_cabbage"
-  ],
-  "prawn-pulao": [
-    "green_chili"
-  ],
-  "prawn-tom-yum": [
-    "green_chili"
-  ],
-  "pudina-rice": [
-    "green_chili"
   ],
   "pumpkin-spice-smoothie": [
     "nutmeg"
@@ -537,14 +477,7 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "celery"
   ],
   "roasted-red-pepper-soup": [
-    "red_capsicum",
-    "tomato"
-  ],
-  "sabudana-khichdi": [
-    "green_chili"
-  ],
-  "sweet-potato-chaat": [
-    "sweet_potato"
+    "red_capsicum"
   ],
   "shakshuka": [
     "red_capsicum"
@@ -580,11 +513,7 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "strawberries",
     "blueberries"
   ],
-  "tomato-cheese-soup": [
-    "tomato"
-  ],
   "tomato-rice": [
-    "tomato",
     "turmeric",
     "red_chili_powder",
     "garam_masala"
@@ -630,11 +559,5 @@ export const STEP_GAPS: Readonly<Record<string, readonly string[]>> = {
     "carrot",
     "onion",
     "tomato"
-  ],
-  "vegetable-upma": [
-    "green_chili"
-  ],
-  "vermicelli-upma": [
-    "green_chili"
   ]
 };

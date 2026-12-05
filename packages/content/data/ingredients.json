@@ -2023,7 +2023,10 @@
       "animal": "none",
       "allergens": [],
       "jainExcluded": false,
-      "aisle": "grains_pulses"
+      "aisle": "grains_pulses",
+      "overrides": {
+        "tbsp": 12.5
+      }
     },
     {
       "id": "green_moong",
@@ -2544,6 +2547,159 @@
       "hindi": "सौंफ",
       "fdcId": 171323,
       "aisle": "spices_pantry"
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "curry_leaves",
+      "name": "Curry leaves",
+      "aliases": [
+        "kadi patta",
+        "karivepaku",
+        "kariveppilai"
+      ],
+      "hindi": "करी पत्ता",
+      "fdcId": 169997,
+      "aisle": "vegetables",
+      "piece": 1,
+      "pieceName": "sprig",
+      "approximate": true,
+      "note": "No USDA entry for curry leaves; coriander leaves are used as the closest herb. A sprig (about 15 leaves) weighs about 1 g, so the effect on nutrition is tiny."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "dry_red_chili",
+      "name": "Dry red chilli",
+      "aliases": [
+        "dried red chilli",
+        "sukhi lal mirch",
+        "endu mirapakaya",
+        "byadgi chilli"
+      ],
+      "hindi": "सूखी लाल मिर्च",
+      "fdcId": 170932,
+      "aisle": "spices_pantry",
+      "piece": 0.5,
+      "pieceName": "",
+      "note": "A whole dried red chilli weighs about 0.5 g; nutrition from ground red pepper."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "gongura",
+      "name": "Gongura (sorrel leaves)",
+      "aliases": [
+        "sorrel leaves",
+        "ambadi",
+        "pulicha keerai"
+      ],
+      "hindi": "अंबाड़ी",
+      "fdcId": 170076,
+      "aisle": "vegetables",
+      "overrides": {
+        "cup": 30
+      },
+      "approximate": true,
+      "note": "USDA has no gongura (roselle leaves); dock (common sorrel), a similar sour leaf, is used. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "ivy_gourd",
+      "name": "Dondakaya (ivy gourd / tindora)",
+      "aliases": [
+        "tindora",
+        "tondli",
+        "kundru",
+        "ivy gourd",
+        "kovakkai"
+      ],
+      "hindi": "कुंदरू",
+      "fdcId": 168414,
+      "aisle": "vegetables",
+      "approximate": true,
+      "note": "USDA has no ivy gourd; a similar mild gourd (towel gourd) is used. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "raw_mango",
+      "name": "Raw green mango",
+      "aliases": [
+        "mamidikaya",
+        "kairi",
+        "maanga",
+        "green mango"
+      ],
+      "hindi": "कच्चा आम",
+      "fdcId": 169910,
+      "aisle": "vegetables",
+      "piece": 200,
+      "pieceName": "medium",
+      "approximate": true,
+      "note": "Nutrition from ripe mango; unripe mango has less sugar, so sugar is overstated."
+    },
+    {
+      "animal": "none",
+      "allergens": [
+        "gluten"
+      ],
+      "jainExcluded": false,
+      "id": "hing",
+      "name": "Hing (asafoetida)",
+      "aliases": [
+        "asafoetida",
+        "inguva",
+        "perungayam"
+      ],
+      "hindi": "हींग",
+      "fdcId": 168893,
+      "aisle": "spices_pantry",
+      "note": "Used in pinches, so nutrition is negligible; whole-wheat flour stands in because most compounded hing is mainly wheat flour. Use gluten-free hing if you avoid gluten.",
+      "approximate": true
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "horse_gram",
+      "name": "Ulavalu (horse gram)",
+      "aliases": [
+        "horse gram",
+        "kulthi",
+        "kollu",
+        "huruli"
+      ],
+      "hindi": "कुल्थी",
+      "fdcId": 172425,
+      "aisle": "grains_pulses",
+      "overrides": {
+        "cup": 190
+      },
+      "approximate": true,
+      "note": "USDA has no horse gram; moth beans, a similar small dried legume, are used. Values are approximate."
+    },
+    {
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "id": "saffron",
+      "name": "Saffron (kesar)",
+      "aliases": [
+        "kesar",
+        "zafran",
+        "kumkumapuvvu"
+      ],
+      "hindi": "केसर",
+      "fdcId": 170934,
+      "aisle": "spices_pantry",
+      "note": "A pinch is about 0.1 g."
     }
   ]
 }

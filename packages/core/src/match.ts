@@ -17,7 +17,15 @@ export const words = (s: string) =>
     .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')
     .split(/\s+/)
     .filter(Boolean)
-    .map((w) => (w.length > 3 && /[a-z]s$/.test(w) && !w.endsWith('ss') ? w.slice(0, -1) : w));
+    .map(singular);
+
+/** "onions" → onion, "tomatoes" → tomato, "chillies" → chilli (both forms must meet on one word). */
+function singular(w: string): string {
+  if (w.length <= 3 || !/[a-z]s$/.test(w) || w.endsWith('ss')) return w;
+  if (/[^aeiou]oes$/.test(w)) return w.slice(0, -2);
+  if (w.endsWith('llies')) return w.slice(0, -2);
+  return w.slice(0, -1);
+}
 
 /** True if `term` appears in `text` as whole word(s). */
 export function textMatchesTerm(text: string, term: string): boolean {

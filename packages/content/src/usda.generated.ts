@@ -388,6 +388,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "cucumber (8-1/4\")": 301.0
     }
   },
+  "168414": {
+    "description": "Gourd, dishcloth (towelgourd), raw",
+    "per100g": {
+      "kcal": 20.0,
+      "protein": 1.2,
+      "carbs": 4.35,
+      "fat": 0.2,
+      "fibre": 1.1,
+      "sugar": 2.02,
+      "sodiumMg": 3.0,
+      "satFat": 0.016
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.037,
+      "polyFat": 0.087,
+      "potassiumMg": 139.0,
+      "calciumMg": 20.0,
+      "ironMg": 0.36,
+      "magnesiumMg": 14.0,
+      "phosphorusMg": 32.0,
+      "zincMg": 0.07,
+      "vitaminAUg": null,
+      "vitaminCMg": 12.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.1,
+      "vitaminKUg": 0.7,
+      "thiaminMg": 0.05,
+      "riboflavinMg": 0.06,
+      "niacinMg": 0.4,
+      "vitaminB6Mg": 0.043,
+      "folateUg": 7.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup (1\" pieces)": 95.0,
+      "gourd": 178.0
+    }
+  },
   "168421": {
     "description": "Kale, raw",
     "per100g": {
@@ -2502,6 +2542,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "Potato small (1-3/4\" to 2-1/2\" dia)": 170.0
     }
   },
+  "170076": {
+    "description": "Dock, raw",
+    "per100g": {
+      "kcal": 22.0,
+      "protein": 2.0,
+      "carbs": 3.2,
+      "fat": 0.7,
+      "fibre": 2.9,
+      "sugar": null,
+      "sodiumMg": 4.0,
+      "satFat": null
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": null,
+      "polyFat": null,
+      "potassiumMg": 390.0,
+      "calciumMg": 44.0,
+      "ironMg": 2.4,
+      "magnesiumMg": 103.0,
+      "phosphorusMg": 63.0,
+      "zincMg": 0.2,
+      "vitaminAUg": 200.0,
+      "vitaminCMg": 48.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.04,
+      "riboflavinMg": 0.1,
+      "niacinMg": 0.5,
+      "vitaminB6Mg": 0.122,
+      "folateUg": 13.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup, chopped": 133.0
+    }
+  },
   "170108": {
     "description": "Peppers, sweet, red, raw",
     "per100g": {
@@ -3703,6 +3782,46 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
     "portions": {
       "tsp": 1.8,
       "tbsp": 5.3
+    }
+  },
+  "170934": {
+    "description": "Spices, saffron",
+    "per100g": {
+      "kcal": 310.0,
+      "protein": 11.43,
+      "carbs": 65.37,
+      "fat": 5.85,
+      "fibre": 3.9,
+      "sugar": null,
+      "sodiumMg": 148.0,
+      "satFat": 1.586
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.429,
+      "polyFat": 2.067,
+      "potassiumMg": 1724.0,
+      "calciumMg": 111.0,
+      "ironMg": 11.1,
+      "magnesiumMg": 264.0,
+      "phosphorusMg": 252.0,
+      "zincMg": 1.09,
+      "vitaminAUg": 27.0,
+      "vitaminCMg": 80.8,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.115,
+      "riboflavinMg": 0.267,
+      "niacinMg": 1.46,
+      "vitaminB6Mg": 1.01,
+      "folateUg": 93.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "tsp": 0.7,
+      "tbsp": 2.1
     }
   },
   "170935": {
@@ -4962,6 +5081,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "tbsp": 14.0,
       "cup": 218.0,
       "tsp": 4.5
+    }
+  },
+  "172425": {
+    "description": "Mothbeans, mature seeds, raw",
+    "per100g": {
+      "kcal": 343.0,
+      "protein": 22.94,
+      "carbs": 61.52,
+      "fat": 1.61,
+      "fibre": null,
+      "sugar": null,
+      "sodiumMg": 30.0,
+      "satFat": 0.364
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.129,
+      "polyFat": 0.75,
+      "potassiumMg": 1191.0,
+      "calciumMg": 150.0,
+      "ironMg": 10.85,
+      "magnesiumMg": 381.0,
+      "phosphorusMg": 489.0,
+      "zincMg": 1.92,
+      "vitaminAUg": 2.0,
+      "vitaminCMg": 4.0,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": null,
+      "vitaminKUg": null,
+      "thiaminMg": 0.562,
+      "riboflavinMg": 0.091,
+      "niacinMg": 2.8,
+      "vitaminB6Mg": 0.366,
+      "folateUg": 649.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 196.0
     }
   },
   "172430": {

@@ -27,6 +27,10 @@ describe('stepIngredients', () => {
     expect(steps('Add the onion.')).toEqual(['Onion']);
     expect(steps('Top with spring onion.')).toEqual(['Spring onion']);
   });
+  it('reads plurals like tomatoes and chillies', () => {
+    const l = [ing('Tomato'), ing('Green chilli'), ing('Dry red chilli')];
+    expect(stepIngredients([{ text: 'Add the tomatoes, green chillies and dry red chillies.' }], l)[0]).toEqual([0, 1, 2]);
+  });
   it('skips "while the … cooks" references to earlier steps', () => {
     expect(steps('While the rice cooks, rub the chicken with jeera.')).toEqual(['Chicken breast (boneless, skinless)', 'Cumin seeds (jeera)']);
   });

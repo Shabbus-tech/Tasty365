@@ -271,6 +271,38 @@ import chicken_tikka_rice_bowl from './recipes/chicken-tikka-rice-bowl';
 import keema_pav from './recipes/keema-pav';
 import tofu_peanut_noodles from './recipes/tofu-peanut-noodles';
 import chickpea_quinoa_bowl from './recipes/chickpea-quinoa-bowl';
+import andhra_chicken_biryani from './recipes/andhra-chicken-biryani';
+import andhra_mutton_biryani from './recipes/andhra-mutton-biryani';
+import andhra_prawn_biryani from './recipes/andhra-prawn-biryani';
+import vijayawada_chicken_biryani from './recipes/vijayawada-chicken-biryani';
+import guntur_chicken_biryani from './recipes/guntur-chicken-biryani';
+import nellore_chicken_biryani from './recipes/nellore-chicken-biryani';
+import rayalaseema_chicken_biryani from './recipes/rayalaseema-chicken-biryani';
+import natu_kodi_biryani from './recipes/natu-kodi-biryani';
+import ulavacharu_chicken_biryani from './recipes/ulavacharu-chicken-biryani';
+import ulavacharu_mutton_biryani from './recipes/ulavacharu-mutton-biryani';
+import gutti_vankaya_biryani from './recipes/gutti-vankaya-biryani';
+import gongura_chicken_biryani from './recipes/gongura-chicken-biryani';
+import aaku_kuralu_biryani from './recipes/aaku-kuralu-biryani';
+import andhra_vegetable_biryani from './recipes/andhra-vegetable-biryani';
+import kaju_biryani from './recipes/kaju-biryani';
+import gongura_rice from './recipes/gongura-rice';
+import tomato_pappu_annam from './recipes/tomato-pappu-annam';
+import pappu_charu_annam from './recipes/pappu-charu-annam';
+import pulihora from './recipes/pulihora';
+import mamidikaya_pulihora from './recipes/mamidikaya-pulihora';
+import kobbari_annam from './recipes/kobbari-annam';
+import kothimeera_annam from './recipes/kothimeera-annam';
+import vankaya_annam from './recipes/vankaya-annam';
+import dondakaya_annam from './recipes/dondakaya-annam';
+import dosakaya_pappu_rice from './recipes/dosakaya-pappu-rice';
+import royyala_pulao from './recipes/royyala-pulao';
+import kodi_pulao from './recipes/kodi-pulao';
+import raju_gari_kodi_pulao from './recipes/raju-gari-kodi-pulao';
+import andhra_mutton_pulao from './recipes/andhra-mutton-pulao';
+import nimmakaya_pulihora from './recipes/nimmakaya-pulihora';
+import andhra_tomato_rice from './recipes/andhra-tomato-rice';
+import karam_podi_annam from './recipes/karam-podi-annam';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -538,6 +570,38 @@ const SOURCES = [
   keema_pav,
   tofu_peanut_noodles,
   chickpea_quinoa_bowl,
+  andhra_chicken_biryani,
+  andhra_mutton_biryani,
+  andhra_prawn_biryani,
+  vijayawada_chicken_biryani,
+  guntur_chicken_biryani,
+  nellore_chicken_biryani,
+  rayalaseema_chicken_biryani,
+  natu_kodi_biryani,
+  ulavacharu_chicken_biryani,
+  ulavacharu_mutton_biryani,
+  gutti_vankaya_biryani,
+  gongura_chicken_biryani,
+  aaku_kuralu_biryani,
+  andhra_vegetable_biryani,
+  kaju_biryani,
+  gongura_rice,
+  tomato_pappu_annam,
+  pappu_charu_annam,
+  pulihora,
+  mamidikaya_pulihora,
+  kobbari_annam,
+  kothimeera_annam,
+  vankaya_annam,
+  dondakaya_annam,
+  dosakaya_pappu_rice,
+  royyala_pulao,
+  kodi_pulao,
+  raju_gari_kodi_pulao,
+  andhra_mutton_pulao,
+  nimmakaya_pulihora,
+  andhra_tomato_rice,
+  karam_podi_annam,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */
