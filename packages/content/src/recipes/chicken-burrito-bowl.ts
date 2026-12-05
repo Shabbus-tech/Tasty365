@@ -32,10 +32,14 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 3, "unit": "tbsp"},
   ],
   steps: [
-    {"text": "Simmer the rice in the water with a pinch of the salt, covered, until tender.", "minutes": 30},
-    {"text": "Rub the chicken with cumin, paprika, garlic, half the lime, half the oil and half the salt. Grill or pan-sear until cooked through, rest and slice.", "minutes": 14},
-    {"text": "Mix tomato, onion, coriander, the remaining lime and a pinch of salt for the salsa. Warm the beans and corn."},
-    {"text": "Build bowls: rice, lettuce, beans, corn, chicken and salsa."},
+    {"text": "Rinse the brown rice in a sieve under running water. Put it in a pot with the water and a pinch of the salt. Bring to a boil on high heat."},
+    {"text": "Cover with a lid, turn the heat to low and simmer until the rice is soft and all the water is absorbed. Turn off the heat and keep it covered.", "minutes": 30},
+    {"text": "While the rice cooks, cut the chicken breast into 2 cm thick strips. In a bowl, mix the ground cumin, paprika, grated garlic, half the lime juice, half the olive oil and half the salt. Add the chicken and turn it until every piece is coated.", "minutes": 5},
+    {"text": "Heat a grill pan or frying pan on medium-high heat with the rest of the olive oil. Lay the chicken in one layer and cook for 6–7 minutes, turning once, until golden outside and no longer pink inside (74 °C in the thickest part).", "minutes": 7},
+    {"text": "Move the chicken to a plate and let it rest for 3 minutes, then slice it."},
+    {"text": "For the salsa, mix the diced tomato, onion, coriander leaves, the rest of the lime juice and a pinch of salt in a bowl."},
+    {"text": "Warm the black beans and sweet corn in a small pan on medium heat for 2–3 minutes, stirring, until hot.", "minutes": 3},
+    {"text": "Build each bowl: rice at the bottom, then shredded lettuce, beans and corn, sliced chicken and a spoonful of salsa. Serve straight away."},
   ],
   tips: ["Chicken is done at 74 °C in the thickest part."],
   substitutions: [

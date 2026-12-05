@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Star, X } from "lucide-react";
 import { logCooked } from "@tasty365/api";
-import { formatAmount, type Recipe } from "@tasty365/core";
+import { formatAmount, stepIngredients, type Recipe } from "@tasty365/core";
 import { getRecipe } from "@tasty365/content";
 import { Button, Notice } from "@/components/ui";
 import { StepTimer } from "./step-timer";
+import { StepBody } from "./method-steps";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
 
@@ -32,6 +33,7 @@ export function CookMode({ slug }: { slug: string }) {
   const [step, setStep] = useState(-1); // -1 = ingredients checklist
   useWakeLock();
   const total = recipe.steps.length;
+  const uses = useMemo(() => stepIngredients(recipe.steps, recipe.ingredients), [recipe]);
   const done = step === total;
 
   return (
@@ -70,7 +72,7 @@ export function CookMode({ slug }: { slug: string }) {
         {step >= 0 && !done && (
           <section className="space-y-4">
             <p className="text-sm font-semibold text-primary">Step {step + 1} of {total}</p>
-            <p className="text-2xl leading-relaxed md:text-3xl">{recipe.steps[step]!.text}</p>
+            <StepBody recipe={recipe} index={step} uses={uses[step]!} large showTime={false} />
             {recipe.steps[step]!.minutes && <StepTimer key={step} minutes={recipe.steps[step]!.minutes!} />}
           </section>
         )}

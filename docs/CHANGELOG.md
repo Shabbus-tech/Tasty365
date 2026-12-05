@@ -1,5 +1,17 @@
 # Changelog
 
+## Clearer cooking steps (web and app)
+
+- **Every step shows exactly what goes in**: chips like "150 g Brown rice · 400 ml Water", at the servings you picked. The ingredients are worked out from the step text (`stepIngredients` in core).
+- **One action per line**: steps with several sentences show each one as a separate line.
+- **A clear time badge** on timed steps.
+- **"Cooking words used here"**: under the method, plain-language meanings of words like simmer, tadka, sear and rest.
+- Cooking mode (web and app) shows the same ingredient chips on each step.
+- **Rewritten:** Chicken Burrito Bowl now has 8 short steps with heat, time and doneness cues. The style guide is in `docs/CONTENT.md`.
+- **Still to rewrite:**
+  - 132 older recipes have steps that don't name every ingredient (for example "add the spices"). These are listed in `step-gaps.ts` and are being rewritten.
+  - A test stops new gaps from appearing.
+
 ## New brand fonts: Playfair Display and DM Sans (web and app)
 
 - **Playfair Display 600**: the hero heading, page titles and recipe titles (recipe pages, cards, Today's plate).

@@ -1,15 +1,16 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { logCooked } from '@tasty365/api';
-import { formatAmount } from '@tasty365/core';
+import { formatAmount, stepIngredients } from '@tasty365/core';
 import { getRecipe } from '@tasty365/content';
 import { Screen } from '@/components/screen';
 import { Button, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { supabase } from '@/lib/supabase';
 import { colors, fonts, radius, spacing, type } from '@/theme';
+import { StepBody } from '@/components/recipe/step-body';
 
 export default function CookScreen() {
   useKeepAwake();
@@ -20,6 +21,7 @@ export default function CookScreen() {
   const [rating, setRating] = useState<number | undefined>();
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const stepUses = useMemo(() => (recipe ? stepIngredients(recipe.steps, recipe.ingredients) : []), [recipe]);
   if (!recipe) return null;
   const total = recipe.steps.length;
   const done = step === total;
@@ -59,8 +61,7 @@ export default function CookScreen() {
             <Text style={styles.stepLabel}>
               Step {step + 1} of {total}
             </Text>
-            <Text style={styles.stepText}>{recipe.steps[step]!.text}</Text>
-            {recipe.steps[step]!.minutes ? <Text style={type.muted}>About {recipe.steps[step]!.minutes} min</Text> : null}
+            <StepBody recipe={recipe} index={step} uses={stepUses[step] ?? []} large />
           </View>
         )}
 

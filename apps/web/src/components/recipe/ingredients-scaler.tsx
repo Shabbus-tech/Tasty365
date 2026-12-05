@@ -2,27 +2,19 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useServings } from "@/components/recipe/servings";
 import { ShoppingBasket } from "lucide-react";
 import { addCustomGroceryItem } from "@tasty365/api";
-import { formatAmount, formatMetric, localDateKey, weekStart, type Recipe } from "@tasty365/core";
+import { localDateKey, weekStart, type Recipe } from "@tasty365/core";
 import { Button } from "@/components/ui";
 import { getSupabase } from "@/lib/supabase";
 import { useAccount } from "@/lib/use-account";
 
-type Units = "written" | "metric";
-
 export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
   const { state } = useAccount();
-  // Start at the user's household size (from onboarding); they can still change it here.
-  const household = state.status === "signed_in" && state.profile?.onboarding_completed_at ? state.profile.household_size : null;
-  const [chosen, setServings] = useState<number | null>(null);
-  const servings = chosen ?? Math.min(12, Math.max(1, household ?? recipe.servings));
-  const [units, setUnits] = useState<Units>("written");
+  const { servings, setServings, units, setUnits, amount } = useServings(recipe);
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState<{ count: number } | { error: string } | null>(null);
-
-  const amount = (l: Recipe["ingredients"][number]) =>
-    units === "metric" ? formatMetric(l, recipe.servings, servings) : formatAmount(l, recipe.servings, servings);
 
   async function addToList() {
     const supabase = getSupabase();

@@ -44,3 +44,14 @@ Use your own photos, or freely licensed ones from Wikimedia Commons.
    no email addresses), `license`, `licenseUrl`, and `sourceUrl` (the Commons file page).
    Your own photos: use your name or the brand as author and `CC0` or your chosen licence.
 4. Run `pnpm check` — tests verify every photo has a file, an accepted licence and a credit.
+
+## Writing method steps (so anyone can follow them)
+
+Each step should:
+- do **one job**, in short sentences (one action per sentence — the app shows each sentence on its own line);
+- **name every ingredient** it uses, as it appears in the ingredient list ("the brown rice", "the ground cumin"), so the step can show its exact amounts. A content test fails if a recipe's steps never mention one of its ingredients (`src/step-gaps.ts` lists older recipes still being rewritten; it may only shrink);
+- say the **heat** (low / medium / medium-high / high) and the **pan** when it matters;
+- give a **time and a cue** for when it's done ("6–7 minutes, until golden outside and no longer pink inside");
+- stay under 60 words.
+
+Cooking words like *simmer*, *tadka* or *rest* are explained automatically under the method (`COOKING_TERMS` in `packages/core/src/cooking-terms.ts`); add a term there if a new one appears.

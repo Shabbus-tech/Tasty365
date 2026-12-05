@@ -1,25 +1,12 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import {
-  ALLERGEN_LABELS,
-  ALLERGENS,
-  BUDGET_LABELS,
-  EQUIPMENT_NEED_LABELS,
-  DIET_LABELS,
-  HEALTH_TAG_RULES,
-  NUTRIENT_KEYS,
-  NUTRIENT_LABELS,
-  brand,
-  canSaveMore,
-  formatAmount,
-  personalWarnings,
-  profileFromRow,
-} from '@tasty365/core';
+import { ALLERGEN_LABELS, ALLERGENS, BUDGET_LABELS, EQUIPMENT_NEED_LABELS, DIET_LABELS, HEALTH_TAG_RULES, NUTRIENT_KEYS, NUTRIENT_LABELS, brand, canSaveMore, formatAmount, personalWarnings, profileFromRow, cookingTermsIn, stepIngredients } from '@tasty365/core';
 import { getRecipe, photoCredit, photoFor } from '@tasty365/content';
 import { RecipeActions } from '@/components/recipe/recipe-actions';
 import { RecipePhoto } from '@/components/recipe/recipe-photo';
 import { VegMark } from '@/components/recipe/veg-mark';
+import { StepBody } from '@/components/recipe/step-body';
 import { Screen } from '@/components/screen';
 import { Button, Card, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
@@ -37,6 +24,7 @@ export default function RecipeScreen() {
   const [chosen, setServings] = useState<number | null>(null);
   const servings = chosen ?? Math.min(12, Math.max(1, household ?? recipe?.servings ?? 1));
   const { entitlement } = useEntitlement();
+  const stepUses = useMemo(() => (recipe ? stepIngredients(recipe.steps, recipe.ingredients) : []), [recipe]);
 
   if (!recipe) {
     return (
@@ -53,6 +41,7 @@ export default function RecipeScreen() {
   const isSaved = saved.includes(recipe.slug);
   const photo = photoFor(recipe.slug);
 
+  const terms = cookingTermsIn(recipe.steps);
   return (
     <Screen hasHeader>
       <Stack.Screen options={{ title: '' }} />
@@ -164,16 +153,27 @@ export default function RecipeScreen() {
       </View>
 
       <View style={{ gap: spacing.lg }}>
-        <Text style={type.title}>Method</Text>
-        {recipe.steps.map((s, i) => (
-          <View key={i} style={styles.step}>
+        <View style={{ gap: 2 }}>
+          <Text style={type.title}>Method</Text>
+          <Text style={type.small}>{recipe.steps.length} steps · amounts match the servings above</Text>
+        </View>
+        {recipe.steps.map((_, i) => (
+          <View key={i} style={styles.step} accessibilityLabel={`Step ${i + 1}`}>
             <Text style={styles.stepNo}>{i + 1}</Text>
-            <Text style={[type.body, { flex: 1 }]}>
-              {s.text}
-              {s.minutes ? <Text style={type.small}> ({s.minutes} min)</Text> : null}
-            </Text>
+            <StepBody recipe={recipe} index={i} uses={stepUses[i]!} servings={servings} />
           </View>
         ))}
+        {terms.length > 0 ? (
+          <View style={styles.terms}>
+            <Text style={type.label}>Cooking words used here</Text>
+            {terms.map((t) => (
+              <Text key={t.term} style={type.small}>
+                <Text style={{ fontFamily: fonts.semibold, color: colors.text }}>{t.term}: </Text>
+                {t.meaning}
+              </Text>
+            ))}
+          </View>
+        ) : null}
       </View>
 
       {recipe.tips.length + recipe.substitutions.length > 0 && (
@@ -240,6 +240,18 @@ const styles = StyleSheet.create({
   ingredient: { flexDirection: 'row', gap: spacing.md, paddingVertical: spacing.md },
   rule: { borderTopWidth: 1, borderColor: colors.border },
   amount: { width: 96 },
-  step: { flexDirection: 'row', gap: spacing.lg },
-  stepNo: { ...type.title, width: 28, color: colors.textSubtle },
+  step: { flexDirection: 'row', gap: spacing.md },
+  stepNo: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    overflow: 'hidden',
+    backgroundColor: colors.primary,
+    color: colors.onPrimary,
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    lineHeight: 30,
+    textAlign: 'center',
+  },
+  terms: { gap: spacing.xs, backgroundColor: colors.surfaceMuted, borderRadius: radius.xl, padding: spacing.lg },
 });

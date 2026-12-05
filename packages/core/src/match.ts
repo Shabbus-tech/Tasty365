@@ -11,7 +11,7 @@ export interface MatchableIngredient {
   aliases?: readonly string[];
 }
 
-const words = (s: string) =>
+export const words = (s: string) =>
   s
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')

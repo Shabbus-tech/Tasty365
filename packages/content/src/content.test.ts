@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { FESTIVALS, SEASONS, checkSuitability, cookWith, discoverRecipes, festivalRecipes, isVegDiet, journeySummary, noOnionGarlic, seasonalRecipes, type Season } from '@tasty365/core';
+import { FESTIVALS, SEASONS, checkSuitability, cookWith, discoverRecipes, festivalRecipes, isVegDiet, journeySummary, noOnionGarlic, seasonalRecipes, stepIngredients, type Season } from '@tasty365/core';
+import { STEP_GAPS } from './step-gaps';
 import { ALLOWED_PHOTO_LICENSES, BROWSE_CATEGORIES, HOME_ROWS, INGREDIENTS, homeRowsFor, PHOTO_SLUGS, RECIPES, browseQuery, getRecipe, photoCredit, photoFor, pickRecipes } from './index';
 
 describe('ingredient catalogue', () => {
@@ -317,6 +318,22 @@ describe('festival and seasonal calendar', () => {
     const winter = seasonalRecipes(RECIPES, 'winter');
     expect(winter[0]!.produce.length).toBeGreaterThanOrEqual(winter.at(-1)!.produce.length);
     expect(winter.every((m) => m.produce.length > 0)).toBe(true);
+  });
+});
+
+describe('clear method steps', () => {
+  it('every step set names every ingredient it uses (known gaps only shrink)', () => {
+    for (const r of RECIPES) {
+      const used = new Set(stepIngredients(r.steps, r.ingredients).flat());
+      const missing = [...new Set(r.ingredients.filter((l, i) => !l.optional && !used.has(i)).map((l) => l.ingredient))];
+      const known = STEP_GAPS[r.slug] ?? [];
+      expect(missing.filter((m) => !known.includes(m)), `${r.slug}: steps never mention these ingredients`).toEqual([]);
+      expect(known.filter((k) => !missing.includes(k)), `${r.slug}: fixed — remove from STEP_GAPS`).toEqual([]);
+    }
+  });
+
+  it('keeps each step short enough to follow', () => {
+    for (const r of RECIPES) for (const s of r.steps) expect(s.text.split(/\s+/).length, `${r.slug}: ${s.text}`).toBeLessThanOrEqual(60);
   });
 });
 

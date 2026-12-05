@@ -16,7 +16,7 @@ test("recipe page: balance score, all nutrients with % Daily Value, metric units
   await expect(nutrition.getByRole("row", { name: /Iron .* mg \d+%/ })).toBeVisible();
   await expect(nutrition.getByRole("row", { name: /Vitamin C/ })).toBeVisible();
 
-  const dal = page.getByRole("listitem").filter({ hasText: "Toor dal" });
+  const dal = page.getByRole("region", { name: "Ingredients" }).getByRole("listitem").filter({ hasText: "Toor dal" });
   await page.getByRole("radio", { name: "Grams (metric)" }).click();
   await expect(page.getByText(/Gram weights are converted/)).toBeVisible();
   const spinach = page.getByRole("listitem").filter({ hasText: /^.*Spinach/ }).first();
@@ -76,4 +76,17 @@ test("explore categories links into Discover with filters", async ({ page }) => 
   await page.getByRole("link", { name: /^Mutton \d+ recipes$/ }).click();
   await expect(page).toHaveURL(/diet=non_veg&meat=mutton/);
   await expect(page.getByRole("link", { name: /Rogan Josh/ })).toBeVisible();
+});
+
+test("method steps show their ingredients and amounts, follow servings, and explain cooking words", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/recipes/chicken-burrito-bowl");
+  const method = page.getByRole("region", { name: "Method" });
+  const first = method.getByRole("listitem").first();
+  await expect(first.getByText("150 g", { exact: true })).toBeVisible();
+  await expect(first.getByText(/Brown rice/).last()).toBeVisible();
+  await page.getByRole("button", { name: "Fewer servings" }).click();
+  await page.getByRole("button", { name: "Fewer servings" }).click();
+  await expect(first.getByText("75 g", { exact: true })).toBeVisible();
+  await expect(method.getByText(/Simmer:/)).toBeVisible();
 });

@@ -19,3 +19,5 @@ export * from './cook-with';
 export * from './journey';
 export * from './menu-languages';
 export * from './seasons';
+export * from './steps';
+export * from './cooking-terms';

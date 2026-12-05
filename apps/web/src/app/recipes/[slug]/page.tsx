@@ -5,6 +5,8 @@ import { ChefHat, Clock, Flame, Users } from "lucide-react";
 import { ALLERGEN_LABELS, ALLERGENS, BUDGET_LABELS, CUISINE_LABELS, DIET_LABELS, EQUIPMENT_NEED_LABELS, HEALTH_TAG_RULES, brand } from "@tasty365/core";
 import { RECIPES, getRecipe, photoCredit, photoFor } from "@tasty365/content";
 import { IngredientsScaler } from "@/components/recipe/ingredients-scaler";
+import { MethodSteps } from "@/components/recipe/method-steps";
+import { ServingsProvider } from "@/components/recipe/servings";
 import { BalanceCard } from "@/components/recipe/balance-card";
 import { NutritionPanel } from "@/components/recipe/nutrition-panel";
 import { PersonalNotice } from "@/components/recipe/personal-notice";
@@ -141,22 +143,10 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
 
       <div className="grid gap-12 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-12">
-          <IngredientsScaler recipe={recipe} />
-
-          <section aria-labelledby="method" className="space-y-4">
-            <h2 id="method" className="font-section text-3xl text-text">Method</h2>
-            <ol className="divide-y divide-border">
-              {recipe.steps.map((s, i) => (
-                <li key={i} className="flex gap-5 py-5 first:pt-2">
-                  <span className="w-8 shrink-0 font-display text-3xl leading-none text-text-subtle">{i + 1}</span>
-                  <p className="text-[17px] leading-relaxed">
-                    {s.text}
-                    {s.minutes && <span className="text-sm text-text-muted"> ({s.minutes} min)</span>}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <ServingsProvider recipe={recipe}>
+            <IngredientsScaler recipe={recipe} />
+            <MethodSteps recipe={recipe} />
+          </ServingsProvider>
 
           {(recipe.tips.length > 0 || recipe.substitutions.length > 0) && (
             <section aria-labelledby="tips" className="space-y-3">
