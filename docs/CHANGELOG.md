@@ -1,5 +1,13 @@
 # Changelog
 
+## 6 Karnataka rice dishes
+
+- **New recipes (Karnataka):** Bangalore Donne Chicken Biryani, Karnataka Vegetable Pulao, Karnataka Mutton Pulao, Vangi Bath, Capsicum Bath and Avarekalu Pulao.
+- **New ingredient:** avarekalu (fresh hyacinth beans).
+- **Already in the app, so not added again:** Bisi Bele Bath, Puliyogare, Ghee Rice, Ven Pongal (the same dish as Khara Pongal), Chitranna (as Lemon Rice), Mavinakayi Chitranna (as Mamidikaya Pulihora), Mosaranna (as Curd Rice), Coconut Rice and Tomato Rice.
+- **Combined:** Donne Chicken Biryani and Bangalore Donne Biryani are one recipe.
+- **Not added yet:** Maddur Style Masala Rice (more detail needed about the dish).
+
 ## 9 Kerala rice dishes; Beef filter
 
 - **New recipes (Kerala):**

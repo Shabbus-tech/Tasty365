@@ -351,6 +351,12 @@ import kerala_chicken_pulao from './recipes/kerala-chicken-pulao';
 import coconut_milk_rice from './recipes/coconut-milk-rice';
 import kappa_and_rice_meal from './recipes/kappa-and-rice-meal';
 import kerala_matta_rice_kanji from './recipes/kerala-matta-rice-kanji';
+import donne_chicken_biryani from './recipes/donne-chicken-biryani';
+import karnataka_vegetable_pulao from './recipes/karnataka-vegetable-pulao';
+import karnataka_mutton_pulao from './recipes/karnataka-mutton-pulao';
+import vangi_bath from './recipes/vangi-bath';
+import capsicum_bath from './recipes/capsicum-bath';
+import avarekalu_pulao from './recipes/avarekalu-pulao';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -698,6 +704,12 @@ const SOURCES = [
   coconut_milk_rice,
   kappa_and_rice_meal,
   kerala_matta_rice_kanji,
+  donne_chicken_biryani,
+  karnataka_vegetable_pulao,
+  karnataka_mutton_pulao,
+  vangi_bath,
+  capsicum_bath,
+  avarekalu_pulao,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

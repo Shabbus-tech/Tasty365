@@ -17,10 +17,10 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^346 recipes/)).toBeVisible();
+    await expect(page.getByText(/^352 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
-    await expect(page.getByText(/^114 recipes/)).toBeVisible();
+    await expect(page.getByText(/^116 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "All", exact: true }).click();
     await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
     await expect(page.getByText(/^3 recipes$/)).toBeVisible(); // Rajma, Rajma Chawal Bowl, and Dal Makhani (contains rajma)
@@ -143,7 +143,7 @@ test("non-veg shows egg / chicken / mutton / fish / prawn choices", async ({ pag
   const types = page.getByRole("group", { name: "Non-veg type" });
   for (const t of ["Egg", "Chicken", "Mutton", "Beef", "Fish", "Prawn"]) await expect(types.getByRole("button", { name: t, exact: true })).toBeVisible();
   await types.getByRole("button", { name: "Mutton", exact: true }).click();
-  await expect(page.getByText(/^19 recipes/)).toBeVisible();
+  await expect(page.getByText(/^20 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Rogan Josh/ })).toBeVisible();
   await types.getByRole("button", { name: "Chicken", exact: true }).click();
   await expect(page).toHaveURL(/meat=chicken/);
@@ -159,7 +159,7 @@ test("lighter and hearty collections from the home page", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("navigation", { name: "Browse categories" }).getByRole("link", { name: "Hearty" }).click();
   await expect(page).toHaveURL(/col=hearty/);
-  await expect(page.getByText(/^54 recipes/)).toBeVisible();
+  await expect(page.getByText(/^56 recipes/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Rajma Chawal Bowl/ })).toBeVisible();
   await page.goto("/discover?col=lighter");
   await expect(page.getByText(/^37 recipes/)).toBeVisible();

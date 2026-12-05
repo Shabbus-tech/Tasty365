@@ -1238,6 +1238,45 @@ export const USDA_FOODS: Record<string, UsdaFood> = {
       "gourd": 771.0
     }
   },
+  "169234": {
+    "description": "Hyacinth-beans, immature seeds, raw",
+    "per100g": {
+      "kcal": 46.0,
+      "protein": 2.1,
+      "carbs": 9.19,
+      "fat": 0.2,
+      "fibre": 3.3,
+      "sugar": 4.08,
+      "sodiumMg": 2.0,
+      "satFat": 0.088
+    },
+    "micros": {
+      "cholesterolMg": 0.0,
+      "transFat": 0.0,
+      "monoFat": 0.095,
+      "polyFat": 0.008,
+      "potassiumMg": 252.0,
+      "calciumMg": 50.0,
+      "ironMg": 0.74,
+      "magnesiumMg": 40.0,
+      "phosphorusMg": 49.0,
+      "zincMg": 0.37,
+      "vitaminAUg": 43.0,
+      "vitaminCMg": 12.9,
+      "vitaminDUg": 0.0,
+      "vitaminEMg": 0.51,
+      "vitaminKUg": 18.1,
+      "thiaminMg": 0.077,
+      "riboflavinMg": 0.092,
+      "niacinMg": 0.52,
+      "vitaminB6Mg": 0.024,
+      "folateUg": 62.0,
+      "vitaminB12Ug": 0.0
+    },
+    "portions": {
+      "cup": 80.0
+    }
+  },
   "169246": {
     "description": "Leeks, (bulb and lower leaf-portion), raw",
     "per100g": {

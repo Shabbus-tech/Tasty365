@@ -2773,6 +2773,25 @@
       },
       "aisle": "vegetables",
       "note": "Fresh tapioca root. Always peel and cook it fully; never eat it raw."
+    },
+    {
+      "id": "avarekalu",
+      "name": "Avarekalu (fresh hyacinth beans)",
+      "aliases": [
+        "avarekalu",
+        "avarekai",
+        "field beans",
+        "papdi lilva",
+        "surti papdi",
+        "hyacinth beans"
+      ],
+      "hindi": "सेम के दाने",
+      "fdcId": 169234,
+      "animal": "none",
+      "allergens": [],
+      "jainExcluded": false,
+      "aisle": "vegetables",
+      "note": "Fresh, shelled beans. Frozen surti papdi lilva works too."
     }
   ]
 }
