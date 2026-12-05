@@ -11,6 +11,7 @@
   - Rajma Chawal Bowl, Paneer Paratha, Peanut Butter Banana Oat Shake, Dry Fruit Oats Porridge, Soya Chunks Pulao.
   - Chicken Tikka Rice Bowl, Tofu Peanut Noodles, Chickpea Quinoa Power Bowl.
   - Egg Kathi Roll, Chicken Kathi Roll, Keema Pav.
+- Photos (Wikimedia Commons, credited) for 7 of them. Still on the emoji placeholder: Paneer Paratha, Peanut Butter Banana Oat Shake, Dry Fruit Oats Porridge, Chickpea Quinoa Power Bowl.
 
 ## Breakfasts, millet rotis, South Indian curries and more (29 recipes)
 
