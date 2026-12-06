@@ -49,7 +49,7 @@ Use your own photos, or freely licensed ones from Wikimedia Commons.
 
 Each step should:
 - do **one job**, in short sentences (one action per sentence — the app shows each sentence on its own line);
-- **name every ingredient** it uses, as it appears in the ingredient list ("the brown rice", "the ground cumin"), so the step can show its exact amounts. A content test fails if a recipe's steps never mention one of its ingredients (`src/step-gaps.ts` lists older recipes still being rewritten; it may only shrink);
+- **name every ingredient** it uses, as it appears in the ingredient list ("the brown rice", "the ground cumin"), so the step can show its exact amounts. A content test fails if a recipe's steps never mention one of its ingredients (`src/step-gaps.ts` is now empty and must stay that way);
 - say the **heat** (low / medium / medium-high / high) and the **pan** when it matters;
 - give a **time and a cue** for when it's done ("6–7 minutes, until golden outside and no longer pink inside");
 - stay under 60 words.
