@@ -35,10 +35,10 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 200, "unit": "ml"},
   ],
   steps: [
-    {"text": "Heat the oil, crackle the cumin and cook the onion until soft and golden.", "minutes": 7},
-    {"text": "Add the ginger, garlic, tomato and powdered spices and cook until the tomato breaks down.", "minutes": 6},
-    {"text": "Add all the vegetables, salt and water. Cover and simmer until tender but not mushy.", "minutes": 12},
-    {"text": "Stir in the garam masala and cook uncovered for a minute or two if the gravy is too thin.", "minutes": 2},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds; when they crackle, add the onion and cook 6 minutes until soft and golden.", "minutes": 7},
+    {"text": "Add the ginger, garlic, tomatoes, turmeric, red chilli powder and coriander powder and cook 6 minutes until the tomatoes break down.", "minutes": 6},
+    {"text": "Add the carrots, green beans, cauliflower, green peas, potato, salt and water. Cover and simmer 12 minutes until tender but not mushy.", "minutes": 12},
+    {"text": "Stir in the garam masala and cook uncovered for 1–2 minutes if the gravy is too thin.", "minutes": 2},
   ],
   tips: ["Use whatever vegetables you have: pumpkin, capsicum or bottle gourd all work."],
   substitutions: [

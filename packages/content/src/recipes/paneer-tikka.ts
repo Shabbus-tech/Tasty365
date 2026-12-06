@@ -30,10 +30,9 @@ export default defineRecipe({
     {"ingredient": "mustard_oil", "quantity": 1, "unit": "tbsp"},
   ],
   steps: [
-    {"text": "Mix the hung curd with the ginger, garlic, spices, lemon juice, salt and oil.", "minutes": 3},
-    {"text": "Fold in the paneer, capsicum and onion and marinate for at least 30 minutes.", "minutes": 30},
-    {"text": "Thread onto skewers and grill or bake at 220°C, turning once, until charred at the edges.", "minutes": 12},
-    {"text": "Serve hot with lemon wedges and onion rings."},
+    {"text": "Mix the hung curd with the ginger, garlic, red chilli powder, garam masala, turmeric, lemon juice, salt and mustard oil.", "minutes": 3},
+    {"text": "Fold in the paneer, capsicum and onion and marinate at least 30 minutes.", "minutes": 30},
+    {"text": "Thread onto skewers and grill or bake at 220 °C for about 12 minutes, turning once, until charred at the edges. Serve hot with lemon wedges.", "minutes": 12},
   ],
   tips: ["A grill pan on the stove works too."],
   substitutions: [

@@ -31,9 +31,9 @@ export default defineRecipe({
     {"ingredient": "onion", "quantity": 1, "unit": "piece", "note": "rings, to serve", "optional": true},
   ],
   steps: [
-    {"text": "Rub the chicken with lemon juice and half the salt; rest 15 minutes."},
-    {"text": "Mix the curd, ginger, garlic, spices, remaining salt and half the oil. Coat the chicken and marinate at least 4 hours, ideally overnight."},
-    {"text": "Roast on a rack at 230 °C, brushing with the remaining oil, until charred and cooked through — 25–30 minutes.", "minutes": 30},
+    {"text": "Rub the chicken with the lemon juice and half the salt and rest 15 minutes.", "minutes": 15},
+    {"text": "Mix the hung curd, ginger, garlic, paprika, red chilli powder, garam masala, ground cumin, turmeric, the rest of the salt and half the cooking oil. Coat the chicken and marinate at least 4 hours, ideally overnight."},
+    {"text": "Roast on a rack at 230 °C for 25–30 minutes, brushing with the rest of the oil, until charred and cooked through with no pink inside. Serve with onion rings if using.", "minutes": 30},
   ],
   tips: ["Cooked through at 74 °C in the thickest part."],
   substitutions: [],

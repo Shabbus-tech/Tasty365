@@ -38,11 +38,11 @@ export default defineRecipe({
     {"ingredient": "lemon_juice", "quantity": 10, "unit": "ml"},
   ],
   steps: [
-    {"text": "Heat the oil, add the whole spices, then cook the onions and green chillies until golden.", "minutes": 8},
-    {"text": "Add the ginger, garlic and tomato, then the powdered spices, and cook until soft.", "minutes": 6},
-    {"text": "Add the mushrooms, mint and coriander and cook until the mushrooms release their liquid.", "minutes": 5},
-    {"text": "Add the coconut milk, water, salt and lemon and bring to a boil. Add the drained rice.", "minutes": 4},
-    {"text": "Cover tightly (seal the lid with a strip of dough or foil) and cook on the lowest heat until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 15},
+    {"text": "Heat the cooking oil in a heavy pot on medium heat. Add the bay leaf, cardamom and cinnamon for 20 seconds, then the onions and green chillies, and fry 8 minutes until golden.", "minutes": 8},
+    {"text": "Add the ginger, garlic and tomatoes, then the red chilli powder, turmeric and garam masala, and cook 6 minutes until soft.", "minutes": 6},
+    {"text": "Add the mushrooms, mint leaves and coriander leaves and cook 5 minutes until the mushrooms release their liquid.", "minutes": 5},
+    {"text": "Add the coconut milk, water, salt and lemon juice and bring to a boil. Add the drained rice and stir once.", "minutes": 4},
+    {"text": "Cover tightly (seal the lid with foil) and cook on the lowest heat for 15 minutes until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 15},
   ],
   tips: ["In a pressure cooker: cook for 1 whistle on medium and let the pressure drop naturally."],
   substitutions: [

@@ -30,10 +30,10 @@ export default defineRecipe({
     {"ingredient": "curd", "quantity": 150, "unit": "g", "note": "to serve"},
   ],
   steps: [
-    {"text": "Knead the flour with a pinch of salt and the water into a soft dough. Rest 15 minutes.", "minutes": 15},
-    {"text": "Mix the paneer, onion, chilli, coriander, spices and remaining salt.", "minutes": 3},
-    {"text": "Divide the dough into 6 balls. Roll each into a small round, place a portion of filling in the centre, gather the edges, seal and roll out gently.", "minutes": 10},
-    {"text": "Cook on a hot tawa, turning, until spotted on both sides. Brush lightly with ghee and press until golden. Serve with curd.", "minutes": 18},
+    {"text": "Knead the atta with a pinch of the salt and the water into a soft dough. Cover and rest 15 minutes.", "minutes": 15},
+    {"text": "Mix the paneer, onion, green chilli, coriander leaves, crushed cumin, garam masala, red chilli powder and the rest of the salt.", "minutes": 3},
+    {"text": "Divide the dough into 6 balls. Roll each into a small round, put a sixth of the filling in the centre, gather the edges to seal, and roll out gently into a 15 cm paratha.", "minutes": 10},
+    {"text": "Cook on a hot tawa on medium heat for 1–2 minutes a side, until spotted. Brush lightly with the ghee and press until golden. Serve with the curd.", "minutes": 18},
   ],
   tips: ["Squeeze any water out of the onion so the filling does not tear the dough."],
   substitutions: [

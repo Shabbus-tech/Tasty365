@@ -31,10 +31,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 3, "unit": "tbsp"},
   ],
   steps: [
-    {"text": "Toss the chicken with the spices, garlic, half the lime juice, half the oil and the salt."},
-    {"text": "Cook the chicken in a very hot pan until browned and cooked through. Remove.", "minutes": 6},
-    {"text": "Add the remaining oil and stir-fry the peppers and onion until charred at the edges but still crunchy.", "minutes": 5},
-    {"text": "Return the chicken, add the remaining lime and coriander. Fill warm tortillas, topped with a spoon of curd."},
+    {"text": "Toss the chicken with the ground cumin, paprika, red chilli powder, garlic, half the lime juice, half the olive oil and the salt."},
+    {"text": "Heat a heavy pan on high heat until very hot. Cook the chicken 6 minutes, turning, until browned and cooked through with no pink inside. Lift out.", "minutes": 6},
+    {"text": "Add the rest of the olive oil and stir-fry the red capsicum, green capsicum and onion on high heat for 5 minutes, until charred at the edges but still crunchy.", "minutes": 5},
+    {"text": "Return the chicken, add the rest of the lime juice and the coriander leaves and toss. Warm the tortillas, fill them and top each with a spoon of curd.", "minutes": 2},
   ],
   tips: [],
   substitutions: [

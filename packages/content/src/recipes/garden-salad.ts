@@ -29,9 +29,9 @@ export default defineRecipe({
     {ingredient:  "black_pepper", quantity:  0.25, unit:  "tsp"},
   ],
   steps: [
-    { text: "Combine all the vegetables in a large bowl." },
-    { text: "Shake the oil, vinegar, honey, mustard, salt and pepper in a jar." },
-    { text: "Dress the salad just before serving." },
+    {"text": "Put the iceberg lettuce, cucumber, tomato, carrot, red cabbage and onion in a large bowl."},
+    {"text": "Shake the olive oil, vinegar, honey, mustard, salt and black pepper in a jar until combined."},
+    {"text": "Pour the dressing over the salad and toss just before serving."},
   ],
   tips: [],
   substitutions: [

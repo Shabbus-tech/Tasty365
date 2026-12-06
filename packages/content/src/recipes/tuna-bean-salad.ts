@@ -27,8 +27,8 @@ export default defineRecipe({
     {"ingredient": "salt", "quantity": 1, "unit": "pinch"},
   ],
   steps: [
-    {"text": "Flake the tuna into a bowl with the chickpeas and vegetables."},
-    {"text": "Whisk the oil, lemon, pepper and salt and toss everything together."},
+    {"text": "Flake the tuna into a bowl and add the chickpeas, cucumber, tomato, onion and parsley."},
+    {"text": "Whisk the olive oil, lemon juice, black pepper and salt and toss everything together."},
     {"text": "Serve straight away or chill for a packed lunch."},
   ],
   tips: ["Canned tuna is already salty — taste before adding salt."],

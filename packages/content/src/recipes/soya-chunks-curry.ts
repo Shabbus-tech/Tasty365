@@ -35,10 +35,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Boil 500 ml water, add the soya chunks and soak for 10 minutes. Rinse in cold water and squeeze them dry.", "minutes": 12},
-    {"text": "Heat the oil with the cumin and bay leaf, then cook the onion until deep golden. Add the ginger and garlic for a minute.", "minutes": 10},
-    {"text": "Add the tomato puree and powdered spices and cook until the oil separates. Lower the heat and stir in the curd.", "minutes": 6},
-    {"text": "Add the soya chunks, peas, salt and 300 ml water. Simmer covered for 8 minutes. Finish with garam masala and coriander.", "minutes": 8},
+    {"text": "Boil 500 ml of the water, add the soya chunks and soak 10 minutes. Rinse in cold water and squeeze them dry.", "minutes": 12},
+    {"text": "Heat the cooking oil in a pan on medium heat with the cumin seeds, and the bay leaf if using. Add the onions and fry 9 minutes until deep golden. Add the ginger and garlic for 1 minute.", "minutes": 10},
+    {"text": "Add the puréed tomatoes, turmeric, red chilli powder and coriander powder and cook 5 minutes until the oil separates. Lower the heat and stir in the curd.", "minutes": 6},
+    {"text": "Add the soya chunks, green peas, salt and the remaining 300 ml water. Cover and simmer 8 minutes. Stir in the garam masala and coriander leaves.", "minutes": 8},
   ],
   tips: ["Squeezing the chunks well gets rid of the raw soy smell and lets them soak up the masala."],
   substitutions: [

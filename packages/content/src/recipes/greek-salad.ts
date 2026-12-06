@@ -28,9 +28,9 @@ export default defineRecipe({
     {ingredient:  "black_pepper", quantity:  0.25, unit:  "tsp"},
   ],
   steps: [
-    { text: "Arrange the tomato, cucumber, onion and pepper in a bowl and scatter the olives." },
-    { text: "Top with the feta." },
-    { text: "Drizzle with olive oil and vinegar, sprinkle with oregano, salt and pepper." },
+    {"text": "Arrange the tomatoes, cucumber, onion and capsicum in a bowl and scatter the black olives over."},
+    {"text": "Top with the feta cheese."},
+    {"text": "Drizzle with the olive oil and vinegar and sprinkle with the oregano, salt and black pepper."},
   ],
   tips: ["A traditional Greek salad has no lettuce."],
   substitutions: [

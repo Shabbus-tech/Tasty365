@@ -30,10 +30,10 @@ export default defineRecipe({
     {ingredient:  "sumac", quantity:  1, unit:  "tsp", optional:  true},
   ],
   steps: [
-    { text: "Toast the torn pita in a dry pan or oven until crisp." },
-    { text: "Combine the lettuce, vegetables and herbs." },
-    { text: "Whisk the olive oil, lemon juice, garlic and salt; toss with the salad." },
-    { text: "Add the pita just before serving and sprinkle with sumac." },
+    {"text": "Toast the torn pita bread in a dry pan on medium heat for 4 minutes, turning, until crisp.", "minutes": 4},
+    {"text": "Put the romaine lettuce, cucumber, tomatoes, red capsicum, spring onion, parsley and mint leaves in a large bowl."},
+    {"text": "Whisk the olive oil, lemon juice, garlic and salt and toss with the salad."},
+    {"text": "Add the toasted pita just before serving and sprinkle with sumac if using."},
   ],
   tips: ["Add the pita at the end so it stays crunchy."],
   substitutions: [

@@ -29,9 +29,9 @@ export default defineRecipe({
     {ingredient:  "salt", quantity:  0.5, unit:  "tsp"},
   ],
   steps: [
-    { text: "Combine the beans, corn, tomato, pepper and onion." },
-    { text: "Whisk the lime juice, olive oil, cumin, chilli flakes and salt." },
-    { text: "Toss with the dressing, then fold in the avocado and coriander." },
+    {"text": "Put the black beans, sweet corn, tomato, red capsicum and onion in a large bowl."},
+    {"text": "Whisk the lime juice, olive oil, ground cumin, red chilli flakes and salt."},
+    {"text": "Toss the salad with the dressing, then gently fold in the avocado and coriander leaves."},
   ],
   tips: ["Rajma works well instead of black beans."],
   substitutions: [

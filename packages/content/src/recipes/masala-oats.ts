@@ -30,9 +30,9 @@ export default defineRecipe({
     { ingredient: 'water', quantity: 400, unit: 'ml' },
   ],
   steps: [
-    { text: 'Heat the oil, add cumin seeds, then the onion and green chilli. Sauté for 2 minutes.', minutes: 2 },
-    { text: 'Add carrot, peas and tomato with the spices and salt. Cook for 3 minutes.', minutes: 3 },
-    { text: 'Add the oats and water, stir and cook until creamy and thick.', minutes: 4 },
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds for 20 seconds, then the onion and green chilli, and cook 2 minutes.", "minutes": 2},
+    {"text": "Add the carrot, green peas and tomato with the turmeric, red chilli powder and salt. Cook 3 minutes until the tomato softens.", "minutes": 3},
+    {"text": "Add the rolled oats and water, stir and cook 4 minutes on low heat until creamy and thick.", "minutes": 4},
   ],
   tips: ['Add more water for a porridge-like texture.'],
   substitutions: [],

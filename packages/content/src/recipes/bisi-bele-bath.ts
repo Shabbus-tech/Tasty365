@@ -36,11 +36,11 @@ export default defineRecipe({
     {"ingredient": "cashews", "quantity": 15, "unit": "g"},
   ],
   steps: [
-    {"text": "Pressure-cook the rice and toor dal with 800 ml water and the turmeric for 4 whistles, until very soft.", "minutes": 15},
-    {"text": "Meanwhile simmer the vegetables in the remaining water until just tender.", "minutes": 10},
-    {"text": "Grind the coriander powder, chilli powder, cinnamon and coconut with a splash of water to a paste.", "minutes": 3},
-    {"text": "Combine the rice-dal, vegetables with their water, tamarind water, jaggery, spice paste and salt. Simmer, stirring, to a thick porridge-like consistency.", "minutes": 8},
-    {"text": "Heat the ghee, crackle the mustard seeds, fry the cashews until golden and pour over.", "minutes": 2},
+    {"text": "Pressure-cook the rice and toor dal with 800 ml of the water and the turmeric for 4 whistles, until very soft. Let the pressure drop and mash lightly.", "minutes": 15},
+    {"text": "Meanwhile, simmer the carrot, green beans, green peas and potato in the remaining 300 ml water on medium heat for 10 minutes, until just tender.", "minutes": 10},
+    {"text": "Squeeze the soaked tamarind in 3 tbsp warm water and strain. Grind the coriander powder, red chilli powder, cinnamon and fresh coconut with 2 tbsp water to a smooth paste.", "minutes": 3},
+    {"text": "Combine the rice and dal, the vegetables with their water, the tamarind water, jaggery, spice paste and salt. Simmer on low heat for 8 minutes, stirring, until thick like porridge.", "minutes": 8},
+    {"text": "Heat the ghee in a small pan. Add the mustard seeds; when they pop, add the cashews and fry 1 minute until golden. Pour over the bisi bele bath.", "minutes": 2},
   ],
   tips: ["It thickens on standing; add hot water to loosen."],
   substitutions: [

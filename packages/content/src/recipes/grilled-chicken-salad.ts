@@ -29,10 +29,10 @@ export default defineRecipe({
     {ingredient:  "honey", quantity:  1, unit:  "tsp"},
   ],
   steps: [
-    { text: "Rub the chicken with garlic, half the lemon juice, 1 tsp of the oil, half the salt and pepper. Rest 10 minutes." },
-    { text: "Grill or pan-sear on medium-high heat for 5–6 minutes a side until cooked through (no pink inside). Rest 5 minutes, then slice." },
-    { text: "Whisk the remaining oil and lemon juice with the mustard, honey, salt and pepper." },
-    { text: "Arrange the lettuce and vegetables, top with the chicken and drizzle with dressing." },
+    {"text": "Rub the chicken with the garlic, half the lemon juice, 1 tsp of the olive oil, half the salt and half the black pepper. Rest 10 minutes.", "minutes": 10},
+    {"text": "Grill or pan-sear on medium-high heat for 5–6 minutes a side until cooked through with no pink inside. Rest 5 minutes, then slice.", "minutes": 12},
+    {"text": "Whisk the rest of the olive oil and lemon juice with the mustard, honey and the rest of the salt and black pepper."},
+    {"text": "Arrange the romaine lettuce, cucumber, tomato and red capsicum on plates, top with the chicken and drizzle with the dressing."},
   ],
   tips: ["Chicken is cooked when the thickest part reaches 74 °C."],
   substitutions: [

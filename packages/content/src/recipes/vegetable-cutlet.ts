@@ -31,10 +31,10 @@ export default defineRecipe({
     {"ingredient": "cooking_oil", "quantity": 1.5, "unit": "tbsp"},
   ],
   steps: [
-    {"text": "Steam the carrot, beans and peas for 5 minutes and let them cool.", "minutes": 5},
-    {"text": "Mix the vegetables with the potato, onion, ginger, chilli, spices, salt, coriander and oats. Shape into 12 flat patties.", "minutes": 8},
-    {"text": "Coat the patties lightly in powdered oats.", "minutes": 3},
-    {"text": "Shallow-fry in a non-stick pan with the oil until golden and crisp, about 4 minutes a side.", "minutes": 10},
+    {"text": "Steam the carrot, green beans and green peas for 5 minutes and let them cool.", "minutes": 5},
+    {"text": "Mix the steamed vegetables with the potato, onion, ginger, green chilli, garam masala, red chilli powder, salt, coriander leaves and two-thirds of the powdered rolled oats. Shape into 12 flat patties.", "minutes": 8},
+    {"text": "Coat the patties lightly in the rest of the powdered oats.", "minutes": 3},
+    {"text": "Heat the cooking oil in a non-stick pan on medium heat and shallow-fry the patties about 4 minutes a side, until golden and crisp.", "minutes": 10},
   ],
   tips: ["They hold together better if the mixture rests in the fridge for 15 minutes."],
   substitutions: [

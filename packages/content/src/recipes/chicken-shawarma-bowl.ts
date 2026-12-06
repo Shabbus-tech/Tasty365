@@ -32,10 +32,10 @@ export default defineRecipe({
     {"ingredient": "pita_bread", "quantity": 3, "unit": "piece"},
   ],
   steps: [
-    {"text": "Marinate the chicken with the oil, half the garlic, half the lemon, the spices and most of the salt for 30 minutes."},
-    {"text": "Pan-grill on medium-high until charred and cooked through, 6–7 minutes a side. Rest, then slice.", "minutes": 14},
-    {"text": "Mix the curd with the remaining garlic, lemon and a pinch of salt."},
-    {"text": "Build bowls with lettuce, cucumber, tomato, onion and chicken; drizzle with the sauce and serve with warm pita."},
+    {"text": "Mix the chicken with the olive oil, half the garlic, half the lemon juice, the ground cumin, paprika, turmeric, black pepper and most of the salt. Leave 30 minutes.", "minutes": 30},
+    {"text": "Heat a grill pan on medium-high heat and cook the chicken 6–7 minutes a side, until charred and cooked through. Rest 5 minutes, then slice.", "minutes": 14},
+    {"text": "Mix the curd with the rest of the garlic, the rest of the lemon juice and the rest of the salt."},
+    {"text": "Fill bowls with the romaine lettuce, cucumber, tomatoes, onion and chicken. Drizzle with the curd sauce and serve with warm pita bread."},
   ],
   tips: [],
   substitutions: [

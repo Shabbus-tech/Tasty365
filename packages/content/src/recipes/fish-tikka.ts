@@ -30,9 +30,9 @@ export default defineRecipe({
     {"ingredient": "capsicum", "quantity": 1, "unit": "piece", "note": "in squares"},
   ],
   steps: [
-    {"text": "Mix the curd, ginger, garlic, lemon, spices, salt and half the oil. Fold in the fish gently and marinate 30 minutes."},
-    {"text": "Thread onto skewers with the onion and capsicum."},
-    {"text": "Grill, air-fry at 200 °C or cook in a hot pan, brushing with the remaining oil, for 8–10 minutes until just cooked.", "minutes": 10},
+    {"text": "Mix the hung curd, ginger, garlic, lemon juice, red chilli powder, garam masala, turmeric, salt and half the cooking oil. Gently fold in the surmai and marinate 30 minutes.", "minutes": 30},
+    {"text": "Thread the fish onto skewers with the onion and capsicum."},
+    {"text": "Grill, air-fry at 200 °C or cook in a hot pan, brushing with the rest of the oil, for 8–10 minutes until the fish flakes easily.", "minutes": 10},
   ],
   tips: ["Fish cooks faster than chicken — check after 8 minutes."],
   substitutions: [

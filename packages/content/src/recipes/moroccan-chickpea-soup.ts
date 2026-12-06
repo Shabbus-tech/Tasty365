@@ -29,9 +29,9 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Sauté the carrot and onion in the oil.", "minutes": 5},
-    {"text": "Add the spices, tomatoes, chickpeas, water and salt."},
-    {"text": "Simmer 20 minutes; finish with lemon and herbs.", "minutes": 20},
+    {"text": "Heat the olive oil in a pot on medium heat. Add the onion and carrot and cook 5 minutes until soft.", "minutes": 5},
+    {"text": "Add the ground cumin, coriander powder and paprika and stir 30 seconds. Add the tomatoes, chickpeas, water and salt.", "minutes": 2},
+    {"text": "Simmer 20 minutes on low heat. Stir in the lemon juice and scatter coriander leaves on top if using.", "minutes": 20},
   ],
   tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
   substitutions: [],

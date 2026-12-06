@@ -38,10 +38,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Rinse the five dals together and soak for an hour.", "minutes": 60},
-    {"text": "Pressure-cook with the water and turmeric for 4–5 whistles, until the chana dal is soft.", "minutes": 20},
-    {"text": "Heat the ghee, crackle the cumin, then cook the onion until golden. Add the ginger, garlic and chilli for a minute.", "minutes": 8},
-    {"text": "Add the tomato and powdered spices and cook until soft. Pour in the dal with salt and simmer 5 minutes. Finish with garam masala and coriander.", "minutes": 8},
+    {"text": "Rinse the toor dal, chana dal, moong dal, masoor dal and urad dal together and soak for 1 hour.", "minutes": 60},
+    {"text": "Drain and pressure-cook with the water and turmeric for 4–5 whistles, until the chana dal is soft.", "minutes": 20},
+    {"text": "Heat the ghee in a pan on medium heat. Add the cumin seeds; when they crackle, add the onion and fry 6 minutes until golden. Add the ginger, garlic and green chilli and stir 1 minute.", "minutes": 8},
+    {"text": "Add the tomatoes, red chilli powder and coriander powder and cook 4 minutes until soft. Pour in the dal with the salt and simmer 5 minutes. Stir in the garam masala and coriander leaves.", "minutes": 9},
   ],
   tips: ["Traditionally served with bajra roti or baati.", "The dal thickens on standing; add hot water when reheating."],
   substitutions: [

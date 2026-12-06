@@ -31,10 +31,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Heat the oil, crackle the cumin, then add the ginger and chilli.", "minutes": 2},
-    {"text": "Add the tomato and powdered spices except garam masala and cook until soft.", "minutes": 5},
-    {"text": "Add the cauliflower, peas and salt, toss well, cover and cook on low until tender, stirring a couple of times. Sprinkle water only if it sticks.", "minutes": 12},
-    {"text": "Uncover, cook off any moisture, then finish with garam masala and coriander.", "minutes": 2},
+    {"text": "Heat the cooking oil in a wide pan on medium heat. Add the cumin seeds; when they crackle, add the ginger and green chilli and stir 1 minute.", "minutes": 2},
+    {"text": "Add the tomatoes, turmeric, coriander powder and red chilli powder and cook 5 minutes until soft.", "minutes": 5},
+    {"text": "Add the cauliflower, green peas and salt and toss well. Cover and cook on low heat for 12 minutes, stirring twice, until tender. Sprinkle a little water only if it sticks.", "minutes": 12},
+    {"text": "Uncover and cook 2 minutes to dry off any moisture. Stir in the garam masala and coriander leaves.", "minutes": 2},
   ],
   tips: ["Do not add much water; the cauliflower steams in its own moisture."],
   substitutions: [

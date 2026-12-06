@@ -35,11 +35,11 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 450, "unit": "ml"},
   ],
   steps: [
-    {"text": "Heat the oil, add the whole spices, then cook the onions until soft (not browned).", "minutes": 6},
-    {"text": "Add the ginger and garlic, then the chilli powder and tomato, and cook to a thick red paste.", "minutes": 8},
-    {"text": "Add the chicken, curd, mint, coriander and salt and cook until the chicken is almost done.", "minutes": 12},
-    {"text": "Add the water and lemon juice and bring to a boil. Add the drained rice and cook on medium until most of the water is absorbed.", "minutes": 8},
-    {"text": "Cover tightly (seal the lid with a strip of dough or foil) and cook on the lowest heat until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 15},
+    {"text": "Heat the cooking oil in a heavy pot on medium heat. Add the bay leaf, cardamom and cinnamon for 20 seconds, then the onions, and cook 6 minutes until soft and pale gold, not brown.", "minutes": 6},
+    {"text": "Add the ginger and garlic and stir 1 minute. Add the red chilli powder and tomatoes and cook 7 minutes, stirring, until thick and the oil shines on the surface.", "minutes": 8},
+    {"text": "Add the chicken, curd, mint leaves, coriander leaves and salt. Cook on medium heat for 12 minutes, stirring now and then, until the chicken is almost cooked through.", "minutes": 12},
+    {"text": "Pour in the water and lemon juice and bring to a boil. Add the drained rice, stir once and cook on medium heat for 8 minutes, until most of the water is absorbed.", "minutes": 8},
+    {"text": "Cover tightly (seal the lid with foil) and cook on the lowest heat for 15 minutes until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 15},
   ],
   tips: ["Ambur biryani is traditionally served with onion raita and a brinjal curry."],
   substitutions: [

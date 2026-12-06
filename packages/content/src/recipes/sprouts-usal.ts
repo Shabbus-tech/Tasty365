@@ -34,10 +34,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Heat the oil and crackle the mustard seeds. Cook the onion until golden, then the ginger and garlic for a minute.", "minutes": 8},
-    {"text": "Add the tomato, coconut and spices and cook until the tomato is soft.", "minutes": 4},
-    {"text": "Add the sprouts, salt, jaggery, strained tamarind water and the water. Cover and simmer until the sprouts are tender but not mushy.", "minutes": 10},
-    {"text": "Garnish with coriander. Top with chopped onion and a squeeze of lemon if you like."},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the mustard seeds; when they pop, add the onion and fry 6 minutes until golden. Add the ginger and garlic for 1 minute.", "minutes": 8},
+    {"text": "Add the tomato, fresh coconut, turmeric, red chilli powder and garam masala and cook 4 minutes until the tomato is soft.", "minutes": 4},
+    {"text": "Squeeze the tamarind pulp in 2 tbsp warm water and strain. Add the moong sprouts, salt, jaggery, tamarind water and the water. Cover and simmer 10 minutes until tender but not mushy.", "minutes": 10},
+    {"text": "Scatter the coriander leaves on top."},
   ],
   tips: ["Any mix of sprouts works: matki (moth beans) is the classic."],
   substitutions: [

@@ -34,10 +34,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Heat the oil, add the cumin, bay leaf and cinnamon, then cook the onion until golden.", "minutes": 7},
-    {"text": "Add the ginger, garlic, tomato and powdered spices and cook until soft.", "minutes": 5},
-    {"text": "Add the chickpeas and drained rice and stir gently, then the water and salt. Bring to a boil.", "minutes": 4},
-    {"text": "Cover and cook on the lowest heat until done. Rest 5 minutes and garnish with coriander.", "minutes": 15},
+    {"text": "Heat the cooking oil in a heavy pot on medium heat. Add the cumin seeds, bay leaf and cinnamon for 20 seconds, then the onion, and fry 6–7 minutes until golden.", "minutes": 7},
+    {"text": "Add the ginger, garlic, tomato, red chilli powder, coriander powder and garam masala and cook 5 minutes until the tomato is soft.", "minutes": 5},
+    {"text": "Add the chickpeas and drained rice and stir gently for 1 minute. Pour in the water and salt and bring to a boil.", "minutes": 4},
+    {"text": "Cover and cook on the lowest heat for 15 minutes, until the water is absorbed. Rest 5 minutes, fluff and scatter coriander leaves on top if using.", "minutes": 15},
   ],
   tips: [],
   substitutions: [

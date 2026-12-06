@@ -38,12 +38,12 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 500, "unit": "ml", "note": "boiling"},
   ],
   steps: [
-    {"text": "Fry the cashews in the ghee until golden, then the onions until deep golden. Lift out the cashews and half the onions.", "minutes": 12},
-    {"text": "Add the green chilli, ginger and garlic to the pot, then the tomato, and cook until soft.", "minutes": 6},
-    {"text": "Add the chicken, curd, turmeric, garam masala, 1 tsp salt, lemon, mint and coriander. Cover and cook until the chicken is tender in a thick masala.", "minutes": 20},
-    {"text": "Meanwhile, in another pot, fry the whole spices in a little ghee, add the rice and stir, then the boiling water and remaining salt. Cook covered until the water is absorbed.", "minutes": 15},
-    {"text": "Layer the rice over the chicken and top with the onions and cashews.", "minutes": 2},
-    {"text": "Cover tightly (seal the lid with a strip of dough or foil) and cook on the lowest heat until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 15},
+    {"text": "Heat the ghee in a heavy pot on medium heat. Fry the cashews 1–2 minutes until golden, then the onions 10 minutes until deep golden. Lift out the cashews and half the onions; spoon 1 tsp of the ghee into a second pot for the rice.", "minutes": 12},
+    {"text": "Add the green chillies, ginger and garlic to the pot and stir 1 minute, then the tomatoes, and cook 5 minutes until soft.", "minutes": 6},
+    {"text": "Add the chicken, curd, turmeric, garam masala, 1 tsp of the salt, the lemon juice, mint leaves and coriander leaves. Cover and cook on low heat for 20 minutes until the chicken is tender in a thick masala.", "minutes": 20},
+    {"text": "Meanwhile, fry the bay leaf, cardamom and cinnamon in the reserved ghee in the second pot. Add the rice and stir 1 minute, then the boiling water and the rest of the salt. Cover and cook on low heat for 15 minutes.", "minutes": 15},
+    {"text": "Spread the rice over the chicken and top with the reserved onions and cashews.", "minutes": 2},
+    {"text": "Cover tightly (seal the lid with foil) and cook on the lowest heat for 15 minutes. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 15},
   ],
   tips: ["Short-grain rice gives Malabar biryani its distinctive texture; basmati also works."],
   substitutions: [

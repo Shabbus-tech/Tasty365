@@ -27,9 +27,9 @@ export default defineRecipe({
     {"ingredient": "oregano", "quantity": 0.5, "unit": "tsp"},
   ],
   steps: [
-    {"text": "Rinse the quinoa."},
-    {"text": "Sauté the vegetables in the oil.", "minutes": 5},
-    {"text": "Add the quinoa, beans, tomato, oregano, water and salt; simmer 15–20 minutes until the quinoa is fluffy.", "minutes": 20},
+    {"text": "Rinse the quinoa well in a sieve."},
+    {"text": "Heat the olive oil in a pot on medium heat. Add the onion, carrot and celery and cook 5 minutes until soft.", "minutes": 5},
+    {"text": "Add the quinoa, white beans, tomatoes, oregano, water and salt and simmer 15–20 minutes, until the quinoa is fluffy and the vegetables tender.", "minutes": 20},
   ],
   tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
   substitutions: [],

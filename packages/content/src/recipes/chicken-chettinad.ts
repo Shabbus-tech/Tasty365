@@ -36,11 +36,11 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Rub the chicken with turmeric and half the salt and keep aside.", "minutes": 5},
-    {"text": "Dry-roast the pepper, fennel, cumin and coriander on low heat until fragrant. Add the coconut and roast until golden, then add cinnamon and cardamom. Cool and grind with a little water to a paste.", "minutes": 8},
-    {"text": "Heat the oil and cook the onion until golden. Add the ginger and garlic for a minute, then the tomato and chilli powder until soft.", "minutes": 10},
-    {"text": "Add the chicken and cook on high for 5 minutes. Stir in the ground masala, remaining salt and water.", "minutes": 6},
-    {"text": "Cover and simmer until the chicken is cooked through and the gravy is thick. Garnish with coriander.", "minutes": 15},
+    {"text": "Rub the chicken with the turmeric and half the salt and set aside.", "minutes": 5},
+    {"text": "Dry-roast the black pepper, fennel seeds, cumin seeds and coriander powder in a pan on low heat for 3 minutes until fragrant. Add the fresh coconut and roast 3 minutes until golden, then the cinnamon and cardamom. Cool and grind with 3 tbsp of the water to a paste.", "minutes": 8},
+    {"text": "Heat the cooking oil in a pan on medium heat and fry the onions 7 minutes until golden. Add the ginger and garlic for 1 minute, then the tomatoes and red chilli powder, and cook 3 minutes until soft.", "minutes": 10},
+    {"text": "Add the chicken and cook on high heat for 5 minutes, stirring. Stir in the ground masala, the rest of the salt and the rest of the water.", "minutes": 6},
+    {"text": "Cover and simmer on low heat for 15 minutes, until the chicken is cooked through and the gravy is thick. Scatter the coriander leaves on top.", "minutes": 15},
   ],
   tips: ["Add curry leaves with the onions if you have them; they are central to the Chettinad flavour.", "Reduce the pepper for a milder curry."],
   substitutions: [

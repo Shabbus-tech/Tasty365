@@ -31,9 +31,9 @@ export default defineRecipe({
     {ingredient:  "mint_leaves", quantity:  2, unit:  "tbsp", note:  "chopped"},
   ],
   steps: [
-    { text: "Toss the paneer with chilli powder, turmeric and a pinch of salt." },
-    { text: "Sear in the oil in a hot pan for 2–3 minutes until charred at the edges." },
-    { text: "Combine with the vegetables, add lemon juice, roasted cumin, the remaining salt and the mint, and toss." },
+    {"text": "Toss the paneer with the red chilli powder, turmeric and a pinch of the salt.", "minutes": 1},
+    {"text": "Heat the olive oil in a pan on high heat and sear the paneer 2–3 minutes, turning, until charred at the edges.", "minutes": 3},
+    {"text": "Combine with the red capsicum, green capsicum, onion, tomato and cucumber. Add the lemon juice, crushed cumin, the rest of the salt and the mint leaves, and toss."},
   ],
   tips: [],
   substitutions: [

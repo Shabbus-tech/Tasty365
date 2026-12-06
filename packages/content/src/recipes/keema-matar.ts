@@ -34,11 +34,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 3, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Heat the oil, add cumin, then onion until golden.", "minutes": 8},
-    {"text": "Add ginger, garlic and chilli, then the keema; cook on high, breaking it up, until it changes colour.", "minutes": 8},
-    {"text": "Add tomato, the spice powders and salt; cook until the tomato is soft.", "minutes": 6},
-    {"text": "Add peas and water, cover and simmer until the keema is cooked through and the liquid is mostly absorbed.", "minutes": 15},
-    {"text": "Finish with coriander."},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds for 20 seconds, then the onions, and fry 8 minutes until golden.", "minutes": 8},
+    {"text": "Add the ginger, garlic and green chillies for 1 minute, then the minced mutton. Cook on high heat for 7 minutes, breaking it up, until it changes colour.", "minutes": 8},
+    {"text": "Add the tomatoes, turmeric, red chilli powder, coriander powder, garam masala and salt and cook 6 minutes until the tomatoes are soft.", "minutes": 6},
+    {"text": "Add the green peas and water, cover and simmer on low heat for 15 minutes, until the keema is cooked through and the liquid is mostly absorbed. Scatter coriander leaves on top if using.", "minutes": 15},
   ],
   tips: ["Ask your butcher for lean keema."],
   substitutions: [

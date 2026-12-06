@@ -40,12 +40,12 @@ export default defineRecipe({
     {"ingredient": "milk", "quantity": 50, "unit": "ml"},
   ],
   steps: [
-    {"text": "Mix the vegetables with the curd, ginger, garlic, chilli powder, turmeric, half the garam masala and half the salt. Leave 20 minutes.", "minutes": 20},
-    {"text": "Boil the water with the bay leaf, cardamom, cinnamon and remaining salt. Add the rice and cook until 70% done, then drain.", "minutes": 7},
-    {"text": "In a heavy pot, fry the onions in the ghee until deep golden. Lift out half.", "minutes": 10},
-    {"text": "Add the vegetable mixture to the pot and cook, covered, until almost tender.", "minutes": 10},
-    {"text": "Spread the rice over the vegetables. Top with the fried onion, mint, coriander, remaining garam masala and the milk.", "minutes": 3},
-    {"text": "Cover tightly and cook on the lowest heat (dum) until the rice is done. Rest 5 minutes before gently mixing.", "minutes": 15},
+    {"text": "Mix the carrot, green beans, cauliflower, green peas and potato with the curd, ginger, garlic, red chilli powder, turmeric, half the garam masala and half the salt. Leave 20 minutes.", "minutes": 20},
+    {"text": "Boil the water in a large pot with the bay leaf, cardamom, cinnamon and the rest of the salt. Add the drained rice and boil 6–7 minutes until about 70% cooked, then drain.", "minutes": 7},
+    {"text": "Heat the ghee in a heavy pot on medium heat and fry the onions 10 minutes until deep golden. Lift out half.", "minutes": 10},
+    {"text": "Add the vegetable mixture to the pot, cover and cook on low heat for 10 minutes until almost tender.", "minutes": 10},
+    {"text": "Spread the rice over the vegetables. Top with the reserved fried onions, mint leaves, coriander leaves, the rest of the garam masala and the milk.", "minutes": 3},
+    {"text": "Cover tightly and cook on the lowest heat (dum) for 15 minutes until the rice is done. Rest 5 minutes before gently mixing.", "minutes": 15},
   ],
   tips: ["A heavy-based pot, or a flat pan under the pot, stops the bottom catching during dum."],
   substitutions: [

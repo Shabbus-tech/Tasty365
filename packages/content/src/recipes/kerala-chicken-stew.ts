@@ -33,10 +33,10 @@ export default defineRecipe({
     {"ingredient": "lemon_juice", "quantity": 5, "unit": "ml"},
   ],
   steps: [
-    {"text": "Heat the coconut oil and add the whole spices until fragrant. Add the onion, ginger and green chilli and cook until soft but not brown.", "minutes": 6},
-    {"text": "Add the chicken and stir until it turns white.", "minutes": 4},
-    {"text": "Add the potato, carrot, beans, salt and water. Cover and simmer until the chicken and vegetables are tender.", "minutes": 15},
-    {"text": "Lower the heat, pour in the coconut milk and warm through without boiling. Finish with the lemon juice.", "minutes": 4},
+    {"text": "Heat the coconut oil in a pot on medium heat. Add the cinnamon, cardamom and black pepper for 20 seconds, then the onion, ginger and green chillies, and cook 5 minutes until soft but not brown.", "minutes": 6},
+    {"text": "Add the chicken and stir 4 minutes until it turns white.", "minutes": 4},
+    {"text": "Add the potato, carrot, green beans, salt and water. Cover and simmer on low heat for 15 minutes, until the chicken and vegetables are tender.", "minutes": 15},
+    {"text": "Lower the heat, pour in the coconut milk and warm through for 4 minutes without boiling. Stir in the lemon juice.", "minutes": 4},
   ],
   tips: ["Add a few curry leaves with the onion if you have them.", "Do not boil after adding the coconut milk or it may split."],
   substitutions: [

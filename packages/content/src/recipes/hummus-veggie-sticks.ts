@@ -28,9 +28,9 @@ export default defineRecipe({
     {"ingredient": "cucumber", "quantity": 1, "unit": "piece", "note": "in sticks"},
   ],
   steps: [
-    {"text": "Blend the tahini and lemon juice until thick and pale."},
-    {"text": "Add the chickpeas, garlic, cumin, salt and half the oil; blend, adding the cold water a little at a time until very smooth.", "minutes": 3},
-    {"text": "Spread in a bowl, drizzle with the remaining oil and sprinkle paprika. Serve with the vegetable sticks."},
+    {"text": "Blend the tahini and lemon juice in a food processor for 1 minute until thick and pale.", "minutes": 1},
+    {"text": "Add the chickpeas, garlic, ground cumin, salt and half the olive oil. Blend, adding the ice-cold water a little at a time, for 3 minutes until very smooth.", "minutes": 3},
+    {"text": "Spread in a bowl, drizzle with the rest of the olive oil and sprinkle paprika if using. Serve with the carrot and cucumber sticks."},
   ],
   tips: ["Keeps 4 days in the fridge."],
   substitutions: [],

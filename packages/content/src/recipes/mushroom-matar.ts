@@ -32,9 +32,9 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 150, "unit": "ml"},
   ],
   steps: [
-    {"text": "Heat the oil, add cumin, then onion until golden, then ginger and garlic.", "minutes": 8},
-    {"text": "Add the tomato puree and spice powders and cook until the oil separates.", "minutes": 6},
-    {"text": "Add mushrooms, peas, salt and water. Simmer until the mushrooms are cooked and the gravy thickens.", "minutes": 8},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds for 20 seconds, then the onion, and fry 6 minutes until golden. Add the ginger and garlic and stir 1 minute.", "minutes": 8},
+    {"text": "Add the puréed tomatoes, turmeric, red chilli powder, coriander powder and garam masala and cook 6 minutes until the oil separates.", "minutes": 6},
+    {"text": "Add the mushrooms, green peas, salt and water. Simmer 8 minutes until the mushrooms are cooked and the gravy thickens.", "minutes": 8},
   ],
   tips: [],
   substitutions: [

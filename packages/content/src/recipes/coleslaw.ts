@@ -27,9 +27,9 @@ export default defineRecipe({
     {ingredient:  "black_pepper", quantity:  0.25, unit:  "tsp"},
   ],
   steps: [
-    { text: "Combine the cabbages, carrot and spring onion." },
-    { text: "Whisk the hung curd, mustard, vinegar, honey, salt and pepper." },
-    { text: "Toss together and chill for 15 minutes." },
+    {"text": "Put the cabbage, red cabbage, carrot and spring onion in a large bowl."},
+    {"text": "Whisk the hung curd, mustard, vinegar, honey, salt and black pepper until smooth."},
+    {"text": "Toss the dressing with the vegetables and chill for 15 minutes before serving.", "minutes": 15},
   ],
   tips: ["Salt draws water out of cabbage — dress close to serving time."],
   substitutions: [

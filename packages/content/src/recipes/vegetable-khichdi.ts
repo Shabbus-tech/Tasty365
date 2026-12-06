@@ -29,10 +29,10 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 900, "unit": "ml"},
   ],
   steps: [
-    {"text": "Heat the ghee in a pressure cooker, add cumin and ginger."},
-    {"text": "Add the vegetables and turmeric and sauté 2 minutes.", "minutes": 2},
-    {"text": "Add the rice, dal, salt and water. Pressure-cook for 3 whistles, then let the pressure drop naturally.", "minutes": 18},
-    {"text": "Stir well and add hot water if you like it looser."},
+    {"text": "Heat the ghee in a pressure cooker on medium heat. Add the cumin seeds and ginger and stir 30 seconds.", "minutes": 1},
+    {"text": "Add the carrot, green peas, tomato and turmeric and cook 2 minutes.", "minutes": 2},
+    {"text": "Add the rice, moong dal, salt and water. Pressure-cook for 3 whistles, then let the pressure drop naturally.", "minutes": 18},
+    {"text": "Stir well, adding hot water if you like it looser."},
   ],
   tips: ["Serve with curd and a little pickle or papad."],
   substitutions: [

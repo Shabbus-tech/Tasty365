@@ -31,10 +31,10 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 420, "unit": "ml"},
   ],
   steps: [
-    {"text": "Heat the ghee, add the cumin, bay leaf, cinnamon and cardamom, then cook the onion until light golden.", "minutes": 6},
-    {"text": "Add the ginger and vegetables and stir for 2 minutes.", "minutes": 2},
+    {"text": "Heat the ghee in a heavy pot on medium heat. Add the cumin seeds, bay leaf, cinnamon and cardamom for 20 seconds, then the onion, and fry 5 minutes until light golden.", "minutes": 6},
+    {"text": "Add the ginger, carrot, green beans and green peas and stir 2 minutes.", "minutes": 2},
     {"text": "Add the drained rice and stir gently, then the water and salt. Bring to a boil.", "minutes": 4},
-    {"text": "Cover and cook on the lowest heat until the water is absorbed. Rest 5 minutes before fluffing.", "minutes": 15},
+    {"text": "Cover and cook on the lowest heat for 15 minutes until the water is absorbed. Rest 5 minutes before fluffing.", "minutes": 15},
   ],
   tips: [],
   substitutions: [

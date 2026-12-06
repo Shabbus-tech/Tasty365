@@ -23,10 +23,9 @@ export default defineRecipe({
     { ingredient: 'nutmeg', quantity: 1, unit: 'pinch' },
   ],
   steps: [
-    { text: 'Steam the pumpkin cubes for about 10 minutes until soft, then cool completely.' },
-    { text: 'Add the pumpkin, banana, milk, dates and spices to a blender.' },
-    { text: 'Blend on high for 45–60 seconds until completely smooth. Add a splash more liquid if it is too thick to pour.' },
-    { text: 'Serve cold, dusted with a little extra cinnamon.' },
+    {"text": "Steam the pumpkin cubes for about 10 minutes until soft, then cool completely.", "minutes": 10},
+    {"text": "Put the pumpkin, banana, milk, dates, cinnamon and nutmeg in a blender."},
+    {"text": "Blend on high for 45–60 seconds until completely smooth. Add a splash more milk if it is too thick to pour. Serve cold.", "minutes": 1},
   ],
   tips: ['Steam extra pumpkin and freeze it in portions for quick smoothies.'],
   substitutions: [{ ingredient: 'milk', with: 'Plant milk', note: 'Makes it vegan.' }],

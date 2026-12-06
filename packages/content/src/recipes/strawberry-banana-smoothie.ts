@@ -21,10 +21,9 @@ export default defineRecipe({
     { ingredient: 'chia_seeds', quantity: 1, unit: 'tbsp' },
   ],
   steps: [
-    { text: 'Hull the strawberries and break the banana into pieces.' },
-    { text: 'Add everything to the blender.' },
-    { text: 'Blend on high for 45–60 seconds until completely smooth. Add a splash more liquid if it is too thick to pour.' },
-    { text: 'Let it stand for 2 minutes so the chia seeds swell slightly, then serve.' },
+    {"text": "Hull the strawberries and break the banana into pieces."},
+    {"text": "Put the strawberries, banana, milk and chia seeds in a blender."},
+    {"text": "Blend on high for 45–60 seconds until completely smooth. Add a splash more milk if it is too thick to pour. Let it stand 2 minutes so the chia seeds swell.", "minutes": 3},
   ],
   tips: ['Freeze sliced over-ripe bananas — they make every smoothie creamier.'],
   substitutions: [{ ingredient: 'milk', with: 'Plant milk', note: 'Makes it vegan.' }],

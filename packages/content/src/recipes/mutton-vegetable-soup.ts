@@ -31,10 +31,9 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Pressure-cook the mutton with the water, onion, ginger, garlic, turmeric, pepper and salt for 6 whistles (or simmer about an hour) until tender.", "minutes": 35},
-    {"text": "Skim any fat from the top."},
-    {"text": "Add the vegetables and simmer until tender.", "minutes": 12},
-    {"text": "Garnish with coriander."},
+    {"text": "Pressure-cook the mutton with the water, onion, ginger, garlic, turmeric, black pepper and salt for 6 whistles (or simmer about an hour) until tender.", "minutes": 35},
+    {"text": "Let the pressure drop and skim any fat from the top.", "minutes": 2},
+    {"text": "Add the carrot, green beans, potato and green peas and simmer 12 minutes until tender. Scatter coriander leaves on top if using.", "minutes": 12},
   ],
   tips: [],
   substitutions: [],

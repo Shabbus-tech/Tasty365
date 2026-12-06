@@ -34,12 +34,12 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Marinate the mutton with curd, turmeric and half the salt for at least 30 minutes."},
-    {"text": "Heat the oil, add bay leaf and cumin, then the onion and cook until deep golden.", "minutes": 12},
-    {"text": "Add ginger and garlic for a minute, then the tomato and spice powders; cook until the oil separates.", "minutes": 8},
-    {"text": "Add the mutton and sear on high for 5 minutes, stirring.", "minutes": 5},
-    {"text": "Add water and the remaining salt. Pressure-cook for 5–6 whistles (or simmer covered for about an hour) until the meat is tender.", "minutes": 35},
-    {"text": "Simmer uncovered to the gravy you like and finish with coriander."},
+    {"text": "Mix the mutton with the curd, turmeric and half the salt and marinate at least 30 minutes.", "minutes": 30},
+    {"text": "Heat the cooking oil in a pressure cooker on medium heat. Add the bay leaf and cumin seeds for 20 seconds, then the onions, and fry 12 minutes until deep golden.", "minutes": 12},
+    {"text": "Add the ginger and garlic for 1 minute, then the puréed tomatoes, red chilli powder, coriander powder and garam masala. Cook 7 minutes until the oil separates.", "minutes": 8},
+    {"text": "Add the mutton and sear on high heat for 5 minutes, stirring.", "minutes": 5},
+    {"text": "Add the water and the rest of the salt. Pressure-cook for 5–6 whistles (or simmer covered for about an hour) until the meat is tender.", "minutes": 35},
+    {"text": "Simmer uncovered for a few minutes to thicken the gravy as you like. Scatter coriander leaves on top if using.", "minutes": 5},
   ],
   tips: ["Trim visible fat before cooking to keep it lighter."],
   substitutions: [

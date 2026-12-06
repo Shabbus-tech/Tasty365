@@ -34,11 +34,11 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Boil the potatoes until just tender, peel if you like and prick all over with a fork.", "minutes": 15},
-    {"text": "Heat half the oil and pan-roast the potatoes until golden in spots. Set aside.", "minutes": 6},
-    {"text": "Add the remaining oil, the cumin and bay leaf, then cook the onion until golden. Add the ginger, garlic, tomato and powdered spices and cook until thick.", "minutes": 10},
-    {"text": "Lower the heat and stir in the curd a spoon at a time so it doesn't split. Add the water, salt and potatoes.", "minutes": 3},
-    {"text": "Cover tightly and cook on the lowest heat (dum) for 8–10 minutes. Add the garam masala and coriander.", "minutes": 10},
+    {"text": "Boil the potatoes in salted water for 15 minutes until just tender. Peel if you like and prick all over with a fork.", "minutes": 15},
+    {"text": "Heat half the cooking oil in a pan on medium heat and fry the potatoes 6 minutes, turning, until golden in spots. Lift out.", "minutes": 6},
+    {"text": "Add the rest of the oil, the cumin seeds and bay leaf, then the onion, and fry 5 minutes until golden. Add the ginger, garlic, puréed tomatoes, turmeric, red chilli powder and coriander powder and cook 5 minutes until thick.", "minutes": 10},
+    {"text": "Lower the heat and stir in the curd a spoonful at a time so it doesn't split. Add the water, salt and potatoes.", "minutes": 3},
+    {"text": "Cover tightly and cook on the lowest heat (dum) for 8–10 minutes. Stir in the garam masala and scatter coriander leaves on top if using.", "minutes": 10},
   ],
   tips: ["Take the pan off the heat while adding the curd to stop it curdling."],
   substitutions: [

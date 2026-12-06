@@ -25,10 +25,9 @@ export default defineRecipe({
     {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
   ],
   steps: [
-    {"text": "Roast the squash with half the oil at 200 °C until tender (or simmer it in the soup instead).", "minutes": 25},
-    {"text": "Sauté the onion and garlic in the remaining oil.", "minutes": 4},
-    {"text": "Add the squash, sage, water and salt."},
-    {"text": "Simmer briefly, then blend.", "minutes": 5},
+    {"text": "Heat the oven to 200 °C. Toss the butternut squash with half the olive oil and roast 25 minutes until tender and browned at the edges.", "minutes": 25},
+    {"text": "Heat the remaining olive oil in a pot on medium heat. Add the onion and garlic and cook 4 minutes until soft.", "minutes": 4},
+    {"text": "Add the roasted squash, sage, water and salt and simmer 5 minutes. Blend until smooth and season with the black pepper.", "minutes": 5},
   ],
   tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
   substitutions: [],

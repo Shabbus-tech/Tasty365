@@ -27,8 +27,8 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 1, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Steam or boil the corn until tender, about 5 minutes, and drain well.", "minutes": 5},
-    {"text": "While warm, toss with everything else. Taste and add more lemon or chilli if you like."},
+    {"text": "Boil or steam the sweet corn for 5 minutes until tender, then drain well.", "minutes": 5},
+    {"text": "While still warm, toss the corn with the onion, tomato, green chilli, lemon juice, red chilli powder, crushed cumin, salt and coriander leaves. Taste and add more lemon if you like.", "minutes": 2},
   ],
   tips: ["A teaspoon of butter or ghee on the hot corn makes it richer."],
   substitutions: [

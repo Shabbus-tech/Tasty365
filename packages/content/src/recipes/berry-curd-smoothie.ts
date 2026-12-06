@@ -22,10 +22,9 @@ export default defineRecipe({
     { ingredient: 'honey', quantity: 1, unit: 'tsp', optional: true },
   ],
   steps: [
-    { text: 'Hull the strawberries.' },
-    { text: 'Add the berries, curd and milk to a blender; add honey only if the berries are tart.' },
-    { text: 'Blend on high for 45–60 seconds until completely smooth. Add a splash more liquid if it is too thick to pour.' },
-    { text: 'Pour into two glasses.' },
+    {"text": "Hull the strawberries if fresh."},
+    {"text": "Put the strawberries, blueberries, curd and milk in a blender. Add the honey only if the berries are tart."},
+    {"text": "Blend on high for 45–60 seconds until completely smooth. Add a splash more milk if it is too thick to pour. Pour into two glasses.", "minutes": 1},
   ],
   tips: ['Frozen berries are often cheaper than fresh and make the smoothie thick and cold.'],
   substitutions: [{ ingredient: 'blueberries', with: 'More strawberries or pomegranate seeds' }],

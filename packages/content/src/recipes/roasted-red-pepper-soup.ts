@@ -25,9 +25,9 @@ export default defineRecipe({
     {"ingredient": "paprika", "quantity": 0.5, "unit": "tsp"},
   ],
   steps: [
-    {"text": "Roast the peppers at 220 °C (or char over a gas flame) until softened and lightly charred.", "minutes": 20},
-    {"text": "Sauté the onion and garlic in the oil, then add the tomatoes, peppers, paprika, water and salt.", "minutes": 6},
-    {"text": "Simmer 10 minutes and blend.", "minutes": 10},
+    {"text": "Roast the red capsicum halves at 220 °C (or char over a gas flame) for about 20 minutes, until soft and lightly charred.", "minutes": 20},
+    {"text": "Heat the olive oil in a pot on medium heat. Cook the onion and garlic 4 minutes until soft, then add the tomatoes, roasted capsicum, paprika, water and salt.", "minutes": 6},
+    {"text": "Simmer 10 minutes on low heat, then blend until smooth.", "minutes": 10},
   ],
   tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
   substitutions: [],

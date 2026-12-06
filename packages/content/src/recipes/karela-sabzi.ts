@@ -28,10 +28,10 @@ export default defineRecipe({
     {"ingredient": "lemon_juice", "quantity": 10, "unit": "ml"},
   ],
   steps: [
-    {"text": "Toss the sliced karela with half the salt and leave for 20 minutes. Squeeze out the bitter juice firmly.", "minutes": 20},
-    {"text": "Heat the oil, crackle the cumin and cook the karela on medium, stirring, until it starts to brown.", "minutes": 8},
-    {"text": "Add the onion and cook until soft and golden.", "minutes": 6},
-    {"text": "Add the spices, remaining salt and jaggery and cook 3 minutes more. Finish with lemon juice.", "minutes": 4},
+    {"text": "Toss the karela with half the salt and leave for 20 minutes. Squeeze out the bitter juice firmly.", "minutes": 20},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds; when they crackle, add the karela and cook 8 minutes, stirring, until it starts to brown.", "minutes": 8},
+    {"text": "Add the onion and cook 6 minutes until soft and golden.", "minutes": 6},
+    {"text": "Add the turmeric, red chilli powder, coriander powder, the rest of the salt and the jaggery and cook 3 minutes more. Stir in the lemon juice.", "minutes": 4},
   ],
   tips: ["Younger, smaller karela are less bitter."],
   substitutions: [

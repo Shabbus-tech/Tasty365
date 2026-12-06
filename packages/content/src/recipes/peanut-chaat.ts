@@ -29,8 +29,8 @@ export default defineRecipe({
   ],
   steps: [
     {"text": "Pressure-cook the peanuts in the water with a pinch of the salt for 3 whistles until soft. Drain and cool.", "minutes": 20},
-    {"text": "Mix with the vegetables, chilli, lemon, chilli powder and the remaining salt."},
-    {"text": "Garnish with coriander and serve immediately."},
+    {"text": "Mix the peanuts with the onion, tomato, cucumber, green chilli, lemon juice, red chilli powder and the rest of the salt.", "minutes": 2},
+    {"text": "Scatter coriander leaves on top if using and serve straight away."},
   ],
   tips: [],
   substitutions: [],

@@ -31,9 +31,9 @@ export default defineRecipe({
     {"ingredient": "pomegranate", "quantity": 40, "unit": "g", "note": "seeds", "optional": true},
   ],
   steps: [
-    {"text": "Pressure-cook the soaked chana with water for 5–6 whistles until soft. Drain and cool.", "minutes": 25},
-    {"text": "Toss the chana with the vegetables, spices, salt and lemon juice.", "minutes": 3},
-    {"text": "Top with coriander and pomegranate and serve right away."},
+    {"text": "Pressure-cook the soaked kala chana with the water for 5–6 whistles until soft. Drain and cool.", "minutes": 25},
+    {"text": "Toss the chana with the onion, tomato, cucumber, green chilli, ground cumin, red chilli powder, salt and lemon juice.", "minutes": 3},
+    {"text": "Top with the coriander leaves, and the pomegranate seeds if using, and serve right away."},
   ],
   tips: ["Keep cooked chana in the fridge for 3 days for quick chaat."],
   substitutions: [

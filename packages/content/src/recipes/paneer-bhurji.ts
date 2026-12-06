@@ -30,9 +30,9 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Heat the oil, add cumin, then onion and green chilli until soft.", "minutes": 4},
-    {"text": "Add capsicum and tomato with the spice powders and salt; cook until the tomato breaks down.", "minutes": 4},
-    {"text": "Fold in the paneer and cook 2 minutes. Finish with coriander.", "minutes": 2},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds for 20 seconds, then the onion and green chilli, and cook 4 minutes until soft.", "minutes": 4},
+    {"text": "Add the capsicum, tomato, turmeric, red chilli powder, garam masala and salt and cook 4 minutes until the tomato breaks down.", "minutes": 4},
+    {"text": "Fold in the paneer and cook 2 minutes until hot. Scatter coriander leaves on top if using.", "minutes": 2},
   ],
   tips: ["Don’t overcook — paneer turns chewy.", "Paneer is naturally low in salt; taste before adding more."],
   substitutions: [

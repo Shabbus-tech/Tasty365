@@ -29,9 +29,9 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 100, "unit": "ml", "note": "as needed"},
   ],
   steps: [
-    {"text": "Mix the flours, onion, chilli, coriander, spices, salt and oil, then knead with water into a firm dough. Rest 15 minutes.", "minutes": 15},
-    {"text": "Divide into 8 balls and roll each into a thick round, dusting with flour.", "minutes": 5},
-    {"text": "Cook on a hot tawa until spotted on both sides, pressing the edges with a cloth so it cooks through.", "minutes": 10},
+    {"text": "Mix the besan, atta, onion, green chilli, coriander leaves, cumin seeds, turmeric, red chilli powder, salt and cooking oil. Knead with the water into a firm dough and rest 15 minutes.", "minutes": 15},
+    {"text": "Divide into 8 balls and roll each into a thick round on a floured board.", "minutes": 5},
+    {"text": "Cook on a hot tawa on medium heat for about 1 minute a side, until spotted on both sides, pressing the edges with a cloth so it cooks through.", "minutes": 10},
   ],
   tips: ["Lovely with plain curd and pickle, or with a dal."],
   substitutions: [

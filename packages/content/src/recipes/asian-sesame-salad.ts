@@ -30,9 +30,9 @@ export default defineRecipe({
     {ingredient:  "sesame_seeds", quantity:  1, unit:  "tbsp", note:  "toasted"},
   ],
   steps: [
-    { text: "Combine the cabbages, carrot, pepper and spring onion in a large bowl." },
-    { text: "Whisk the sesame oil, soy sauce, vinegar, honey, ginger and garlic." },
-    { text: "Toss the salad with the dressing and top with peanuts and sesame seeds." },
+    {"text": "Put the cabbage, red cabbage, carrot, red capsicum and spring onion in a large bowl."},
+    {"text": "In a small bowl, whisk the sesame oil, soy sauce, vinegar, honey, ginger and garlic until the honey dissolves."},
+    {"text": "Pour the dressing over the vegetables and toss well. Top with the peanuts and sesame seeds and serve straight away so it stays crunchy."},
   ],
   tips: ["Use tamari instead of soy sauce for a gluten-free version."],
   substitutions: [

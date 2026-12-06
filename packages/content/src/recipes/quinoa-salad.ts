@@ -30,9 +30,9 @@ export default defineRecipe({
     {ingredient:  "black_pepper", quantity:  0.25, unit:  "tsp"},
   ],
   steps: [
-    { text: "Simmer the quinoa in the water, covered, for 12–15 minutes until the water is absorbed. Fluff and cool." },
-    { text: "Mix the cooled quinoa with the vegetables, corn and coriander." },
-    { text: "Whisk the lemon juice, olive oil, cumin, salt and pepper, pour over and toss." },
+    {"text": "Simmer the quinoa in the water, covered, on low heat for 12–15 minutes until the water is absorbed. Fluff with a fork and cool.", "minutes": 15},
+    {"text": "Mix the cooled quinoa with the cucumber, tomato, red capsicum, sweet corn, onion and coriander leaves."},
+    {"text": "Whisk the lemon juice, olive oil, crushed cumin, salt and black pepper, pour over and toss."},
   ],
   tips: ["Rinse quinoa thoroughly to remove its bitter coating."],
   substitutions: [

@@ -28,9 +28,9 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Heat the oil, add the cumin and green chilli."},
-    {"text": "Add the tomato and spice powders and cook until soft.", "minutes": 5},
-    {"text": "Add the lauki and salt, cover and cook on low until tender, stirring now and then. It cooks in its own water.", "minutes": 15},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds and green chilli and stir 30 seconds.", "minutes": 1},
+    {"text": "Add the tomatoes, turmeric, coriander powder and red chilli powder and cook 5 minutes until soft.", "minutes": 5},
+    {"text": "Add the lauki and salt, cover and cook on low heat for 15 minutes, stirring now and then, until tender — it cooks in its own water. Scatter coriander leaves on top if using.", "minutes": 15},
   ],
   tips: ["Choose a young, light-green lauki with no hard seeds."],
   substitutions: [],

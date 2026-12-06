@@ -28,9 +28,9 @@ export default defineRecipe({
     {"ingredient": "salt", "quantity": 0.75, "unit": "tsp"},
   ],
   steps: [
-    {"text": "Heat the oil, crackle the cumin and cook the garlic and chilli until fragrant.", "minutes": 2},
-    {"text": "Add the potatoes, turmeric and salt. Cover and cook on low, stirring now and then, until almost tender.", "minutes": 12},
-    {"text": "Add the methi and remaining spices and cook uncovered, stirring, until the leaves wilt and the potatoes are done.", "minutes": 6},
+    {"text": "Heat the cooking oil in a wide pan on medium heat. Add the cumin seeds; when they crackle (about 30 seconds), add the garlic and green chilli and stir for 1 minute until the garlic smells fragrant.", "minutes": 2},
+    {"text": "Add the potatoes, turmeric and salt and stir to coat. Cover and cook on low heat for 12 minutes, stirring every few minutes, until the potatoes are almost tender when pierced.", "minutes": 12},
+    {"text": "Add the methi leaves, red chilli powder and coriander powder. Cook uncovered on medium heat for 5–6 minutes, stirring, until the leaves wilt and the potatoes are soft.", "minutes": 6},
   ],
   tips: ["Rubbing the chopped methi with a pinch of salt and squeezing it reduces the bitterness."],
   substitutions: [

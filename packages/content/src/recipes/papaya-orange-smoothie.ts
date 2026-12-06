@@ -22,10 +22,9 @@ export default defineRecipe({
     { ingredient: 'water', quantity: 100, unit: 'ml', note: 'cold' },
   ],
   steps: [
-    { text: 'Peel and seed the papaya and cut it into cubes.' },
-    { text: 'Peel the oranges, separate the segments and remove any seeds.' },
-    { text: 'Add everything to the blender.' },
-    { text: 'Blend on high for 45–60 seconds until completely smooth. Add a splash more liquid if it is too thick to pour.' },
+    {"text": "Peel and seed the papaya and cut it into cubes. Peel the oranges, separate the segments and remove any seeds."},
+    {"text": "Put the papaya, oranges, ginger, lime juice and cold water in a blender."},
+    {"text": "Blend on high for 45–60 seconds until completely smooth. Add a splash more water if it is too thick to pour.", "minutes": 1},
   ],
   tips: ['Chill the papaya beforehand for a refreshing summer drink.'],
   substitutions: [{ ingredient: 'ginger', with: 'A pinch of black salt and roasted cumin', note: 'For a chatpata twist; also suitable for Jain diets.' }],

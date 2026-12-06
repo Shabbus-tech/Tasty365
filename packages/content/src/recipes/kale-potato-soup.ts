@@ -25,10 +25,9 @@ export default defineRecipe({
     {"ingredient": "black_pepper", "quantity": 0.25, "unit": "tsp"},
   ],
   steps: [
-    {"text": "Sauté the onion and garlic in the oil.", "minutes": 4},
-    {"text": "Add the potato, water and salt; simmer until tender.", "minutes": 15},
-    {"text": "Add the kale and cook until wilted.", "minutes": 4},
-    {"text": "Blend lightly if you like."},
+    {"text": "Heat the olive oil in a pot on medium heat. Add the onion and garlic and cook 4 minutes until soft.", "minutes": 4},
+    {"text": "Add the potatoes, water and salt and simmer 15 minutes, until the potatoes are tender.", "minutes": 15},
+    {"text": "Add the kale and cook 4 minutes until wilted. Season with the black pepper and blend lightly if you like.", "minutes": 4},
   ],
   tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
   substitutions: [],

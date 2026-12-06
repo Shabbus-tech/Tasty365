@@ -34,10 +34,10 @@ export default defineRecipe({
     {"ingredient": "lemon_juice", "quantity": 10, "unit": "ml"},
   ],
   steps: [
-    {"text": "Pressure-cook the drained chickpeas with the water for 6–7 whistles until soft.", "minutes": 25},
-    {"text": "Heat the oil, crackle the cumin, then cook the onion until golden. Add the ginger, garlic and chilli for a minute.", "minutes": 8},
-    {"text": "Add the tomato and powdered spices and cook until soft. Add the spinach and stir until wilted.", "minutes": 6},
-    {"text": "Add the chickpeas with a cup of their water and the salt. Simmer 10 minutes, mashing a few chickpeas to thicken. Finish with garam masala and lemon.", "minutes": 10},
+    {"text": "Drain the soaked chickpeas and pressure-cook them with the water for 6–7 whistles, until soft. Keep the cooking water.", "minutes": 25},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds; when they crackle, add the onion and fry 6 minutes until golden. Add the ginger, garlic and green chilli and stir 1 minute.", "minutes": 8},
+    {"text": "Add the tomatoes, coriander powder and red chilli powder and cook 4 minutes until soft. Add the spinach and stir 2 minutes until wilted.", "minutes": 6},
+    {"text": "Add the chickpeas with 250 ml of their water and the salt. Simmer 10 minutes, mashing a few chickpeas to thicken. Stir in the garam masala and lemon juice.", "minutes": 10},
   ],
   tips: ["Blend half the spinach for a smoother, greener gravy."],
   substitutions: [

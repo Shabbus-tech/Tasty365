@@ -33,10 +33,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Heat the oil, crackle the cumin and cook the onion until golden brown.", "minutes": 10},
-    {"text": "Add the ginger and garlic for a minute, then the tomato puree and the powdered spices. Cook until the oil separates.", "minutes": 8},
-    {"text": "Add the peas, salt and water. Cover and simmer until the peas are tender.", "minutes": 6},
-    {"text": "Add the paneer and garam masala and simmer 2 minutes. Garnish with coriander.", "minutes": 2},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds; when they crackle, add the onions and fry 10 minutes until golden brown.", "minutes": 10},
+    {"text": "Add the ginger and garlic for 1 minute, then the puréed tomatoes, turmeric, red chilli powder and coriander powder. Cook 7 minutes until the oil separates.", "minutes": 8},
+    {"text": "Add the green peas, salt and water. Cover and simmer 6 minutes until the peas are tender.", "minutes": 6},
+    {"text": "Add the paneer and garam masala and simmer 2 minutes. Scatter coriander leaves on top if using.", "minutes": 2},
   ],
   tips: ["Frozen peas work well; add them a few minutes later."],
   substitutions: [

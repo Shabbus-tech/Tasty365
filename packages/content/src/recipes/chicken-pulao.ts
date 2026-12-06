@@ -34,11 +34,11 @@ export default defineRecipe({
     {"ingredient": "mint_leaves", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Mix the chicken with the curd, ginger, garlic and half the salt. Leave 15 minutes.", "minutes": 15},
-    {"text": "Heat the oil, add the whole spices, then cook the onions and chillies until golden.", "minutes": 8},
-    {"text": "Add the chicken and cook on medium-high heat until it changes colour and the curd dries up.", "minutes": 8},
-    {"text": "Add the drained rice, garam masala, remaining salt and the water. Bring to a boil, cover and cook on the lowest heat until the rice is done and the chicken cooked through.", "minutes": 18},
-    {"text": "Rest 5 minutes and garnish with mint."},
+    {"text": "Mix the chicken with the curd, ginger, garlic and half the salt. Leave for 15 minutes.", "minutes": 15},
+    {"text": "Heat the cooking oil in a heavy pot on medium heat. Add the cumin seeds, bay leaf, cinnamon and cardamom for 20 seconds, then the onions and green chillies, and fry 8 minutes until golden.", "minutes": 8},
+    {"text": "Add the chicken and cook on medium-high heat for 8 minutes, until it changes colour and the curd dries up.", "minutes": 8},
+    {"text": "Add the drained rice, garam masala, the rest of the salt and the water. Bring to a boil, cover and cook on the lowest heat for 18 minutes, until the rice is done and the chicken cooked through.", "minutes": 18},
+    {"text": "Rest 5 minutes, fluff gently and scatter mint leaves on top if using."},
   ],
   tips: [],
   substitutions: [

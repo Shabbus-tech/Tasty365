@@ -27,9 +27,9 @@ export default defineRecipe({
     {"ingredient": "parsley", "quantity": 2, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Heat the oven to 200 °C. Toss the zucchini and tomato with half the oil and salt in a baking dish."},
-    {"text": "Lay the fish on top. Mix the remaining oil, garlic, lemon, oregano, salt and pepper and spoon over the fish."},
-    {"text": "Bake until the fish flakes easily — 12–15 minutes. Scatter with parsley.", "minutes": 15},
+    {"text": "Heat the oven to 200 °C. Toss the zucchini and tomatoes with half the olive oil and half the salt in a baking dish."},
+    {"text": "Lay the tilapia on top. Mix the rest of the olive oil and salt with the garlic, lemon juice, oregano and black pepper and spoon over the fish."},
+    {"text": "Bake 12–15 minutes, until the fish flakes easily. Scatter the parsley on top.", "minutes": 15},
   ],
   tips: [],
   substitutions: [

@@ -37,11 +37,11 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 3, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Heat the oil, crackle the cumin and cook the onions until golden. Add the ginger, garlic and chilli for a minute.", "minutes": 10},
-    {"text": "Add the mince and cook on high, breaking it up, until it browns and the moisture dries off.", "minutes": 8},
-    {"text": "Add the tomato and powdered spices except garam masala and cook until soft.", "minutes": 5},
-    {"text": "Add the peas, salt and water, cover and simmer until the mince is tender and the masala is thick.", "minutes": 12},
-    {"text": "Finish with garam masala, lemon and coriander. Toast the bread with a little butter and serve alongside.", "minutes": 3},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds; when they crackle, add the onions and fry 8 minutes until golden. Add the ginger, garlic and green chillies and stir 1 minute.", "minutes": 10},
+    {"text": "Add the minced mutton and cook on high heat for 8 minutes, breaking it up, until browned and the moisture dries off.", "minutes": 8},
+    {"text": "Add the tomatoes, turmeric, red chilli powder and coriander powder and cook 5 minutes until soft.", "minutes": 5},
+    {"text": "Add the green peas, salt and water, cover and simmer on low heat for 12 minutes, until the mince is tender and the masala thick.", "minutes": 12},
+    {"text": "Stir in the garam masala, lemon juice and coriander leaves. Toast the whole-wheat bread with the butter in a pan and serve alongside.", "minutes": 3},
   ],
   tips: ["Chicken mince works too and cooks faster."],
   substitutions: [

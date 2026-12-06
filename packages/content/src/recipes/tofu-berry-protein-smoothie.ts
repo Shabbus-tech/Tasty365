@@ -22,10 +22,9 @@ export default defineRecipe({
     { ingredient: 'plant_milk', quantity: 250, unit: 'ml' },
   ],
   steps: [
-    { text: 'Drain the tofu and break it into pieces.' },
-    { text: 'Add the tofu, berries, banana and plant milk to a blender.' },
-    { text: 'Blend on high for 45–60 seconds until completely smooth. Add a splash more liquid if it is too thick to pour.' },
-    { text: 'Serve straight away.' },
+    {"text": "Drain the tofu and break it into pieces."},
+    {"text": "Put the tofu, strawberries, blueberries, banana and plant milk in a blender."},
+    {"text": "Blend on high for 45–60 seconds until completely smooth. Add a splash more plant milk if it is too thick to pour. Serve straight away.", "minutes": 1},
   ],
   tips: ['Silken tofu blends the smoothest; firm tofu works but needs a little longer.'],
   substitutions: [{ ingredient: 'tofu', with: 'Thick curd', note: 'No longer vegan.' }],

@@ -33,10 +33,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Heat the oil and toast the rice for 2–3 minutes until lightly golden.", "minutes": 3},
-    {"text": "Add the onion, garlic and capsicum and cook until soft.", "minutes": 4},
-    {"text": "Add the tomato puree, spices, salt and water. Bring to a boil, cover and cook on low until the rice is tender.", "minutes": 18},
-    {"text": "Stir in the beans and corn, cover for 5 minutes, then add the lime juice and coriander.", "minutes": 5},
+    {"text": "Heat the olive oil in a pot on medium heat. Add the rice and toast 2–3 minutes, stirring, until lightly golden.", "minutes": 3},
+    {"text": "Add the onion, garlic and capsicum and cook 4 minutes until soft.", "minutes": 4},
+    {"text": "Add the puréed tomatoes, ground cumin, paprika, red chilli flakes, salt and water. Bring to a boil, cover and cook on low heat for 18 minutes until the rice is tender.", "minutes": 18},
+    {"text": "Stir in the black beans and sweet corn, cover and rest 5 minutes. Stir in the lime juice and scatter coriander leaves on top if using.", "minutes": 5},
   ],
   tips: ["Good as a burrito filling or with a fried egg on top."],
   substitutions: [

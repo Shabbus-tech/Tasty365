@@ -29,10 +29,10 @@ export default defineRecipe({
     {"ingredient": "sesame_seeds", "quantity": 1, "unit": "tsp", "optional": true},
   ],
   steps: [
-    {"text": "Mix the soy sauce, vinegar, honey and sesame oil."},
-    {"text": "Heat the oil in a wok on high. Stir-fry the chicken until browned and cooked through. Remove.", "minutes": 5},
-    {"text": "Stir-fry the broccoli, pepper, garlic and ginger 3 minutes, with a splash of water if needed.", "minutes": 3},
-    {"text": "Return the chicken, add the sauce and toss until glossy. Top with spring onion and sesame.", "minutes": 2},
+    {"text": "In a small bowl, mix the soy sauce, vinegar, honey and sesame oil."},
+    {"text": "Heat the cooking oil in a wok on high heat. Stir-fry the chicken for 5 minutes until browned and cooked through with no pink inside. Lift out.", "minutes": 5},
+    {"text": "Add the broccoli, red capsicum, garlic and ginger and stir-fry 3 minutes, adding 2 tbsp water if the pan looks dry, until the broccoli is bright green.", "minutes": 3},
+    {"text": "Return the chicken, pour in the sauce and toss 1–2 minutes until glossy. Top with the spring onion, and the sesame seeds if using.", "minutes": 2},
   ],
   tips: ["Serve with brown rice or on its own for a lighter meal."],
   substitutions: [

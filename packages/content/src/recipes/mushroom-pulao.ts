@@ -32,10 +32,10 @@ export default defineRecipe({
     {"ingredient": "mint_leaves", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Brown the mushrooms in a hot, dry pan until their liquid evaporates. Set aside.", "minutes": 6},
-    {"text": "Heat the oil, add the cumin, bay leaf and cardamom, then cook the onion, garlic and chilli until golden.", "minutes": 7},
-    {"text": "Add the mushrooms, rice, spices, salt and water. Bring to a boil, cover and cook on low until done.", "minutes": 15},
-    {"text": "Rest 5 minutes and garnish with mint."},
+    {"text": "Heat a dry pan on high heat and brown the mushrooms for 6 minutes, until their liquid evaporates. Set aside.", "minutes": 6},
+    {"text": "Heat the cooking oil in a heavy pot on medium heat. Add the cumin seeds, bay leaf and cardamom for 20 seconds, then the onion, garlic and green chilli, and fry 6 minutes until golden.", "minutes": 7},
+    {"text": "Add the mushrooms, drained rice, garam masala, black pepper, salt and water. Bring to a boil, cover and cook on the lowest heat for 15 minutes until done.", "minutes": 15},
+    {"text": "Rest 5 minutes, fluff and scatter mint leaves on top if using."},
   ],
   tips: ["Don't crowd the mushrooms or they steam instead of browning."],
   substitutions: [

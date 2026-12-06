@@ -31,11 +31,11 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 150, "unit": "ml"},
   ],
   steps: [
-    {"text": "Rub the fish with turmeric and a pinch of salt."},
-    {"text": "Heat the oil and cook the onion until soft, then garlic and ginger.", "minutes": 6},
-    {"text": "Add tomato and the spice powders and cook until soft.", "minutes": 4},
-    {"text": "Add tamarind water, coconut milk, water and the remaining salt; bring to a gentle simmer.", "minutes": 3},
-    {"text": "Add the fish and simmer, without stirring, until just cooked — about 6 minutes.", "minutes": 6},
+    {"text": "Rub the surmai with the turmeric and a pinch of the salt.", "minutes": 1},
+    {"text": "Heat the coconut oil in a wide pan on medium heat. Fry the onion 5 minutes until soft, then add the garlic and ginger for 1 minute.", "minutes": 6},
+    {"text": "Add the tomato, red chilli powder and coriander powder and cook 4 minutes until soft.", "minutes": 4},
+    {"text": "Add the tamarind pulp with its soaking water, the coconut milk, water and the rest of the salt and bring to a gentle simmer.", "minutes": 3},
+    {"text": "Add the fish and simmer about 6 minutes without stirring, until just cooked.", "minutes": 6},
   ],
   tips: ["Swirl the pan instead of stirring so the fish stays whole."],
   substitutions: [

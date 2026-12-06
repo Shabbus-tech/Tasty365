@@ -34,11 +34,11 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped"},
   ],
   steps: [
-    {"text": "Pressure-cook the drained rajma with 600 ml water for 8–10 whistles, until a bean crushes easily.", "minutes": 35},
-    {"text": "Cook the rice with the remaining water until fluffy.", "minutes": 15},
-    {"text": "Heat the oil, crackle the cumin and cook the onion until golden. Add the ginger and garlic for a minute.", "minutes": 8},
-    {"text": "Add the tomato and spices and cook until the oil separates. Add the rajma with its liquid and salt and simmer 10 minutes, mashing a few beans.", "minutes": 12},
-    {"text": "Serve the rajma over rice with curd and coriander."},
+    {"text": "Pressure-cook the drained rajma with 600 ml of the water for 8–10 whistles, until a bean crushes easily.", "minutes": 35},
+    {"text": "Cook the rice with the remaining 300 ml water in a covered pot on low heat for 15 minutes until fluffy.", "minutes": 15},
+    {"text": "Heat the cooking oil in a pan on medium heat. Add the cumin seeds; when they crackle, add the onion and fry 7 minutes until golden. Add the ginger and garlic for 1 minute.", "minutes": 8},
+    {"text": "Add the puréed tomatoes, red chilli powder, coriander powder and garam masala and cook until the oil separates. Add the rajma with its liquid and the salt and simmer 10 minutes, mashing a few beans.", "minutes": 12},
+    {"text": "Serve the rajma over the rice, topped with the curd and coriander leaves."},
   ],
   tips: ["Rajma tastes even better the next day, so it is ideal for meal prep."],
   substitutions: [

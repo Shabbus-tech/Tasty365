@@ -28,9 +28,9 @@ export default defineRecipe({
     {"ingredient": "spring_onion", "quantity": 2, "unit": "piece", "note": "sliced"},
   ],
   steps: [
-    {"text": "Heat the oil in a wok until smoking. Stir-fry the prawns until just pink; remove.", "minutes": 3},
-    {"text": "Stir-fry garlic, ginger and vegetables for 3 minutes, adding a splash of water if needed.", "minutes": 3},
-    {"text": "Return the prawns, add soy sauce, vinegar and sesame oil and toss for a minute. Top with spring onion.", "minutes": 1},
+    {"text": "Heat the cooking oil in a wok on high heat until smoking. Stir-fry the prawns 2–3 minutes until just pink. Lift out.", "minutes": 3},
+    {"text": "Stir-fry the garlic, ginger, broccoli, red capsicum and cabbage for 3 minutes, adding 2 tbsp water if the pan looks dry.", "minutes": 3},
+    {"text": "Return the prawns, add the soy sauce, vinegar and sesame oil and toss for 1 minute. Top with the spring onion.", "minutes": 1},
   ],
   tips: ["Serve with brown rice for a fuller meal."],
   substitutions: [],

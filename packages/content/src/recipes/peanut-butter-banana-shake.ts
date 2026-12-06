@@ -24,8 +24,8 @@ export default defineRecipe({
     {"ingredient": "cinnamon", "quantity": 0.25, "unit": "tsp", "optional": true},
   ],
   steps: [
-    {"text": "Soak the oats in a little of the milk for 5 minutes so they blend smooth.", "minutes": 5},
-    {"text": "Blend everything until thick and creamy. Add a splash more milk if it is too thick.", "minutes": 2},
+    {"text": "Soak the rolled oats in 3 tbsp of the milk for 5 minutes so they blend smooth.", "minutes": 5},
+    {"text": "Add the banana, peanut butter, dates, the rest of the milk and the cinnamon if using. Blend 1–2 minutes until thick and creamy, adding a splash more milk if too thick.", "minutes": 2},
   ],
   tips: ["Frozen banana makes it thick and cold without ice."],
   substitutions: [

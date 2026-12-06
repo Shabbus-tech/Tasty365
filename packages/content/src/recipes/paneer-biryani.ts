@@ -38,11 +38,11 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 15, "unit": "g", "note": "chopped"},
   ],
   steps: [
-    {"text": "Mix the paneer and capsicum with the curd, ginger, garlic, powdered spices and 1/2 tsp salt. Leave 20 minutes.", "minutes": 20},
-    {"text": "Fry the onions in the ghee until deep golden and lift out half. Add the tomato and cook until soft, then the paneer mixture for 3–4 minutes.", "minutes": 15},
-    {"text": "Boil the water with the bay leaf, cardamom, cinnamon and 1 tsp of the salt. Add the drained rice and cook until about 70% done, then drain.", "minutes": 7},
-    {"text": "Layer the rice over the paneer, then the fried onion, mint, coriander and milk.", "minutes": 2},
-    {"text": "Cover tightly (seal the lid with a strip of dough or foil) and cook on the lowest heat until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 12},
+    {"text": "Mix the paneer and capsicum with the curd, ginger, garlic, red chilli powder, turmeric, garam masala and 1/2 tsp of the salt. Leave 20 minutes.", "minutes": 20},
+    {"text": "Heat the ghee in a heavy pot on medium heat and fry the onions 10 minutes until deep golden. Lift out half. Add the tomato and cook 3 minutes until soft, then the paneer mixture for 3–4 minutes.", "minutes": 15},
+    {"text": "Boil the water in a large pot with the bay leaf, cardamom, cinnamon and the rest of the salt. Add the drained rice and boil 6–7 minutes until about 70% cooked, then drain.", "minutes": 7},
+    {"text": "Spread the rice over the paneer, then scatter the reserved fried onions, mint leaves and coriander leaves and drizzle the milk over.", "minutes": 2},
+    {"text": "Cover tightly (seal the lid with foil) and cook on the lowest heat for 12 minutes until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 12},
   ],
   tips: [],
   substitutions: [

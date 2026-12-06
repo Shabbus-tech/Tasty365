@@ -27,10 +27,9 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Dice the vegetables."},
-    {"text": "Sauté the carrot, celery and garlic in the oil.", "minutes": 3},
-    {"text": "Add the remaining vegetables, water and salt."},
-    {"text": "Simmer until tender; season with pepper and herbs.", "minutes": 12},
+    {"text": "Heat the cooking oil in a pot on medium heat. Add the carrot, celery and garlic and stir 3 minutes until fragrant.", "minutes": 3},
+    {"text": "Add the green beans, cabbage, water and salt and bring to a boil.", "minutes": 3},
+    {"text": "Simmer on low heat for 12 minutes, until the vegetables are tender. Season with the black pepper and scatter coriander leaves on top if using.", "minutes": 12},
   ],
   tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
   substitutions: [],

@@ -31,9 +31,9 @@ export default defineRecipe({
     {"ingredient": "capsicum", "quantity": 1, "unit": "piece", "note": "in squares"},
   ],
   steps: [
-    {"text": "Mix the curd, ginger, garlic, lemon, spices, salt and half the oil. Coat the chicken and marinate at least 1 hour in the fridge."},
+    {"text": "Mix the hung curd, ginger, garlic, lemon juice, red chilli powder, garam masala, ground cumin, turmeric, salt and half the cooking oil. Coat the chicken and marinate at least 1 hour in the fridge.", "minutes": 60},
     {"text": "Thread the chicken, onion and capsicum onto skewers."},
-    {"text": "Grill, air-fry at 200 °C or cook in a hot pan, brushing with the remaining oil and turning, until charred and cooked through.", "minutes": 15},
+    {"text": "Grill, air-fry at 200 °C or cook in a hot pan for about 15 minutes, brushing with the rest of the oil and turning, until charred and cooked through with no pink inside.", "minutes": 15},
   ],
   tips: ["Chicken is cooked when the thickest piece reaches 74 °C and has no pink inside."],
   substitutions: [

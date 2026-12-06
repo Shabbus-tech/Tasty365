@@ -25,8 +25,8 @@ export default defineRecipe({
     {"ingredient": "black_pepper", "quantity": 0.5, "unit": "tsp"},
   ],
   steps: [
-    {"text": "Heat the oven to 210 °C. Toss the vegetables with half the oil and a pinch of salt; roast 8 minutes.", "minutes": 8},
-    {"text": "Rub the salmon with garlic, lemon, the remaining oil, salt and pepper."},
+    {"text": "Heat the oven to 210 °C. Toss the broccoli and carrots with half the olive oil and a pinch of the salt and roast 8 minutes.", "minutes": 8},
+    {"text": "Rub the salmon with the garlic, lemon juice, the rest of the olive oil, the rest of the salt and the black pepper."},
     {"text": "Add the salmon to the tray and roast 10 minutes more, until it flakes easily.", "minutes": 10},
   ],
   tips: ["Salmon is cooked when the centre is just opaque (63 °C)."],

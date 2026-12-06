@@ -27,9 +27,9 @@ export default defineRecipe({
     {"ingredient": "oregano", "quantity": 0.5, "unit": "tsp"},
   ],
   steps: [
-    {"text": "Sauté the vegetables in the oil.", "minutes": 5},
-    {"text": "Add the rice, tomato, oregano, water and salt."},
-    {"text": "Simmer gently until the rice is cooked, stirring occasionally.", "minutes": 20},
+    {"text": "Heat the olive oil in a pot on medium heat. Add the onion, carrot, green beans and green peas and cook 5 minutes.", "minutes": 5},
+    {"text": "Add the rice, tomatoes, oregano, water and salt and bring to a boil.", "minutes": 3},
+    {"text": "Simmer gently for 20 minutes, stirring now and then, until the rice is cooked.", "minutes": 20},
   ],
   tips: ["For deeper flavour use low-salt vegetable stock instead of water, and reduce the salt."],
   substitutions: [],

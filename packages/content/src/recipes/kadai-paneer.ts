@@ -32,10 +32,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Heat half the oil in a kadai and stir-fry the capsicum and onion petals on high heat for 2–3 minutes so they stay crunchy. Set aside.", "minutes": 3},
-    {"text": "Add the remaining oil and cook the chopped onion until golden, then the ginger and garlic for a minute.", "minutes": 8},
-    {"text": "Add the tomato puree, coriander, chilli flakes, chilli powder and salt and cook until thick.", "minutes": 7},
-    {"text": "Toss in the paneer, the stir-fried vegetables and garam masala and cook 2 minutes. Garnish with coriander.", "minutes": 2},
+    {"text": "Heat half the cooking oil in a kadai on high heat. Stir-fry the green capsicum, red capsicum and onion petals for 2–3 minutes so they stay crunchy. Lift out.", "minutes": 3},
+    {"text": "Add the rest of the oil and fry the chopped onion on medium heat for 7 minutes until golden. Add the ginger and garlic and stir 1 minute.", "minutes": 8},
+    {"text": "Add the puréed tomatoes, coriander powder, red chilli flakes, red chilli powder and salt and cook 7 minutes, stirring, until thick.", "minutes": 7},
+    {"text": "Add the paneer, the stir-fried vegetables and the garam masala and toss 2 minutes. Scatter coriander leaves on top if using.", "minutes": 2},
   ],
   tips: [],
   substitutions: [

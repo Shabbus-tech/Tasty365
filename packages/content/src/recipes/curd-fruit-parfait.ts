@@ -23,9 +23,9 @@ export default defineRecipe({
     {"ingredient": "honey", "quantity": 2, "unit": "tsp"},
   ],
   steps: [
-    {"text": "Dry-toast the oats in a pan until fragrant. Cool.", "minutes": 3},
-    {"text": "Layer curd, fruit, oats and walnuts in two glasses."},
-    {"text": "Drizzle with honey and serve straight away."},
+    {"text": "Toast the rolled oats in a dry pan on medium-low heat for 3 minutes, stirring, until fragrant and lightly golden. Cool.", "minutes": 3},
+    {"text": "In two glasses, layer the hung curd, apple, pomegranate seeds, toasted oats and walnuts."},
+    {"text": "Drizzle the honey on top and serve straight away so the oats stay crisp."},
   ],
   tips: ["Make hung curd by draining plain curd in a muslin cloth in the fridge for 3–4 hours."],
   substitutions: [],

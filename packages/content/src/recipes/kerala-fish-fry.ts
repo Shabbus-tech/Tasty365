@@ -27,9 +27,9 @@ export default defineRecipe({
     {"ingredient": "coconut_oil", "quantity": 1.5, "unit": "tbsp"},
   ],
   steps: [
-    {"text": "Mix the spices, ginger, garlic, lemon juice and salt into a thick paste. Coat the fish and rest 30 minutes."},
-    {"text": "Heat the coconut oil in a heavy pan on medium. Fry the fish 4–5 minutes a side until crisp and cooked through.", "minutes": 10},
-    {"text": "Serve with onion rings and lemon."},
+    {"text": "Mix the red chilli powder, turmeric, black pepper, ginger, garlic, lemon juice and salt into a thick paste. Coat the surmai and rest 30 minutes.", "minutes": 30},
+    {"text": "Heat the coconut oil in a heavy pan on medium heat. Fry the fish 4–5 minutes a side until crisp and cooked through.", "minutes": 10},
+    {"text": "Serve hot with onion rings and lemon wedges."},
   ],
   tips: ["Fish is done when it flakes easily and is opaque in the centre."],
   substitutions: [],

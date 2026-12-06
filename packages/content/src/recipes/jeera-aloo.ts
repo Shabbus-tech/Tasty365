@@ -29,10 +29,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Boil the potatoes until just tender, cool, peel and cut into cubes.", "minutes": 12},
-    {"text": "Heat the oil, let the cumin seeds sizzle, then add the green chilli and ginger.", "minutes": 1},
-    {"text": "Add the potatoes, the powdered spices and salt. Toss on medium-high heat until golden in places.", "minutes": 6},
-    {"text": "Finish with lemon juice and coriander."},
+    {"text": "Boil the potatoes for 12 minutes until just tender. Cool, peel and cut into cubes.", "minutes": 12},
+    {"text": "Heat the cooking oil in a wide pan on medium heat. Add the cumin seeds; when they sizzle, add the green chilli and ginger and stir 30 seconds.", "minutes": 1},
+    {"text": "Add the potatoes, turmeric, red chilli powder, coriander powder and salt. Toss on medium-high heat for 6 minutes until golden in places.", "minutes": 6},
+    {"text": "Turn off the heat, stir in the lemon juice and scatter coriander leaves on top if using."},
   ],
   tips: ["Cooled potatoes keep their shape better."],
   substitutions: [

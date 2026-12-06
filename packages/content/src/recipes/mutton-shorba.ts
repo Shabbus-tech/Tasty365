@@ -31,9 +31,9 @@ export default defineRecipe({
     {"ingredient": "mint_leaves", "quantity": 1, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Put everything except the lemon and herbs in a pressure cooker. Cook for 6–7 whistles, then let the pressure drop.", "minutes": 40},
-    {"text": "Skim any fat from the top. Strain if you like a clear soup, or serve with the meat."},
-    {"text": "Add lemon juice and herbs and serve hot."},
+    {"text": "Put the mutton, water, onion, ginger, garlic, bay leaf, cumin seeds, black pepper, turmeric and salt in a pressure cooker. Cook for 6–7 whistles, then let the pressure drop.", "minutes": 40},
+    {"text": "Skim any fat from the top. Strain if you like a clear soup, or serve with the meat.", "minutes": 2},
+    {"text": "Stir in the lemon juice, scatter coriander leaves and mint leaves on top if using, and serve hot."},
   ],
   tips: ["Chill the soup and lift off the solid fat for an even lighter result."],
   substitutions: [],

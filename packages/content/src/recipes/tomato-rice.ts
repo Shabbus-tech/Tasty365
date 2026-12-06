@@ -32,10 +32,10 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
   ],
   steps: [
-    {"text": "Heat the oil, crackle the mustard seeds, then cook the onion and green chilli until soft.", "minutes": 5},
-    {"text": "Add the ginger and garlic, then the tomatoes and spices. Cook until the tomatoes are completely soft.", "minutes": 8},
-    {"text": "Add the rice, water and salt. Bring to a boil, then cover and cook on low until done.", "minutes": 15},
-    {"text": "Rest 5 minutes, fluff and garnish with coriander."},
+    {"text": "Heat the cooking oil in a pot on medium heat. Add the mustard seeds; when they pop, add the onion and green chilli and cook 5 minutes until soft.", "minutes": 5},
+    {"text": "Add the ginger and garlic for 1 minute, then the tomatoes, turmeric, red chilli powder and garam masala. Cook 7 minutes until the tomatoes are completely soft.", "minutes": 8},
+    {"text": "Add the rice, water and salt and bring to a boil. Cover and cook on low heat for 15 minutes until done.", "minutes": 15},
+    {"text": "Rest 5 minutes, fluff and scatter coriander leaves on top if using."},
   ],
   tips: ["Serve with cucumber raita."],
   substitutions: [

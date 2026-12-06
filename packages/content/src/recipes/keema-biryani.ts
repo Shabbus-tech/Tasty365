@@ -37,12 +37,12 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 15, "unit": "g", "note": "chopped"},
   ],
   steps: [
-    {"text": "Fry the onions in the oil until golden and lift out half.", "minutes": 10},
-    {"text": "Add the ginger, garlic and keema and cook on high heat, breaking up lumps, until browned.", "minutes": 8},
-    {"text": "Add the tomato, curd, powdered spices and 3/4 tsp salt and cook until the keema is dry and the oil separates. Stir in the peas.", "minutes": 15},
-    {"text": "Boil the water with the bay leaf, cardamom, cinnamon and 1 tsp of the salt. Add the drained rice and cook until about 70% done, then drain.", "minutes": 7},
-    {"text": "Layer the rice over the keema, then the fried onion, mint and coriander.", "minutes": 2},
-    {"text": "Cover tightly (seal the lid with a strip of dough or foil) and cook on the lowest heat until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 15},
+    {"text": "Heat the cooking oil in a heavy pot on medium heat and fry the onions 10 minutes until golden. Lift out half for the topping.", "minutes": 10},
+    {"text": "Add the ginger, garlic and minced mutton and cook on high heat for 8 minutes, breaking up lumps, until browned.", "minutes": 8},
+    {"text": "Add the tomatoes, curd, red chilli powder, turmeric, garam masala and 3/4 tsp of the salt and cook 15 minutes, until the keema is dry and the oil separates. Stir in the green peas.", "minutes": 15},
+    {"text": "Boil the water in a large pot with the bay leaf, cardamom, cinnamon and 1 tsp of the salt. Add the drained rice and boil 6–7 minutes until about 70% cooked, then drain.", "minutes": 7},
+    {"text": "Spread the rice over the keema, then scatter the reserved fried onions, mint leaves and coriander leaves.", "minutes": 2},
+    {"text": "Cover tightly (seal the lid with foil) and cook on the lowest heat for 15 minutes, until the rice is done. Rest 5–10 minutes, then mix gently from the sides.", "minutes": 15},
   ],
   tips: [],
   substitutions: [

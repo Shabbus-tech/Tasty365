@@ -29,9 +29,9 @@ export default defineRecipe({
     {"ingredient": "parsley", "quantity": 2, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Heat the oil and cook the onion and carrot until soft. Add garlic, cumin and paprika for a minute.", "minutes": 7},
-    {"text": "Add the lentils, water, salt and pepper. Simmer until the lentils collapse.", "minutes": 18},
-    {"text": "Blend until smooth, stir in the lemon juice and garnish with parsley."},
+    {"text": "Heat the olive oil in a pot on medium heat and cook the onion and carrot 6 minutes until soft. Add the garlic, cumin seeds and paprika and stir 1 minute.", "minutes": 7},
+    {"text": "Add the masoor dal, water, salt and black pepper and simmer 18 minutes, until the lentils collapse.", "minutes": 18},
+    {"text": "Blend until smooth, stir in the lemon juice and scatter parsley on top if using."},
   ],
   tips: [],
   substitutions: [],

@@ -28,9 +28,9 @@ export default defineRecipe({
     {"ingredient": "coriander_leaves", "quantity": 1, "unit": "tbsp", "optional": true},
   ],
   steps: [
-    {"text": "Beat the eggs with salt and turmeric until frothy. Stir in all the vegetables and chilli."},
-    {"text": "Heat the oil in a non-stick pan on medium. Pour in the eggs and spread evenly.", "minutes": 1},
-    {"text": "Cook until the base is set and golden, then fold or flip and cook 1 more minute until no runny egg remains.", "minutes": 4},
+    {"text": "Beat the eggs with the salt and turmeric until frothy. Stir in the onion, tomato, capsicum, spinach and green chilli.", "minutes": 2},
+    {"text": "Heat the cooking oil in a non-stick pan on medium heat. Pour in the eggs and spread evenly.", "minutes": 1},
+    {"text": "Cook 3 minutes until the base is set and golden, then fold or flip and cook 1 more minute until no runny egg remains. Scatter coriander leaves on top if using.", "minutes": 4},
   ],
   tips: ["Serve with a slice of whole-wheat toast for a fuller breakfast."],
   substitutions: [],

@@ -1,5 +1,10 @@
 # Changelog
 
+## All recipe steps rewritten in the clear-step style
+
+- **The 112 older recipes** now have clear steps too: every step names each ingredient that goes in, with the heat, the time and how to tell it's done. Ingredients and quantities are unchanged, so nutrition is the same.
+- `step-gaps.ts` is now empty. The content test fails if any recipe's steps leave out an ingredient.
+
 ## Photos for 26 more rice dishes
 
 - **26 more recipe photos** (openly licensed Wikimedia Commons, credited on each recipe page): Chettinad Vegetable Biryani, Curry Leaves Rice, Sambar Sadam, Malabar Mutton Biryani, Kerala Beef Biryani, Kerala Vegetable Pulao, Kerala Chicken Pulao, Donne Chicken Biryani, Karnataka Vegetable and Mutton Pulao, Capsicum Bath, Lucknowi Chicken Biryani, Mughlai Chicken and Vegetable Biryani, Soya Chunks Biryani, Shahi Pulao, Vegetable Tehri, Palak Khichdi, Chole Chawal, Kadhi Chawal, Basanti Pulao, Gobindobhog Pulao, Kolkata Egg Biryani, Bhoger Khichuri, Bengali Fish Pulao and Bengali Fried Rice.

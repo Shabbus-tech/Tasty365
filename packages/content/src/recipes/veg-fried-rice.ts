@@ -29,9 +29,9 @@ export default defineRecipe({
     {"ingredient": "spring_onion", "quantity": 3, "unit": "piece", "note": "sliced"},
   ],
   steps: [
-    {"text": "Cook the brown rice in the water until tender, spread out and cool completely (day-old rice works best).", "minutes": 30},
-    {"text": "Heat the oil in a wok on high and stir-fry the garlic, then the vegetables for 3 minutes, keeping them crunchy.", "minutes": 4},
-    {"text": "Add the rice, soy sauce, vinegar and pepper and toss on high heat until hot. Finish with spring onion.", "minutes": 3},
+    {"text": "Cook the brown rice in the water in a covered pot on low heat for about 30 minutes, until tender. Spread it on a plate and let it cool completely (day-old rice works best).", "minutes": 30},
+    {"text": "Heat the cooking oil in a wok on high heat. Stir-fry the garlic for 20 seconds, then add the carrot, green peas, capsicum and cabbage and stir-fry 3 minutes, keeping them crunchy.", "minutes": 4},
+    {"text": "Add the rice, soy sauce, vinegar and black pepper and toss on high heat for 3 minutes until piping hot. Top with the spring onion.", "minutes": 3},
   ],
   tips: ["Add a scrambled egg for extra protein (no longer vegan)."],
   substitutions: [],

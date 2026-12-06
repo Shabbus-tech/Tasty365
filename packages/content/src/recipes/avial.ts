@@ -31,10 +31,10 @@ export default defineRecipe({
     {"ingredient": "coconut_oil", "quantity": 1, "unit": "tbsp"},
   ],
   steps: [
-    {"text": "Cook the vegetables with turmeric, salt and the water in a covered pan until just tender; most of the water should be absorbed.", "minutes": 12},
-    {"text": "Grind the coconut, cumin and green chillies coarsely with a splash of water; it should not be a smooth paste.", "minutes": 3},
-    {"text": "Add the coconut mixture and simmer 3 minutes, stirring gently so the vegetables stay whole.", "minutes": 3},
-    {"text": "Turn off the heat, stir in the curd and drizzle the coconut oil on top. Cover for 5 minutes before serving.", "minutes": 2},
+    {"text": "Put the carrot, green beans, drumstick, pumpkin and potato in a wide pan with the turmeric, salt and water. Cover and cook on medium heat for 12 minutes, until just tender and most of the water is absorbed.", "minutes": 12},
+    {"text": "Grind the fresh coconut, cumin seeds and green chillies coarsely with 2 tbsp water. It should be a rough paste, not smooth.", "minutes": 3},
+    {"text": "Add the coconut paste to the vegetables and simmer on low heat for 3 minutes, folding gently so the vegetables stay whole.", "minutes": 3},
+    {"text": "Turn off the heat, stir in the curd and drizzle the coconut oil on top. Cover and rest 5 minutes before serving.", "minutes": 2},
   ],
   tips: ["Raw banana, yam, cucumber and snake gourd are all traditional additions.", "Add a few curry leaves with the coconut oil if you have them."],
   substitutions: [

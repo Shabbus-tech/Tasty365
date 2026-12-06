@@ -33,10 +33,10 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 80, "unit": "ml"},
   ],
   steps: [
-    {"text": "Hard-boil the eggs for 10 minutes, cool, peel and make a few shallow slits on each.", "minutes": 12},
-    {"text": "Heat the oil, crackle the fennel, then cook the onion slowly with a pinch of salt until soft and golden.", "minutes": 12},
-    {"text": "Add the ginger, garlic and chillies for a minute, then the tomato and powdered spices. Cook until it is a thick, jammy masala.", "minutes": 8},
-    {"text": "Add the water and remaining salt, then the eggs. Toss to coat and cook 3 minutes until the masala clings to the eggs.", "minutes": 3},
+    {"text": "Boil the eggs for 10 minutes, cool in cold water, peel and make a few shallow slits on each.", "minutes": 12},
+    {"text": "Heat the coconut oil in a pan on medium heat. Add the fennel seeds; when they crackle, add the onions with a pinch of the salt and cook slowly for 12 minutes until soft and golden.", "minutes": 12},
+    {"text": "Add the ginger, garlic and green chillies for 1 minute, then the tomatoes, turmeric, red chilli powder, coriander powder, black pepper and garam masala. Cook 7 minutes into a thick, jammy masala.", "minutes": 8},
+    {"text": "Add the water, the rest of the salt and the eggs. Toss to coat and cook 3 minutes until the masala clings to the eggs.", "minutes": 3},
   ],
   tips: ["Add curry leaves with the onions if you have them."],
   substitutions: [

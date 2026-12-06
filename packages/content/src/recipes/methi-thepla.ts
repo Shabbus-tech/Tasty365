@@ -30,10 +30,10 @@ export default defineRecipe({
     {"ingredient": "water", "quantity": 60, "unit": "ml", "note": "as needed"},
   ],
   steps: [
-    {"text": "Mix the flours, methi, spices, ginger, sesame, salt and half a tablespoon of oil. Add the curd and just enough water to make a soft dough.", "minutes": 8},
-    {"text": "Rest the dough covered for 10 minutes, then divide into 12 balls.", "minutes": 10},
-    {"text": "Roll each ball thin, dusting with flour.", "minutes": 8},
-    {"text": "Cook on a hot tawa, turning once, until brown spots appear. Brush lightly with oil and cook a few seconds more on each side.", "minutes": 15},
+    {"text": "In a bowl, mix the atta, besan, methi, turmeric, red chilli powder, coriander powder, ginger, sesame seeds, salt and 1/2 tbsp of the cooking oil. Add the curd and just enough water to make a soft dough.", "minutes": 8},
+    {"text": "Cover and rest the dough for 10 minutes, then divide it into 12 balls.", "minutes": 10},
+    {"text": "Roll each ball out thin on a floured board.", "minutes": 8},
+    {"text": "Cook on a hot tawa on medium heat for 1 minute a side, until brown spots appear. Brush lightly with the rest of the oil and cook a few seconds more on each side.", "minutes": 15},
   ],
   tips: ["They keep for 2–3 days at room temperature in a closed box, which makes them good for travel."],
   substitutions: [

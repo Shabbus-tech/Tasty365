@@ -25,9 +25,9 @@ export default defineRecipe({
     {"ingredient": "lemon_juice", "quantity": 5, "unit": "ml"},
   ],
   steps: [
-    {"text": "Heat the oven to 200°C. Rub off any loose skins and dry the chickpeas thoroughly with a towel.", "minutes": 5},
-    {"text": "Toss with the oil and roast on a tray, shaking halfway, until crisp right through.", "minutes": 30},
-    {"text": "While hot, toss with the spices, salt and lemon juice. Cool completely before storing in an airtight jar.", "minutes": 2},
+    {"text": "Heat the oven to 200 °C. Rub off any loose skins and dry the chickpeas thoroughly with a towel.", "minutes": 5},
+    {"text": "Toss the chickpeas with the olive oil and spread on a tray. Roast 30 minutes, shaking halfway, until crisp right through.", "minutes": 30},
+    {"text": "While hot, toss with the red chilli powder, ground cumin, coriander powder, salt and lemon juice. Cool completely before storing in an airtight jar.", "minutes": 2},
   ],
   tips: ["They soften if stored before they're completely cool.", "An air fryer at 190°C takes about 15 minutes."],
   substitutions: [
