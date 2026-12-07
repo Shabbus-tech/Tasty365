@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
+  answerFromRecipes,
   ALLERGY_FILTER_NOTE,
   DISH_TYPES,
   HEALTH_TAG_RULES,
@@ -27,7 +28,7 @@ import {
   hasAnyAllergies,
   hiddenNote,
 } from '@tasty365/core';
-import { RECIPES, RECIPE_ADDED_ORDER } from '@tasty365/content';
+import { ASK_INGREDIENTS, RECIPES, RECIPE_ADDED_ORDER } from '@tasty365/content';
 import { Chip } from '@/components/chip';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { useAccount } from '@/lib/account';
@@ -98,6 +99,12 @@ export default function DiscoverScreen() {
     );
     return { ...r, recipes: sortRecipes(r.recipes, sort, RECIPE_ADDED_ORDER) };
   }, [query, veg, meal, time, tag, state, nutritionFilters, dishType, protein, collection, sort]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A question typed into search ("quick veg dinner under 30 minutes") that no recipe contains
+  // word for word: read it the way Ask does instead of showing nothing.
+  const onlyQuery = !veg && !meal && !time && !tag && !dishType && !protein && !collection;
+  const fallback = !recipes.length && query.trim() && onlyQuery ? answerFromRecipes(query, RECIPES, ASK_INGREDIENTS, user) : null;
+  const understood = fallback && fallback.recipes.length && fallback.intent.understood.length ? fallback : null;
 
   const header = (
     <View style={{ gap: spacing.lg, paddingTop: insets.top + spacing.lg, paddingBottom: spacing.sm }}>
@@ -197,11 +204,26 @@ export default function DiscoverScreen() {
       renderItem={({ item }) => <RecipeCard recipe={item} style={styles.cell} />}
       keyboardShouldPersistTaps="handled"
       ListEmptyComponent={
+        understood ? (
+          <View style={{ gap: spacing.md }}>
+            <Text style={type.title}>No recipe contains all those words — here’s what we found</Text>
+            <View style={styles.wrap} accessibilityLabel={`Understood as ${understood.intent.understood.join(', ')}`}>
+              {understood.intent.understood.map((u) => (
+                <Text key={u} style={styles.understood}>{u}</Text>
+              ))}
+            </View>
+            <Text style={type.muted}>{understood.message}</Text>
+            {understood.recipes.map(({ recipe }) => (
+              <RecipeCard key={recipe.slug} recipe={recipe} compact />
+            ))}
+          </View>
+        ) : (
         <Text style={[type.muted, styles.empty]}>
           {hiddenForUser > 0
             ? 'Every matching recipe is hidden for your safety: it doesn’t fit your diet or allergies, or its allergen information is still being reviewed.'
             : 'No recipes match these filters yet.'}
         </Text>
+        )
       }
     />
   );
@@ -217,6 +239,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
+  understood: { backgroundColor: colors.secondarySoft, borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: 4, fontFamily: fonts.medium, fontSize: 13, color: colors.text, overflow: 'hidden' },
   soon: { fontFamily: fonts.regular, alignSelf: 'center', paddingHorizontal: spacing.md, color: colors.textSubtle, fontSize: 14 },
   list: { padding: spacing.lg, paddingBottom: spacing['3xl'], gap: spacing.xl },
   columns: { gap: spacing.md },

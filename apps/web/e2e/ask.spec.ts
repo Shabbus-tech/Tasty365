@@ -41,3 +41,21 @@ test("ask: answers respect the signed-in user's allergies", async ({ page }) => 
   await expect(answer.getByRole("article")).toHaveCount(0);
   await expect(answer.getByText(/hidden/)).toBeVisible();
 });
+
+test("a question typed into the home search still finds recipes", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/");
+  await page.getByRole("searchbox", { name: "Search recipes" }).fill("quick vegetarian dinner under 30 minutes");
+  await page.getByRole("searchbox", { name: "Search recipes" }).press("Enter");
+  await expect(page).toHaveURL(/\/discover\?q=quick/);
+  await expect(page.getByRole("heading", { name: /No recipe contains all those words/ })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Understood as" }).getByRole("listitem")).toHaveText(["Dinner", "Ready in 30 min or less", "Vegetarian"]);
+  await expect(page.getByRole("article").first()).toBeVisible();
+  await page.getByRole("link", { name: "Open in Ask" }).click();
+  await expect(page).toHaveURL("/ask?q=quick%20vegetarian%20dinner%20under%2030%20minutes");
+
+  // A plain search that finds nothing still says so.
+  await page.goto("/discover?q=xyzzy");
+  await expect(page.getByRole("heading", { name: "No recipes match" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ask in your own words" })).toHaveAttribute("href", "/ask?q=xyzzy");
+});

@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Lock, Search, SlidersHorizontal, X } from "lucide-react";
 import {
+  answerFromRecipes,
   CUISINE_LABELS,
   CUISINES,
   HEALTH_TAG_RULES,
@@ -36,7 +37,7 @@ import {
   hasAnyAllergies,
   hiddenNote,
 } from "@tasty365/core";
-import { RECIPES, RECIPE_ADDED_ORDER } from "@tasty365/content";
+import { ASK_INGREDIENTS, RECIPES, RECIPE_ADDED_ORDER } from "@tasty365/content";
 import { constraintsFor } from "@/lib/account-hooks";
 import { useAccount } from "@/lib/use-account";
 import { Paywall } from "@/components/premium/paywall";
@@ -161,6 +162,9 @@ export function DiscoverClient() {
   if (filters.healthTag) active.push({ key: "tag", label: HEALTH_TAG_RULES[filters.healthTag].label });
   if (filters.cuisine) active.push({ key: "cuisine", label: CUISINE_LABELS[filters.cuisine] });
   if (filters.difficulty) active.push({ key: "level", label: filters.difficulty[0]!.toUpperCase() + filters.difficulty.slice(1) });
+  // Only for a lone search that found nothing: read it as a question, like Ask does.
+  const fallback = !recipes.length && filters.query && active.length === 1 ? answerFromRecipes(filters.query, RECIPES, ASK_INGREDIENTS, user) : null;
+  const understood = fallback && fallback.recipes.length && fallback.intent.understood.length ? fallback : null;
   const activeChips = active.length > 0 && (
     <ul className="flex flex-wrap gap-2" aria-label="Active filters">
       {active.map((a) => (
@@ -363,6 +367,30 @@ export function DiscoverClient() {
             </div>
           )}
         </>
+      ) : understood ? (
+        // A question typed into search ("quick veg dinner under 30 minutes"): no recipe contains
+        // every word, so answer it the way Ask does instead of showing nothing.
+        <section aria-labelledby="understood-heading" className="space-y-5">
+          <div className="space-y-2">
+            <h2 id="understood-heading" className="font-display text-xl text-text">No recipe contains all those words — here&rsquo;s what we found</h2>
+            <ul aria-label="Understood as" className="flex flex-wrap gap-2 text-sm">
+              {understood.intent.understood.map((u) => (
+                <li key={u} className="rounded-full bg-secondary-soft px-3 py-1 font-medium text-text">{u}</li>
+              ))}
+            </ul>
+            <p className="text-text-muted">{understood.message}</p>
+          </div>
+          <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3">
+            {understood.recipes.map(({ recipe }) => (
+              <li key={recipe.slug}>
+                <RecipeCard recipe={recipe} />
+              </li>
+            ))}
+          </ul>
+          <Link href={`/ask?q=${encodeURIComponent(filters.query!)}`} className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border">
+            Open in Ask
+          </Link>
+        </section>
       ) : (
         <div className="space-y-4 rounded-3xl bg-surface-muted p-8 text-center text-text-muted md:p-10">
           <h2 className="font-display text-xl text-text">No recipes match</h2>
@@ -383,7 +411,7 @@ export function DiscoverClient() {
             <Link href="/what-can-i-cook" className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border">
               Cook with what you have
             </Link>
-            <Link href="/ask" className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border">
+            <Link href={filters.query ? `/ask?q=${encodeURIComponent(filters.query)}` : "/ask"} className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border">
               Ask in your own words
             </Link>
           </div>

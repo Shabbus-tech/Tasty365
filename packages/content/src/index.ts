@@ -772,4 +772,5 @@ export { BROWSE_CATEGORIES, HOME_ROWS, browseQuery, homeRowsFor, pickRecipes, ty
 export { INGREDIENT_EMOJI, ingredientEmoji } from './ingredient-emoji';
 
 /** The "Ask" assistant over this recipe database (see core/assistant.ts). */
-export const askAssistant = recipeDatabaseProvider(RECIPES, askableIngredients(INGREDIENTS));
+export const ASK_INGREDIENTS = askableIngredients(INGREDIENTS);
+export const askAssistant = recipeDatabaseProvider(RECIPES, ASK_INGREDIENTS);
