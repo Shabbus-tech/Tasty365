@@ -90,3 +90,40 @@ export const PAYWALL_HEADLINES: Record<PaywallReason, string> = {
   nutrition_filters: 'Nutrition filters are a Premium feature',
   browse: 'Tasty365 Premium',
 };
+
+/** Where a store subscription is managed or cancelled (only the store can do it). */
+export const STORE_MANAGEMENT: Partial<Record<string, { name: string; url: string }>> = {
+  app_store: { name: 'the App Store', url: 'https://apps.apple.com/account/subscriptions' },
+  play_store: { name: 'Google Play', url: 'https://play.google.com/store/account/subscriptions' },
+};
+
+export interface SubscriptionSummary {
+  status: string;
+  details: string[];
+  /** Link to the store's subscription page, when the store manages it. */
+  manage?: { label: string; url: string };
+}
+
+const longDate = (iso: string) =>
+  new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(iso));
+
+/** Plain-language description of the user's plan for the profile screen (no invented details). */
+export function subscriptionSummary(e: Entitlement): SubscriptionSummary {
+  if (e.freeDuringTesting)
+    return { status: 'Premium — free during testing', details: ['Every Premium feature is free while we test the app. Nothing is charged, and no payment details are needed.'] };
+  if (!e.premium)
+    return {
+      status: 'Free',
+      details: [`Save up to ${FREE_LIMITS.savedRecipes} recipes`, `Plan today and the next ${FREE_LIMITS.planDaysAhead} days`],
+    };
+  const plan = PLANS.find((p) => p.id === e.plan);
+  const details: string[] = [];
+  if (e.expiresAt) details.push(e.willRenew ? `Renews on ${longDate(e.expiresAt)}` : `Ends on ${longDate(e.expiresAt)}. You won’t be charged again.`);
+  const store = e.store ? STORE_MANAGEMENT[e.store] : undefined;
+  if (store) details.push(`Bought through ${store.name}. Change or cancel it there.`);
+  return {
+    status: plan ? `Premium · ${plan.label}` : 'Premium',
+    details,
+    ...(store ? { manage: { label: `Manage in ${store.name.replace(/^the /, '')}`, url: store.url } } : {}),
+  };
+}

@@ -14,13 +14,14 @@ import {
   type FoodFocus,
   type UserDiet,
 } from './vocabulary';
+import type { FamilyMember, HouseholdMemberRow } from './family';
 
 /**
  * User profile (onboarding preferences). Validation here is shared by web, mobile
  * and server code; the database enforces the same rules (supabase/migrations).
  */
 
-const freeTextList = (max: number) =>
+export const freeTextList = (max: number) =>
   z
     .array(z.string())
     .transform(normaliseFreeTextList)
@@ -138,9 +139,14 @@ export interface ProfileRow {
   onboarding_completed_at: string | null;
   created_at: string;
   updated_at: string;
+  /** Family members, attached by the app after loading (table household_members); not a column. */
+  household_members?: HouseholdMemberRow[];
 }
 
-export type ProfileUpdate = Omit<ProfileRow, 'id' | 'created_at' | 'updated_at'>;
+export type ProfileUpdate = Omit<ProfileRow, 'id' | 'created_at' | 'updated_at' | 'household_members'>;
+
+/** A profile plus the family members it cooks for (see family.ts). */
+export type ProfileWithFamily = Profile & { family?: readonly FamilyMember[] };
 
 /** Whether the user still needs onboarding. */
 export const needsOnboarding = (row: Pick<ProfileRow, 'onboarding_completed_at'> | null) =>
@@ -152,7 +158,7 @@ export const needsOnboarding = (row: Pick<ProfileRow, 'onboarding_completed_at'>
  */
 const fromRemovedDiet = (d: string) => (d === 'jain' ? 'vegetarian' : d);
 
-export function profileFromRow(row: ProfileRow): Profile {
+export function profileFromRow(row: ProfileRow): ProfileWithFamily {
   const pick = <T extends string>(values: readonly T[], v: string | null, fallback: T): T =>
     v && (values as readonly string[]).includes(v) ? (v as T) : fallback;
   const pickOrNull = <T extends string>(values: readonly T[], v: string | null | undefined): T | null =>
@@ -182,6 +188,20 @@ export function profileFromRow(row: ProfileRow): Profile {
     kitchenEquipment: keep(KITCHEN_EQUIPMENT, row.kitchen_equipment ?? []),
     spiceLevel: pickOrNull(SPICE_LEVELS, row.spice_level),
     allergyDataConsent: row.allergy_data_consent_at !== null,
+    family: (row.household_members ?? []).map((m) => memberRowToFamily(m, keep)),
+  };
+}
+
+function memberRowToFamily(m: HouseholdMemberRow, keep: <T extends string>(values: readonly T[], vs: string[]) => T[]): FamilyMember {
+  return {
+    id: m.id,
+    name: m.name,
+    diets: normaliseDiets(keep(USER_DIETS, (m.diets ?? []).map(fromRemovedDiet))),
+    allergies: keep(ALLERGENS, m.allergies ?? []),
+    customAllergies: m.custom_allergies ?? [],
+    dislikedIngredients: m.disliked_ingredients ?? [],
+    included: m.included !== false,
+    allergyDataConsent: m.allergy_data_consent_at != null,
   };
 }
 
@@ -240,7 +260,20 @@ export function toggleFoodFocus(focuses: readonly FoodFocus[], f: FoodFocus): Fo
  * hidden ingredient), users with any custom allergy also get the "not yet checked"
  * warning on unreviewed recipes.
  */
-export function toUserConstraints(p: Profile, dislikedIngredientIds: readonly string[] = []): UserConstraints {
+export function toUserConstraints(p: ProfileWithFamily, dislikedIngredientIds: readonly string[] = []): UserConstraints {
+  const others = (p.family ?? [])
+    .filter((m) => m.included)
+    .map((m) => ({
+      name: m.name,
+      constraints: {
+        diet: primaryDiet(m.diets),
+        diets: m.diets,
+        allergies: m.allergies,
+        dislikedIngredientIds: [],
+        hasCustomAllergies: m.customAllergies.length > 0,
+        customAllergies: m.customAllergies,
+      },
+    }));
   return {
     diet: primaryDiet(p.diets),
     diets: p.diets,
@@ -248,6 +281,7 @@ export function toUserConstraints(p: Profile, dislikedIngredientIds: readonly st
     dislikedIngredientIds,
     hasCustomAllergies: p.customAllergies.length > 0,
     customAllergies: p.customAllergies,
+    ...(others.length ? { others } : {}),
   };
 }
 

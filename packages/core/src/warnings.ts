@@ -1,8 +1,8 @@
-import { checkSuitability } from './diet';
+import { checkSuitability, type UserConstraints } from './diet';
 import { EQUIPMENT_NEED_LABELS, missingEquipment } from './kitchen';
 import { ALLERGEN_LABELS, dietsLabel } from './labels';
 import { matchingTerms } from './match';
-import { toUserConstraints, type Profile } from './profile';
+import { toUserConstraints, type ProfileWithFamily } from './profile';
 import type { Recipe } from './recipe';
 
 export interface PersonalWarnings {
@@ -27,8 +27,10 @@ export const UNREVIEWED_ALLERGENS_WARNING =
 export const ALLERGY_FILTER_NOTE =
   'Recipes containing your allergens are hidden, using allergens worked out from the ingredients. Most haven’t been checked by our team yet — always read the ingredients and labels.';
 
-export function personalWarnings(recipe: Recipe, profile: Profile): PersonalWarnings {
-  const user = toUserConstraints(profile);
+export function personalWarnings(recipe: Recipe, profile: ProfileWithFamily): PersonalWarnings {
+  // The user's own rules first; family members are checked one by one below.
+  const user = { ...toUserConstraints(profile), others: undefined };
+  const family = (profile.family ?? []).filter((m) => m.included);
   const warnings: string[] = [];
   const notes: string[] = [];
 
@@ -41,14 +43,24 @@ export function personalWarnings(recipe: Recipe, profile: Profile): PersonalWarn
     }
   }
   // Independent of which rule excluded the recipe first, so a custom-allergy match doesn't hide it.
-  if ((user.allergies.length > 0 || user.hasCustomAllergies) && !recipe.allergensReviewed)
+  for (const m of family) {
+    if (!checkSuitability(recipe, { diet: m.diets[0]!, diets: m.diets, allergies: [], dislikedIngredientIds: [] }).ok)
+      warnings.push(`Doesn’t match ${m.name}’s diet (${dietsLabel(m.diets)}).`);
+    const hits = recipe.allergens.filter((a) => m.allergies.includes(a)).map((a) => ALLERGEN_LABELS[a]);
+    if (hits.length) warnings.push(`Contains ${list(hits)} — ${m.name} is allergic.`);
+    for (const a of matchingTerms(recipe.ingredients, m.customAllergies)) warnings.push(`Contains ${a}, which ${m.name} is allergic to.`);
+    const dislikes = matchingTerms(recipe.ingredients, m.dislikedIngredients);
+    if (dislikes.length) notes.push(`Includes ${list(dislikes)}, which ${m.name} doesn’t enjoy.`);
+  }
+  const familyAllergies = family.some((m) => m.allergies.length || m.customAllergies.length);
+  if ((user.allergies.length > 0 || user.hasCustomAllergies || familyAllergies) && !recipe.allergensReviewed)
     warnings.push(UNREVIEWED_ALLERGENS_WARNING);
   const customHits = matchingTerms(recipe.ingredients, profile.customAllergies);
   for (const a of customHits) warnings.push(`Contains ${a}, which you listed as an allergy.`);
   const unmatched = profile.customAllergies.filter((a) => !customHits.includes(a));
   if (unmatched.length)
     warnings.push(`You listed ${list(unmatched)} as ${unmatched.length === 1 ? 'an allergy' : 'allergies'}. We couldn’t find ${unmatched.length === 1 ? 'it' : 'them'} in this recipe, but please read the ingredients yourself.`);
-  if (profile.allergies.length || profile.customAllergies.length) notes.push(ALLERGY_DISCLAIMER);
+  if (profile.allergies.length || profile.customAllergies.length || familyAllergies) notes.push(ALLERGY_DISCLAIMER);
 
   const disliked = matchingTerms(recipe.ingredients, profile.dislikedIngredients);
   if (disliked.length) notes.push(`Includes ${list(disliked)}, which you said you don’t enjoy — skip or swap ${disliked.length === 1 ? 'it' : 'them'} if you like.`);
@@ -69,4 +81,15 @@ export function personalWarnings(recipe: Recipe, profile: Profile): PersonalWarn
   }
 
   return { warnings, notes };
+}
+
+/** Whether anyone the user cooks for (them or an included family member) has allergies. */
+export function hasAnyAllergies(user: UserConstraints | null): boolean {
+  if (!user) return false;
+  return user.allergies.length > 0 || !!user.hasCustomAllergies || (user.others ?? []).some((o) => hasAnyAllergies(o.constraints));
+}
+
+/** "12 hidden based on your diet and allergies" — mentions family when their rules apply too. */
+export function hiddenNote(count: number, user: UserConstraints | null): string {
+  return `${count} hidden based on ${user?.others?.length ? 'your family’s and your' : 'your'} diet and allergies`;
 }

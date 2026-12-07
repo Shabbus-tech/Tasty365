@@ -25,6 +25,7 @@ export async function mockSupabase(
     cooked: [] as { recipe_slug: string; rating: number | null }[],
     plan: [] as { id: number; plan_date: string; meal_type: string; recipe_slug: string; servings: number }[],
     waitlist: null as { plan: string; source: string } | null,
+    family: [] as { id: number; name: string; diets: string[]; allergies: string[]; custom_allergies: string[]; disliked_ingredients: string[]; included: boolean; allergy_data_consent_at: string | null }[],
     collections: [] as { id: number; name: string; created_at: string }[],
     collectionItems: [] as { collection_id: number; recipe_slug: string; created_at: string }[],
     grocery: [] as { item_key: string; custom_label: string | null; checked: boolean; amount?: string | null }[],
@@ -82,7 +83,26 @@ export async function mockSupabase(
       return route.fulfill({ status: 302, headers: { location: back.toString() } });
     }
     if (p === "/auth/v1/logout") return json(204);
-    if (p === "/rest/v1/profiles" && m === "GET") return json(200, state.profile);
+    // maybeSingle() asks for one object; a plain select (data export) gets a list.
+    if (p === "/rest/v1/profiles" && m === "GET") return json(200, req.headers()["accept"]?.includes("pgrst.object") ? state.profile : [state.profile]);
+    if (p === "/rest/v1/household_members") {
+      const id = Number(url.searchParams.get("id")?.replace(/^eq\./, ""));
+      if (m === "GET") return json(200, state.family);
+      if (m === "POST" || m === "PATCH") {
+        const b = req.postDataJSON();
+        if (b.name && state.family.some((f) => f.id !== id && f.name.toLowerCase() === b.name.toLowerCase())) return json(409, { code: "23505", message: "duplicate key" });
+        if ((b.allergies?.length || b.custom_allergies?.length) && !b.allergy_data_consent_at) return json(400, { code: "23514", message: "check violation" });
+        if (m === "POST") {
+          const row = { id: (state.family.at(-1)?.id ?? 0) + 1, ...b };
+          state.family.push(row);
+          return json(201, row);
+        }
+        const row = state.family.find((f) => f.id === id);
+        if (row) Object.assign(row, b);
+        return json(200, row ?? null);
+      }
+      if (m === "DELETE") { state.family = state.family.filter((f) => f.id !== id); return json(204); }
+    }
     if (p === "/rest/v1/profiles" && m === "PATCH") { state.patch = req.postDataJSON(); state.profile = { ...state.profile, ...state.patch }; return json(204); }
     if (p === "/rest/v1/rpc/delete_my_account") { state.deleted = true; return json(204); }
     if (p === "/rest/v1/saved_recipes" && m === "GET") return json(200, state.saved.map((s) => ({ recipe_slug: s })));

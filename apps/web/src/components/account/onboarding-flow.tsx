@@ -73,12 +73,17 @@ const clearDraft = (userId: string) => {
   } catch {}
 };
 
-export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null; mode: "onboarding" | "edit" }) {
+export function OnboardingFlow({ existing, mode, startStep }: { existing: ProfileRow | null; mode: "onboarding" | "edit"; startStep?: string | null }) {
   const router = useRouter();
   const userId = existing?.id ?? "anonymous";
   const [initial] = useState(() => (mode === "onboarding" ? readDraft(userId) : null));
   const [draft, setDraft] = useState<Profile>(() => initial?.draft ?? (existing ? profileFromRow(existing) : DEFAULT_PROFILE));
-  const [index, setIndex] = useState(initial?.index ?? 0);
+  // Editing from Profile can open a specific step (/onboarding?step=allergies).
+  const [index, setIndex] = useState(() => {
+    if (initial) return initial.index;
+    if (mode !== "edit") return 0;
+    return Math.max(0, ONBOARDING_STEPS.findIndex((s) => s.key === startStep));
+  });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [cuisineQuery, setCuisineQuery] = useState("");

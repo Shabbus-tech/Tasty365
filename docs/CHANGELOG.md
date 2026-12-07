@@ -1,5 +1,15 @@
 # Changelog
 
+## Profile: sections, plan details, data download, family profiles (stage 7)
+
+- **Sections:** Account, Plan, Food preferences, Family and Your data, with quick links at the top. Preferences are grouped (Diet & allergies, Cuisines, Goals, Your kitchen) and each group's **Edit** opens that step directly.
+- **Plan:** says what you have in plain words — Free (with its limits), Premium free during testing, or a paid plan with its renewal or end date — and links to the App Store or Google Play to change or cancel a store subscription.
+- **Download my data:** a JSON copy of everything stored about you (profile, family, saved recipes and collections, cooking history, meal plans, grocery lists, subscription). The phone app shares it with the share sheet.
+- **Family profiles:** add the people you cook for (name, diet, allergies, dislikes). Every included member's diet and allergies are hard filters, just like yours, across Discover, the planner, "What can I cook", recommendations and the recipe picker; recipe pages name who a recipe doesn't suit ("Contains Peanuts — Aarav is allergic."). Switch someone off when they're away. Their allergies are stored only after you confirm you have their permission (or are their parent or guardian).
+- Notification preferences are not added: the app doesn't send notifications yet, so there would be nothing to control.
+- Privacy policy updated (family members, data download). Same on the phone app.
+- **Database:** migration `20261210000000_household_members` (apply it to the live project; see `docs/DATABASE.md`), with tests in `supabase/tests/household_members.test.sql`.
+
 ## Saved: search, sort, collections, recently viewed (stage 6)
 
 - **Search and sort** saved recipes: Recently saved, A–Z, Quickest, Highest protein, Lowest calories. Search covers titles, ingredients and cuisines.

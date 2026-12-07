@@ -60,7 +60,9 @@ test("Premium users: no locks, profile shows the plan", async ({ page }) => {
   await expect(page.getByText(/is a Premium feature/)).toHaveCount(0);
   await expect(page.getByText(/^[1-9]\d* recipes?/)).toBeVisible();
   await page.goto("/profile");
-  await expect(page.getByText("Premium 👑")).toBeVisible();
+  await expect(page.getByText("Premium · Annual")).toBeVisible();
+  await expect(page.getByText("Renews on 1 January 2099")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Manage in Google Play" })).toHaveAttribute("href", "https://play.google.com/store/account/subscriptions");
   await page.goto("/premium");
   await expect(page.getByText("You’re on Premium 🎉")).toBeVisible();
   await expect(page.getByText(/Manage your subscription in Google Play/)).toBeVisible();
@@ -74,5 +76,5 @@ test("free testing period: everything unlocked for everyone, Premium page explai
   await page.goto("/premium");
   await expect(page.getByText(/Everything is free while .* is in testing/)).toBeVisible();
   await signIn(page, "/profile");
-  await expect(page.getByText("Premium — free during testing 🎉")).toBeVisible();
+  await expect(page.getByText("Premium — free during testing", { exact: true })).toBeVisible();
 });

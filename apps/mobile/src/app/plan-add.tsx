@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { addPlanEntries, replacePlanEntry } from '@tasty365/api';
-import { MEAL_TYPE_LABELS, MEAL_TYPES, discoverRecipes, formatDay, profileFromRow, type MealType } from '@tasty365/core';
+import { MEAL_TYPE_LABELS, MEAL_TYPES, discoverRecipes, formatDay, hiddenNote, profileFromRow, type MealType } from '@tasty365/core';
 import { RECIPES, getRecipe } from '@tasty365/content';
 import { VegMark } from '@/components/recipe/veg-mark';
 import { Notice } from '@/components/ui';
@@ -69,7 +69,7 @@ export default function PlanAddScreen() {
           </Pressable>
         )}
         ListEmptyComponent={<Text style={type.muted}>No matching recipes.</Text>}
-        ListFooterComponent={hiddenForUser > 0 ? <Text style={[type.small, { marginTop: spacing.md }]}>{hiddenForUser} hidden based on your diet and allergies.</Text> : undefined}
+        ListFooterComponent={hiddenForUser > 0 ? <Text style={[type.small, { marginTop: spacing.md }]}>{hiddenNote(hiddenForUser, user)}.</Text> : undefined}
       />
     </View>
   );

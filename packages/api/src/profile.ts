@@ -1,15 +1,25 @@
 import { friendlyDataError } from './errors';
+import { listFamilyMembers } from './family';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { profileSchema, profileToUpdate, type ProfileInput, type ProfileRow } from '@tasty365/core';
 import type { Result } from './auth';
 
-/** The signed-in user's profile row, or null when signed out / not found. */
-export async function getMyProfile(client: SupabaseClient): Promise<ProfileRow | null> {
+/** The profile row alone (no family), e.g. to check consent and columns before saving. */
+async function readProfileRow(client: SupabaseClient): Promise<ProfileRow | null> {
   const { data: auth } = await client.auth.getUser();
   if (!auth.user) return null;
   const { data, error } = await client.from('profiles').select('*').eq('id', auth.user.id).maybeSingle();
   if (error) throw new Error(friendlyDataError(error, 'Could not load your profile.'));
   return (data as ProfileRow | null) ?? null;
+}
+
+/**
+ * The profile row with the user's family members attached (`household_members`), so their
+ * diets and allergies are applied wherever the profile is (see core/family.ts).
+ */
+export async function getMyProfile(client: SupabaseClient): Promise<ProfileRow | null> {
+  const [row, family] = await Promise.all([readProfileRow(client), listFamilyMembers(client)]);
+  return row ? { ...row, household_members: family } : null;
 }
 
 /**
@@ -23,7 +33,7 @@ export async function saveMyProfile(
 ): Promise<Result> {
   const parsed = profileSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]!.message };
-  const existing = await getMyProfile(client);
+  const existing = await readProfileRow(client);
   if (!existing) return { ok: false, error: 'Please sign in again.' };
   const update = profileToUpdate(parsed.data, {
     now: new Date(),

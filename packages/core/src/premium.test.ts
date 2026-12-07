@@ -37,3 +37,20 @@ describe('free limits', () => {
     expect(hasFeature('fill_week', PREMIUM)).toBe(true);
   });
 });
+
+describe('subscriptionSummary', () => {
+  it('describes free, testing and paid plans', async () => {
+    const { subscriptionSummary, TESTING_PERIOD } = await import('./premium');
+    expect(subscriptionSummary(FREE)).toEqual({ status: 'Free', details: ['Save up to 10 recipes', 'Plan today and the next 2 days'] });
+    expect(subscriptionSummary(TESTING_PERIOD).status).toBe('Premium — free during testing');
+    expect(subscriptionSummary({ premium: true, plan: 'annual', expiresAt: '2027-03-01T10:00:00Z', willRenew: true, store: 'play_store' })).toEqual({
+      status: 'Premium · Annual',
+      details: ['Renews on 1 March 2027', 'Bought through Google Play. Change or cancel it there.'],
+      manage: { label: 'Manage in Google Play', url: 'https://play.google.com/store/account/subscriptions' },
+    });
+    expect(subscriptionSummary({ premium: true, plan: 'monthly', expiresAt: '2027-01-05T00:00:00Z', willRenew: false, store: 'promotional' })).toEqual({
+      status: 'Premium · Monthly',
+      details: ['Ends on 5 January 2027. You won’t be charged again.'],
+    });
+  });
+});

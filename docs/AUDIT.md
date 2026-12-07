@@ -107,8 +107,8 @@ Each change gets its own migration, with row-level security and tests:
 | Grocery amounts | `amount` column on `grocery_items` (done: `20261208000000_grocery_amounts`) |
 | Recently viewed | Stays on the device; no table needed (done) |
 | Food diary | `food_diary_entries` (date, meal, recipe slug, servings), owner-only |
-| Family profiles | `household_members` (name label, diets, allergies, dislikes, cuisines, portion), owner-only |
-| Notification preferences | Columns on `profiles` |
+| Family profiles | `household_members` (name, diets, allergies, dislikes, included switch), owner-only (done: `20261210000000_household_members`) |
+| Notification preferences | Columns on `profiles` — not added: the app sends no notifications yet, so a settings screen would control nothing |
 | Popular sort | A security-definer function that returns save counts per recipe only, never who saved what |
 
 ## Order of work

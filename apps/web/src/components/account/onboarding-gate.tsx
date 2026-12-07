@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { NotConfigured, Notice, Spinner } from "@/components/ui";
 import { getSupabase } from "@/lib/supabase";
@@ -11,6 +11,7 @@ import { OnboardingFlow } from "./onboarding-flow";
 export function OnboardingGate() {
   const { state } = useAccount();
   const router = useRouter();
+  const step = useSearchParams().get("step");
 
   useEffect(() => {
     if (state.status !== "signed_out") return;
@@ -31,5 +32,5 @@ export function OnboardingGate() {
   if (state.status === "error") return <Notice tone="error">{state.message}</Notice>;
   if (state.status !== "signed_in") return <Spinner />;
   const mode = state.profile?.onboarding_completed_at ? "edit" : "onboarding";
-  return <OnboardingFlow existing={state.profile} mode={mode} />;
+  return <OnboardingFlow key={step ?? ""} existing={state.profile} mode={mode} startStep={step} />;
 }

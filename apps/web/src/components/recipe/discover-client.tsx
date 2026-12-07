@@ -33,6 +33,8 @@ import {
   RECIPE_SORT_KEYS,
   type RecipeSort,
   sortRecipes,
+  hasAnyAllergies,
+  hiddenNote,
 } from "@tasty365/core";
 import { RECIPES, RECIPE_ADDED_ORDER } from "@tasty365/content";
 import { constraintsFor } from "@/lib/account-hooks";
@@ -314,7 +316,7 @@ export function DiscoverClient() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p aria-live="polite">
             {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
-            {hiddenForUser > 0 && ` · ${hiddenForUser} hidden based on your diet and allergies`}
+            {hiddenForUser > 0 && ` · ${hiddenNote(hiddenForUser, user)}`}
           </p>
           <div className="flex items-center gap-3">
             {anyFilter && (
@@ -331,7 +333,7 @@ export function DiscoverClient() {
           </div>
         </div>
         {activeChips}
-        {user && (user.allergies.length > 0 || user.hasCustomAllergies) && <p className="text-xs text-text-subtle">{ALLERGY_FILTER_NOTE}</p>}
+        {hasAnyAllergies(user) && <p className="text-xs text-text-subtle">{ALLERGY_FILTER_NOTE}</p>}
       </div>
 
       {recipes.length ? (

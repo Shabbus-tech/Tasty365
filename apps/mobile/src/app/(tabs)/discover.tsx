@@ -24,6 +24,8 @@ import {
   type MealType,
   type NonVegProtein,
   type SmartCollection,
+  hasAnyAllergies,
+  hiddenNote,
 } from '@tasty365/core';
 import { RECIPES, RECIPE_ADDED_ORDER } from '@tasty365/content';
 import { Chip } from '@/components/chip';
@@ -177,9 +179,9 @@ export default function DiscoverScreen() {
       ) : null}
       <Text style={type.small} accessibilityLiveRegion="polite">
         {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'}
-        {hiddenForUser > 0 ? ` · ${hiddenForUser} hidden based on your diet and allergies` : ''}
+        {hiddenForUser > 0 ? ` · ${hiddenNote(hiddenForUser, user)}` : ''}
       </Text>
-      {user && (user.allergies.length > 0 || user.hasCustomAllergies) ? <Text style={type.small}>{ALLERGY_FILTER_NOTE}</Text> : null}
+      {hasAnyAllergies(user) ? <Text style={type.small}>{ALLERGY_FILTER_NOTE}</Text> : null}
     </View>
   );
 

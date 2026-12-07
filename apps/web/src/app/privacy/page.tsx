@@ -20,6 +20,7 @@ export default function PrivacyPage() {
         <li><strong>Name (optional):</strong> the first name you give us, used to greet you.</li>
         <li><strong>Food preferences:</strong> diet, cuisines, goals, household size, cooking time, budget and ingredients you dislike.</li>
         <li><strong>Allergy information</strong> — only with your explicit consent, and only to hide recipes that may not be safe for you.</li>
+        <li><strong>Family members (optional):</strong> a name or nickname, diet, foods they don&rsquo;t enjoy and — only when you confirm you have their permission (or are their parent or guardian) — their allergies, used only to suggest recipes that suit everyone you cook for. You can switch a member off or remove them at any time.</li>
         <li><strong>Subscriptions:</strong> if you buy Premium, the app store (Apple or Google) processes the payment and our subscription provider, RevenueCat, tells us your plan and renewal date. We never see your card or UPI details.</li>
         <li><strong>Usage:</strong> recipes you save (and the collections you sort them into), plan or cook, used to show your lists and improve recommendations.</li>
       </ul>
@@ -51,9 +52,10 @@ export default function PrivacyPage() {
       <h2>Your rights</h2>
       <ul>
         <li>See and correct your information in your profile.</li>
+        <li><strong>Get a copy of your data</strong> at any time from Profile → Your data → Download my data.</li>
         <li>
           <strong>Delete your account</strong> at any time from Profile → Delete account. This permanently removes
-          your account and preferences.
+          your account, preferences, family members and everything else we store about you.
         </li>
         <li>Contact us with questions or complaints through our <Link className="underline" href="/contact">contact page</Link> (choose “Privacy or my data”).</li>
       </ul>

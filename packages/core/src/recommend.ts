@@ -5,7 +5,7 @@ import { CUISINE_LABELS, USER_DIET_LABELS } from './labels';
 import { matchingTerms } from './match';
 import { HEALTH_TAG_RULES } from './nutrition';
 import { addDays, weekDates, type PlanEntryInput } from './planner';
-import { toUserConstraints, type Profile } from './profile';
+import { toUserConstraints, type Profile, type ProfileWithFamily } from './profile';
 import type { Recipe } from './recipe';
 import type { FoodFocus, Goal, HealthTag, MealType } from './vocabulary';
 
@@ -23,7 +23,7 @@ export interface CookedRecord {
 }
 
 export interface RecommendationContext {
-  profile: Profile;
+  profile: ProfileWithFamily;
   /** Cooking history, most recent first is not required. */
   history: readonly CookedRecord[];
   saved: ReadonlySet<string>;

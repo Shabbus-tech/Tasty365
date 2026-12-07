@@ -42,11 +42,17 @@ export interface UserConstraints {
   /** Custom allergies as typed (e.g. "coconut"); recipes with a matching ingredient are never shown. */
   customAllergies?: readonly string[];
   dislikedIngredientIds: readonly string[];
+  /**
+   * Family members cooked for (included ones only). A recipe must suit every one of them too:
+   * their diet and allergies are hard filters just like the user's own.
+   */
+  others?: readonly { name: string; constraints: UserConstraints }[];
 }
 
 export type ExclusionReason = 'diet' | 'allergen' | 'custom_allergen' | 'disliked_ingredient';
 
-export type Suitability = { ok: true } | { ok: false; reason: ExclusionReason };
+/** `member` names the family member the recipe doesn't suit (absent when it's the user). */
+export type Suitability = { ok: true } | { ok: false; reason: ExclusionReason; member?: string };
 
 /**
  * Hard filter applied before any ranking or recommendation. Safety rules:
@@ -68,6 +74,10 @@ export function checkSuitability(recipe: RecipeSafetyFacts, user: UserConstraint
   if (recipe.allergens.some((a) => user.allergies.includes(a))) return { ok: false, reason: 'allergen' };
   if (recipe.ingredientIds.some((id) => user.dislikedIngredientIds.includes(id))) {
     return { ok: false, reason: 'disliked_ingredient' };
+  }
+  for (const o of user.others ?? []) {
+    const r = checkSuitability(recipe, o.constraints);
+    if (!r.ok) return { ok: false, reason: r.reason, member: o.name };
   }
   return { ok: true };
 }

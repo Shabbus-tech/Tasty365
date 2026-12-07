@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { saveMyProfile } from '@tasty365/api';
@@ -56,7 +56,9 @@ export default function OnboardingScreen() {
   const existing = state.status === 'signed_in' ? state.profile : null;
   const editing = !!existing?.onboarding_completed_at;
   const [draft, setDraft] = useState<Profile>(() => (existing ? profileFromRow(existing) : DEFAULT_PROFILE));
-  const [index, setIndex] = useState(0);
+  // Editing from Profile can open a specific step (/onboarding?step=allergies).
+  const { step: startStep } = useLocalSearchParams<{ step?: string }>();
+  const [index, setIndex] = useState(() => (editing ? Math.max(0, ONBOARDING_STEPS.findIndex((s) => s.key === startStep)) : 0));
   const [cuisineQuery, setCuisineQuery] = useState('');
   const [moreCuisines, setMoreCuisines] = useState(false);
   const [showAvoid, setShowAvoid] = useState(false);

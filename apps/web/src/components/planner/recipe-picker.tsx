@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { MEAL_TYPE_LABELS, discoverRecipes, formatDay, type MealType, type Recipe, type UserConstraints } from "@tasty365/core";
+import { MEAL_TYPE_LABELS, discoverRecipes, formatDay, hiddenNote, type MealType, type Recipe, type UserConstraints } from "@tasty365/core";
 import { RECIPES } from "@tasty365/content";
 import { VegMark } from "@/components/recipe/veg-mark";
 
@@ -78,7 +78,7 @@ export function RecipePicker({
           ))}
         </ul>
         {!recipes.length && <p className="py-6 text-center text-sm text-text-muted">No matching recipes.</p>}
-        {hiddenForUser > 0 && <p className="text-xs text-text-subtle">{hiddenForUser} hidden based on your diet and allergies.</p>}
+        {hiddenForUser > 0 && <p className="text-xs text-text-subtle">{hiddenNote(hiddenForUser, user)}.</p>}
       </div>
     </dialog>
   );
