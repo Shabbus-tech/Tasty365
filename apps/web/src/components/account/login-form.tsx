@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MailCheck } from "lucide-react";
 import { getEnabledProviders, readSupabaseConfig, sendEmailCode, startOAuth, verifyEmailCode } from "@tasty365/api";
 import { brand } from "@tasty365/core";
@@ -36,7 +36,14 @@ export function LoginForm() {
     };
   }, []);
 
-  const finish = async (method: "email" | "google") => router.replace(await afterSignIn(supabase!, method));
+  // Signing in can finish two ways (the code form, or the background check below). Only the first
+  // may navigate: a second one would read the new address, find no ?next= and send the user home.
+  const finished = useRef(false);
+  const finish = async (method: "email" | "google") => {
+    if (finished.current) return;
+    finished.current = true;
+    router.replace(await afterSignIn(supabase!, method));
+  };
 
   // While waiting, notice when the user signs in by tapping the link in another tab.
   useEffect(() => {
@@ -45,8 +52,9 @@ export function LoginForm() {
     const check = async () => {
       if (done) return;
       const { data } = await supabase.auth.getSession();
-      if (data.session && !done) {
+      if (data.session && !done && !finished.current) {
         done = true;
+        finished.current = true;
         router.replace(await afterSignIn(supabase, "email"));
       }
     };

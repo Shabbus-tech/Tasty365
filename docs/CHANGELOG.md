@@ -7,6 +7,7 @@
 - **Suggest another** on each meal swaps in the next best suitable recipe in one tap; "Choose a recipe" still opens the picker.
 - **Nutrition totals:** each day shows calories and protein per person, and the week shows the daily average of calories, protein, carbs, fat and fibre. Totals come only from the recipes' calculated nutrition; snacks and drinks that aren't planned aren't counted, and partial values are marked.
 - Same features on the phone app. Generating stays a Premium feature (everyone has it during the testing period).
+- **Sign-in fix:** signing in could occasionally land on the home page instead of the page you came from (two sign-in checks finishing at once). Only the first now navigates.
 - Core: `planNutrition`, `regeneratePlan`, `suggestReplacement`, ingredient reuse in `planSuggestions`; API: `removePlanEntries`. All tested.
 
 ## Recipe page: share, print, similar recipes (stage 3)
