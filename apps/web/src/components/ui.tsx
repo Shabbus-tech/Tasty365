@@ -2,23 +2,12 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "danger-outline";
 
-/**
- * Raised 3D control (D33): rests on a soft shadow, rises on hover and presses into the page when
- * clicked. Use on buttons and button-like links.
- */
-export const RAISED = "press-3d shadow-sm hover:shadow-md active:shadow-pressed disabled:shadow-none";
-
-/**
- * Frosted glass panel floating over the 3D home world (D34); flies in with a 3D turn on scroll.
- */
-export const PANEL = "reveal-3d rounded-[28px] bg-surface/85 p-5 shadow-xl ring-1 ring-surface/70 backdrop-blur-xl md:p-8";
-
 const VARIANTS: Record<Variant, string> = {
-  primary: `bg-primary text-on-primary hover:bg-primary-pressed disabled:opacity-60 ${RAISED}`,
-  secondary: `bg-surface text-text ring-1 ring-border hover:bg-surface-muted disabled:opacity-60 ${RAISED}`,
-  ghost: "text-text hover:bg-surface-muted transition-colors",
-  danger: `bg-danger text-on-primary hover:opacity-90 disabled:opacity-60 ${RAISED}`,
-  "danger-outline": `bg-surface text-danger ring-1 ring-danger/40 hover:bg-danger-soft ${RAISED}`,
+  primary: "bg-primary text-on-primary hover:bg-primary-pressed disabled:opacity-60",
+  secondary: "bg-surface text-text ring-1 ring-border hover:bg-surface-muted disabled:opacity-60",
+  ghost: "text-text hover:bg-surface-muted",
+  danger: "bg-danger text-on-primary hover:opacity-90 disabled:opacity-60",
+  "danger-outline": "bg-surface text-danger ring-1 ring-danger/40 hover:bg-danger-soft",
 };
 
 export function Button({
@@ -29,7 +18,7 @@ export function Button({
   return (
     <button
       {...props}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-colors ${VARIANTS[variant]} ${className}`}
     />
   );
 }
@@ -54,8 +43,8 @@ export function Choice({
       role={multi ? "checkbox" : "radio"}
       aria-checked={selected}
       onClick={onToggle}
-      className={`press-3d flex w-full flex-col items-start rounded-2xl px-4 py-3.5 text-left ring-1 ${
-        selected ? "bg-surface-muted shadow-pressed ring-2 ring-primary" : "bg-surface shadow-sm ring-border hover:shadow-md hover:ring-text-subtle"
+      className={`flex w-full flex-col items-start rounded-2xl px-4 py-3.5 text-left ring-1 transition-colors ${
+        selected ? "bg-surface-muted ring-2 ring-primary" : "bg-surface ring-border hover:ring-text-subtle"
       }`}
     >
       <span className="font-medium">{label}</span>

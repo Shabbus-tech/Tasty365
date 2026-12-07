@@ -77,7 +77,7 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
             <ShoppingBasket size={16} aria-hidden /> {adding ? "Adding…" : "Add to grocery list"}
           </Button>
         ) : (
-          <Link href={`/login?next=/recipes/${recipe.slug}`} className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted press-3d shadow-sm hover:shadow-md active:shadow-pressed">
+          <Link href={`/login?next=/recipes/${recipe.slug}`} className="inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
             <ShoppingBasket size={16} aria-hidden /> Sign in to add to your list
           </Link>
         )}

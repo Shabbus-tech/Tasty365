@@ -1,8 +1,6 @@
 import { router } from 'expo-router';
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { shadows } from '@tasty365/design';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { HEALTH_TAG_RULES, type Recipe } from '@tasty365/core';
-import { Press3D } from '@/components/press3d';
 import { colors, radius, spacing, type, fonts } from '@/theme';
 import { RecipePhoto } from './recipe-photo';
 import { VegMark } from './veg-mark';
@@ -10,20 +8,16 @@ import { VegMark } from './veg-mark';
 /**
  * Photo-first recipe card (same look as the website): a rounded photo with a quiet tag,
  * the title and "X min · Y kcal" underneath. `compact` is a borderless thumbnail row for lists.
- * The photo sits on a soft 3D shadow and the card leans toward the finger when pressed.
  */
 export function RecipeCard({ recipe, eyebrow, compact, style }: { recipe: Recipe; eyebrow?: string; compact?: boolean; style?: StyleProp<ViewStyle> }) {
   const tag = recipe.healthTags.find((t) => t !== 'lighter_portion' && t !== 'lower_saturated_fat') ?? recipe.healthTags[0];
   const meta = `${recipe.totalMinutes} min · ${recipe.nutrition.perServing.kcal} kcal`;
   return (
-    <Press3D
+    <Pressable
       accessibilityRole="link"
       accessibilityLabel={`${recipe.title}, ${recipe.totalMinutes} minutes`}
       onPress={() => router.push(`/recipe/${recipe.slug}`)}
-      tilt={compact ? 3 : undefined}
-      elevation={null}
-      pressedElevation={null}
-      style={[compact ? styles.row : styles.card, style]}>
+      style={({ pressed }) => [compact ? styles.row : styles.card, pressed && { opacity: 0.8 }, style]}>
       {compact ? (
         <>
           <RecipePhoto recipe={recipe} emojiSize={30} style={styles.thumb} />
@@ -43,7 +37,7 @@ export function RecipeCard({ recipe, eyebrow, compact, style }: { recipe: Recipe
         </>
       ) : (
         <>
-          <View style={styles.photoShadow}>
+          <View>
             <RecipePhoto recipe={recipe} emojiSize={44} style={styles.photo} />
             {tag ? (
               <Text style={styles.tag} numberOfLines={1}>
@@ -61,14 +55,13 @@ export function RecipeCard({ recipe, eyebrow, compact, style }: { recipe: Recipe
           <Text style={type.small}>{meta}</Text>
         </>
       )}
-    </Press3D>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   card: { gap: spacing.xs },
-  photoShadow: { borderRadius: radius.xl, marginBottom: spacing.xs, boxShadow: shadows.md },
-  photo: { aspectRatio: 4 / 5, borderRadius: radius.xl },
+  photo: { aspectRatio: 4 / 5, borderRadius: radius.xl, marginBottom: spacing.xs },
   tag: {
     position: 'absolute',
     left: spacing.sm,
@@ -82,10 +75,9 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     borderRadius: radius.pill,
     overflow: 'hidden',
-    boxShadow: shadows.sm,
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  thumb: { width: 76, height: 76, borderRadius: radius.lg, boxShadow: shadows.sm },
+  thumb: { width: 76, height: 76, borderRadius: radius.lg },
   rowBody: { flex: 1, gap: 3 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { fontFamily: fonts.display, fontSize: 16, lineHeight: 21, flex: 1 },

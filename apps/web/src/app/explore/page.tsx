@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { CUISINE_LABELS, CUISINES, DISH_TYPE_LABELS, HEALTH_TAG_RULES, SMART_COLLECTION_KEYS, SMART_COLLECTIONS, isVegDiet, type Recipe } from "@tasty365/core";
 import { RECIPES, photoFor } from "@tasty365/content";
-import { Tilt } from "@/components/tilt";
 
 export const metadata: Metadata = { title: "Explore categories", description: "Browse recipes by meal, diet, cuisine, health goal and time." };
 
@@ -83,18 +82,14 @@ export default function ExplorePage() {
               {withCounts.map((t) => {
                 const photo = t.photo ? photoFor(t.photo) : undefined;
                 return (
-                  <li key={t.label} className="reveal-3d">
-                    <Link href={t.href} className="group block">
-                      <Tilt className="aspect-[4/3] rounded-2xl bg-secondary-soft">
-                      <span aria-hidden className="absolute inset-0 overflow-hidden rounded-2xl">
-                        {photo && <Image src={photo.path} alt="" fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="object-cover" />}
-                        <span className="absolute inset-0 bg-gradient-to-t from-primary-pressed/90 via-primary-pressed/30 to-transparent" />
-                      </span>
-                      <span className="tilt-pop absolute inset-x-3 bottom-2 text-on-primary">
+                  <li key={t.label}>
+                    <Link href={t.href} className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-secondary-soft shadow-sm">
+                      {photo && <Image src={photo.path} alt="" fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="object-cover transition-transform group-hover:scale-105" />}
+                      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-primary-pressed/90 via-primary-pressed/30 to-transparent" />
+                      <span className="absolute inset-x-3 bottom-2 text-on-primary">
                         <span className="block font-bold leading-tight">{t.label}</span>
                         <span className="text-xs opacity-90">{t.count} {t.count === 1 ? "recipe" : "recipes"}</span>
                       </span>
-                      </Tilt>
                     </Link>
                   </li>
                 );

@@ -6,8 +6,6 @@ import { ChefHat, Clock, RefreshCw, Users } from "lucide-react";
 import { photoFor } from "@tasty365/content";
 import { DIET_LABELS, HEALTH_TAG_RULES, balanceScore, indiaHour, plateOrder, type PickSlot, type Recipe } from "@tasty365/core";
 import { SaveButton } from "@/components/recipe/save-button";
-import { Tilt } from "@/components/tilt";
-import { RAISED } from "@/components/ui";
 import { VegMark } from "@/components/recipe/veg-mark";
 import { useTodayPicks } from "@/lib/recommendations";
 import { useAccount } from "@/lib/use-account";
@@ -80,13 +78,8 @@ export function TodayPlate() {
   return (
     <div className="space-y-8">
       <article className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[1.25fr_1fr] md:items-center md:gap-10" aria-labelledby="plate-title">
-        <Link href={`/recipes/${r.slug}`} tabIndex={-1} aria-hidden className="group block">
-          <Tilt className="rounded-3xl" max={5}>
-            <Photo recipe={r} sizes="(min-width: 768px) 640px, 100vw" className="aspect-[4/3] rounded-3xl" />
-            <span className="tilt-pop absolute bottom-4 left-4 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-semibold text-text shadow-md">
-              {r.totalMinutes} min · {n.kcal} kcal
-            </span>
-          </Tilt>
+        <Link href={`/recipes/${r.slug}`} tabIndex={-1} aria-hidden className="group block overflow-hidden rounded-3xl">
+          <Photo recipe={r} sizes="(min-width: 768px) 640px, 100vw" className="aspect-[4/3] transition-transform duration-700 group-hover:scale-[1.02]" />
         </Link>
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
@@ -124,8 +117,8 @@ export function TodayPlate() {
             </p>
           )}
           <div className="flex flex-wrap gap-2 pt-1">
-            <Link href={`/recipes/${r.slug}/cook`} className={`inline-flex min-h-12 items-center rounded-full bg-primary px-6 text-sm font-semibold text-on-primary hover:bg-primary-pressed ${RAISED}`}>Start cooking</Link>
-            <Link href={`/recipes/${r.slug}`} className={`inline-flex min-h-12 items-center rounded-full bg-surface px-6 text-sm font-semibold text-text ring-1 ring-border hover:bg-surface-muted ${RAISED}`}>View recipe</Link>
+            <Link href={`/recipes/${r.slug}/cook`} className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 text-sm font-semibold text-on-primary hover:bg-primary-pressed">Start cooking</Link>
+            <Link href={`/recipes/${r.slug}`} className="inline-flex min-h-12 items-center rounded-full px-6 text-sm font-semibold text-text ring-1 ring-border hover:bg-surface-muted">View recipe</Link>
             {today.mode === "personal" && (
               <button onClick={() => today.refresh(hero.slot)} aria-label={`Show something else instead of ${r.title}`} className="inline-flex min-h-12 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-text hover:bg-surface-muted">
                 <RefreshCw size={14} aria-hidden /> Something else
@@ -140,8 +133,8 @@ export function TodayPlate() {
           <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-text-subtle">Or try</h3>
           <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
             {alternatives.slice(0, 2).map(({ slot, recipe, reasons }) => (
-              <li key={slot} className="press-3d flex items-center gap-4 rounded-2xl bg-surface p-2 pr-3 shadow-sm ring-1 ring-border hover:bg-surface-muted hover:shadow-md">
-                <Photo recipe={recipe} sizes="96px" className="h-20 w-20 shrink-0 rounded-xl shadow-sm md:h-24 md:w-24" />
+              <li key={slot} className="flex items-center gap-4 rounded-2xl p-2 pr-3 ring-1 ring-border transition-colors hover:bg-surface-muted">
+                <Photo recipe={recipe} sizes="96px" className="h-20 w-20 shrink-0 rounded-xl md:h-24 md:w-24" />
                 <div className="min-w-0 flex-1 space-y-1">
                   <span className="block text-[11px] font-semibold uppercase tracking-[0.1em] text-accent-text">{LABELS[slot]}</span>
                   <h4 className="truncate font-semibold">

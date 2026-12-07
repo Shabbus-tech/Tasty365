@@ -23,7 +23,7 @@ export function RecipeActions({ recipe }: { recipe: Recipe }) {
 
   if (state.status !== "signed_in") {
     return (
-      <Link href={`/login?next=/recipes/${recipe.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted press-3d shadow-sm hover:shadow-md active:shadow-pressed">
+      <Link href={`/login?next=/recipes/${recipe.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
         <CalendarPlus size={18} aria-hidden /> Sign in to plan
       </Link>
     );

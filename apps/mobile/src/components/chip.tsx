@@ -1,19 +1,15 @@
-import { StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors, radius, spacing, fonts } from '@/theme';
-import { Press3D } from './press3d';
 
 export function Chip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
   return (
-    <Press3D
+    <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
       onPress={onPress}
-      tilt={0}
-      elevation={active ? 'pressed' : 'sm'}
-      pressedElevation="pressed"
       style={[styles.chip, active && styles.active]}>
       <Text style={[styles.text, active && styles.activeText]}>{label}</Text>
-    </Press3D>
+    </Pressable>
   );
 }
 

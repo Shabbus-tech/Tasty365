@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react";
 import { HOME_ROWS, RECIPES, browseQuery, homeRowsFor, pickRecipes } from "@tasty365/content";
 import { RecipeRow } from "@/components/home/recipe-row";
-import { PANEL } from "@/components/ui";
 
 import { indiaHour } from "@tasty365/core";
 
@@ -26,7 +25,7 @@ export function HomeRows({ part }: { part: "top" | "rest" }) {
   return (
     <>
       {shown.map(({ match, filter, ...row }) => (
-        <RecipeRow key={row.id} {...row} className={PANEL} href={`/discover?${browseQuery(filter)}`} recipes={pickRecipes(RECIPES, match)} />
+        <RecipeRow key={row.id} {...row} href={`/discover?${browseQuery(filter)}`} recipes={pickRecipes(RECIPES, match)} />
       ))}
     </>
   );

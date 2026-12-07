@@ -42,7 +42,7 @@ export function Paywall({ reason, onClose }: { reason: PaywallReason; onClose: (
         </ul>
         <Link
           href={`/premium?from=${reason}`}
-          className="flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed press-3d shadow-sm hover:shadow-md active:shadow-pressed"
+          className="flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed"
         >
           See Premium — {priceSummary()}
         </Link>

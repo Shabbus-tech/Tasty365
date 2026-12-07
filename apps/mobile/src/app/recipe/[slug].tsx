@@ -4,7 +4,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import { ALLERGEN_LABELS, ALLERGENS, BUDGET_LABELS, EQUIPMENT_NEED_LABELS, DIET_LABELS, HEALTH_TAG_RULES, NUTRIENT_KEYS, NUTRIENT_LABELS, brand, canSaveMore, formatAmount, personalWarnings, profileFromRow, cookingTermsIn, stepIngredients } from '@tasty365/core';
 import { getRecipe, photoCredit, photoFor } from '@tasty365/content';
 import { RecipeActions } from '@/components/recipe/recipe-actions';
-import { Press3D } from '@/components/press3d';
 import { RecipePhoto } from '@/components/recipe/recipe-photo';
 import { VegMark } from '@/components/recipe/veg-mark';
 import { StepBody } from '@/components/recipe/step-body';
@@ -48,9 +47,7 @@ export default function RecipeScreen() {
     <Screen hasHeader>
       <Stack.Screen options={{ title: '' }} />
       <View style={{ gap: spacing.xs }}>
-        <Press3D accessible={false} tilt={4} elevation="lg" pressedElevation="md" style={styles.artShadow}>
-          <RecipePhoto recipe={recipe} emojiSize={72} style={styles.art} />
-        </Press3D>
+        <RecipePhoto recipe={recipe} emojiSize={72} style={styles.art} />
         {photo ? (
           <Text style={styles.credit}>
             {photoCredit(photo)}. Illustrative; your dish may look different.
@@ -229,7 +226,6 @@ export default function RecipeScreen() {
 }
 
 const styles = StyleSheet.create({
-  artShadow: { borderRadius: radius['2xl'], marginBottom: spacing.xs },
   art: { aspectRatio: 4 / 3, borderRadius: radius['2xl'] },
   credit: { fontFamily: fonts.regular, fontSize: 11, color: colors.textSubtle },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

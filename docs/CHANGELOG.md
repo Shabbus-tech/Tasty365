@@ -1,18 +1,8 @@
 # Changelog
 
-## A 3D world to scroll through
+## 3D effects removed
 
-- **Home page in 3D:** scrolling now flies you through a day of food, built in 3D: a steel thali at sunrise, breakfast with idli, dosa and smoothies, a masala dabba with floating whole spices, a basket of vegetables, and a biryani handi lit by diyas under the stars. The sky changes from morning to night as you go, and a small clock shows the time of day. Content floats over the scene in frosted glass panels that swing into place.
-- **Scroll effects everywhere:** recipe cards, Explore tiles, recipe steps and recipe sections swing up in 3D as they scroll into view.
-- Loads only on the home page, after the content. Lighter on phones; with Reduce Motion the scene holds still; without WebGL the sky colours still change. Decision D34.
-
-## 3D look and feel
-
-- **Depth everywhere** (web and phone app): soft layered shadows lift cards, photos and buttons off the page.
-- **Tilting photo cards:** recipe cards, Today's plate, the recipe photo, Explore tiles and the planner banner turn toward the mouse with a soft highlight, and the tag on each photo floats above it. On phones they lean toward your finger when pressed.
-- **Raised buttons:** buttons, chips, choices and shortcut tiles rise on hover and press into the page when tapped; selected options stay pressed in. The home search box sits sunk into the page.
-- **Reduce Motion** keeps the shadows and switches all tilting and pressing movement off.
-- Shared depth tokens and the tested `tiltFor()` maths live in `@tasty365/design` (decision D33).
+- The 3D home scene, tilting cards, raised buttons and scroll-in effects are gone; the site and app are back to the calm, flat, photo-led look (decision D33).
 
 ## All recipe steps rewritten in the clear-step style
 

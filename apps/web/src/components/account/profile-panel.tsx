@@ -37,7 +37,7 @@ export function ProfilePanel() {
         <section className="space-y-4 rounded-3xl bg-surface-muted p-6 md:p-7">
           <h2 className="text-xl font-bold">Personalise your recipes</h2>
           <p className="text-text-muted">Sign in to save your diet, allergies and favourite cuisines.</p>
-          <Link href="/login?next=/profile" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed press-3d shadow-sm hover:shadow-md active:shadow-pressed">
+          <Link href="/login?next=/profile" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
             Sign in or create account
           </Link>
         </section>
@@ -192,7 +192,7 @@ function PlanCard() {
         <p className="text-sm text-text-muted">Your plan</p>
         <p className="font-semibold">{entitlement.freeDuringTesting ? "Premium — free during testing 🎉" : entitlement.premium ? "Premium 👑" : "Free"}</p>
       </div>
-      <Link href="/premium" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted press-3d shadow-sm hover:shadow-md active:shadow-pressed">
+      <Link href="/premium" className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted">
         {entitlement.premium && !entitlement.freeDuringTesting ? "Manage" : "See Premium"}
       </Link>
     </section>

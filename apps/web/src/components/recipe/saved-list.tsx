@@ -15,7 +15,7 @@ export function SavedList() {
     return (
       <div className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-7">
         <p className="text-text-muted">Sign in to save recipes and find them here on any device.</p>
-        <Link href="/login?next=/saved" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary press-3d shadow-sm hover:shadow-md active:shadow-pressed">
+        <Link href="/login?next=/saved" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">
           Sign in
         </Link>
       </div>
@@ -31,7 +31,7 @@ export function SavedList() {
     );
   return (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
-      {recipes.map((r) => <li key={r.slug} className="reveal-3d"><RecipeCard recipe={r} /></li>)}
+      {recipes.map((r) => <li key={r.slug}><RecipeCard recipe={r} /></li>)}
     </ul>
   );
 }
