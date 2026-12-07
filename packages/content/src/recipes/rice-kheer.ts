@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'rice-kheer',
+  emoji: '🍚',
+  title: 'Rice Kheer',
+  hindiTitle: 'चावल की खीर',
+  description: 'Rice slow-cooked in milk until creamy, scented with cardamom and saffron, with 3 tbsp sugar for four servings.',
+  cuisine: 'north_indian',
+  dishType: 'dessert',
+  mealTypes: ['snack'],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 40,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['family'],
+  ingredients: [
+    { ingredient: 'rice', quantity: 50, unit: 'g', note: 'rinsed and soaked 20 minutes' },
+    { ingredient: 'milk', quantity: 900, unit: 'ml' },
+    { ingredient: 'sugar', quantity: 3, unit: 'tbsp' },
+    { ingredient: 'cardamom', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'saffron', quantity: 1, unit: 'pinch', optional: true },
+    { ingredient: 'almonds', quantity: 15, unit: 'g', note: 'sliced', optional: true },
+  ],
+  steps: [
+    { text: 'Bring the milk to a boil in a heavy-bottomed pot on medium heat.' },
+    { text: 'Drain the rice and add it to the milk. Lower the heat.' },
+    { text: 'Simmer for 30–35 minutes, stirring every few minutes and scraping the bottom, until the rice is very soft and the milk has thickened.', minutes: 35 },
+    { text: 'Stir in the sugar, cardamom and saffron. Simmer 3 more minutes.', minutes: 3 },
+    { text: 'Serve warm or chilled, topped with the almonds.' },
+  ],
+  tips: ['Kheer thickens as it cools; stir in a splash of milk if it gets too thick.'],
+  substitutions: [{ ingredient: 'sugar', with: 'Jaggery', note: 'Add only after the kheer is off the heat and slightly cooled, or the milk can split.' }],
+  review: DRAFT,
+});

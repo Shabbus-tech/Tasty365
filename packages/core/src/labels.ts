@@ -182,4 +182,5 @@ export const DISH_TYPE_LABELS: Record<DishType, string> = {
   dal: 'Dals',
   curry: 'Curries',
   smoothie: 'Smoothies',
+  dessert: 'Desserts',
 };

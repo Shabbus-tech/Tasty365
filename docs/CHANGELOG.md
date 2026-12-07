@@ -1,5 +1,12 @@
 # Changelog
 
+## Desserts
+
+- **New category:** Desserts — a quick chip in Discover (web and phone), a "Desserts" row on the home page, and Ask understands "dessert", "sweet", "mithai" and "meetha" (not "sweet potato" or "sweet corn").
+- **8 new draft recipes**, written for this app: Rice Kheer, Seviyan Kheer, Makhana Kheer with Dates, Gajar Halwa, Sooji Halwa, Mango Shrikhand (Amrakhand), Ragi Jaggery Ladoo, and Date & Nut Ladoo. Nutrition, diet, allergens and health tags are derived as usual; all are drafts until kitchen-tested and allergen-reviewed. Makhana Kheer and Date & Nut Ladoo have no added sugar (sweetened with dates). None is under 5 g sugar a serving, so "less sugar dessert" honestly finds none yet.
+- Desserts are snack-time dishes only, so the planner never generates one as a meal, and they stay out of the "Evening snacks" row.
+- No photos yet: the 8 are added to `docs/PHOTO_GAPS.md` (now 54).
+
 ## Food diary and "Ask" (stage 8)
 
 - **Food diary** (Profile → Food diary, or from the planner): log what you ate by meal — a recipe from the safe recipe picker, or a short note like "2 rotis". Change servings in half steps, remove entries, move between days, and add the day's planned meals in one tap (each once). The day shows calories, protein, carbs, fat and fibre from the recipes' calculated nutrition; typed notes are kept but never counted, and estimates are marked. A "Last 7 days" table shows calories and protein per day. No calorie targets or judgements. Same on the phone app.

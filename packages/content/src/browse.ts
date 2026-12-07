@@ -34,17 +34,18 @@ export const HOME_ROWS: readonly HomeRow[] = [
   { id: 'row-smoothies', title: 'Smoothies', subtitle: 'Blended fruit, no added sugar', filter: { type: 'smoothie' }, match: (r) => r.dishType === 'smoothie' },
   { id: 'row-soups', title: 'Bowls of comfort', subtitle: 'Soups for every diet', filter: { type: 'soup' }, match: (r) => r.dishType === 'soup' },
   { id: 'row-lunch', title: 'For lunch', subtitle: 'Dal, rice, curries and bowls', filter: { meal: 'lunch' }, match: (r) => r.mealTypes.includes('lunch') && r.dishType !== 'side' && r.dishType !== 'smoothie' },
-  { id: 'row-snacks', title: 'Evening snacks', subtitle: 'Chaat, makhana, sundal and more', filter: { meal: 'snack' }, match: (r) => r.mealTypes.includes('snack') },
+  { id: 'row-snacks', title: 'Evening snacks', subtitle: 'Chaat, makhana, sundal and more', filter: { meal: 'snack' }, match: (r) => r.mealTypes.includes('snack') && r.dishType !== 'dessert' },
+  { id: 'row-desserts', title: 'Desserts', subtitle: 'Kheer, halwa, ladoo and shrikhand', filter: { type: 'dessert' }, match: (r) => r.dishType === 'dessert' },
 ];
 
 type RowId = (typeof HOME_ROWS)[number]['id'];
 
 /** Home row order for each part of the India day: what you'd cook next comes first. */
 const ROW_ORDER: Record<DayPart, readonly string[]> = {
-  morning: ['row-breakfast', 'row-smoothies', 'row-lunch', 'row-quick', 'row-protein', 'row-lighter', 'row-hearty', 'row-soups', 'row-snacks'],
-  midday: ['row-lunch', 'row-protein', 'row-lighter', 'row-quick', 'row-hearty', 'row-soups', 'row-snacks', 'row-smoothies', 'row-breakfast'],
-  evening: ['row-snacks', 'row-quick', 'row-soups', 'row-protein', 'row-lighter', 'row-hearty', 'row-lunch', 'row-smoothies', 'row-breakfast'],
-  night: ['row-quick', 'row-soups', 'row-lighter', 'row-protein', 'row-hearty', 'row-snacks', 'row-lunch', 'row-breakfast', 'row-smoothies'],
+  morning: ['row-breakfast', 'row-smoothies', 'row-lunch', 'row-quick', 'row-protein', 'row-lighter', 'row-hearty', 'row-soups', 'row-snacks', 'row-desserts'],
+  midday: ['row-lunch', 'row-protein', 'row-lighter', 'row-quick', 'row-hearty', 'row-soups', 'row-snacks', 'row-smoothies', 'row-breakfast', 'row-desserts'],
+  evening: ['row-snacks', 'row-quick', 'row-soups', 'row-protein', 'row-lighter', 'row-hearty', 'row-lunch', 'row-smoothies', 'row-breakfast', 'row-desserts'],
+  night: ['row-quick', 'row-soups', 'row-lighter', 'row-protein', 'row-hearty', 'row-snacks', 'row-lunch', 'row-breakfast', 'row-smoothies', 'row-desserts'],
 };
 
 const MORNING_TITLES: Partial<Record<RowId, Pick<HomeRow, 'title' | 'subtitle'>>> = {

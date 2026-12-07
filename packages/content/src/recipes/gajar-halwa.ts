@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'gajar-halwa',
+  emoji: '🥕',
+  title: 'Gajar Halwa',
+  hindiTitle: 'गाजर का हलवा',
+  description: 'Grated carrots slow-cooked in milk, finished with ghee and jaggery — the winter favourite, made without khoya.',
+  cuisine: 'punjabi',
+  dishType: 'dessert',
+  mealTypes: ['snack'],
+  servings: 6,
+  prepMinutes: 15,
+  cookMinutes: 45,
+  difficulty: 'medium',
+  costBand: 'low',
+  lifestyle: ['meal_prep', 'family'],
+  ingredients: [
+    { ingredient: 'carrot', quantity: 500, unit: 'g', note: 'grated' },
+    { ingredient: 'milk', quantity: 500, unit: 'ml' },
+    { ingredient: 'ghee', quantity: 1.5, unit: 'tbsp' },
+    { ingredient: 'jaggery', quantity: 70, unit: 'g', note: 'grated' },
+    { ingredient: 'cardamom', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'cashews', quantity: 15, unit: 'g', note: 'chopped' },
+    { ingredient: 'raisins', quantity: 10, unit: 'g' },
+  ],
+  steps: [
+    { text: 'Put the carrot and milk in a wide heavy pan. Bring to a boil on medium heat.' },
+    { text: 'Simmer on medium-low heat for 30–35 minutes, stirring every few minutes, until the milk has almost disappeared.', minutes: 35 },
+    { text: 'Add the ghee and cook, stirring, for 5 minutes until the carrot looks glossy.', minutes: 5 },
+    { text: 'Turn off the heat. Stir in the jaggery until it melts in the heat of the pan.' },
+    { text: 'Stir in the cardamom, cashews and raisins. Serve warm.' },
+  ],
+  tips: ['Adding jaggery off the heat keeps the milk from splitting.', 'Red winter carrots give the deepest colour.'],
+  substitutions: [{ ingredient: 'jaggery', with: 'Sugar', note: 'Use about 4 tbsp; it can go in while the pan is on the heat.' }],
+  review: DRAFT,
+});

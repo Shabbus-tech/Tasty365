@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'date-nut-ladoo',
+  emoji: '🌰',
+  title: 'Date & Nut Ladoo',
+  hindiTitle: 'खजूर ड्राई फ्रूट लड्डू',
+  description: 'Soft no-cook ladoos of dates, almonds, cashews and walnuts, sweetened only by the dates.',
+  cuisine: 'north_indian',
+  dishType: 'dessert',
+  mealTypes: ['snack'],
+  servings: 8,
+  prepMinutes: 20,
+  cookMinutes: 5,
+  difficulty: 'easy',
+  costBand: 'high',
+  lifestyle: ['meal_prep', 'tiffin', 'beginner_friendly'],
+  ingredients: [
+    { ingredient: 'dates', quantity: 200, unit: 'g' },
+    { ingredient: 'almonds', quantity: 40, unit: 'g' },
+    { ingredient: 'cashews', quantity: 30, unit: 'g' },
+    { ingredient: 'walnuts', quantity: 30, unit: 'g' },
+    { ingredient: 'cardamom', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'sesame_seeds', quantity: 2, unit: 'tbsp', note: 'to roll', optional: true },
+  ],
+  steps: [
+    { text: 'Toast the almonds, cashews and walnuts in a dry pan on low heat for 4–5 minutes, until fragrant. Let them cool.', minutes: 5 },
+    { text: 'Pulse the nuts in a mixer to a coarse crumb. Tip them into a bowl.' },
+    { text: 'Grind the dates in the mixer to a sticky paste.' },
+    { text: 'Mix the date paste, nuts and cardamom with your hands until it holds together.' },
+    { text: 'Roll into 16 small balls. Roll them in the sesame seeds if you like.' },
+  ],
+  tips: ['If the dates are dry, soak them in warm water for 10 minutes and drain well before grinding.', 'Keeps for 10 days in the fridge.'],
+  substitutions: [],
+  review: DRAFT,
+});

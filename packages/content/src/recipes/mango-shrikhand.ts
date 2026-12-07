@@ -1,0 +1,35 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'mango-shrikhand',
+  emoji: '🥭',
+  title: 'Mango Shrikhand (Amrakhand)',
+  hindiTitle: 'आम्रखंड',
+  description: 'Thick hung curd whipped with ripe mango, a little sugar, cardamom and saffron. No cooking needed.',
+  cuisine: 'maharashtrian',
+  dishType: 'dessert',
+  mealTypes: ['snack'],
+  servings: 4,
+  prepMinutes: 15,
+  cookMinutes: 0,
+  difficulty: 'easy',
+  costBand: 'medium',
+  lifestyle: ['beginner_friendly'],
+  ingredients: [
+    { ingredient: 'hung_curd', quantity: 400, unit: 'g' },
+    { ingredient: 'mango', quantity: 1, unit: 'piece', note: 'ripe, flesh puréed' },
+    { ingredient: 'sugar', quantity: 2, unit: 'tbsp' },
+    { ingredient: 'cardamom', quantity: 0.25, unit: 'tsp' },
+    { ingredient: 'saffron', quantity: 1, unit: 'pinch', note: 'soaked in 1 tbsp warm milk', optional: true },
+    { ingredient: 'almonds', quantity: 10, unit: 'g', note: 'slivered', optional: true },
+  ],
+  steps: [
+    { text: 'Whisk the hung curd in a bowl until smooth and creamy.' },
+    { text: 'Add the mango purée, sugar and cardamom. Whisk until the sugar dissolves.' },
+    { text: 'Stir in the saffron with its milk.' },
+    { text: 'Chill for at least 1 hour. Serve topped with the almonds.' },
+  ],
+  tips: ['Taste before adding all the sugar: very sweet mangoes may need none.'],
+  substitutions: [],
+  review: DRAFT,
+});

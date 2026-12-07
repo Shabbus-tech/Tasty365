@@ -50,6 +50,7 @@ const COLLECTIONS: [DishType, string][] = [
   ['curry', 'Curries'],
   ['dal', 'Dals'],
   ['rice', 'Rice'],
+  ['dessert', 'Desserts'],
 ];
 
 const DIETS = [

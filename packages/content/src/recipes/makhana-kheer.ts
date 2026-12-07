@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'makhana-kheer',
+  emoji: '🤍',
+  title: 'Makhana Kheer with Dates',
+  hindiTitle: 'मखाना खीर',
+  description: 'Toasted fox nuts simmered in milk and sweetened with dates instead of sugar.',
+  cuisine: 'north_indian',
+  dishType: 'dessert',
+  mealTypes: ['snack'],
+  servings: 4,
+  prepMinutes: 10,
+  cookMinutes: 25,
+  difficulty: 'easy',
+  costBand: 'medium',
+  lifestyle: [],
+  ingredients: [
+    { ingredient: 'makhana', quantity: 40, unit: 'g' },
+    { ingredient: 'ghee', quantity: 1, unit: 'tsp' },
+    { ingredient: 'milk', quantity: 750, unit: 'ml' },
+    { ingredient: 'dates', quantity: 6, unit: 'piece', note: 'chopped' },
+    { ingredient: 'cardamom', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'almonds', quantity: 15, unit: 'g', note: 'chopped' },
+  ],
+  steps: [
+    { text: 'Heat the ghee in a pot on low heat. Toast the makhana for 4–5 minutes, stirring, until crisp.', minutes: 5 },
+    { text: 'Lift out a third of the makhana and crush them roughly with a rolling pin.' },
+    { text: 'Add the milk to the pot and bring to a boil on medium heat.' },
+    { text: 'Add the crushed makhana and the dates. Simmer on low heat for 15 minutes, stirring often, until creamy.', minutes: 15 },
+    { text: 'Stir in the cardamom and almonds. Serve warm or chilled.' },
+  ],
+  tips: ['The crushed makhana thickens the kheer; the whole ones stay soft and chewy.'],
+  substitutions: [],
+  review: DRAFT,
+});

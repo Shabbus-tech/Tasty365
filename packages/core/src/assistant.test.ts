@@ -166,6 +166,16 @@ describe('searchDestination', () => {
   });
 });
 
+describe('desserts', () => {
+  it('reads dessert words, but not sweet potato or sweet corn', () => {
+    expect(parseQuestion('less sugar dessert', ING).filters).toEqual({ collection: 'lower_sugar', dishType: 'dessert' });
+    expect(parseQuestion('something sweet', ING).filters.dishType).toBe('dessert');
+    expect(parseQuestion('mithai for diwali', ING).filters.dishType).toBe('dessert');
+    expect(parseQuestion('sweet potato chaat', ING).filters.dishType).toBeUndefined();
+    expect(parseQuestion('sweet corn soup', ING).filters.dishType).toBe('soup');
+  });
+});
+
 describe('sugar', () => {
   it('ranks sugar answers by least sugar, incomplete data last', () => {
     const n = (sugar: number, incomplete: string[] = []) => ({ perServing: { kcal: 300, protein: 10, fibre: 3, sugar }, incomplete }) as never;

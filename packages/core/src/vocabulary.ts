@@ -113,7 +113,7 @@ export const FOOD_FOCUSES = ['lose_weight', 'gain_weight', 'healthy', 'tasty'] a
 export type FoodFocus = (typeof FOOD_FOCUSES)[number];
 
 /** Kind of dish, for browsing (e.g. a "Salads" collection). */
-export const DISH_TYPES = ['salad', 'soup', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry', 'smoothie'] as const;
+export const DISH_TYPES = ['salad', 'soup', 'main', 'breakfast', 'snack', 'side', 'rice', 'dal', 'curry', 'smoothie', 'dessert'] as const;
 export type DishType = (typeof DISH_TYPES)[number];
 
 /** Non-veg sub-filters; derived from ingredients (see ingredients.json "protein"). */

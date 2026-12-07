@@ -134,7 +134,7 @@ export function upcomingFestivals(today: string, days = 60, list: readonly Festi
   return list.filter((f) => (f.endDate ?? f.date) >= today && f.date <= until).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-const COURSE_ORDER = ['main', 'curry', 'rice', 'dal', 'soup', 'snack', 'side', 'salad', 'breakfast', 'smoothie'];
+const COURSE_ORDER = ['main', 'curry', 'rice', 'dal', 'soup', 'snack', 'side', 'salad', 'breakfast', 'smoothie', 'dessert'];
 const courseRank = (r: Recipe) => (r.dishType ? COURSE_ORDER.indexOf(r.dishType) : COURSE_ORDER.length);
 
 /** Recipes suggested for a festival: main dishes first. */

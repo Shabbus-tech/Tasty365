@@ -79,6 +79,7 @@ const COLLECTIONS: [DishType, string][] = [
   ["curry", "Curries"],
   ["dal", "Dals"],
   ["rice", "Rice"],
+  ["dessert", "Desserts"],
 ];
 
 /** URL keys that live in the Filters panel (rather than the quick-chip row). */

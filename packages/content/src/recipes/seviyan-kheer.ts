@@ -1,0 +1,36 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'seviyan-kheer',
+  emoji: '🍜',
+  title: 'Seviyan Kheer',
+  hindiTitle: 'सेवइयां खीर',
+  description: 'Roasted wheat vermicelli simmered in milk with cardamom, raisins and almonds — ready in 20 minutes.',
+  cuisine: 'north_indian',
+  dishType: 'dessert',
+  mealTypes: ['snack'],
+  servings: 4,
+  prepMinutes: 5,
+  cookMinutes: 15,
+  difficulty: 'easy',
+  costBand: 'low',
+  lifestyle: ['beginner_friendly', 'family'],
+  ingredients: [
+    { ingredient: 'vermicelli', quantity: 50, unit: 'g' },
+    { ingredient: 'ghee', quantity: 1, unit: 'tsp' },
+    { ingredient: 'milk', quantity: 750, unit: 'ml' },
+    { ingredient: 'sugar', quantity: 3, unit: 'tbsp' },
+    { ingredient: 'cardamom', quantity: 0.5, unit: 'tsp' },
+    { ingredient: 'raisins', quantity: 10, unit: 'g' },
+    { ingredient: 'almonds', quantity: 15, unit: 'g', note: 'sliced' },
+  ],
+  steps: [
+    { text: 'Heat the ghee in a pot on low heat. Roast the vermicelli for 3–4 minutes, stirring, until golden.', minutes: 4 },
+    { text: 'Pour in the milk and bring to a boil on medium heat, stirring so it does not stick.' },
+    { text: 'Simmer on low heat for 8–10 minutes until the vermicelli is soft and the milk thickens a little.', minutes: 10 },
+    { text: 'Stir in the sugar, cardamom, raisins and almonds. Simmer 2 more minutes.', minutes: 2 },
+  ],
+  tips: ['Serve warm, or chill it — it thickens in the fridge.'],
+  substitutions: [],
+  review: DRAFT,
+});

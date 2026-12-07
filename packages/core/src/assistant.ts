@@ -109,6 +109,8 @@ const DISHES: [RegExp, DishType][] = [
   [/\b(soups?)\b/, 'soup'],
   [/\b(salads?)\b/, 'salad'],
   [/\b(smoothies?)\b/, 'smoothie'],
+  // "sweet" alone means dessert, but not in "sweet potato" or "sweet corn".
+  [/\b(desserts?|sweet dish(es)?|sweets?(?![ -](potato|potatoes|corn))|mithai|meetha)\b/, 'dessert'],
   [/\b(curry|curries|gravy)\b/, 'curry'],
 ];
 const CUISINE_WORDS: [RegExp, Cuisine][] = [

@@ -1,0 +1,37 @@
+import { DRAFT, defineRecipe } from './_define';
+
+export default defineRecipe({
+  slug: 'ragi-ladoo',
+  emoji: '🟤',
+  title: 'Ragi Jaggery Ladoo',
+  hindiTitle: 'रागी लड्डू',
+  description: 'Nutty finger-millet ladoos roasted in a little ghee and bound with melted jaggery and chopped almonds.',
+  cuisine: 'karnataka',
+  dishType: 'dessert',
+  mealTypes: ['snack'],
+  servings: 8,
+  prepMinutes: 10,
+  cookMinutes: 20,
+  difficulty: 'medium',
+  costBand: 'low',
+  lifestyle: ['meal_prep', 'tiffin'],
+  ingredients: [
+    { ingredient: 'ragi_flour', quantity: 150, unit: 'g' },
+    { ingredient: 'ghee', quantity: 3, unit: 'tbsp' },
+    { ingredient: 'jaggery', quantity: 90, unit: 'g', note: 'grated' },
+    { ingredient: 'water', quantity: 45, unit: 'ml' },
+    { ingredient: 'almonds', quantity: 30, unit: 'g', note: 'chopped' },
+    { ingredient: 'cardamom', quantity: 0.5, unit: 'tsp' },
+  ],
+  steps: [
+    { text: 'Warm 2 tbsp of the ghee in a heavy pan on low heat. Add the ragi flour.' },
+    { text: 'Roast the ragi flour on low heat, stirring all the time, for 10–12 minutes. It is ready when it smells nutty and darkens slightly.', minutes: 12 },
+    { text: 'Tip the flour into a bowl. Stir in the almonds and cardamom.' },
+    { text: 'In the same pan, melt the jaggery with the water on low heat for 2–3 minutes, just until it dissolves. Do not let it boil hard.', minutes: 3 },
+    { text: 'Pour the jaggery over the flour and mix well with a spoon.' },
+    { text: 'When cool enough to touch, rub your palms with the rest of the ghee. Press the mixture into 16 small balls while still warm.' },
+  ],
+  tips: ['Keeps for a week in an airtight jar.', 'If the mixture crumbles, add a teaspoon of warm milk and press again.'],
+  substitutions: [{ ingredient: 'almonds', with: 'Roasted peanuts', note: 'Contains peanuts instead of tree nuts.' }],
+  review: DRAFT,
+});
