@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerFromRecipes, parseQuestion, recipeDatabaseProvider } from './assistant';
+import { answerFromRecipes, parseQuestion, recipeDatabaseProvider, searchDestination } from './assistant';
 import type { Recipe } from './recipe';
 
 const ING = new Map([
@@ -146,5 +146,20 @@ describe('answerFromRecipes', () => {
     const p = recipeDatabaseProvider(ALL, ING);
     expect(p.attribution).toMatch(/No AI is used/);
     expect((await p.answer('biryani', { user: null })).recipes).toHaveLength(1);
+  });
+});
+
+describe('searchDestination', () => {
+  it('sends questions to Ask and plain words to Discover', () => {
+    const d = (q: string) => searchDestination(q, ING);
+    expect(d('quick vegetarian dinner under 30 minutes')).toBe('ask');
+    expect(d('high protein breakfast')).toBe('ask');
+    expect(d('what can I make with paneer')).toBe('ask');
+    expect(d('dal?')).toBe('ask');
+    expect(d('food for diabetes')).toBe('ask');
+    expect(d('paneer')).toBe('discover');
+    expect(d('chicken curry')).toBe('discover');
+    expect(d('biryani')).toBe('discover');
+    expect(d('  ')).toBe('discover');
   });
 });

@@ -42,12 +42,24 @@ test("ask: answers respect the signed-in user's allergies", async ({ page }) => 
   await expect(answer.getByText(/hidden/)).toBeVisible();
 });
 
-test("a question typed into the home search still finds recipes", async ({ page }) => {
+test("the home search sends questions to Ask and plain words to Discover", async ({ page }) => {
   await mockSupabase(page);
   await page.goto("/");
-  await page.getByRole("searchbox", { name: "Search recipes" }).fill("quick vegetarian dinner under 30 minutes");
-  await page.getByRole("searchbox", { name: "Search recipes" }).press("Enter");
-  await expect(page).toHaveURL(/\/discover\?q=quick/);
+  const search = page.getByRole("searchbox", { name: "Search recipes" });
+  await search.fill("quick vegetarian dinner under 30 minutes");
+  await search.press("Enter");
+  await expect(page).toHaveURL("/ask?q=quick%20vegetarian%20dinner%20under%2030%20minutes");
+  await expect(page.getByRole("region", { name: "Answer" }).getByRole("article").first()).toBeVisible();
+
+  await page.goto("/");
+  await search.fill("paneer");
+  await search.press("Enter");
+  await expect(page).toHaveURL("/discover?q=paneer");
+});
+
+test("a question that reaches Discover's search still finds recipes", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/discover?q=quick+vegetarian+dinner+under+30+minutes");
   await expect(page.getByRole("heading", { name: /No recipe contains all those words/ })).toBeVisible();
   await expect(page.getByRole("list", { name: "Understood as" }).getByRole("listitem")).toHaveText(["Dinner", "Ready in 30 min or less", "Vegetarian"]);
   await expect(page.getByRole("article").first()).toBeVisible();

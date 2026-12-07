@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Clock, Refrigerator, Search, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Refrigerator, Sparkles } from "lucide-react";
 import { RECIPES } from "@tasty365/content";
 import { Greeting } from "@/components/greeting";
 import { CategoryBubbles } from "@/components/home/category-bubbles";
 import { ComingUp } from "@/components/home/coming-up";
 import { HomeRows } from "@/components/home/home-rows";
+import { HomeSearch } from "@/components/home/home-search";
 import { TodayPlate } from "@/components/home/today-plate";
 
 const SHORTCUTS = [
@@ -24,17 +25,7 @@ export default function HomePage() {
           <h1 className="max-w-3xl text-[34px] leading-[1.08] text-text md:text-6xl">What shall we cook today?</h1>
           <p className="max-w-xl text-text-muted md:text-lg">{RECIPES.length} healthy recipes from India and around the world, with honest nutrition.</p>
         </div>
-        <form action="/discover" role="search" className="relative max-w-2xl">
-          <label htmlFor="home-search" className="sr-only">Search recipes</label>
-          <Search className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-text-subtle" size={20} aria-hidden />
-          <input
-            id="home-search"
-            name="q"
-            type="search"
-            placeholder="Search dal, paneer, smoothies, chicken…"
-            className="h-14 w-full rounded-full bg-surface-muted pl-13 pr-5 text-base outline-none ring-1 ring-transparent transition focus:bg-surface focus:ring-text"
-          />
-        </form>
+        <HomeSearch />
         <p className="text-sm text-text-muted">
           Or <Link href="/ask" className="font-semibold text-text hover:underline">ask in your own words</Link> — &ldquo;quick veg dinner under 30 minutes&rdquo;
         </p>

@@ -309,3 +309,18 @@ export function askableIngredients<T extends MatchableIngredient & { aisle: Para
 ): Map<string, T> {
   return new Map([...all].filter(([id, i]) => !isPantryStaple({ aisle: i.aisle, ingredient: id })));
 }
+
+const QUESTION_START = /^\s*(what|whats|what's|which|how|can|could|should|show|suggest|give|find|i want|i have|i need|need|any|is there|are there)\b/i;
+
+/**
+ * Where a search box should send this text: a question goes to Ask, a few plain words
+ * ("paneer", "chicken curry") to the keyword search in Discover.
+ */
+export function searchDestination(text: string, ingredients: ReadonlyMap<string, MatchableIngredient>): 'ask' | 'discover' {
+  const t = text.trim();
+  if (!t) return 'discover';
+  const i = parseQuestion(t, ingredients);
+  if (i.topic !== 'recipes' || QUESTION_START.test(t) || t.endsWith('?')) return 'ask';
+  const understoodSomething = Object.keys(i.filters).length > 0 || i.ingredients.length > 0;
+  return words(t).length >= 3 && understoodSomething ? 'ask' : 'discover';
+}
