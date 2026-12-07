@@ -5,7 +5,8 @@
 - **New category:** Desserts — a quick chip in Discover (web and phone), a "Desserts" row on the home page, and Ask understands "dessert", "sweet", "mithai" and "meetha" (not "sweet potato" or "sweet corn").
 - **8 new draft recipes**, written for this app: Rice Kheer, Seviyan Kheer, Makhana Kheer with Dates, Gajar Halwa, Sooji Halwa, Mango Shrikhand (Amrakhand), Ragi Jaggery Ladoo, and Date & Nut Ladoo. Nutrition, diet, allergens and health tags are derived as usual; all are drafts until kitchen-tested and allergen-reviewed. Makhana Kheer and Date & Nut Ladoo have no added sugar (sweetened with dates). Two lower-sugar desserts followed (both ≤ 5 g sugar a serving, natural sugars included): **Strawberry Elaichi Shrikhand** (4.7 g, no added sugar) and **Cocoa Almond Coconut Bites** (4.9 g, two dates for 16 bites), so "less sugar dessert" now finds them.
 - Desserts are snack-time dishes only, so the planner never generates one as a meal, and they stay out of the "Evening snacks" row.
-- No photos yet: the 8 are added to `docs/PHOTO_GAPS.md` (now 56).
+- **Photos for 7 desserts** from Wikimedia Commons (CC BY-SA, credited on each recipe page): Rice Kheer, Seviyan Kheer, Makhana Kheer, Gajar Halwa, Sooji Halwa, Ragi Ladoo and Date & Nut Ladoo. Each photo shows that dish.
+- Still "Photo coming soon": Mango Shrikhand (the only open photo is topped with tutti-frutti, which this recipe doesn't use), Strawberry Elaichi Shrikhand and Cocoa Almond Coconut Bites (no open photo of these dishes). `docs/PHOTO_GAPS.md` now lists 49 recipes.
 
 ## Food diary and "Ask" (stage 8)
 
