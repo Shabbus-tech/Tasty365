@@ -94,3 +94,35 @@ test("grocery list with no plan points to the planner", async ({ page }) => {
   await signIn(page, "/grocery");
   await expect(page.getByText("Nothing planned for this week yet.")).toBeVisible();
 });
+
+test("generate the week, see nutrition per day and week, suggest another meal, regenerate", async ({ page }) => {
+  const sb = await mockSupabase(page, { profile: { ...onboarded, diet: "vegetarian" }, ...premium });
+  await signIn(page, "/planner");
+  await page.getByRole("button", { name: "Generate my weekly plan" }).click();
+  await expect.poll(() => sb.plan.length).toBe(15); // Wed–Sun × breakfast, lunch, dinner
+
+  const week = page.getByRole("region", { name: /This week per person · average of 5 planned days/ });
+  await expect(week.getByText(/^[\d,]+ kcal$/)).toBeVisible();
+  await expect(week.getByText(/Snacks and drinks you don’t plan aren’t counted/)).toBeVisible();
+  const thursday = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: /Thursday 3 Dec/ }) });
+  await expect(thursday.getByText(/^[\d,]+ kcal · [\d.]+ g protein\*?$/)).toBeVisible();
+
+  // One tap swaps a single meal for another suitable one.
+  const before = sb.plan.find((e) => e.plan_date === "2026-12-03" && e.meal_type === "lunch")!.recipe_slug;
+  await thursday.getByRole("button", { name: /^Suggest another lunch instead of/ }).click();
+  await expect.poll(() => sb.plan.find((e) => e.plan_date === "2026-12-03" && e.meal_type === "lunch")?.recipe_slug).not.toBe(before);
+  expect(sb.plan).toHaveLength(15);
+
+  // Regenerate asks first, then replaces the remaining days with a different, still-full week.
+  const old = sb.plan.map((e) => `${e.plan_date}|${e.meal_type}|${e.recipe_slug}`).sort();
+  await page.getByRole("button", { name: "Regenerate" }).click();
+  await page.getByRole("button", { name: "Keep my plan" }).click();
+  expect(sb.plan.map((e) => `${e.plan_date}|${e.meal_type}|${e.recipe_slug}`).sort()).toEqual(old);
+  await page.getByRole("button", { name: "Regenerate" }).click();
+  await page.getByRole("button", { name: "Replace meals" }).click();
+  // New meals are added first and the old ones removed after, so wait for the second step.
+  await expect.poll(() => sb.plan.length > 15 || sb.plan.every((e) => old.includes(`${e.plan_date}|${e.meal_type}|${e.recipe_slug}`))).toBe(false);
+  expect(sb.plan).toHaveLength(15);
+  expect(sb.plan.filter((e) => !old.includes(`${e.plan_date}|${e.meal_type}|${e.recipe_slug}`)).length).toBeGreaterThanOrEqual(8);
+  expect(new Set(sb.plan.map((e) => `${e.plan_date}|${e.meal_type}`)).size).toBe(15);
+});

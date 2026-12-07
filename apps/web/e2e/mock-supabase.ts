@@ -117,7 +117,12 @@ export async function mockSupabase(
         return json(201);
       }
       if (m === "PATCH") { const e = state.plan.find((x) => x.id === idEq()); if (e) Object.assign(e, req.postDataJSON()); return json(204); }
-      if (m === "DELETE") { state.plan = state.plan.filter((x) => x.id !== idEq()); return json(204); }
+      if (m === "DELETE") {
+        const raw = url.searchParams.get("id") ?? "";
+        const ids = raw.startsWith("in.") ? raw.slice(4, -1).split(",").map(Number) : [idEq()];
+        state.plan = state.plan.filter((x) => !ids.includes(x.id));
+        return json(204);
+      }
     }
     if (p === "/rest/v1/grocery_items") {
       if (m === "GET") return json(200, state.grocery);

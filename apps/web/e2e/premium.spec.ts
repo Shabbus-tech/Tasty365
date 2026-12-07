@@ -40,7 +40,7 @@ test("free plan: planner locks days beyond the window and the fill button", asyn
   await page.getByRole("button", { name: "Planning Sat 5 Dec needs Premium" }).first().click();
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Plan your whole week with Premium" })).toBeVisible();
   await page.getByRole("button", { name: "Not now" }).click();
-  await page.getByRole("button", { name: "Fill empty slots" }).click();
+  await page.getByRole("button", { name: "Generate my weekly plan" }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Let us fill your week with Premium" })).toBeVisible();
   expect(sb.plan).toHaveLength(0);
 });

@@ -56,6 +56,14 @@ export async function removePlanEntry(client: SupabaseClient, id: number): Promi
   return error ? { ok: false, error: friendlyDataError(error, 'Could not remove that meal.') } : { ok: true };
 }
 
+/** Removes several planned meals in one request (used by "Regenerate"). */
+export async function removePlanEntries(client: SupabaseClient, ids: number[]): Promise<Result> {
+  if (!ids.length) return { ok: true };
+  if (!ids.every((id) => Number.isInteger(id) && id > 0)) return { ok: false, error: 'Unknown meal.' };
+  const { error } = await client.from('meal_plan_entries').delete().in('id', ids);
+  return error ? { ok: false, error: friendlyDataError(error, 'Could not remove those meals.') } : { ok: true };
+}
+
 // ---------------------------------------------------------------------------
 // Grocery list state (ticks and custom items) for a week
 // ---------------------------------------------------------------------------

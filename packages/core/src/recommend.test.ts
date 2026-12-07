@@ -142,6 +142,20 @@ describe('planSuggestions', () => {
   });
 });
 
+describe('ingredient reuse', () => {
+  const ing = (id: string, aisle = 'vegetables') => ({ ingredient: id, aisle, quantity: 1, unit: 'piece', optional: false });
+  it('prefers a dish that reuses fresh ingredients already planned this week', () => {
+    const recipes = [
+      r('spinach-dal', { ingredients: [ing('spinach'), ing('paneer', 'dairy_eggs')] as never }),
+      r('aaa-other', { ingredients: [ing('okra')] as never }),
+      r('palak-paneer', { ingredients: [ing('spinach'), ing('paneer', 'dairy_eggs')] as never }),
+    ];
+    const existing = [{ date: '2026-11-30', mealType: 'lunch' as const, recipeSlug: 'spinach-dal', servings: 2 }];
+    const out = planSuggestions(existing, recipes, '2026-11-30', '2026-11-30', ctx(), 2);
+    expect(out.find((e) => e.date === '2026-11-30' && e.mealType === 'dinner')!.recipeSlug).toBe('palak-paneer');
+  });
+});
+
 import { refreshPick, resolvePicks } from './recommend';
 describe('pinned picks', () => {
   const recipes = [r('v1'), r('v2'), r('v3'), r('nv1', { diet: 'non_vegetarian' }), r('b1', { mealTypes: ['breakfast'] })];

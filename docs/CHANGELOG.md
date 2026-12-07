@@ -1,5 +1,14 @@
 # Changelog
 
+## Meal planner: generate, regenerate, nutrition totals (stage 4)
+
+- **Generate my weekly plan** (empty week) fills breakfast, lunch and dinner from today to Sunday. It follows the profile: diet and allergies (hard filters), dislikes, food focus, goals, cuisines, cooking time, budget, skill and equipment. No dish appears twice in a day, repeats across the week are kept low, and recipes that **reuse fresh ingredients** already planned get a small boost (less waste, shorter grocery list).
+- **Regenerate** replaces the meals from today to Sunday after asking first ("Keep my plan" / "Replace meals"). Earlier days stay. New meals are saved before old ones are removed, so a failed request never empties the week.
+- **Suggest another** on each meal swaps in the next best suitable recipe in one tap; "Choose a recipe" still opens the picker.
+- **Nutrition totals:** each day shows calories and protein per person, and the week shows the daily average of calories, protein, carbs, fat and fibre. Totals come only from the recipes' calculated nutrition; snacks and drinks that aren't planned aren't counted, and partial values are marked.
+- Same features on the phone app. Generating stays a Premium feature (everyone has it during the testing period).
+- Core: `planNutrition`, `regeneratePlan`, `suggestReplacement`, ingredient reuse in `planSuggestions`; API: `removePlanEntries`. All tested.
+
 ## Recipe page: share, print, similar recipes (stage 3)
 
 - **Share:** opens the phone's share sheet; on computers it copies the link.

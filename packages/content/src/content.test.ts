@@ -108,7 +108,7 @@ describe('grocery list from real recipes', () => {
   });
 });
 
-import { DEFAULT_PROFILE, personalPicks, planSuggestions } from '@tasty365/core';
+import { DEFAULT_PROFILE, personalPicks, planNutrition, planSuggestions, regeneratePlan, suggestReplacement } from '@tasty365/core';
 describe('recommendations with real recipes', () => {
   const ctx = {
     profile: { ...DEFAULT_PROFILE, diets: ['vegetarian' as const], cuisines: ['gujarati' as const], goals: ['higher_protein' as const], cookingTime: 'under_30' as const },
@@ -127,6 +127,58 @@ describe('recommendations with real recipes', () => {
     const out = planSuggestions([], RECIPES, '2026-11-30', '2026-11-30', ctx, 2);
     expect(out).toHaveLength(21);
     for (const e of out) expect(['vegan', 'vegetarian']).toContain(getRecipe(e.recipeSlug)!.diet);
+  });
+  it('a generated week has no dish twice in a day, few repeats, and respects allergies and dislikes', () => {
+    const strict = { ...ctx, profile: { ...ctx.profile, allergies: ['peanuts' as const, 'dairy' as const], dislikedIngredients: ['brinjal'] } };
+    const out = planSuggestions([], RECIPES, '2026-11-30', '2026-11-30', strict, 2);
+    expect(out).toHaveLength(21);
+    for (const e of out) {
+      const r = getRecipe(e.recipeSlug)!;
+      expect(r.allergens, r.slug).not.toContain('peanuts');
+      expect(r.allergens, r.slug).not.toContain('dairy');
+      expect(r.ingredients.some((l) => l.ingredient === 'brinjal'), r.slug).toBe(false);
+    }
+    for (const d of new Set(out.map((e) => e.date))) {
+      const day = out.filter((e) => e.date === d).map((e) => e.recipeSlug);
+      expect(new Set(day).size).toBe(day.length);
+    }
+    expect(new Set(out.map((e) => e.recipeSlug)).size).toBeGreaterThanOrEqual(18);
+  });
+  it('regenerate keeps past days, replaces the rest with a different plan', () => {
+    const first = planSuggestions([], RECIPES, '2026-11-30', '2026-11-30', ctx, 2).map((e, i) => ({ ...e, id: i + 1 }));
+    const { remove, add } = regeneratePlan(first, RECIPES, '2026-11-30', '2026-12-03', ctx, 2);
+    expect(remove.every((e) => e.date >= '2026-12-03')).toBe(true);
+    expect(add.every((e) => e.date >= '2026-12-03')).toBe(true);
+    expect(add.length).toBeGreaterThanOrEqual(8); // most of the 12 remaining meals change
+    // The result is still a full week: kept + unchanged + added fills every slot from Thursday.
+    const after = [...first.filter((e) => !remove.includes(e)), ...add].filter((e) => e.date >= '2026-12-03');
+    expect(after).toHaveLength(12);
+    expect(new Set(after.map((e) => `${e.date}|${e.mealType}`)).size).toBe(12);
+  });
+  it('suggests a different, safe recipe for one meal', () => {
+    const plan = planSuggestions([], RECIPES, '2026-11-30', '2026-11-30', ctx, 2);
+    const lunch = plan.find((e) => e.mealType === 'lunch')!;
+    const alt = suggestReplacement(lunch, plan, RECIPES, ctx)!;
+    expect(alt.slug).not.toBe(lunch.recipeSlug);
+    expect(['vegan', 'vegetarian']).toContain(alt.diet);
+    expect(alt.mealTypes).toContain('lunch');
+    expect(suggestReplacement(lunch, plan, RECIPES, ctx, 1)!.slug).not.toBe(alt.slug);
+  });
+  it('totals the plan per person per day and per week', () => {
+    const plan = [
+      { date: '2026-11-30', mealType: 'breakfast' as const, recipeSlug: 'rajma', servings: 4 },
+      { date: '2026-11-30', mealType: 'dinner' as const, recipeSlug: 'rajma-chawal-bowl', servings: 2 },
+      { date: '2026-12-01', mealType: 'lunch' as const, recipeSlug: 'gone-recipe', servings: 2 },
+    ];
+    const n = planNutrition(plan, '2026-11-30', getRecipe);
+    const a = getRecipe('rajma')!.nutrition.perServing;
+    const b = getRecipe('rajma-chawal-bowl')!.nutrition.perServing;
+    expect(n.days[0]!.perPerson.kcal).toBe(Math.round(a.kcal + b.kcal)); // servings don't change per-person intake
+    expect(n.days[0]!.meals).toBe(2);
+    expect(n.days[1]!.partial).toBe(true);
+    expect(n.plannedDays).toBe(2);
+    expect(n.dailyAverage.kcal).toBe(Math.round((a.kcal + b.kcal) / 2));
+    expect(n.days[2]!.perPerson.kcal).toBe(0);
   });
 });
 

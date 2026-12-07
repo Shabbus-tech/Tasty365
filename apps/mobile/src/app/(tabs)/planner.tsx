@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
-import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntry, replacePlanEntry, setPlanServings } from '@tasty365/api';
+import { ActivityIndicator, Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntries, removePlanEntry, replacePlanEntry, setPlanServings } from '@tasty365/api';
 import {
   MEAL_TYPE_LABELS,
   MEAL_TYPES,
@@ -20,6 +20,11 @@ import {
   weekDates,
   type MealType,
   type PlanEntry,
+  DEFAULT_PROFILE,
+  planNutrition,
+  regeneratePlan,
+  suggestReplacement,
+  type RecommendationContext,
 } from '@tasty365/core';
 import { RECIPES, getRecipe } from '@tasty365/content';
 import { Chip } from '@/components/chip';
@@ -95,14 +100,52 @@ function Planner() {
 
   const fill = entries ? fillWithPicks(entries, RECIPES, week.start, week.today, user, household) : [];
   // Personalised suggestions for onboarded users; the shared rotation otherwise.
+  const canGenerate = hasFeature('fill_week', entitlement);
+  const context = async (list: PlanEntry[]): Promise<RecommendationContext> => {
+    const inputs = await loadRecommendationInputs(client, week.today).catch(() => ({ history: [], saved: new Set<string>(), planned: [] }));
+    return { profile: profile ?? DEFAULT_PROFILE, ...inputs, planned: [...inputs.planned, ...list] };
+  };
   const fillWeek = async () => {
     if (!entries) return;
-    if (!hasFeature('fill_week', entitlement)) return router.push('/premium?from=fill_week');
+    if (!canGenerate) return router.push('/premium?from=fill_week');
     if (!profile || !onboarded) return run(addPlanEntries(client, fill));
     setBusy(true);
-    const inputs = await loadRecommendationInputs(client, week.today).catch(() => ({ history: [], saved: new Set<string>(), planned: [] }));
-    await run(addPlanEntries(client, planSuggestions(entries, RECIPES, week.start, week.today, { profile, ...inputs, planned: [...inputs.planned, ...entries] }, household)));
+    await run(addPlanEntries(client, planSuggestions(entries, RECIPES, week.start, week.today, await context(entries), household)));
   };
+  const upcoming = entries ? entries.filter((e) => e.date >= week.today) : [];
+  const regenerate = () => {
+    if (!entries) return;
+    if (!canGenerate) return router.push('/premium?from=fill_week');
+    Alert.alert('Regenerate the week?', `Replace the ${upcoming.length} meals planned from today to Sunday with new suggestions. Earlier days stay as they are.`, [
+      { text: 'Keep my plan', style: 'cancel' },
+      {
+        text: 'Replace meals',
+        onPress: async () => {
+          setBusy(true);
+          const { remove, add } = regeneratePlan(entries, RECIPES, week.start, week.today, await context(entries), household);
+          // Add first, then remove: a failure never leaves the week emptier.
+          const added = await addPlanEntries(client, add);
+          await run(added.ok ? removePlanEntries(client, remove.map((e) => e.id)) : Promise.resolve(added));
+        },
+      },
+    ]);
+  };
+  const [shuffles, setShuffles] = useState<Record<number, number>>({});
+  const suggestAnother = async (e: PlanEntry) => {
+    if (!entries) return;
+    if (!canGenerate) return router.push('/premium?from=fill_week');
+    setBusy(true);
+    const skip = shuffles[e.id] ?? 0;
+    setShuffles({ ...shuffles, [e.id]: skip + 1 });
+    const alt = suggestReplacement(e, entries, RECIPES, await context(entries), skip);
+    if (!alt) {
+      setBusy(false);
+      return setError('No other recipe fits this meal for your preferences.');
+    }
+    await run(replacePlanEntry(client, e, { recipeSlug: alt.slug }));
+  };
+  const nutrition = entries ? planNutrition(entries, week.start, getRecipe) : null;
+  const today = nutrition?.days.find((d) => d.date === selected);
 
   return (
     <Screen>
@@ -114,6 +157,17 @@ function Planner() {
         ))}
       </ScrollView>
       {error ? <Notice tone="error">{error}</Notice> : null}
+      {nutrition && nutrition.plannedDays > 0 ? (
+        <View style={styles.totals} accessible accessibilityLabel={`Per person: ${today?.perPerson.kcal ?? 0} kcal and ${today?.perPerson.protein ?? 0} grams protein on ${formatDay(selected)}; this week's average ${nutrition.dailyAverage.kcal} kcal and ${nutrition.dailyAverage.protein} grams protein a day.`}>
+          <Text style={type.small}>
+            Per person, {formatDay(selected)}: {today?.perPerson.kcal.toLocaleString('en-IN') ?? 0} kcal · {today?.perPerson.protein ?? 0} g protein{today?.partial ? '*' : ''}
+          </Text>
+          <Text style={type.small}>
+            Week average ({nutrition.plannedDays} planned {nutrition.plannedDays === 1 ? 'day' : 'days'}): {nutrition.dailyAverage.kcal.toLocaleString('en-IN')} kcal · {nutrition.dailyAverage.protein} g protein · {nutrition.dailyAverage.fibre} g fibre a day
+          </Text>
+          <Text style={styles.note}>One serving of each planned meal. Snacks and drinks you don&apos;t plan aren&apos;t counted.</Text>
+        </View>
+      ) : null}
       {!entries ? (
         <ActivityIndicator color={colors.primary} />
       ) : (
@@ -176,6 +230,14 @@ function Planner() {
                         </Pressable>
                         <Pressable
                           accessibilityRole="button"
+                          accessibilityLabel={`Suggest another ${MEAL_TYPE_LABELS[e.mealType].toLowerCase()} instead of ${r?.title ?? 'this meal'}`}
+                          disabled={busy}
+                          hitSlop={6}
+                          onPress={() => suggestAnother(e)}>
+                          <Text style={styles.action}>🔀 Suggest another</Text>
+                        </Pressable>
+                        <Pressable
+                          accessibilityRole="button"
                           accessibilityLabel={`Move ${r?.title ?? 'meal'} to another day or meal`}
                           disabled={busy}
                           hitSlop={6}
@@ -212,7 +274,14 @@ function Planner() {
                 })}
             </Card>
           ))}
-          <Button title="✨ Fill empty slots" variant="secondary" disabled={busy || entitlementLoading || fill.length === 0} onPress={fillWeek} />
+          {upcoming.length === 0 ? (
+            <Button title="✨ Generate my weekly plan" disabled={busy || entitlementLoading || fill.length === 0} onPress={fillWeek} />
+          ) : (
+            <>
+              {fill.length > 0 ? <Button title="✨ Fill empty slots" variant="secondary" disabled={busy || entitlementLoading} onPress={fillWeek} /> : null}
+              <Button title="↻ Regenerate" variant="secondary" disabled={busy || entitlementLoading} onPress={regenerate} />
+            </>
+          )}
           <Button title="🛒 Grocery list" variant="secondary" onPress={() => router.navigate('/grocery')} />
           <Text style={type.label}>Menu language for your cook</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
@@ -244,5 +313,7 @@ const styles = StyleSheet.create({
   warn: { fontFamily: fonts.regular, fontSize: 12, color: colors.danger },
   actions: { flexDirection: 'row', gap: spacing.lg, paddingHorizontal: spacing.sm },
   action: { color: colors.primary, fontFamily: fonts.semibold, fontSize: 13 },
+  totals: { gap: 2, padding: spacing.md, borderRadius: radius.xl, backgroundColor: colors.surfaceMuted },
+  note: { fontFamily: fonts.regular, fontSize: 11, color: colors.textSubtle },
   movePanel: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.xl, backgroundColor: colors.surfaceMuted },
 });

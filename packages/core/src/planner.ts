@@ -247,3 +247,65 @@ export function fillWithPicks(
   }
   return out;
 }
+
+// ---------------------------------------------------------------------------
+// Nutrition totals for the plan (per person: one serving of each planned meal)
+// ---------------------------------------------------------------------------
+
+export const PLAN_NUTRIENTS = ['kcal', 'protein', 'carbs', 'fat', 'fibre'] as const;
+export type PlanNutrient = (typeof PLAN_NUTRIENTS)[number];
+export type PlanTotals = Record<PlanNutrient, number>;
+
+export interface DayNutrition {
+  date: string;
+  meals: number;
+  /** One serving of each planned meal, i.e. what one person eats from the plan. */
+  perPerson: PlanTotals;
+  /** True if a recipe's nutrition is partial or a planned recipe no longer exists. */
+  partial: boolean;
+}
+
+export interface WeekNutrition {
+  days: DayNutrition[];
+  /** Days with at least one planned meal. */
+  plannedDays: number;
+  /** Per person, across the planned days. */
+  total: PlanTotals;
+  /** Per person per planned day. */
+  dailyAverage: PlanTotals;
+  partial: boolean;
+}
+
+const zeroTotals = (): PlanTotals => ({ kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 });
+const roundTotals = (t: PlanTotals): PlanTotals =>
+  Object.fromEntries(PLAN_NUTRIENTS.map((k) => [k, k === 'kcal' ? Math.round(t[k]) : Math.round(t[k] * 10) / 10])) as PlanTotals;
+
+/**
+ * Nutrition from the planned meals only (snacks, drinks and anything off-plan are not counted),
+ * derived from each recipe's calculated per-serving nutrition.
+ */
+export function planNutrition(entries: readonly PlanEntryInput[], start: string, getRecipe: (slug: string) => Recipe | undefined): WeekNutrition {
+  const total = zeroTotals();
+  let partialWeek = false;
+  const days = weekDates(start).map((date) => {
+    const t = zeroTotals();
+    let partial = false;
+    const meals = entries.filter((e) => e.date === date);
+    for (const e of meals) {
+      const r = getRecipe(e.recipeSlug);
+      if (!r) {
+        partial = true;
+        continue;
+      }
+      if (PLAN_NUTRIENTS.some((k) => r.nutrition.incomplete.includes(k))) partial = true;
+      for (const k of PLAN_NUTRIENTS) t[k] += r.nutrition.perServing[k];
+    }
+    for (const k of PLAN_NUTRIENTS) total[k] += t[k];
+    partialWeek ||= partial;
+    return { date, meals: meals.length, perPerson: roundTotals(t), partial };
+  });
+  const plannedDays = days.filter((d) => d.meals > 0).length;
+  const avg = zeroTotals();
+  for (const k of PLAN_NUTRIENTS) avg[k] = plannedDays ? total[k] / plannedDays : 0;
+  return { days, plannedDays, total: roundTotals(total), dailyAverage: roundTotals(avg), partial: partialWeek };
+}

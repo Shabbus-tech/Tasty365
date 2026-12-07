@@ -240,8 +240,23 @@ export function planSuggestions(
   fromDate: string,
   ctx: RecommendationContext,
   servings: number,
+  /** Dishes to steer away from (e.g. the ones "Regenerate" is replacing). */
+  avoid: ReadonlySet<string> = new Set(),
 ): PlanEntryInput[] {
   const taken = new Set(existing.map((e) => `${e.date}|${e.mealType}`));
+  const bySlug = new Map(recipes.map((r) => [r.slug, r]));
+  // Fresh ingredients already bought for the week (vegetables, dairy, meat): reusing them
+  // means less waste and a shorter grocery list.
+  const fresh = new Map<string, number>();
+  const addFresh = (slug: string) => {
+    for (const l of bySlug.get(slug)?.ingredients ?? [])
+      if (!l.optional && (l.aisle === 'vegetables' || l.aisle === 'dairy_eggs' || l.aisle === 'meat_fish')) fresh.set(l.ingredient, (fresh.get(l.ingredient) ?? 0) + 1);
+  };
+  for (const e of existing) addFresh(e.recipeSlug);
+  const reuse = (r: Recipe) => {
+    const ids = new Set(r.ingredients.filter((l) => !l.optional && fresh.has(l.ingredient) && !COMMON_FRESH.has(l.ingredient)).map((l) => l.ingredient));
+    return Math.min(1.5, ids.size * 0.5);
+  };
   const weekUse = new Map<string, number>();
   for (const e of existing) weekUse.set(e.recipeSlug, (weekUse.get(e.recipeSlug) ?? 0) + 1);
   const out: PlanEntryInput[] = [];
@@ -253,7 +268,7 @@ export function planSuggestions(
       if (taken.has(`${date}|${mealType}`)) continue;
       const ranked = rankRecipes(recipes, mealType, { ...ctx, planned }, date).filter((s) => !dayUsed.has(s.recipe.slug));
       // Each earlier use this week costs 4 points, so variety wins unless a dish is far better.
-      const adjusted = (s: Scored) => s.score - 4 * (weekUse.get(s.recipe.slug) ?? 0);
+      const adjusted = (s: Scored) => s.score - 4 * (weekUse.get(s.recipe.slug) ?? 0) + reuse(s.recipe) - (avoid.has(s.recipe.slug) ? 3 : 0);
       const best = ranked.sort((a, b) => adjusted(b) - adjusted(a) || a.recipe.slug.localeCompare(b.recipe.slug))[0];
       if (!best) continue;
       const entry = { date, mealType, recipeSlug: best.recipe.slug, servings };
@@ -261,9 +276,44 @@ export function planSuggestions(
       planned.push(entry);
       dayUsed.add(best.recipe.slug);
       weekUse.set(best.recipe.slug, (weekUse.get(best.recipe.slug) ?? 0) + 1);
+      addFresh(best.recipe.slug);
     }
   }
   return out;
+}
+
+/** In nearly every Indian dish, so sharing them says nothing about reuse. */
+const COMMON_FRESH = new Set(['onion', 'tomato', 'ginger', 'garlic', 'green_chili', 'coriander_leaves', 'curry_leaves', 'lemon']);
+
+/**
+ * "Regenerate": a fresh plan for every slot from `fromDate` on. Meals before `fromDate` stay and
+ * count towards variety. Returns which entries to remove and which to add; apps add first, then
+ * remove, so a failed request never leaves the week emptier than before.
+ */
+export function regeneratePlan<E extends PlanEntryInput & { id: number }>(
+  existing: readonly E[],
+  recipes: readonly Recipe[],
+  start: string,
+  fromDate: string,
+  ctx: RecommendationContext,
+  servings: number,
+): { remove: E[]; add: PlanEntryInput[] } {
+  const remove = existing.filter((e) => e.date >= fromDate);
+  const kept = existing.filter((e) => e.date < fromDate);
+  // Steer away from the dishes being replaced, so regenerating really changes the week.
+  const next = planSuggestions(kept, recipes, start, fromDate, ctx, servings, new Set(remove.map((e) => e.recipeSlug)));
+  // A meal that comes out the same stays as it is (with its servings): neither removed nor re-added.
+  const key = (e: PlanEntryInput) => `${e.date}|${e.mealType}|${e.recipeSlug}`;
+  const nextKeys = new Set(next.map(key));
+  const oldKeys = new Set(remove.map(key));
+  return { remove: remove.filter((e) => !nextKeys.has(key(e))), add: next.filter((e) => !oldKeys.has(key(e))) };
+}
+
+/** One-tap "suggest another" for a planned meal: the best safe alternative not already that day. */
+export function suggestReplacement(entry: PlanEntryInput, existing: readonly PlanEntryInput[], recipes: readonly Recipe[], ctx: RecommendationContext, skip = 0): Recipe | undefined {
+  const sameDay = new Set(existing.filter((e) => e.date === entry.date).map((e) => e.recipeSlug));
+  const ranked = rankRecipes(recipes, entry.mealType, { ...ctx, planned: existing }, entry.date).filter((s) => !sameDay.has(s.recipe.slug));
+  return ranked.length ? ranked[skip % ranked.length]!.recipe : undefined;
 }
 
 // ---------------------------------------------------------------------------

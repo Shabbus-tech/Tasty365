@@ -44,7 +44,7 @@ test("personal picks explain themselves, refresh, and stay pinned for the day", 
 test("personalised fill keeps a vegetarian week vegetarian", async ({ page }) => {
   const sb = await mockSupabase(page, { profile: vegGujarati, premium: true });
   await signIn(page, "/planner");
-  await page.getByRole("button", { name: "Fill empty slots" }).click();
+  await page.getByRole("button", { name: "Generate my weekly plan" }).click();
   await expect.poll(() => sb.plan.length).toBe(15); // Wed–Sun × 3 meals
   const nonVeg = ["chicken-curry", "kerala-fish-curry", "egg-bhurji"];
   expect(sb.plan.some((e) => nonVeg.includes(e.recipe_slug))).toBe(false);
