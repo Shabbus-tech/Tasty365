@@ -761,6 +761,9 @@ export const RECIPES: readonly Recipe[] = SOURCES.map((s) => compileRecipe(s, IN
 
 const BY_SLUG = new Map(RECIPES.map((r) => [r.slug, r]));
 
+/** Publishing order (slug → index; higher = added more recently), for the "Newest" sort. */
+export const RECIPE_ADDED_ORDER: ReadonlyMap<string, number> = new Map(SOURCES.map((s, i) => [s.slug, i]));
+
 export const getRecipe = (slug: string): Recipe | undefined => BY_SLUG.get(slug);
 
 export { INGREDIENTS, NUTRITION_SOURCE_NOTE } from './catalogue';

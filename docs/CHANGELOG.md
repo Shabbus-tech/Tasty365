@@ -1,5 +1,12 @@
 # Changelog
 
+## Discover: sort, filter chips, load more (stage 2)
+
+- **Sort:** A–Z, Newest (the order recipes were published), Quickest, Highest protein and Lowest calories. Kept in the URL (`?sort=`), and kept when filters are cleared. Also on the phone app (in Filters). There is no "Most popular" sort: there's no real popularity data yet, and we won't fake it (see `docs/AUDIT.md`).
+- **Active filters** appear as chips under the result count; tap one to remove it.
+- **Load more:** 24 recipes at a time with "Showing X of Y", instead of all 373 at once. Keyboard focus moves to the first new recipe.
+- **No results** now offers a way forward: remove a filter, clear all, or "Cook with what you have".
+
 ## Recipe cards and photos (product audit, stage 1)
 
 - **Product audit** in `docs/AUDIT.md`: what works today, what is missing against the UI/UX brief, the database changes needed later, and the order of work.

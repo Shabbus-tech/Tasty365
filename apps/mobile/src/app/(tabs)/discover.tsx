@@ -14,6 +14,10 @@ import {
   SMART_COLLECTIONS,
   SMART_COLLECTION_KEYS,
   discoverRecipes,
+  RECIPE_SORTS,
+  RECIPE_SORT_KEYS,
+  type RecipeSort,
+  sortRecipes,
   hasFeature,
   type DishType,
   type HealthTag,
@@ -21,7 +25,7 @@ import {
   type NonVegProtein,
   type SmartCollection,
 } from '@tasty365/core';
-import { RECIPES } from '@tasty365/content';
+import { RECIPES, RECIPE_ADDED_ORDER } from '@tasty365/content';
 import { Chip } from '@/components/chip';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { useAccount } from '@/lib/account';
@@ -51,7 +55,7 @@ const DIETS = [
   ['non_veg', 'Non-veg'],
 ] as const;
 
-type Params = { q?: string; meal?: string; type?: string; time?: string; tag?: string; diet?: string; meat?: string; col?: string };
+type Params = { q?: string; meal?: string; type?: string; time?: string; tag?: string; diet?: string; meat?: string; col?: string; sort?: string };
 
 const oneOf = <T extends string>(list: readonly T[], v: string | undefined): T | undefined => (list as readonly string[]).includes(v ?? '') ? (v as T) : undefined;
 
@@ -77,21 +81,21 @@ export default function DiscoverScreen() {
   const tag = oneOf<HealthTag>(HEALTH_TAGS, params.tag);
   const protein = veg === 'non_veg' ? oneOf<NonVegProtein>(NON_VEG_PROTEINS, params.meat) : undefined;
   const collection = oneOf<SmartCollection>(SMART_COLLECTION_KEYS, params.col);
+  const sort: RecipeSort = oneOf<RecipeSort>(RECIPE_SORT_KEYS, params.sort) ?? 'az';
   const panelCount = [meal, time, tag, collection].filter(Boolean).length;
   const [open, setOpen] = useState(panelCount > 0);
 
   const set = (p: Partial<Record<keyof Params, string | undefined>>) => router.setParams(p);
   const toggle = (key: keyof Params, value: string, current: string | number | undefined) => set({ [key]: String(current) === value ? undefined : value });
 
-  const { recipes, hiddenForUser } = useMemo(
-    () =>
-      discoverRecipes(
-        RECIPES,
-        { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType, protein, collection },
-        user,
-      ),
-    [query, veg, meal, time, tag, state, nutritionFilters, dishType, protein, collection], // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const { recipes, hiddenForUser } = useMemo(() => {
+    const r = discoverRecipes(
+      RECIPES,
+      { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType, protein, collection },
+      user,
+    );
+    return { ...r, recipes: sortRecipes(r.recipes, sort, RECIPE_ADDED_ORDER) };
+  }, [query, veg, meal, time, tag, state, nutritionFilters, dishType, protein, collection, sort]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const header = (
     <View style={{ gap: spacing.lg, paddingTop: insets.top + spacing.lg, paddingBottom: spacing.sm }}>
@@ -139,6 +143,11 @@ export default function DiscoverScreen() {
       ) : null}
       {open ? (
         <View style={styles.panel}>
+          <Group title="Sort">
+            {RECIPE_SORT_KEYS.map((k) => (
+              <Chip key={k} label={RECIPE_SORTS[k]} active={sort === k} onPress={() => set({ sort: k === 'az' ? undefined : k })} />
+            ))}
+          </Group>
           <Group title="Meal">
             {MEAL_TYPES.map((m) => (
               <Chip key={m} label={MEAL_TYPE_LABELS[m]} active={meal === m} onPress={() => toggle('meal', m, meal)} />

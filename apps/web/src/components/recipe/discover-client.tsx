@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Lock, Search, SlidersHorizontal, X } from "lucide-react";
@@ -27,8 +28,13 @@ import {
   type MealType,
   type RecipeFilters,
   ALLERGY_FILTER_NOTE,
+  RECIPE_PAGE_SIZE,
+  RECIPE_SORTS,
+  RECIPE_SORT_KEYS,
+  type RecipeSort,
+  sortRecipes,
 } from "@tasty365/core";
-import { RECIPES } from "@tasty365/content";
+import { RECIPES, RECIPE_ADDED_ORDER } from "@tasty365/content";
 import { constraintsFor } from "@/lib/account-hooks";
 import { useAccount } from "@/lib/use-account";
 import { Paywall } from "@/components/premium/paywall";
@@ -96,7 +102,22 @@ export function DiscoverClient() {
   const filters = nutritionFilters ? requested : { ...requested, healthTag: undefined };
   const lockedTag = !entLoading && !nutritionFilters && requested.healthTag;
   const user = constraintsFor(state);
-  const { recipes, hiddenForUser } = useMemo(() => discoverRecipes(RECIPES, filters, user), [params, state, nutritionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sort: RecipeSort = oneOf<RecipeSort>(RECIPE_SORT_KEYS, params.get("sort")) ?? "az";
+  const { recipes, hiddenForUser } = useMemo(() => {
+    const r = discoverRecipes(RECIPES, filters, user);
+    return { ...r, recipes: sortRecipes(r.recipes, sort, RECIPE_ADDED_ORDER) };
+  }, [params, state, nutritionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // "Load more": back to the first page whenever the filters or sort change.
+  const listKey = params.toString();
+  const [page, setPage] = useState({ key: listKey, shown: RECIPE_PAGE_SIZE });
+  const shown = page.key === listKey ? page.shown : RECIPE_PAGE_SIZE;
+  const visible = recipes.slice(0, shown);
+  const firstNew = useRef<HTMLLIElement | null>(null);
+  const [focusFrom, setFocusFrom] = useState<number | null>(null);
+  useEffect(() => {
+    if (focusFrom !== null) firstNew.current?.querySelector("a")?.focus();
+  }, [focusFrom]);
 
   // The address bar updates a moment after router.replace, so remember the newest
   // filters ourselves: quick taps and typing would otherwise overwrite each other.
@@ -113,10 +134,47 @@ export function DiscoverClient() {
   };
   const chip = (active: boolean) =>
     `inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${active ? "bg-primary text-on-primary" : "bg-surface-muted text-text hover:bg-secondary-soft"}`;
-  const anyFilter = [...params.keys()].length > 0;
+  const anyFilter = [...params.keys()].some((k) => k !== "sort");
   const panelCount = PANEL_KEYS.filter((k) => params.has(k)).length;
   const [panelOpen, setPanelOpen] = useState(panelCount > 0);
   const select = "h-10 rounded-full bg-surface px-4 text-sm ring-1 ring-border";
+  const clearAll = () => {
+    const keep = sort === "az" ? "" : `sort=${sort}`;
+    pending.current = keep;
+    router.replace(keep ? `${pathname}?${keep}` : pathname, { scroll: false });
+  };
+  // Every active filter as a removable chip (the URL is the source of truth).
+  const removeFilter = (key: string) => {
+    if (key === "diet") set("meat", undefined);
+    set(key, undefined);
+  };
+  const active: { key: string; label: string }[] = [];
+  if (filters.query) active.push({ key: "q", label: `“${filters.query}”` });
+  if (filters.veg) active.push({ key: "diet", label: { veg: "Veg", vegan: "Vegan", non_veg: "Non-veg" }[filters.veg] });
+  if (filters.protein) active.push({ key: "meat", label: NON_VEG_PROTEIN_LABELS[filters.protein] });
+  if (filters.dishType) active.push({ key: "type", label: COLLECTIONS.find(([t]) => t === filters.dishType)?.[1] ?? filters.dishType });
+  if (filters.mealType) active.push({ key: "meal", label: MEAL_TYPE_LABELS[filters.mealType] });
+  if (filters.maxMinutes) active.push({ key: "time", label: `≤ ${filters.maxMinutes} min` });
+  if (filters.collection) active.push({ key: "col", label: SMART_COLLECTIONS[filters.collection].label });
+  if (filters.healthTag) active.push({ key: "tag", label: HEALTH_TAG_RULES[filters.healthTag].label });
+  if (filters.cuisine) active.push({ key: "cuisine", label: CUISINE_LABELS[filters.cuisine] });
+  if (filters.difficulty) active.push({ key: "level", label: filters.difficulty[0]!.toUpperCase() + filters.difficulty.slice(1) });
+  const activeChips = active.length > 0 && (
+    <ul className="flex flex-wrap gap-2" aria-label="Active filters">
+      {active.map((a) => (
+        <li key={a.key}>
+          <button
+            type="button"
+            onClick={() => removeFilter(a.key)}
+            aria-label={`Remove filter: ${a.label}`}
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-secondary-soft px-3 text-[13px] font-medium text-text hover:bg-surface-muted"
+          >
+            {a.label} <X size={13} aria-hidden />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <div className="space-y-6">
@@ -252,35 +310,79 @@ export function DiscoverClient() {
       )}
       {paywall && <Paywall reason="nutrition_filters" onClose={() => setPaywall(false)} />}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-5 text-sm text-text-muted">
-        <p aria-live="polite">
-          {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
-          {hiddenForUser > 0 && ` · ${hiddenForUser} hidden based on your diet and allergies`}
-        </p>
-        {user && (user.allergies.length > 0 || user.hasCustomAllergies) && <p className="w-full text-xs text-text-subtle">{ALLERGY_FILTER_NOTE}</p>}
-        {anyFilter && (
-          <button
-            className="inline-flex items-center gap-1 font-semibold text-text hover:underline"
-            onClick={() => {
-              pending.current = "";
-              router.replace(pathname, { scroll: false });
-            }}
-          >
-            <X size={14} aria-hidden /> Clear filters
-          </button>
-        )}
+      <div className="space-y-3 border-t border-border pt-5 text-sm text-text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p aria-live="polite">
+            {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
+            {hiddenForUser > 0 && ` · ${hiddenForUser} hidden based on your diet and allergies`}
+          </p>
+          <div className="flex items-center gap-3">
+            {anyFilter && (
+              <button className="inline-flex items-center gap-1 font-semibold text-text hover:underline" onClick={clearAll}>
+                <X size={14} aria-hidden /> Clear filters
+              </button>
+            )}
+            <label className="inline-flex items-center gap-2">
+              <span>Sort</span>
+              <select value={sort} onChange={(e) => set("sort", e.target.value === "az" ? undefined : e.target.value)} className="h-9 rounded-full bg-surface px-3 text-sm text-text ring-1 ring-border">
+                {RECIPE_SORT_KEYS.map((k) => <option key={k} value={k}>{RECIPE_SORTS[k]}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
+        {activeChips}
+        {user && (user.allergies.length > 0 || user.hasCustomAllergies) && <p className="text-xs text-text-subtle">{ALLERGY_FILTER_NOTE}</p>}
       </div>
 
       {recipes.length ? (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
-          {recipes.map((r) => <li key={r.slug}><RecipeCard recipe={r} /></li>)}
-        </ul>
+        <>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
+            {visible.map((r, i) => (
+              <li key={r.slug} ref={i === focusFrom ? firstNew : undefined}>
+                <RecipeCard recipe={r} />
+              </li>
+            ))}
+          </ul>
+          {recipes.length > shown && (
+            <div className="flex flex-col items-center gap-2 pt-2">
+              <p className="text-sm text-text-subtle">
+                Showing {shown} of {recipes.length}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setFocusFrom(shown);
+                  setPage({ key: listKey, shown: shown + RECIPE_PAGE_SIZE });
+                }}
+                className="inline-flex min-h-11 items-center rounded-full bg-surface px-6 text-sm font-semibold text-text ring-1 ring-border hover:ring-text-subtle"
+              >
+                Load more recipes
+              </button>
+            </div>
+          )}
+        </>
       ) : (
-        <p className="rounded-3xl bg-surface-muted p-10 text-center text-text-muted">
-          {hiddenForUser > 0
-            ? "Every matching recipe is hidden for your safety: either it doesn’t fit your diet or allergies, or our team hasn’t finished reviewing its allergen information yet. Reviewed recipes will appear here automatically."
-            : "No recipes match these filters yet. We’re adding more every week."}
-        </p>
+        <div className="space-y-4 rounded-3xl bg-surface-muted p-8 text-center text-text-muted md:p-10">
+          <h2 className="font-display text-xl text-text">No recipes match</h2>
+          <p className="mx-auto max-w-xl">
+            {hiddenForUser > 0
+              ? "Every matching recipe is hidden for your safety: either it doesn’t fit your diet or allergies, or our team hasn’t finished reviewing its allergen information yet. Reviewed recipes will appear here automatically."
+              : active.length > 1
+                ? "Try removing a filter:"
+                : "We’re adding more recipes every week."}
+          </p>
+          {active.length > 1 && <div className="flex justify-center">{activeChips}</div>}
+          <div className="flex flex-wrap justify-center gap-3">
+            {anyFilter && (
+              <button type="button" onClick={clearAll} className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">
+                Clear all filters
+              </button>
+            )}
+            <Link href="/what-can-i-cook" className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border">
+              Cook with what you have
+            </Link>
+          </div>
+        </div>
       )}
     </div>
   );

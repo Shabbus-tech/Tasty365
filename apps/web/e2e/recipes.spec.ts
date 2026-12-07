@@ -1,5 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { ONBOARDED, mockSupabase, signIn } from "./mock-supabase";
+
+/** Discover shows 24 recipes at a time; tap "Load more" until the whole list is on the page. */
+async function showAll(page: Page) {
+  const more = page.getByRole("button", { name: "Load more recipes" });
+  while (await more.isVisible()) await more.click();
+}
 
 test.describe("signed out", () => {
   test.beforeEach(async ({ page }) => {
@@ -25,7 +31,34 @@ test.describe("signed out", () => {
     await page.getByRole("searchbox", { name: "Search recipes" }).fill("rajma");
     await expect(page.getByText(/^3 recipes$/)).toBeVisible(); // Rajma, Rajma Chawal Bowl, and Dal Makhani (contains rajma)
     await page.goto("/discover?tag=high_protein&diet=veg");
+    await showAll(page);
     await expect(page.getByRole("link", { name: /Moong Dal Chilla/ })).toBeVisible();
+  });
+
+  test("discover: sort, removable filter chips, load more and a helpful no-results state", async ({ page }) => {
+    await page.goto("/discover");
+    const cards = page.getByRole("main").getByRole("article");
+    await expect(cards).toHaveCount(24);
+    await expect(page.getByText("Showing 24 of 373")).toBeVisible();
+    await page.getByRole("button", { name: "Load more recipes" }).click();
+    await expect(cards).toHaveCount(48);
+
+    await page.getByRole("combobox", { name: "Sort" }).selectOption("protein");
+    await expect(page).toHaveURL(/sort=protein/);
+    await expect(cards).toHaveCount(24); // back to the first page
+    const protein = async (i: number) => Number((await cards.nth(i).getByText(/g protein/).innerText()).match(/[\d.]+/)![0]);
+    expect(await protein(0)).toBeGreaterThanOrEqual(await protein(1));
+    expect(await protein(1)).toBeGreaterThanOrEqual(await protein(23));
+
+    await page.getByRole("button", { name: "Veg", exact: true }).click();
+    await page.getByRole("searchbox", { name: "Search recipes" }).fill("zzzz");
+    await expect(page.getByRole("heading", { name: "No recipes match" })).toBeVisible();
+    await page.getByRole("button", { name: "Remove filter: “zzzz”" }).first().click();
+    await expect(page).not.toHaveURL(/q=/);
+    await expect(page).toHaveURL(/sort=protein/);
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    await expect(page).toHaveURL(/\/discover\?sort=protein$/);
+    await expect(page.getByText(/^373 recipes/)).toBeVisible();
   });
 
   test("recipe page: nutrition, scaling, allergens, structured data", async ({ page }) => {
@@ -135,15 +168,18 @@ test("soups collection and a new international recipe", async ({ page }) => {
   await page.getByRole("button", { name: "Soups", exact: true }).click();
   await expect(page).toHaveURL(/type=soup/);
   await expect(page.getByText(/^49 recipes/)).toBeVisible();
+  await showAll(page);
   await expect(page.getByRole("link", { name: /Miso Tofu Soup/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Minestrone Soup/ })).toBeVisible();
   // Vegan narrows within the collection; Non-veg + Chicken finds the chicken soups.
   await page.getByRole("button", { name: "Vegan", exact: true }).click();
   await expect(page).toHaveURL(/diet=vegan/);
+  await showAll(page);
   await expect(page.getByRole("link", { name: /Palak Paneer Soup/ })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Miso Tofu Soup/ })).toBeVisible();
   await page.getByRole("button", { name: "Non-veg", exact: true }).click();
   await page.getByRole("group", { name: "Non-veg type" }).getByRole("button", { name: "Chicken", exact: true }).click();
+  await showAll(page);
   await expect(page.getByRole("link", { name: /Chicken Sweet Corn Soup/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Prawn Tom Yum/ })).toHaveCount(0);
   await page.goto("/recipes/chicken-burrito-bowl");
@@ -160,9 +196,11 @@ test("non-veg shows egg / chicken / mutton / fish / prawn choices", async ({ pag
   for (const t of ["Egg", "Chicken", "Mutton", "Beef", "Fish", "Prawn"]) await expect(types.getByRole("button", { name: t, exact: true })).toBeVisible();
   await types.getByRole("button", { name: "Mutton", exact: true }).click();
   await expect(page.getByText(/^21 recipes/)).toBeVisible();
+  await showAll(page);
   await expect(page.getByRole("link", { name: /Rogan Josh/ })).toBeVisible();
   await types.getByRole("button", { name: "Chicken", exact: true }).click();
   await expect(page).toHaveURL(/meat=chicken/);
+  await showAll(page);
   await expect(page.getByRole("link", { name: /Grilled Chicken Tikka/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Kerala Fish Curry/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Veg", exact: true }).click();
@@ -176,8 +214,10 @@ test("lighter and hearty collections from the home page", async ({ page }) => {
   await page.getByRole("navigation", { name: "Browse categories" }).getByRole("link", { name: "Hearty" }).click();
   await expect(page).toHaveURL(/col=hearty/);
   await expect(page.getByText(/^65 recipes/)).toBeVisible();
+  await showAll(page);
   await expect(page.getByRole("link", { name: /Rajma Chawal Bowl/ })).toBeVisible();
   await page.goto("/discover?col=lighter");
   await expect(page.getByText(/^39 recipes/)).toBeVisible();
+  await showAll(page);
   await expect(page.getByRole("link", { name: /Rajma Chawal Bowl/ })).toHaveCount(0);
 });

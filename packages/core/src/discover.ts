@@ -125,6 +125,40 @@ export function discoverRecipes(all: readonly Recipe[], f: RecipeFilters, user: 
   return { recipes, hiddenForUser: matching.length - recipes.length };
 }
 
+/**
+ * Sort orders for recipe lists. "Most popular" is deliberately absent: there is no
+ * aggregate popularity data yet, and we never fake it (see docs/AUDIT.md).
+ */
+export const RECIPE_SORTS = {
+  az: 'A–Z',
+  newest: 'Newest',
+  quickest: 'Quickest',
+  protein: 'Highest protein',
+  calories: 'Lowest calories',
+} as const;
+export type RecipeSort = keyof typeof RECIPE_SORTS;
+export const RECIPE_SORT_KEYS = Object.keys(RECIPE_SORTS) as RecipeSort[];
+
+/**
+ * Returns a sorted copy. `addedOrder` maps slug → position in which recipes were published
+ * (higher = newer); ties always fall back to the title so the order is stable.
+ */
+export function sortRecipes(recipes: readonly Recipe[], sort: RecipeSort, addedOrder?: ReadonlyMap<string, number>): Recipe[] {
+  const byTitle = (a: Recipe, b: Recipe) => a.title.localeCompare(b.title);
+  const n = (r: Recipe) => r.nutrition.perServing;
+  const cmp: Record<RecipeSort, (a: Recipe, b: Recipe) => number> = {
+    az: () => 0,
+    newest: (a, b) => (addedOrder?.get(b.slug) ?? -1) - (addedOrder?.get(a.slug) ?? -1),
+    quickest: (a, b) => a.totalMinutes - b.totalMinutes,
+    protein: (a, b) => n(b).protein - n(a).protein,
+    calories: (a, b) => n(a).kcal - n(b).kcal,
+  };
+  return [...recipes].sort((a, b) => cmp[sort](a, b) || byTitle(a, b));
+}
+
+/** Recipes shown per "Load more" step in long lists. */
+export const RECIPE_PAGE_SIZE = 24;
+
 /** "YYYY-MM-DD" for the given instant in a time zone (India by default). */
 export function localDateKey(date: Date, timeZone = 'Asia/Kolkata'): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);

@@ -111,3 +111,25 @@ describe('localDateKey', () => {
     expect(localDateKey(new Date('2026-12-01T20:00:00Z'), 'UTC')).toBe('2026-12-01');
   });
 });
+
+import { RECIPE_SORT_KEYS, sortRecipes } from './discover';
+describe('sortRecipes', () => {
+  const mk = (slug: string, title: string, mins: number, kcal: number, protein: number) =>
+    ({ slug, title, totalMinutes: mins, nutrition: { perServing: { kcal, protein } } }) as unknown as Recipe;
+  const list = [mk('a', 'Aloo', 40, 300, 8), mk('b', 'Bhindi', 20, 200, 5), mk('c', 'Chana', 20, 450, 18)];
+  const slugs = (rs: Recipe[]) => rs.map((r) => r.slug);
+  it('sorts by time, protein and calories, ties by title', () => {
+    expect(slugs(sortRecipes(list, 'quickest'))).toEqual(['b', 'c', 'a']);
+    expect(slugs(sortRecipes(list, 'protein'))).toEqual(['c', 'a', 'b']);
+    expect(slugs(sortRecipes(list, 'calories'))).toEqual(['b', 'a', 'c']);
+    expect(slugs(sortRecipes(list, 'az'))).toEqual(['a', 'b', 'c']);
+  });
+  it('newest uses the publishing order and never mutates the input', () => {
+    const order = new Map([['a', 0], ['b', 2], ['c', 1]]);
+    expect(slugs(sortRecipes(list, 'newest', order))).toEqual(['b', 'c', 'a']);
+    expect(slugs(list)).toEqual(['a', 'b', 'c']);
+  });
+  it('offers no popularity sort without real data', () => {
+    expect(RECIPE_SORT_KEYS).not.toContain('popular');
+  });
+});
