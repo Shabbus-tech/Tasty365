@@ -1,5 +1,15 @@
 # Changelog
 
+## Grocery list: amounts, bought items, empty state (stage 5)
+
+- **Empty week:** "Your grocery list is waiting!" with a "Plan my meals" button, instead of a single line.
+- **Change amounts:** tap any amount to set your own ("1 kg" instead of "4 medium"); it's marked "(edited)", saved per week, and used when sharing. Clearing it goes back to the calculated amount. Typed items can have an amount too ("Bread · 2 loaves").
+- **Bought section:** ticked items move to "Bought (n)" at the bottom, and can be moved back. The count reads "X of Y bought".
+- **Fix:** ticking off a planned ingredient (not a typed item) could fail on the live site with "Could not update the list": the request needed database rights the app deliberately doesn't have. It now updates the row, or adds it when there's none.
+- **Fix:** in "What can I cook", tapping several ingredients quickly could drop one; each tap now builds on the previous one.
+- No prices or cost estimates: we have no reliable local price data, and won't invent it.
+- Same on the phone app. **Database:** migration `20261208000000_grocery_amounts` (apply it to the live project; see `docs/DATABASE.md`), with tests in `supabase/tests/grocery_amounts.test.sql`.
+
 ## Meal planner: generate, regenerate, nutrition totals (stage 4)
 
 - **Generate my weekly plan** (empty week) fills breakfast, lunch and dinner from today to Sunday. It follows the profile: diet and allergies (hard filters), dislikes, food focus, goals, cuisines, cooking time, budget, skill and equipment. No dish appears twice in a day, repeats across the week are kept low, and recipes that **reuse fresh ingredients** already planned get a small boost (less waste, shorter grocery list).

@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, Share, StyleSheet, Text, TextInput, View } from 'react-native';
-import { addCustomGroceryItem, getGroceryState, listPlan, removeCustomGroceryItem, setGroceryChecked, type GroceryState } from '@tasty365/api';
+import { addCustomGroceryItem, getGroceryState, listPlan, removeCustomGroceryItem, setGroceryAmount, setGroceryChecked, type GroceryState } from '@tasty365/api';
 import { AISLE_LABELS, AISLE_ORDER, buildGroceryList, groceryShareText, type PlanEntry } from '@tasty365/core';
 import { INGREDIENTS, getRecipe } from '@tasty365/content';
 import { Screen } from '@/components/screen';
@@ -33,9 +33,11 @@ function Grocery() {
   const client = supabase!;
   const week = useWeek();
   const [plan, setPlan] = useState<PlanEntry[] | null>(null);
-  const [gs, setGs] = useState<GroceryState>({ checked: new Set(), custom: [] });
+  const [gs, setGs] = useState<GroceryState>({ checked: new Set(), custom: [], amounts: new Map() });
   const [error, setError] = useState<string | null>(null);
   const [newItem, setNewItem] = useState('');
+  const [newAmount, setNewAmount] = useState('');
+  const [editing, setEditing] = useState<{ key: string; draft: string } | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -75,14 +77,69 @@ function Grocery() {
   const add = async () => {
     const label = newItem.trim().replace(/\s+/g, ' ');
     if (!label) return;
-    const r = await addCustomGroceryItem(client, week.start, label);
+    const amount = newAmount.trim().replace(/\s+/g, ' ');
+    const r = await addCustomGroceryItem(client, week.start, label, amount);
     if (!r.ok) return setError(r.error);
-    if (r.key) setGs((g) => ({ ...g, custom: [...g.custom, { key: r.key!, label }] }));
+    if (r.key) setGs((g) => ({ ...g, custom: [...g.custom, { key: r.key!, label }], amounts: amount ? new Map(g.amounts).set(r.key!, amount) : g.amounts }));
     setNewItem('');
+    setNewAmount('');
+  };
+
+  const saveAmount = async () => {
+    if (!editing) return;
+    const { key, draft } = editing;
+    setEditing(null);
+    const text = draft.trim().replace(/\s+/g, ' ');
+    if (text === (gs.amounts.get(key) ?? '')) return;
+    const before = gs.amounts;
+    const next = new Map(before);
+    if (text) next.set(key, text);
+    else next.delete(key);
+    setGs((g) => ({ ...g, amounts: next }));
+    const r = await setGroceryAmount(client, week.start, key, text);
+    if (!r.ok) {
+      setGs((g) => ({ ...g, amounts: before }));
+      setError(r.error);
+    }
+  };
+
+  /** The amount to buy; tap to change it (clearing it goes back to the calculated amount). */
+  const amountCell = (key: string, name: string, calculated?: string) => {
+    if (editing?.key === key)
+      return (
+        <TextInput
+          value={editing.draft}
+          onChangeText={(t) => setEditing({ key, draft: t })}
+          onSubmitEditing={saveAmount}
+          onBlur={saveAmount}
+          autoFocus
+          maxLength={40}
+          placeholder={calculated ?? 'e.g. 1 kg'}
+          placeholderTextColor={colors.textSubtle}
+          accessibilityLabel={`Amount of ${name}`}
+          returnKeyType="done"
+          style={styles.amountInput}
+        />
+      );
+    const own = gs.amounts.get(key);
+    const shown = own ?? calculated;
+    return (
+      <Pressable onPress={() => setEditing({ key, draft: own ?? '' })} accessibilityRole="button" accessibilityLabel={`Change amount of ${name}${shown ? ` (now ${shown})` : ''}`} hitSlop={6}>
+        <Text style={type.label}>
+          {shown ?? 'Amount'}
+          {own && calculated ? <Text style={type.small}> (edited)</Text> : null}
+          <Text style={styles.pencil}> ✎</Text>
+        </Text>
+      </Pressable>
+    );
   };
 
   const total = items.length + gs.custom.length;
-  const done = [...items.map((i) => i.key), ...gs.custom.map((c) => c.key)].filter((k) => gs.checked.has(k)).length;
+  const bought = [
+    ...items.filter((i) => gs.checked.has(i.key)).map((i) => ({ key: i.key, name: i.name, amount: gs.amounts.get(i.key) ?? i.amount })),
+    ...gs.custom.filter((c) => gs.checked.has(c.key)).map((c) => ({ key: c.key, name: c.label, amount: gs.amounts.get(c.key) })),
+  ];
+  const box = (on: boolean) => <View style={[styles.box, on && styles.boxOn]}>{on ? <Text style={styles.tick}>✓</Text> : null}</View>;
 
   return (
     <Screen>
@@ -93,58 +150,66 @@ function Grocery() {
         <ActivityIndicator color={colors.primary} />
       ) : (
         <>
-          {items.length === 0 && <Notice>Nothing planned for this week yet. Plan some meals and your list fills in automatically.</Notice>}
-          {total > 0 && <Text style={type.small}>{done} of {total} ticked off</Text>}
+          {total === 0 ? (
+            <Card>
+              <Text style={styles.emptyIcon}>🧺</Text>
+              <Text style={[type.title, { textAlign: 'center' }]}>Your grocery list is waiting!</Text>
+              <Text style={[type.muted, { textAlign: 'center' }]}>
+                Plan your meals for the week and we&apos;ll build the list for you: every ingredient, with amounts for your household, grouped by shop section.
+              </Text>
+              <Button title="Plan my meals" onPress={() => router.navigate('/planner')} />
+              <Text style={[type.small, { textAlign: 'center' }]}>Or add your own items below.</Text>
+            </Card>
+          ) : (
+            <Text style={type.small}>{bought.length} of {total} bought</Text>
+          )}
           {AISLE_ORDER.map((aisle) => {
-            const group = items.filter((i) => i.aisle === aisle);
+            const group = items.filter((i) => i.aisle === aisle && !gs.checked.has(i.key));
             if (!group.length) return null;
             return (
               <View key={aisle} style={{ gap: spacing.sm }}>
                 <Text style={styles.aisle}>{AISLE_LABELS[aisle].toUpperCase()}</Text>
                 <View style={styles.list}>
-                  {group.map((i) => {
-                    const on = gs.checked.has(i.key);
-                    return (
-                      <Pressable key={i.key} onPress={() => toggle(i.key)} style={styles.item} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={`${i.name}, ${i.amount}`}>
-                        <View style={[styles.box, on && styles.boxOn]}>{on ? <Text style={styles.tick}>✓</Text> : null}</View>
+                  {group.map((i) => (
+                    <View key={i.key} style={styles.item}>
+                      <Pressable onPress={() => toggle(i.key)} style={styles.tap} accessibilityRole="checkbox" accessibilityState={{ checked: false }} accessibilityLabel={`Bought ${i.name}`}>
+                        {box(false)}
                         <View style={{ flex: 1 }}>
-                          <Text style={[type.body, on && styles.done]}>
+                          <Text style={type.body}>
                             {i.name}
                             {i.hindi ? <Text style={type.muted}> · {i.hindi}</Text> : null}
                           </Text>
                           <Text style={type.small} numberOfLines={1}>For {i.forRecipes.join(', ')}</Text>
                         </View>
-                        <Text style={[type.label, on && styles.done]}>{i.amount}</Text>
                       </Pressable>
-                    );
-                  })}
+                      {amountCell(i.key, i.name, i.amount)}
+                    </View>
+                  ))}
                 </View>
               </View>
             );
           })}
           <View style={{ gap: spacing.sm }}>
             <Text style={styles.aisle}>ALSO BUY</Text>
-            {gs.custom.map((c) => {
-              const on = gs.checked.has(c.key);
-              return (
-                <View key={c.key} style={[styles.item, styles.list]}>
-                  <Pressable onPress={() => toggle(c.key)} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={c.label} style={{ flexDirection: 'row', gap: spacing.md, flex: 1, alignItems: 'center' }}>
-                    <View style={[styles.box, on && styles.boxOn]}>{on ? <Text style={styles.tick}>✓</Text> : null}</View>
-                    <Text style={[type.body, on && styles.done]}>{c.label}</Text>
-                  </Pressable>
-                  <Pressable
-                    accessibilityLabel={`Remove ${c.label}`}
-                    onPress={async () => {
-                      const r = await removeCustomGroceryItem(client, week.start, c.key);
-                      if (r.ok) setGs((g) => ({ ...g, custom: g.custom.filter((x) => x.key !== c.key) }));
-                      else setError(r.error);
-                    }}
-                    hitSlop={8}>
-                    <Text style={{ color: colors.textMuted }}>✕</Text>
-                  </Pressable>
-                </View>
-              );
-            })}
+            {gs.custom.filter((c) => !gs.checked.has(c.key)).map((c) => (
+              <View key={c.key} style={[styles.item, styles.list]}>
+                <Pressable onPress={() => toggle(c.key)} accessibilityRole="checkbox" accessibilityState={{ checked: false }} accessibilityLabel={`Bought ${c.label}`} style={styles.tap}>
+                  {box(false)}
+                  <Text style={type.body}>{c.label}</Text>
+                </Pressable>
+                {amountCell(c.key, c.label)}
+                <Pressable
+                  accessibilityLabel={`Remove ${c.label}`}
+                  onPress={async () => {
+                    const r = await removeCustomGroceryItem(client, week.start, c.key);
+                    if (r.ok) setGs((g) => ({ ...g, custom: g.custom.filter((x) => x.key !== c.key) }));
+                    else setError(r.error);
+                  }}
+                  hitSlop={8}>
+                  <Text style={{ color: colors.textMuted }}>✕</Text>
+                </Pressable>
+              </View>
+            ))}
             <View style={{ flexDirection: 'row', gap: spacing.sm }}>
               <TextInput
                 value={newItem}
@@ -155,12 +220,37 @@ function Grocery() {
                 accessibilityLabel="Add an item"
                 maxLength={80}
                 returnKeyType="done"
-                style={styles.input}
+                style={[styles.input, { flex: 3 }]}
               />
-              <Button title="Add" variant="secondary" disabled={!newItem.trim()} onPress={add} />
+              <TextInput
+                value={newAmount}
+                onChangeText={setNewAmount}
+                onSubmitEditing={add}
+                placeholder="How much"
+                placeholderTextColor={colors.textSubtle}
+                accessibilityLabel="How much"
+                maxLength={40}
+                returnKeyType="done"
+                style={[styles.input, { flex: 2 }]}
+              />
             </View>
+            <Button title="Add" variant="secondary" disabled={!newItem.trim()} onPress={add} />
           </View>
-          {total > 0 && <Button title="Share list" onPress={() => Share.share({ message: groceryShareText(items, gs.custom, gs.checked, week.start) })} />}
+          {bought.length > 0 ? (
+            <View style={{ gap: spacing.sm }}>
+              <Text style={styles.aisle}>BOUGHT ({bought.length})</Text>
+              <View style={styles.list}>
+                {bought.map((b) => (
+                  <Pressable key={b.key} onPress={() => toggle(b.key)} style={styles.item} accessibilityRole="checkbox" accessibilityState={{ checked: true }} accessibilityLabel={`Not bought yet: ${b.name}`}>
+                    {box(true)}
+                    <Text style={[type.body, styles.done, { flex: 1 }]}>{b.name}</Text>
+                    {b.amount ? <Text style={[type.label, styles.done]}>{b.amount}</Text> : null}
+                  </Pressable>
+                ))}
+              </View>
+            </View>
+          ) : null}
+          {total > 0 && <Button title="Share list" onPress={() => Share.share({ message: groceryShareText(items, gs.custom, gs.checked, week.start, gs.amounts) })} />}
         </>
       )}
     </Screen>
@@ -175,5 +265,9 @@ const styles = StyleSheet.create({
   boxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   tick: { color: colors.onPrimary, fontFamily: fonts.bold, fontSize: 13 },
   done: { color: colors.textSubtle, textDecorationLine: 'line-through' },
-  input: { fontFamily: fonts.regular, flex: 1, backgroundColor: colors.surfaceMuted, borderRadius: radius.pill, paddingHorizontal: spacing.xl, fontSize: 16, color: colors.text },
+  tap: { flexDirection: 'row', gap: spacing.md, flex: 1, alignItems: 'center' },
+  amountInput: { fontFamily: fonts.regular, width: 110, backgroundColor: colors.surfaceMuted, borderRadius: radius.md, paddingHorizontal: spacing.sm, paddingVertical: 6, fontSize: 15, color: colors.text },
+  pencil: { color: colors.textSubtle, fontSize: 12 },
+  emptyIcon: { fontSize: 36, textAlign: 'center' },
+  input: { fontFamily: fonts.regular, minHeight: 44, backgroundColor: colors.surfaceMuted, borderRadius: radius.pill, paddingHorizontal: spacing.lg, fontSize: 16, color: colors.text },
 });

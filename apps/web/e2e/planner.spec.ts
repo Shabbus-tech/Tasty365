@@ -72,18 +72,36 @@ test("grocery list: combined amounts, ticks, custom items and sharing", async ({
   await expect(onion).toContainText("For Rajma, Chana Masala");
   await expect(page.getByText("Spices & pantry (check before buying)")).toBeVisible();
 
-  await onion.getByRole("checkbox").check();
-  await expect.poll(() => sb.grocery).toEqual([expect.objectContaining({ item_key: "onion", checked: true })]);
+  // Change how much to buy; it's kept and used when sharing.
+  await onion.getByRole("button", { name: "Change amount of Onion (now 4 medium)" }).click();
+  await onion.getByRole("textbox", { name: "Amount of Onion" }).fill("1 kg");
+  await onion.getByRole("button", { name: "Save" }).click();
+  await expect(onion.getByRole("button", { name: /Change amount of Onion \(now 1 kg\)/ })).toContainText("(edited)");
+  await expect.poll(() => sb.grocery).toEqual([expect.objectContaining({ item_key: "onion", amount: "1 kg" })]);
+  let href = decodeURIComponent((await page.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href"))!);
+  expect(href).toContain("• Onion (प्याज) — 1 kg");
+
+  // Bought items move to their own section, and can be moved back.
+  await onion.getByRole("checkbox", { name: "Bought Onion" }).click(); // the row moves to "Bought"
+  await expect.poll(() => sb.grocery).toEqual([expect.objectContaining({ item_key: "onion", checked: true, amount: "1 kg" })]);
+  const bought = page.getByRole("region", { name: "Bought (1)" });
+  await expect(bought.getByText("Onion")).toBeVisible();
+  await expect(page.getByText(/^1 of \d+ bought$/)).toBeVisible();
 
   await page.getByRole("textbox", { name: "Add an item" }).fill("Brown  bread");
+  await page.getByRole("textbox", { name: "How much" }).fill("2 loaves");
   await page.getByRole("button", { name: "Add", exact: true }).click();
   await expect(page.getByText("Brown bread")).toBeVisible();
-  expect(sb.grocery.some((g) => g.custom_label === "Brown bread")).toBe(true);
+  expect(sb.grocery.some((g) => g.custom_label === "Brown bread" && g.amount === "2 loaves")).toBe(true);
 
-  const href = decodeURIComponent((await page.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href"))!);
+  href = decodeURIComponent((await page.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href"))!);
   expect(href).toContain("Grocery list: 30 Nov – 6 Dec");
   expect(href).not.toContain("• Onion");
-  expect(href).toContain("• Brown bread");
+  expect(href).toContain("• Brown bread — 2 loaves");
+
+  await bought.getByRole("checkbox", { name: "Not bought yet: Onion" }).click();
+  await expect(page.getByRole("region", { name: /^Bought/ })).toHaveCount(0);
+  await expect.poll(() => sb.grocery.find((g) => g.item_key === "onion")?.checked).toBe(false);
 
   await page.getByRole("button", { name: "Remove Brown bread" }).click();
   await expect(page.getByText("Brown bread")).toBeHidden();
@@ -92,7 +110,9 @@ test("grocery list: combined amounts, ticks, custom items and sharing", async ({
 test("grocery list with no plan points to the planner", async ({ page }) => {
   await mockSupabase(page, { profile: onboarded });
   await signIn(page, "/grocery");
-  await expect(page.getByText("Nothing planned for this week yet.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your grocery list is waiting!" })).toBeVisible();
+  await page.getByRole("link", { name: "Plan my meals" }).click();
+  await expect(page).toHaveURL(/\/planner/);
 });
 
 test("generate the week, see nutrition per day and week, suggest another meal, regenerate", async ({ page }) => {

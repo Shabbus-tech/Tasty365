@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { addCustomGroceryItem, addPlanEntries, getGroceryState, listPlan, removeCustomGroceryItem, replacePlanEntry, setGroceryChecked, setPlanServings } from './planner';
+import { addCustomGroceryItem, addPlanEntries, getGroceryState, listPlan, removeCustomGroceryItem, replacePlanEntry, setGroceryAmount, setGroceryChecked, setPlanServings } from './planner';
 
 const fake = (result: unknown) => {
   const q: Record<string, unknown> = {};
@@ -54,13 +54,29 @@ describe('grocery api', () => {
     expect([...s.checked]).toEqual(['onion']);
     expect(s.custom).toEqual([{ key: 'custom-a1', label: 'Bread' }]);
   });
-  it('upserts ticks for catalogue items and updates custom ones', async () => {
-    const { c, q } = fake({ error: null });
-    await setGroceryChecked(c, '2026-11-30', 'onion', true);
-    expect(q.upsert).toHaveBeenCalledWith({ week_start: '2026-11-30', item_key: 'onion', checked: true }, expect.anything());
-    await setGroceryChecked(c, '2026-11-30', 'custom-a1', true);
-    expect(q.update).toHaveBeenCalledWith({ checked: true });
-    expect((await setGroceryChecked(c, '2026-11-30', 'DROP;', true)).ok).toBe(false);
+  it('ticks by updating the row, inserting it only when a planned ingredient has none (no upsert)', async () => {
+    const none = fake({ data: [], error: null });
+    await setGroceryChecked(none.c, '2026-11-30', 'onion', true);
+    expect(none.q.update).toHaveBeenCalledWith({ checked: true });
+    expect(none.q.insert).toHaveBeenCalledWith({ week_start: '2026-11-30', item_key: 'onion', checked: true });
+    expect(none.q.upsert).not.toHaveBeenCalled();
+    const existing = fake({ data: [{ item_key: 'onion' }], error: null });
+    await setGroceryChecked(existing.c, '2026-11-30', 'onion', false);
+    expect(existing.q.insert).not.toHaveBeenCalled();
+    const custom = fake({ data: [], error: null });
+    await setGroceryChecked(custom.c, '2026-11-30', 'custom-a1', true);
+    expect(custom.q.insert).not.toHaveBeenCalled(); // typed items are never re-created
+    expect((await setGroceryChecked(custom.c, '2026-11-30', 'DROP;', true)).ok).toBe(false);
+  });
+  it('saves, trims and clears amounts', async () => {
+    const { c, q } = fake({ data: [{ item_key: 'onion' }], error: null });
+    expect((await setGroceryAmount(c, '2026-11-30', 'onion', '  2   kg ')).ok).toBe(true);
+    expect(q.update).toHaveBeenCalledWith({ amount: '2 kg' });
+    await setGroceryAmount(c, '2026-11-30', 'onion', '   ');
+    expect(q.update).toHaveBeenCalledWith({ amount: null });
+    expect((await setGroceryAmount(c, '2026-11-30', 'onion', 'x'.repeat(41))).ok).toBe(false);
+    const s = await getGroceryState(fake({ data: [{ item_key: 'onion', custom_label: null, checked: false, amount: '2 kg' }], error: null }).c, '2026-11-30');
+    expect(s.amounts.get('onion')).toBe('2 kg');
   });
   it('adds and removes custom items with valid keys', async () => {
     const { c, q } = fake({ error: null });

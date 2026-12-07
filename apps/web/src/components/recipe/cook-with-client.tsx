@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { AISLE_LABELS, COOK_WITH_TIMES, MEAL_TYPES, MEAL_TYPE_LABELS, cookWith, isPantryStaple, type Aisle, type MealType } from "@tasty365/core";
 import { INGREDIENTS, RECIPES } from "@tasty365/content";
@@ -27,17 +27,36 @@ export function CookWithClient() {
   const maxMinutes = COOK_WITH_TIMES.find((t) => t === time);
   const mealParam = params.get("meal");
   const mealType = MEAL_TYPES.find((m) => m === mealParam);
+  /** The newest query we asked for; quick taps build on it, not on a URL that hasn't caught up yet. */
+  const pending = useRef<string | null>(null);
+  useEffect(() => {
+    pending.current = null;
+  }, [params]);
+  const latest = () => {
+    const p = new URLSearchParams(pending.current ?? params.toString());
+    const t = Number(p.get("time")) || undefined;
+    return {
+      have: (p.get("have") ?? "").split(",").filter((id) => INGREDIENTS.has(id)),
+      time: COOK_WITH_TIMES.find((x) => x === t),
+      meal: MEAL_TYPES.find((m) => m === p.get("meal")),
+    };
+  };
   /** Keeps ingredients and filters in the URL so the search can be shared or revisited. */
-  const go = (next: { have?: string[]; time?: number; meal?: MealType }) => {
+  const go = (change: { have?: string[]; time?: number; meal?: MealType }) => {
+    const next = { ...latest(), ...change };
     const q = new URLSearchParams();
     if (next.have?.length) q.set("have", next.have.join(","));
     if (next.time) q.set("time", String(next.time));
     if (next.meal) q.set("meal", next.meal);
     const qs = q.toString().replaceAll("%2C", ",");
+    pending.current = qs;
     router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
   };
-  const setHave = (ids: string[]) => go({ have: ids, time: maxMinutes, meal: mealType });
-  const toggle = (id: string) => setHave(have.includes(id) ? have.filter((x) => x !== id) : [...have, id]);
+  const setHave = (ids: string[]) => go({ have: ids });
+  const toggle = (id: string) => {
+    const cur = latest().have;
+    setHave(cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]);
+  };
 
   const user = constraintsFor(state);
   const matches = useMemo(() => cookWith(RECIPES, have, user, { maxMinutes, mealType }), [have, state, maxMinutes, mealType]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -110,7 +129,7 @@ export function CookWithClient() {
         <div className="flex flex-wrap gap-3">
           <label className="text-sm font-medium">
             <span className="mr-2">Ready in</span>
-            <select value={maxMinutes ?? ""} onChange={(e) => go({ have, time: Number(e.target.value) || undefined, meal: mealType })} className="rounded-full border border-border bg-surface px-3 py-1.5">
+            <select value={maxMinutes ?? ""} onChange={(e) => go({ time: Number(e.target.value) || undefined })} className="rounded-full border border-border bg-surface px-3 py-1.5">
               <option value="">Any time</option>
               {COOK_WITH_TIMES.map((t) => (
                 <option key={t} value={t}>{t} min or less</option>
@@ -119,7 +138,7 @@ export function CookWithClient() {
           </label>
           <label className="text-sm font-medium">
             <span className="mr-2">Meal</span>
-            <select value={mealType ?? ""} onChange={(e) => go({ have, time: maxMinutes, meal: (e.target.value || undefined) as MealType | undefined })} className="rounded-full border border-border bg-surface px-3 py-1.5">
+            <select value={mealType ?? ""} onChange={(e) => go({ meal: (e.target.value || undefined) as MealType | undefined })} className="rounded-full border border-border bg-surface px-3 py-1.5">
               <option value="">Any meal</option>
               {MEAL_TYPES.map((m) => (
                 <option key={m} value={m}>{MEAL_TYPE_LABELS[m]}</option>

@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { Pencil, ShoppingBasket, X } from "lucide-react";
 import {
   addCustomGroceryItem,
   getGroceryState,
   listPlan,
   removeCustomGroceryItem,
+  setGroceryAmount,
   setGroceryChecked,
   type GroceryState,
 } from "@tasty365/api";
@@ -42,9 +43,10 @@ export function GroceryClient() {
 function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
   const supabase = getSupabase()!;
   const [plan, setPlan] = useState<PlanEntry[] | null>(null);
-  const [gs, setGs] = useState<GroceryState>({ checked: new Set(), custom: [] });
+  const [gs, setGs] = useState<GroceryState>({ checked: new Set(), custom: [], amounts: new Map() });
   const [error, setError] = useState<string | null>(null);
   const [newItem, setNewItem] = useState("");
+  const [newAmount, setNewAmount] = useState("");
 
   useEffect(() => {
     let live = true;
@@ -81,11 +83,31 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
 
   const add = async (e: FormEvent) => {
     e.preventDefault();
-    const r = await addCustomGroceryItem(supabase, week.start, newItem);
+    const r = await addCustomGroceryItem(supabase, week.start, newItem, newAmount);
     if (!r.ok) return setError(r.error);
     if (!r.key) return;
-    setGs((g) => ({ ...g, custom: [...g.custom, { key: r.key!, label: newItem.trim().replace(/\s+/g, " ") }] }));
+    const amount = newAmount.trim().replace(/\s+/g, " ");
+    setGs((g) => ({
+      ...g,
+      custom: [...g.custom, { key: r.key!, label: newItem.trim().replace(/\s+/g, " ") }],
+      amounts: amount ? new Map(g.amounts).set(r.key!, amount) : g.amounts,
+    }));
     setNewItem("");
+    setNewAmount("");
+  };
+
+  const saveAmount = async (key: string, amount: string) => {
+    const text = amount.trim().replace(/\s+/g, " ");
+    const before = gs.amounts;
+    const next = new Map(before);
+    if (text) next.set(key, text);
+    else next.delete(key);
+    setGs((g) => ({ ...g, amounts: next }));
+    const r = await setGroceryAmount(supabase, week.start, key, text);
+    if (!r.ok) {
+      setGs((g) => ({ ...g, amounts: before }));
+      setError(r.error);
+    }
   };
 
   const remove = async (key: string) => {
@@ -96,7 +118,8 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
 
   if (!plan) return error ? <Notice tone="error">{error}</Notice> : <Spinner label="Building your list" />;
   const total = items.length + gs.custom.length;
-  const done = [...items.map((i) => i.key), ...gs.custom.map((c) => c.key)].filter((k) => gs.checked.has(k)).length;
+  const bought = [...items.filter((i) => gs.checked.has(i.key)).map((i) => ({ key: i.key, name: i.name, amount: gs.amounts.get(i.key) ?? i.amount })), ...gs.custom.filter((c) => gs.checked.has(c.key)).map((c) => ({ key: c.key, name: c.label, amount: gs.amounts.get(c.key) }))];
+  const toBuyCustom = gs.custom.filter((c) => !gs.checked.has(c.key));
 
   return (
     <div className="space-y-6">
@@ -109,42 +132,45 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
       </header>
       {error && <Notice tone="error">{error}</Notice>}
 
-      {items.length === 0 && (
-        <p className="rounded-2xl bg-surface-muted p-6 text-text-muted">
-          Nothing planned for this week yet. <Link href={`/planner${week.query}`} className="font-semibold text-primary">Plan some meals</Link> and your list fills in automatically.
-        </p>
-      )}
-
-      {total > 0 && (
+      {total === 0 ? (
+        <section aria-labelledby="empty" className="flex flex-col items-center gap-4 rounded-3xl bg-surface-muted px-6 py-10 text-center md:py-14">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface text-primary" aria-hidden>
+            <ShoppingBasket size={26} />
+          </span>
+          <h2 id="empty" className="font-section text-3xl text-text">Your grocery list is waiting!</h2>
+          <p className="max-w-md text-text-muted">
+            Plan your meals for the week and we&rsquo;ll build the list for you: every ingredient, with amounts for your household, grouped by shop section.
+          </p>
+          <Link href={`/planner${week.query}`} className="inline-flex min-h-12 items-center rounded-full bg-primary px-7 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
+            Plan my meals
+          </Link>
+          <p className="text-sm text-text-subtle">Or add your own items below.</p>
+        </section>
+      ) : (
         <p className="text-sm text-text-muted" aria-live="polite">
-          {done} of {total} ticked off
+          {bought.length} of {total} bought
         </p>
       )}
 
       {AISLE_ORDER.map((aisle) => {
-        const group = items.filter((i) => i.aisle === aisle);
+        const group = items.filter((i) => i.aisle === aisle && !gs.checked.has(i.key));
         if (!group.length) return null;
         return (
           <section key={aisle} aria-labelledby={`aisle-${aisle}`} className="space-y-2">
             <h2 id={`aisle-${aisle}`} className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">{AISLE_LABELS[aisle]}</h2>
             <ul className="divide-y divide-border border-y border-border">
-              {group.map((i) => {
-                const on = gs.checked.has(i.key);
-                return (
-                  <li key={i.key}>
-                    <label className="flex cursor-pointer items-start gap-3 px-4 py-3">
-                      <input type="checkbox" checked={on} onChange={() => toggle(i.key)} className="mt-1 h-5 w-5 accent-[var(--t-color-primary)]" />
-                      <span className={`flex-1 ${on ? "text-text-subtle line-through" : ""}`}>
-                        <span className="font-medium">{i.name}</span>
-                        {i.hindi && <span className="text-text-muted"> · {i.hindi}</span>}
-                        {i.optional && <span className="text-text-subtle"> (optional)</span>}
-                        <span className="block text-xs text-text-muted">For {i.forRecipes.join(", ")}</span>
-                      </span>
-                      <span className={`text-sm font-semibold tabular-nums ${on ? "text-text-subtle" : ""}`}>{i.amount}</span>
-                    </label>
-                  </li>
-                );
-              })}
+              {group.map((i) => (
+                <li key={i.key} className="flex items-start gap-3 px-4 py-3">
+                  <input type="checkbox" id={`g-${i.key}`} checked={false} onChange={() => toggle(i.key)} aria-label={`Bought ${i.name}`} className="mt-1 h-5 w-5 accent-[var(--t-color-primary)]" />
+                  <label htmlFor={`g-${i.key}`} className="flex-1 cursor-pointer">
+                    <span className="font-medium">{i.name}</span>
+                    {i.hindi && <span className="text-text-muted"> · {i.hindi}</span>}
+                    {i.optional && <span className="text-text-subtle"> (optional)</span>}
+                    <span className="block text-xs text-text-muted">For {i.forRecipes.join(", ")}</span>
+                  </label>
+                  <AmountEditor name={i.name} value={gs.amounts.get(i.key)} calculated={i.amount} onSave={(a) => saveAmount(i.key, a)} />
+                </li>
+              ))}
             </ul>
           </section>
         );
@@ -152,42 +178,112 @@ function Grocery({ week }: { week: ReturnType<typeof useWeek> }) {
 
       <section aria-labelledby="extra" className="space-y-2">
         <h2 id="extra" className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">Also buy</h2>
-        {gs.custom.length > 0 && (
+        {toBuyCustom.length > 0 && (
           <ul className="divide-y divide-border border-y border-border">
-            {gs.custom.map((c) => {
-              const on = gs.checked.has(c.key);
-              return (
-                <li key={c.key} className="flex items-center gap-3 px-4 py-3">
-                  <input type="checkbox" aria-label={c.label} checked={on} onChange={() => toggle(c.key)} className="h-5 w-5 accent-[var(--t-color-primary)]" />
-                  <span className={`flex-1 ${on ? "text-text-subtle line-through" : ""}`}>{c.label}</span>
-                  <button onClick={() => remove(c.key)} aria-label={`Remove ${c.label}`} className="rounded p-1 text-text-muted hover:text-danger">
-                    <X size={16} aria-hidden />
-                  </button>
-                </li>
-              );
-            })}
+            {toBuyCustom.map((c) => (
+              <li key={c.key} className="flex items-center gap-3 px-4 py-3">
+                <input type="checkbox" aria-label={`Bought ${c.label}`} checked={false} onChange={() => toggle(c.key)} className="h-5 w-5 accent-[var(--t-color-primary)]" />
+                <span className="flex-1">{c.label}</span>
+                <AmountEditor name={c.label} value={gs.amounts.get(c.key)} onSave={(a) => saveAmount(c.key, a)} />
+                <button onClick={() => remove(c.key)} aria-label={`Remove ${c.label}`} className="rounded p-1 text-text-muted hover:text-danger">
+                  <X size={16} aria-hidden />
+                </button>
+              </li>
+            ))}
           </ul>
         )}
-        <form onSubmit={add} className="flex gap-2">
+        <form onSubmit={add} className="flex flex-wrap gap-2">
           <input
             value={newItem}
             onChange={(e) => setNewItem(e.target.value)}
             placeholder="Add an item, e.g. bread"
             aria-label="Add an item"
             maxLength={80}
-            className="flex-1 rounded-xl border border-border px-4 py-2.5 outline-none focus:border-text"
+            className="min-w-0 flex-[3] rounded-xl border border-border bg-surface px-4 py-2.5 outline-none focus:border-text"
+          />
+          <input
+            value={newAmount}
+            onChange={(e) => setNewAmount(e.target.value)}
+            placeholder="How much (optional)"
+            aria-label="How much"
+            maxLength={40}
+            className="min-w-0 flex-[2] rounded-xl border border-border bg-surface px-4 py-2.5 outline-none focus:border-text"
           />
           <Button type="submit" variant="secondary" disabled={!newItem.trim()}>Add</Button>
         </form>
       </section>
 
+      {bought.length > 0 && (
+        <section aria-labelledby="bought" className="space-y-2">
+          <h2 id="bought" className="text-xs font-semibold uppercase tracking-[0.12em] text-text-subtle">Bought ({bought.length})</h2>
+          <ul className="divide-y divide-border border-y border-border">
+            {bought.map((b) => (
+              <li key={b.key} className="flex items-center gap-3 px-4 py-2.5 text-text-subtle">
+                <input type="checkbox" checked onChange={() => toggle(b.key)} aria-label={`Not bought yet: ${b.name}`} className="h-5 w-5 accent-[var(--t-color-primary)]" />
+                <span className="flex-1 line-through">{b.name}</span>
+                {b.amount && <span className="text-sm tabular-nums line-through">{b.amount}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {total > 0 && (
         <section className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-8">
           <h2 className="font-section text-2xl text-text">Send the list</h2>
-          <p className="text-sm text-text-muted">Shares everything not yet ticked off, grouped by shop section.</p>
-          <ShareButtons text={groceryShareText(items, gs.custom, gs.checked, week.start)} label="Share on WhatsApp" />
+          <p className="text-sm text-text-muted">Shares everything not yet bought, grouped by shop section, with your amounts.</p>
+          <ShareButtons text={groceryShareText(items, gs.custom, gs.checked, week.start, gs.amounts)} label="Share on WhatsApp" />
         </section>
       )}
     </div>
+  );
+}
+
+/** Shows the amount to buy; tap to change it. Clearing it goes back to the calculated amount. */
+function AmountEditor({ name, value, calculated, onSave }: { name: string; value?: string; calculated?: string; onSave: (amount: string) => void }) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (editing) input.current?.focus();
+  }, [editing]);
+  const shown = value ?? calculated;
+  if (editing)
+    return (
+      <form
+        className="flex items-center gap-1"
+        onSubmit={(e) => {
+          e.preventDefault();
+          setEditing(false);
+          if (draft.trim() !== (value ?? "")) onSave(draft);
+        }}
+      >
+        <input
+          ref={input}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
+          maxLength={40}
+          placeholder={calculated ?? "e.g. 1 kg"}
+          aria-label={`Amount of ${name}`}
+          className="w-28 rounded-lg border border-border bg-surface px-2 py-1 text-sm outline-none focus:border-text"
+        />
+        <Button type="submit" variant="secondary" className="!min-h-8 !px-3 !py-1 text-xs">Save</Button>
+      </form>
+    );
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setDraft(value ?? "");
+        setEditing(true);
+      }}
+      aria-label={`Change amount of ${name}${shown ? ` (now ${shown})` : ""}`}
+      className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-0.5 text-sm font-semibold tabular-nums hover:bg-surface-muted"
+    >
+      {shown ?? <span className="font-normal text-text-subtle">Amount</span>}
+      {value && calculated && <span className="text-[11px] font-normal text-text-subtle">(edited)</span>}
+      <Pencil size={12} aria-hidden className="text-text-subtle" />
+    </button>
   );
 }

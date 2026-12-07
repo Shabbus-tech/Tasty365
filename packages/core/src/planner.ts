@@ -189,16 +189,18 @@ export function groceryShareText(
   custom: readonly CustomGroceryItem[],
   checked: ReadonlySet<string>,
   start: string,
+  /** The user's own amounts, which replace the calculated ones. */
+  amounts: ReadonlyMap<string, string> = new Map(),
 ): string {
   const lines = [`🛒 *Grocery list: ${formatWeek(start)}*`];
   for (const aisle of AISLE_ORDER) {
     const todo = items.filter((i) => i.aisle === aisle && !checked.has(i.key));
     if (!todo.length) continue;
     lines.push('', `*${AISLE_LABELS[aisle]}*`);
-    for (const i of todo) lines.push(`• ${i.name}${i.hindi ? ` (${i.hindi})` : ''} — ${i.amount}${i.optional ? ' (optional)' : ''}`);
+    for (const i of todo) lines.push(`• ${i.name}${i.hindi ? ` (${i.hindi})` : ''} — ${amounts.get(i.key) ?? i.amount}${i.optional ? ' (optional)' : ''}`);
   }
   const extra = custom.filter((c) => !checked.has(c.key));
-  if (extra.length) lines.push('', '*Also*', ...extra.map((c) => `• ${c.label}`));
+  if (extra.length) lines.push('', '*Also*', ...extra.map((c) => `• ${c.label}${amounts.has(c.key) ? ` — ${amounts.get(c.key)}` : ''}`));
   if (lines.length === 1) lines.push('', 'Everything is ticked off. 🎉');
   return lines.join('\n');
 }

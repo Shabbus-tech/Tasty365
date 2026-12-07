@@ -3,6 +3,8 @@ import { ONBOARDED, mockSupabase, signIn } from "./mock-supabase";
 
 /** Discover shows 24 recipes at a time; tap "Load more" until the whole list is on the page. */
 async function showAll(page: Page) {
+  // Wait for the results first, or the loop could finish before the list has rendered.
+  await expect(page.getByText(/^\d+ recipes?\b/)).toBeVisible();
   const more = page.getByRole("button", { name: "Load more recipes" });
   while (await more.isVisible()) await more.click();
 }

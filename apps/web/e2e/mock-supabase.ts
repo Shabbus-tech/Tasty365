@@ -25,7 +25,7 @@ export async function mockSupabase(
     cooked: [] as { recipe_slug: string; rating: number | null }[],
     plan: [] as { id: number; plan_date: string; meal_type: string; recipe_slug: string; servings: number }[],
     waitlist: null as { plan: string; source: string } | null,
-    grocery: [] as { item_key: string; custom_label: string | null; checked: boolean }[],
+    grocery: [] as { item_key: string; custom_label: string | null; checked: boolean; amount?: string | null }[],
     calls: [] as string[],
     otpEmail: "",
     otpRedirect: "" as string | null,
@@ -135,7 +135,12 @@ export async function mockSupabase(
         }
         return json(201);
       }
-      if (m === "PATCH") { const g = state.grocery.find((x) => x.item_key === keyEq()); if (g) Object.assign(g, req.postDataJSON()); return json(204); }
+      if (m === "PATCH") {
+        // Like the real API with .select(): reply with the rows that were changed.
+        const g = state.grocery.find((x) => x.item_key === keyEq());
+        if (g) Object.assign(g, req.postDataJSON());
+        return json(200, g ? [{ item_key: g.item_key }] : []);
+      }
       if (m === "DELETE") { state.grocery = state.grocery.filter((x) => x.item_key !== keyEq()); return json(204); }
     }
     return json(404, { message: `unmocked ${m} ${p}` });

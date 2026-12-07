@@ -71,27 +71,50 @@ export async function removePlanEntries(client: SupabaseClient, ids: number[]): 
 export interface GroceryState {
   checked: Set<string>;
   custom: { key: string; label: string }[];
+  /** The user's own amounts ("2 kg"), by item key; missing = use the calculated amount. */
+  amounts: Map<string, string>;
 }
 
 const KEY = /^([a-z0-9_]+|custom-[a-z0-9-]+)$/;
 
 export async function getGroceryState(client: SupabaseClient, weekStart: string): Promise<GroceryState> {
   if (!DATE.test(weekStart)) throw new Error('Invalid week.');
-  const { data, error } = await client.from('grocery_items').select('item_key, custom_label, checked').eq('week_start', weekStart).order('created_at');
+  const { data, error } = await client.from('grocery_items').select('item_key, custom_label, checked, amount').eq('week_start', weekStart).order('created_at');
   if (error) throw new Error(friendlyDataError(error, 'Could not load your grocery list.'));
-  const rows = (data ?? []) as { item_key: string; custom_label: string | null; checked: boolean }[];
+  const rows = (data ?? []) as { item_key: string; custom_label: string | null; checked: boolean; amount?: string | null }[];
   return {
     checked: new Set(rows.filter((r) => r.checked).map((r) => r.item_key)),
     custom: rows.filter((r) => r.custom_label).map((r) => ({ key: r.item_key, label: r.custom_label! })),
+    amounts: new Map(rows.filter((r) => r.amount).map((r) => [r.item_key, r.amount!])),
   };
+}
+
+/**
+ * Sets fields on the row for one item, creating it for a planned ingredient that has no row yet.
+ * Update first, then insert: the app may only update `checked` and `amount` (not an upsert, which
+ * would also need update rights on the key columns).
+ */
+async function writeItem(client: SupabaseClient, weekStart: string, key: string, fields: { checked?: boolean; amount?: string | null }, fallback: string): Promise<Result> {
+  const { data, error } = await client.from('grocery_items').update(fields).eq('week_start', weekStart).eq('item_key', key).select('item_key');
+  if (error) return { ok: false, error: friendlyDataError(error, fallback) };
+  if ((data ?? []).length > 0 || key.startsWith('custom-')) return { ok: true };
+  const ins = await client.from('grocery_items').insert({ week_start: weekStart, item_key: key, ...fields });
+  // Another tab may have created the row in the meantime: try the update once more.
+  if (ins.error?.code === '23505') return writeItem(client, weekStart, key, fields, fallback);
+  return ins.error ? { ok: false, error: friendlyDataError(ins.error, fallback) } : { ok: true };
 }
 
 export async function setGroceryChecked(client: SupabaseClient, weekStart: string, key: string, checked: boolean): Promise<Result> {
   if (!DATE.test(weekStart) || !KEY.test(key)) return { ok: false, error: 'Unknown item.' };
-  const { error } = key.startsWith('custom-')
-    ? await client.from('grocery_items').update({ checked }).eq('week_start', weekStart).eq('item_key', key)
-    : await client.from('grocery_items').upsert({ week_start: weekStart, item_key: key, checked }, { onConflict: 'user_id,week_start,item_key' });
-  return error ? { ok: false, error: friendlyDataError(error, 'Could not update the list.') } : { ok: true };
+  return writeItem(client, weekStart, key, { checked }, 'Could not update the list.');
+}
+
+/** The user's own amount for an item ("2 kg", "1 loaf"); empty clears it back to the calculated amount. */
+export async function setGroceryAmount(client: SupabaseClient, weekStart: string, key: string, amount: string): Promise<Result> {
+  if (!DATE.test(weekStart) || !KEY.test(key)) return { ok: false, error: 'Unknown item.' };
+  const text = amount.trim().replace(/\s+/g, ' ');
+  if (text.length > 40) return { ok: false, error: 'Amounts can be up to 40 characters.' };
+  return writeItem(client, weekStart, key, { amount: text || null }, 'Could not save that amount.');
 }
 
 /** Adds a typed item ("Bread"). Returns its key. */
@@ -99,12 +122,15 @@ export async function addCustomGroceryItem(
   client: SupabaseClient,
   weekStart: string,
   label: string,
+  amount?: string,
 ): Promise<Result & { key?: string }> {
   const text = label.trim().replace(/\s+/g, ' ');
   if (!text || text.length > 80) return { ok: false, error: 'Item names must be 1–80 characters.' };
   if (!DATE.test(weekStart)) return { ok: false, error: 'Invalid week.' };
   const key = `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-  const { error } = await client.from('grocery_items').insert({ week_start: weekStart, item_key: key, custom_label: text });
+  const qty = amount?.trim().replace(/\s+/g, ' ') || null;
+  if (qty && qty.length > 40) return { ok: false, error: 'Amounts can be up to 40 characters.' };
+  const { error } = await client.from('grocery_items').insert({ week_start: weekStart, item_key: key, custom_label: text, ...(qty && { amount: qty }) });
   return error ? { ok: false, error: friendlyDataError(error, 'Could not add that item.') } : { ok: true, key };
 }
 

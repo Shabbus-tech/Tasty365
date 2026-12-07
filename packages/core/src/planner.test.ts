@@ -147,6 +147,9 @@ describe('sharing', () => {
     expect(text).toContain('• Onion (प्याज) — 3 medium');
     expect(text).not.toContain('Salt');
     expect(text).toContain('*Also*\n• Bread');
+    const own = groceryShareText(list, [{ key: 'c1', label: 'Bread' }], new Set(), '2026-11-30', new Map([['onion', '1 kg'], ['c1', '2 loaves']]));
+    expect(own).toContain('• Onion (प्याज) — 1 kg');
+    expect(own).toContain('• Bread — 2 loaves');
   });
   it('builds a WhatsApp link', () => {
     expect(whatsappShareUrl('a b&c')).toBe('https://wa.me/?text=a%20b%26c');

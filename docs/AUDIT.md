@@ -104,6 +104,7 @@ Each change gets its own migration, with row-level security and tests:
 | Stage | Change |
 |---|---|
 | Saved collections | `recipe_collections` and `recipe_collection_items`, owner-only |
+| Grocery amounts | `amount` column on `grocery_items` (done: `20261208000000_grocery_amounts`) |
 | Recently viewed | Can stay on the device; no table needed |
 | Food diary | `food_diary_entries` (date, meal, recipe slug, servings), owner-only |
 | Family profiles | `household_members` (name label, diets, allergies, dislikes, cuisines, portion), owner-only |

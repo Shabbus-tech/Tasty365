@@ -46,5 +46,7 @@ rice_cooker`, default `{}`), `profiles.spice_level` (`mild|medium|spicy|very_spi
 `profiles.diets` and `profiles.food_focuses` (text arrays, migration `20261206000000_multi_select_diet_focus.sql`): the multi-select answers. The CHECK constraints keep the values to the vocabulary and stop lose and gain weight being chosen together. `diet` still holds the widest chosen diet, and `food_focus` the first focus, for older app versions.
 
 Migration `20261207000000_remove_jain_diet.sql` removes `jain` from the `diet` and `diets` CHECK lists (D34) and switches existing Jain answers to `vegetarian`. **Apply it to the live Supabase project** (SQL editor or `supabase db push`); until then the app reads any stored `jain` as vegetarian.
+
+Migration `20261208000000_grocery_amounts.sql` adds an optional `amount` column to `grocery_items` (the user's own "2 kg" for an item; 1–40 characters, trimmed) and lets the owner insert and update it. Row-level security is unchanged (owner-only), and item names stay read-only. **Apply it to the live Supabase project** (SQL editor or `supabase db push`); until then, changing an amount shows "Could not save that amount" and everything else works.
 Null/empty means "not answered". `allergies` now also accepts `mustard`; `cuisines` and `goals`
 accept the new values. All sync-tested against `packages/core/src/vocabulary.ts`.
