@@ -230,8 +230,11 @@ const SWAP_REPLY = 'Ingredient swaps aren’t available yet: we only suggest swa
  */
 function rank(list: Recipe[], f: RecipeFilters): Recipe[] {
   const side = (r: Recipe) => (r.dishType === 'side' && f.dishType !== 'side' ? 1 : 0);
+  // Sugar questions: least sugar first; recipes with incomplete sugar data go after those with full data.
+  const sugar = (r: Recipe) => ((r.nutrition.incomplete ?? []).includes('sugar') ? 1000 : 0) + r.nutrition.perServing.sugar;
+  const bySugar = f.collection === 'lower_sugar' || f.collection === 'no_added_sugar';
   const byProtein = f.healthTag === 'high_protein' || f.mealType === 'lunch' || f.mealType === 'dinner';
-  const by = byProtein ? (r: Recipe) => -r.nutrition.perServing.protein : f.maxMinutes ? (r: Recipe) => r.totalMinutes : () => 0;
+  const by = bySugar ? sugar : byProtein ? (r: Recipe) => -r.nutrition.perServing.protein : f.maxMinutes ? (r: Recipe) => r.totalMinutes : () => 0;
   return [...list].sort((a, b) => side(a) - side(b) || by(a) - by(b) || a.title.localeCompare(b.title));
 }
 

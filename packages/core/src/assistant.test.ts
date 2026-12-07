@@ -167,6 +167,12 @@ describe('searchDestination', () => {
 });
 
 describe('sugar', () => {
+  it('ranks sugar answers by least sugar, incomplete data last', () => {
+    const n = (sugar: number, incomplete: string[] = []) => ({ perServing: { kcal: 300, protein: 10, fibre: 3, sugar }, incomplete }) as never;
+    const list = [r('sweetish', { nutrition: n(4) }), r('unknown', { nutrition: n(0, ['sugar']) }), r('plain', { nutrition: n(0.5) })];
+    expect(answerFromRecipes('no sugar', list, ING, null).recipes.map((x) => x.recipe.slug)).toEqual(['plain', 'sweetish', 'unknown']);
+  });
+
   it('reads less sugar and no sugar as the published collections', () => {
     expect(parseQuestion('dessert with less sugar', ING).filters.collection).toBe('lower_sugar');
     expect(parseQuestion('low sugar breakfast', ING).filters).toEqual({ mealType: 'breakfast', collection: 'lower_sugar' });
