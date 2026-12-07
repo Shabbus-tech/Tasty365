@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { answerFromRecipes, parseQuestion, recipeDatabaseProvider, searchDestination } from './assistant';
+import { NUTRITION_BROWSE_LINKS, answerFromRecipes, parseQuestion, recipeDatabaseProvider, searchDestination } from './assistant';
+import { SMART_COLLECTIONS } from './discover';
+import { HEALTH_TAG_RULES } from './nutrition';
 import type { Recipe } from './recipe';
 
 const ING = new Map([
@@ -161,5 +163,25 @@ describe('searchDestination', () => {
     expect(d('chicken curry')).toBe('discover');
     expect(d('biryani')).toBe('discover');
     expect(d('  ')).toBe('discover');
+  });
+});
+
+describe('sugar', () => {
+  it('reads less sugar and no sugar as the published collections', () => {
+    expect(parseQuestion('dessert with less sugar', ING).filters.collection).toBe('lower_sugar');
+    expect(parseQuestion('low sugar breakfast', ING).filters).toEqual({ mealType: 'breakfast', collection: 'lower_sugar' });
+    expect(parseQuestion('no sugar snacks', ING).filters).toEqual({ mealType: 'snack', collection: 'no_added_sugar' });
+    expect(parseQuestion('sugar-free smoothie', ING).filters).toEqual({ collection: 'no_added_sugar', dishType: 'smoothie' });
+    expect(parseQuestion('no added sugar', ING).understood).toEqual(['No added sugar']);
+  });
+});
+
+describe('NUTRITION_BROWSE_LINKS', () => {
+  it('uses real filter values and never names a condition or outcome', () => {
+    for (const l of NUTRITION_BROWSE_LINKS) {
+      expect(l.label).not.toMatch(/diabet|weight|heart|blood|cure|loss|gain/i);
+      if ('tag' in l.params) expect(Object.keys(HEALTH_TAG_RULES)).toContain(l.params.tag);
+      if ('col' in l.params) expect(Object.keys(SMART_COLLECTIONS)).toContain(l.params.col);
+    }
   });
 });

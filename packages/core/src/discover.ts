@@ -25,6 +25,16 @@ export function isHeartyMeal(r: Recipe): boolean {
   return n.kcal >= HEARTY_MEAL.minKcal && n.protein >= HEARTY_MEAL.minProtein;
 }
 
+/** Sugar per serving for "Lower sugar" (from derived nutrition; recipes with incomplete sugar data never qualify). */
+export const LOWER_SUGAR = { maxSugar: 5 } as const;
+/** Ingredients added to sweeten a dish. "No added sugar" means none of these — not sugar-free (milk, fruit and vegetables have natural sugar). */
+export const SWEETENER_INGREDIENTS: readonly string[] = ['sugar', 'jaggery', 'honey', 'dates'];
+
+export function isLowerSugar(r: Recipe): boolean {
+  return !(r.nutrition.incomplete ?? []).includes('sugar') && r.nutrition.perServing.sugar <= LOWER_SUGAR.maxSugar;
+}
+export const hasNoAddedSugar = (r: Recipe) => !r.ingredients.some((l) => SWEETENER_INGREDIENTS.includes(l.ingredient));
+
 export const SMART_COLLECTIONS = {
   quick_easy: { label: 'Quick & easy', hint: 'Easy recipes ready in 30 minutes or less', match: (r: Recipe) => r.difficulty === 'easy' && r.totalMinutes <= 30 },
   one_pot: { label: 'One-pot', hint: 'Cooked in a single pot or pan', match: (r: Recipe) => r.lifestyle.includes('one_pot') },
@@ -38,6 +48,16 @@ export const SMART_COLLECTIONS = {
     label: 'Lighter meals',
     hint: `Up to ${LIGHTER_MEAL.maxKcal} kcal a serving, with at least ${LIGHTER_MEAL.minProtein} g protein and ${LIGHTER_MEAL.minFibre} g fibre`,
     match: (r: Recipe) => isLighterMeal(r),
+  },
+  lower_sugar: {
+    label: 'Lower sugar',
+    hint: `Up to ${LOWER_SUGAR.maxSugar} g sugar a serving, natural sugars included`,
+    match: (r: Recipe) => isLowerSugar(r),
+  },
+  no_added_sugar: {
+    label: 'No added sugar',
+    hint: 'No sugar, jaggery, honey or dates added (natural sugars from milk, fruit and vegetables remain)',
+    match: (r: Recipe) => hasNoAddedSugar(r),
   },
   hearty: {
     label: 'Hearty meals',

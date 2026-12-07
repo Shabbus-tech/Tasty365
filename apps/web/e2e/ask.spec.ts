@@ -29,6 +29,10 @@ test("ask: medical questions get a safe reply", async ({ page }) => {
   await page.goto("/ask?q=what%20should%20I%20eat%20for%20diabetes");
   await expect(page.getByRole("region", { name: "Answer" }).getByText(/can’t give medical, diet or weight advice/)).toBeVisible();
   await expect(page.getByRole("region", { name: "Answer" }).getByRole("article")).toHaveCount(0);
+  const browse = page.getByRole("navigation", { name: "Find recipes by what’s in them" });
+  await expect(browse.getByRole("link")).toHaveText(["High fibre", "High protein", "Lower sodium", "Lower saturated fat", "Balanced", "Lower sugar", "No added sugar", "Lighter meals"]);
+  await browse.getByRole("link", { name: "High fibre" }).click();
+  await expect(page).toHaveURL("/discover?tag=high_fibre");
 });
 
 test("ask: answers respect the signed-in user's allergies", async ({ page }) => {
@@ -70,4 +74,15 @@ test("a question that reaches Discover's search still finds recipes", async ({ p
   await page.goto("/discover?q=xyzzy");
   await expect(page.getByRole("heading", { name: "No recipes match" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Ask in your own words" })).toHaveAttribute("href", "/ask?q=xyzzy");
+});
+
+test("ask: less sugar and no sugar use the sugar collections", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/ask?q=no%20sugar%20snacks");
+  const answer = page.getByRole("region", { name: "Answer" });
+  await expect(answer.getByRole("list", { name: "Understood as" }).getByRole("listitem")).toHaveText(["Snacks", "No added sugar"]);
+  await expect(answer.getByRole("article").first()).toBeVisible();
+  await page.goto("/ask?q=low%20sugar%20breakfast");
+  await expect(answer.getByRole("list", { name: "Understood as" }).getByRole("listitem")).toHaveText(["Breakfast", "Lower sugar"]);
+  await expect(answer.getByRole("article").first()).toBeVisible();
 });

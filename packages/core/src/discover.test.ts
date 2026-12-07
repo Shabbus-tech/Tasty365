@@ -133,3 +133,18 @@ describe('sortRecipes', () => {
     expect(RECIPE_SORT_KEYS).not.toContain('popular');
   });
 });
+
+describe('sugar collections', () => {
+  const s = (sugar: number, o: Partial<Recipe> = {}) =>
+    r('x', { nutrition: { perServing: { sugar }, incomplete: [] } as unknown as Recipe['nutrition'], ingredients: [], ...o });
+  it('lower sugar uses derived sugar per serving, never incomplete data', () => {
+    expect(SMART_COLLECTIONS.lower_sugar.match(s(5))).toBe(true);
+    expect(SMART_COLLECTIONS.lower_sugar.match(s(5.1))).toBe(false);
+    expect(SMART_COLLECTIONS.lower_sugar.match(s(1, { nutrition: { perServing: { sugar: 1 }, incomplete: ['sugar'] } as unknown as Recipe['nutrition'] }))).toBe(false);
+  });
+  it('no added sugar means no sweetener ingredient', () => {
+    expect(SMART_COLLECTIONS.no_added_sugar.match(s(9))).toBe(true);
+    for (const ingredient of ['sugar', 'jaggery', 'honey', 'dates'])
+      expect(SMART_COLLECTIONS.no_added_sugar.match(s(9, { ingredients: [{ ingredient, name: ingredient }] as Recipe['ingredients'] }))).toBe(false);
+  });
+});

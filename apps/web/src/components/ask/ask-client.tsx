@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
 import { askAssistant } from "@tasty365/content";
-import { ASSISTANT_EXAMPLES, ASSISTANT_QUESTION_MAX, hiddenNote, type AssistantAnswer } from "@tasty365/core";
+import { ASSISTANT_EXAMPLES, ASSISTANT_QUESTION_MAX, NUTRITION_BROWSE_LINKS, hiddenNote, type AssistantAnswer } from "@tasty365/core";
 import { RecipeCard } from "@/components/recipe/recipe-card";
 import { constraintsFor } from "@/lib/account-hooks";
 import { useAccount } from "@/lib/use-account";
@@ -87,6 +87,21 @@ export function AskClient() {
             </div>
           )}
           <p className="max-w-2xl text-lg">{shown.message}</p>
+          {shown.intent.topic === "health" && (
+            <nav aria-label="Find recipes by what’s in them" className="space-y-2">
+              <p className="text-sm font-semibold text-text-muted">Find recipes by what&rsquo;s in them</p>
+              <ul className="flex flex-wrap gap-2">
+                {NUTRITION_BROWSE_LINKS.map((l) => (
+                  <li key={l.label}>
+                    <Link href={`/discover?${new URLSearchParams(l.params)}`} className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-sm font-medium ring-1 ring-border hover:bg-surface-muted">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-text-subtle">These describe the food only, from calculated nutrition. They aren&rsquo;t advice for any condition.</p>
+            </nav>
+          )}
           {shown.recipes.length > 0 && (
             <ul className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3">
               {shown.recipes.map(({ recipe, missing }) => (

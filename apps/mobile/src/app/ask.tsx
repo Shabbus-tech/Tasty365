@@ -1,7 +1,8 @@
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { askAssistant } from '@tasty365/content';
-import { ASSISTANT_EXAMPLES, ASSISTANT_QUESTION_MAX, hiddenNote, type AssistantAnswer } from '@tasty365/core';
+import { ASSISTANT_EXAMPLES, ASSISTANT_QUESTION_MAX, NUTRITION_BROWSE_LINKS, hiddenNote, type AssistantAnswer } from '@tasty365/core';
 import { Chip } from '@/components/chip';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { Screen } from '@/components/screen';
@@ -64,6 +65,17 @@ export default function AskScreen() {
             </View>
           )}
           <Text style={type.body}>{answer.message}</Text>
+          {answer.intent.topic === 'health' && (
+            <View style={{ gap: spacing.sm }}>
+              <Text style={type.label}>Find recipes by what’s in them</Text>
+              <View style={styles.wrap}>
+                {NUTRITION_BROWSE_LINKS.map((l) => (
+                  <Chip key={l.label} label={l.label} active={false} onPress={() => router.push({ pathname: '/discover', params: l.params })} />
+                ))}
+              </View>
+              <Text style={type.small}>These describe the food only, from calculated nutrition. They aren’t advice for any condition.</Text>
+            </View>
+          )}
           {answer.recipes.map(({ recipe, missing }) => (
             <RecipeCard
               key={recipe.slug}

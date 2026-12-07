@@ -95,6 +95,8 @@ const HEALTH: [RegExp, HealthTag][] = [
   [/\b(balanced)\b/, 'balanced'],
 ];
 const COLLECTIONS: [RegExp, SmartCollection][] = [
+  [/\b(no[ -]?(added[ -])?sugar|sugar[ -]?free|without sugar|unsweetened|no jaggery)\b/, 'no_added_sugar'],
+  [/\b(less|low|lower|little|reduced)[ -]?sugar\b/, 'lower_sugar'],
   [/\b(light|lighter|low[ -]?cal(orie)?s?)\b/, 'lighter'],
   [/\b(hearty|filling|heavy)\b/, 'hearty'],
   [/\b(one[ -]?pot|one[ -]?pan)\b/, 'one_pot'],
@@ -324,3 +326,19 @@ export function searchDestination(text: string, ingredients: ReadonlyMap<string,
   const understoodSomething = Object.keys(i.filters).length > 0 || i.ingredients.length > 0;
   return words(t).length >= 3 && understoodSomething ? 'ask' : 'discover';
 }
+
+/**
+ * Shown under every health reply: the same neutral list whatever condition was named, so it
+ * never implies a recipe suits a condition (AI_RULES §9). Each describes the food by a
+ * published nutrition rule and opens Discover with that filter.
+ */
+export const NUTRITION_BROWSE_LINKS = [
+  { label: HEALTH_TAG_RULES.high_fibre.label, params: { tag: 'high_fibre' } },
+  { label: HEALTH_TAG_RULES.high_protein.label, params: { tag: 'high_protein' } },
+  { label: HEALTH_TAG_RULES.lower_sodium.label, params: { tag: 'lower_sodium' } },
+  { label: HEALTH_TAG_RULES.lower_saturated_fat.label, params: { tag: 'lower_saturated_fat' } },
+  { label: HEALTH_TAG_RULES.balanced.label, params: { tag: 'balanced' } },
+  { label: SMART_COLLECTIONS.lower_sugar.label, params: { col: 'lower_sugar' } },
+  { label: SMART_COLLECTIONS.no_added_sugar.label, params: { col: 'no_added_sugar' } },
+  { label: SMART_COLLECTIONS.lighter.label, params: { col: 'lighter' } },
+] as const satisfies readonly { label: string; params: Record<string, string> }[];
