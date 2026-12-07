@@ -1,5 +1,13 @@
 # Changelog
 
+## Recipe page: share, print, similar recipes (stage 3)
+
+- **Share:** opens the phone's share sheet; on computers it copies the link.
+- **Print:** prints a clean page with the recipe, ingredients, method and nutrition. Navigation, buttons and suggestions are left out, and the photo is smaller.
+- **You might also like:** four similar recipes, matched on the main ingredient, dish type, cuisine and meal. Suggestions never cross the veg / non-veg line (`similarRecipes` in core, tested on every recipe).
+- **Add to grocery list** (ingredients section) now sends one request instead of one per ingredient, and doesn't add the same items twice.
+- Recipe pages declare their canonical URL.
+
 ## Discover: sort, filter chips, load more (stage 2)
 
 - **Sort:** A–Z, Newest (the order recipes were published), Quickest, Highest protein and Lowest calories. Kept in the URL (`?sort=`), and kept when filters are cleared. Also on the phone app (in Filters). There is no "Most popular" sort: there's no real popularity data yet, and we won't fake it (see `docs/AUDIT.md`).

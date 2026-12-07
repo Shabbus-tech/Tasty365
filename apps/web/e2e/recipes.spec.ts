@@ -110,6 +110,36 @@ test.describe("signed in", () => {
     expect(savedListRequests).toBe(1);
   });
 
+  test("recipe page: add ingredients to grocery (once), share, print and similar recipes", async ({ page }) => {
+    const sb = await mockSupabase(page, { profile: { onboarding_completed_at: "2026-01-01T00:00:00Z", diet: "no_preference", household_size: 2 } });
+    await signIn(page, "/recipes/rajma");
+    await page.getByRole("button", { name: "Add to grocery list" }).click();
+    await expect(page.getByText(/Added \d+ items to this week’s grocery list\./)).toBeVisible();
+    const added = sb.grocery.length;
+    expect(sb.grocery.map((g) => g.custom_label)).toContain("Rajma (red kidney beans, dry) — 100 g (Rajma)");
+    await page.getByRole("button", { name: "Add to grocery list" }).click(); // no duplicates
+    await expect(page.getByText("These are already on this week’s grocery list.")).toBeVisible();
+    expect(sb.grocery.length).toBe(added);
+    await page.getByRole("link", { name: "View list" }).click();
+    await expect(page.getByText("Rajma (red kidney beans, dry) — 100 g (Rajma)")).toBeVisible();
+
+    await page.goto("/recipes/rajma");
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
+      Object.defineProperty(navigator, "clipboard", { value: { writeText: async () => undefined }, configurable: true });
+      (window as unknown as { printed: boolean }).printed = false;
+      window.print = () => ((window as unknown as { printed: boolean }).printed = true);
+    });
+    await page.getByRole("button", { name: "Share" }).click();
+    await expect(page.getByRole("status").getByText("Link copied")).toBeVisible();
+    await page.getByRole("button", { name: "Print" }).click();
+    expect(await page.evaluate(() => (window as unknown as { printed: boolean }).printed)).toBe(true);
+    const similar = page.getByRole("region", { name: "You might also like" });
+    await expect(similar.getByRole("article")).toHaveCount(4);
+    await expect(similar.getByRole("link", { name: /Rajma Chawal Bowl/ })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/recipes\/rajma$/);
+  });
+
   test("save a recipe, see it in Saved, log it as cooked", async ({ page }) => {
     const sb = await mockSupabase(page, { profile: { onboarding_completed_at: "2026-01-01T00:00:00Z", diet: "no_preference" } });
     await signIn(page, "/recipes/rajma");

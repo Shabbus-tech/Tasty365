@@ -100,3 +100,14 @@ h1,
     display: none;
   }
 }
+
+/* Printing a recipe: keep the veg / non-veg mark's colour, and don't split a step across pages. */
+@media print {
+  [role="img"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  li {
+    break-inside: avoid;
+  }
+}

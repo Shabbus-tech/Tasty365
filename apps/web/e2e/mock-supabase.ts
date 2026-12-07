@@ -122,10 +122,12 @@ export async function mockSupabase(
     if (p === "/rest/v1/grocery_items") {
       if (m === "GET") return json(200, state.grocery);
       if (m === "POST") {
-        const r = req.postDataJSON();
-        const existing = state.grocery.find((g) => g.item_key === r.item_key);
-        if (existing) Object.assign(existing, r);
-        else state.grocery.push({ custom_label: null, checked: false, ...r });
+        const body = req.postDataJSON();
+        for (const r of Array.isArray(body) ? body : [body]) {
+          const existing = state.grocery.find((g) => g.item_key === r.item_key);
+          if (existing) Object.assign(existing, r);
+          else state.grocery.push({ custom_label: null, checked: false, ...r });
+        }
         return json(201);
       }
       if (m === "PATCH") { const g = state.grocery.find((x) => x.item_key === keyEq()); if (g) Object.assign(g, req.postDataJSON()); return json(204); }

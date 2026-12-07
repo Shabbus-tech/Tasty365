@@ -100,6 +100,22 @@ export async function addCustomGroceryItem(
   return error ? { ok: false, error: friendlyDataError(error, 'Could not add that item.') } : { ok: true, key };
 }
 
+/** Adds several typed items in one request (e.g. a recipe's ingredients), skipping ones already on the list. */
+export async function addCustomGroceryItems(client: SupabaseClient, weekStart: string, labels: string[]): Promise<Result & { added?: number }> {
+  if (!DATE.test(weekStart)) return { ok: false, error: 'Invalid week.' };
+  const texts = [...new Set(labels.map((l) => l.trim().replace(/\s+/g, ' ')))].filter((t) => t && t.length <= 80);
+  if (!texts.length) return { ok: true, added: 0 };
+  const { custom } = await getGroceryState(client, weekStart);
+  const have = new Set(custom.map((c) => c.label));
+  const stamp = Date.now().toString(36);
+  const rows = texts
+    .filter((t) => !have.has(t))
+    .map((t, i) => ({ week_start: weekStart, item_key: `custom-${stamp}-${i}-${Math.random().toString(36).slice(2, 6)}`, custom_label: t }));
+  if (!rows.length) return { ok: true, added: 0 };
+  const { error } = await client.from('grocery_items').insert(rows);
+  return error ? { ok: false, error: friendlyDataError(error, 'Could not add those items.') } : { ok: true, added: rows.length };
+}
+
 export async function removeCustomGroceryItem(client: SupabaseClient, weekStart: string, key: string): Promise<Result> {
   if (!key.startsWith('custom-') || !KEY.test(key)) return { ok: false, error: 'Unknown item.' };
   const { error } = await client.from('grocery_items').delete().eq('week_start', weekStart).eq('item_key', key);

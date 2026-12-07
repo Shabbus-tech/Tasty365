@@ -381,3 +381,18 @@ describe('home browse shortcuts', () => {
     expect(browseQuery({ col: 'hearty' })).toBe('col=hearty');
   });
 });
+
+import { similarRecipes } from '@tasty365/core';
+describe('similar recipes', () => {
+  it('suggests similar recipes without crossing the veg / non-veg line', () => {
+    for (const r of RECIPES) {
+      const sims = similarRecipes(r, RECIPES);
+      expect(sims.length, r.slug).toBeLessThanOrEqual(4);
+      for (const s of sims) {
+        expect(s.slug).not.toBe(r.slug);
+        expect(isVegDiet(s.diet), `${r.slug} → ${s.slug}`).toBe(isVegDiet(r.diet));
+      }
+    }
+    expect(similarRecipes(getRecipe('rajma')!, RECIPES).map((r) => r.slug)).toContain('rajma-chawal-bowl');
+  });
+});

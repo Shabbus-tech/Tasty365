@@ -37,7 +37,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 bg-surface-muted pb-24 md:pb-0">
+    <footer className="mt-20 print:hidden bg-surface-muted pb-24 md:pb-0">
       <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-10 px-4 py-14 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:px-8">
         <div className="col-span-2 space-y-3 md:col-span-1">
           <Image src="/brand/logo.png" alt={`${brand.name} — ${brand.tagline}`} width={1200} height={829} className="h-16 w-auto" />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChefHat, Clock, Flame, Users } from "lucide-react";
-import { ALLERGEN_LABELS, ALLERGENS, BUDGET_LABELS, CUISINE_LABELS, DIET_LABELS, EQUIPMENT_NEED_LABELS, HEALTH_TAG_RULES, brand } from "@tasty365/core";
+import { ALLERGEN_LABELS, ALLERGENS, BUDGET_LABELS, CUISINE_LABELS, DIET_LABELS, EQUIPMENT_NEED_LABELS, HEALTH_TAG_RULES, brand, similarRecipes } from "@tasty365/core";
 import { RECIPES, getRecipe, photoCredit, photoFor } from "@tasty365/content";
 import { IngredientsScaler } from "@/components/recipe/ingredients-scaler";
 import { MethodSteps } from "@/components/recipe/method-steps";
@@ -13,6 +13,8 @@ import { PersonalNotice } from "@/components/recipe/personal-notice";
 import { RecipeArt } from "@/components/recipe/recipe-art";
 import { RecipeActions } from "@/components/recipe/recipe-actions";
 import { SaveButton } from "@/components/recipe/save-button";
+import { RecipeCard } from "@/components/recipe/recipe-card";
+import { SharePrint } from "@/components/recipe/share-print";
 import { VegMark } from "@/components/recipe/veg-mark";
 import { SITE_URL } from "@/lib/site";
 
@@ -27,6 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/recipes/[slug]">)
   return {
     title: r.title,
     description: r.description,
+    alternates: { canonical: `/recipes/${r.slug}` },
     openGraph: { title: `${r.title} · ${brand.name}`, description: r.description, type: "article", ...(photo && { images: [{ url: photo.path, alt: r.title }] }) },
   };
 }
@@ -38,6 +41,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
   if (!recipe) notFound();
   const n = recipe.nutrition.perServing;
   const photo = photoFor(recipe.slug);
+  const similar = similarRecipes(recipe, RECIPES);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -106,16 +110,17 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
             </p>
           )}
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 print:hidden">
           <Link href={`/recipes/${recipe.slug}/cook`} className="inline-flex min-h-12 items-center rounded-full bg-primary px-7 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
             Cook step by step
           </Link>
           <SaveButton slug={recipe.slug} />
           <RecipeActions recipe={recipe} />
         </div>
+        <SharePrint title={recipe.title} text={`${recipe.title}: ${recipe.description}`} />
       </header>
 
-      <figure className="order-first space-y-2 lg:order-last">
+      <figure className="order-first space-y-2 lg:order-last print:order-none print:w-1/2">
         <RecipeArt slug={recipe.slug} emoji={recipe.emoji} title={recipe.title} priority sizes="(min-width: 1024px) 544px, 100vw" className="-mx-4 aspect-[4/3] sm:mx-0 sm:rounded-3xl" />
         {photo && (
           <figcaption className="text-xs text-text-subtle">
@@ -178,8 +183,16 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
           </section>
         </aside>
       </div>
+      {similar.length > 0 && (
+        <section aria-labelledby="similar" className="space-y-5 print:hidden">
+          <h2 id="similar" className="font-section text-3xl text-text">You might also like</h2>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+            {similar.map((r) => <li key={r.slug}><RecipeCard recipe={r} /></li>)}
+          </ul>
+        </section>
+      )}
       {/* Phones: keep the main actions in reach while scrolling, just above the tab bar. */}
-      <div className="fixed inset-x-0 bottom-[calc(3.625rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-border bg-background/95 px-4 py-2 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(3.625rem+env(safe-area-inset-bottom))] z-30 flex print:hidden items-center gap-3 border-t border-border bg-background/95 px-4 py-2 backdrop-blur md:hidden">
         <SaveButton slug={recipe.slug} title={recipe.title} compact />
         <Link href={`/recipes/${recipe.slug}/cook`} className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
           Cook step by step

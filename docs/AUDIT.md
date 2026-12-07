@@ -55,7 +55,7 @@ This audit checks the code against the "UI/UX improvements & product enhancement
 - No share button.
 - No print view.
 - No similar recipes.
-- No one-tap "add ingredients to grocery".
+- "Add to grocery list" exists (ingredients section) but sends one request per ingredient and allows duplicates.
 - No step photos. None exist, and we won't fake them.
 
 **Planner**

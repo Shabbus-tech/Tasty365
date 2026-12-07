@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useServings } from "@/components/recipe/servings";
 import { ShoppingBasket } from "lucide-react";
-import { addCustomGroceryItem } from "@tasty365/api";
+import { addCustomGroceryItems } from "@tasty365/api";
 import { localDateKey, weekStart, type Recipe } from "@tasty365/core";
 import { Button } from "@/components/ui";
 import { Pic } from "./ingredient-pic";
@@ -25,17 +25,11 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
     const week = weekStart(localDateKey(new Date()));
     // Everything you'd buy (not water or optional garnishes), with amounts for the chosen servings.
     const lines = recipe.ingredients.filter((l) => !l.optional && l.aisle !== "none");
-    let count = 0;
-    for (const l of lines) {
-      const label = `${l.name} — ${amount(l)} (${recipe.title})`.slice(0, 80);
-      const r = await addCustomGroceryItem(supabase, week, label);
-      if (!r.ok) {
-        setAdding(false);
-        return setAdded({ error: r.error });
-      }
-      count++;
-    }
+    // One request for the whole recipe; items already on this week's list are skipped.
+    const r = await addCustomGroceryItems(supabase, week, lines.map((l) => `${l.name} — ${amount(l)} (${recipe.title})`.slice(0, 80)));
     setAdding(false);
+    if (!r.ok) return setAdded({ error: r.error });
+    const count = r.added ?? 0;
     setAdded({ count });
   }
 
@@ -57,7 +51,7 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
           </Button>
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div role="radiogroup" aria-label="Units" className="inline-flex rounded-full bg-surface-muted p-1 text-sm">
           {(["written", "metric"] as const).map((u) => (
             <button
@@ -88,7 +82,7 @@ export function IngredientsScaler({ recipe }: { recipe: Recipe }) {
             added.error
           ) : (
             <>
-              Added {added.count} items to this week&rsquo;s grocery list.{" "}
+              {added.count ? <>Added {added.count} items to this week&rsquo;s grocery list.</> : <>These are already on this week&rsquo;s grocery list.</>}{" "}
               <Link href="/grocery" className="font-semibold underline">View list</Link>
             </>
           )}

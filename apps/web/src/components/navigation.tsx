@@ -45,7 +45,7 @@ export function SiteHeader() {
   const account = sections.find((s) => s.key === "profile")!;
   const accountActive = isActive(account.matchPath);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 print:hidden border-b border-border/70 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-8 px-4 md:h-[72px] md:px-8">
         <Link href="/" className="flex shrink-0 items-center" aria-label={`${brand.name} home`}>
           {/* The brand logo exactly as designed (tagline omitted at this size). */}
@@ -96,7 +96,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 print:hidden border-t border-border/70 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
       <ul className="grid grid-cols-5">
         {tabs.map((s) => {
