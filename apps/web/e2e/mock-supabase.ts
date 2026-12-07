@@ -25,6 +25,8 @@ export async function mockSupabase(
     cooked: [] as { recipe_slug: string; rating: number | null }[],
     plan: [] as { id: number; plan_date: string; meal_type: string; recipe_slug: string; servings: number }[],
     waitlist: null as { plan: string; source: string } | null,
+    collections: [] as { id: number; name: string; created_at: string }[],
+    collectionItems: [] as { collection_id: number; recipe_slug: string; created_at: string }[],
     grocery: [] as { item_key: string; custom_label: string | null; checked: boolean; amount?: string | null }[],
     calls: [] as string[],
     otpEmail: "",
@@ -102,7 +104,45 @@ export async function mockSupabase(
       if ([req.postDataJSON()].flat().some((r: { plan_date: string }) => r.plan_date > last.toISOString().slice(0, 10))) return denied();
     }
     if (p === "/rest/v1/saved_recipes" && m === "POST") { const b = req.postDataJSON(); state.saved.unshift((Array.isArray(b) ? b[0] : b).recipe_slug); return json(201); }
-    if (p === "/rest/v1/saved_recipes" && m === "DELETE") { const slug = url.searchParams.get("recipe_slug")?.replace(/^eq\./, ""); state.saved = state.saved.filter((s) => s !== slug); return json(204); }
+    if (p === "/rest/v1/saved_recipes" && m === "DELETE") {
+      const slug = url.searchParams.get("recipe_slug")?.replace(/^eq\./, "");
+      state.saved = state.saved.filter((s) => s !== slug);
+      // Like the database: unsaving removes the recipe from every collection.
+      state.collectionItems = state.collectionItems.filter((i) => i.recipe_slug !== slug);
+      return json(204);
+    }
+    if (p === "/rest/v1/recipe_collections") {
+      const id = Number(url.searchParams.get("id")?.replace(/^eq\./, ""));
+      if (m === "GET") return json(200, state.collections);
+      if (m === "POST") {
+        const { name } = req.postDataJSON();
+        if (state.collections.some((c) => c.name.toLowerCase() === name.toLowerCase())) return json(409, { code: "23505", message: "duplicate key" });
+        const row = { id: (state.collections.at(-1)?.id ?? 0) + 1, name, created_at: new Date().toISOString() };
+        state.collections.push(row);
+        return json(201, row);
+      }
+      if (m === "PATCH") { Object.assign(state.collections.find((c) => c.id === id) ?? {}, req.postDataJSON()); return json(204); }
+      if (m === "DELETE") {
+        state.collections = state.collections.filter((c) => c.id !== id);
+        state.collectionItems = state.collectionItems.filter((i) => i.collection_id !== id);
+        return json(204);
+      }
+    }
+    if (p === "/rest/v1/recipe_collection_items") {
+      if (m === "GET") return json(200, state.collectionItems);
+      if (m === "POST") {
+        const b = req.postDataJSON();
+        if (!state.saved.includes(b.recipe_slug)) return json(409, { code: "23503", message: "foreign key" });
+        state.collectionItems.unshift({ ...b, created_at: new Date().toISOString() });
+        return json(201);
+      }
+      if (m === "DELETE") {
+        const id = Number(url.searchParams.get("collection_id")?.replace(/^eq\./, ""));
+        const slug = url.searchParams.get("recipe_slug")?.replace(/^eq\./, "");
+        state.collectionItems = state.collectionItems.filter((i) => !(i.collection_id === id && i.recipe_slug === slug));
+        return json(204);
+      }
+    }
     if (p === "/rest/v1/cooked_log" && m === "GET") return json(200, state.cooked.map((c) => ({ cooked_on: "2026-11-20", ...c })));
     if (p === "/rest/v1/cooked_log" && m === "POST") { const b = req.postDataJSON(); state.cooked.push(Array.isArray(b) ? b[0] : b); return json(201); }
     const idEq = () => Number(url.searchParams.get("id")?.replace(/^eq\./, ""));

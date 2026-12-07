@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="29 November 2026">
+    <LegalPage title="Privacy Policy" updated="7 December 2026">
       <p>
         This policy explains what {brand.name} collects, why, and the choices you have. We follow India&rsquo;s
         Digital Personal Data Protection Act, 2023 (DPDP Act).
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <li><strong>Food preferences:</strong> diet, cuisines, goals, household size, cooking time, budget and ingredients you dislike.</li>
         <li><strong>Allergy information</strong> — only with your explicit consent, and only to hide recipes that may not be safe for you.</li>
         <li><strong>Subscriptions:</strong> if you buy Premium, the app store (Apple or Google) processes the payment and our subscription provider, RevenueCat, tells us your plan and renewal date. We never see your card or UPI details.</li>
-        <li><strong>Usage:</strong> recipes you view, save or cook, to improve recommendations (from a later release).</li>
+        <li><strong>Usage:</strong> recipes you save (and the collections you sort them into), plan or cook, used to show your lists and improve recommendations.</li>
       </ul>
       <p>We do not collect medical records, and we do not sell your personal data.</p>
 
@@ -42,6 +42,10 @@ export default function PrivacyPage() {
       <p>
         Your data is stored with our database provider, Supabase, protected by access rules that allow only you
         to read or change your own profile.
+      </p>
+      <p>
+        Some things stay only on your device and are never sent to us: the recipes you recently viewed and
+        your menu language. Clearing your browser or app data removes them.
       </p>
 
       <h2>Your rights</h2>

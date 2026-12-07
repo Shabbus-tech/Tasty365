@@ -151,7 +151,7 @@ test.describe("signed in", () => {
     await expect.poll(() => sb.saved).toEqual(["rajma"]);
 
     await page.goto("/saved");
-    await expect(page.getByRole("link", { name: /Rajma/ })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Your saved recipes" }).getByRole("link", { name: /Rajma/ })).toBeVisible();
 
     await page.goto("/recipes/rajma/cook");
     await page.getByRole("button", { name: "Start" }).click();

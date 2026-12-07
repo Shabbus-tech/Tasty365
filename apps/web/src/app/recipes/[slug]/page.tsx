@@ -15,6 +15,7 @@ import { RecipeActions } from "@/components/recipe/recipe-actions";
 import { SaveButton } from "@/components/recipe/save-button";
 import { RecipeCard } from "@/components/recipe/recipe-card";
 import { SharePrint } from "@/components/recipe/share-print";
+import { RecordView } from "@/lib/recently-viewed";
 import { VegMark } from "@/components/recipe/veg-mark";
 import { SITE_URL } from "@/lib/site";
 
@@ -72,6 +73,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
 
   return (
     <article className="space-y-10 pb-16 md:pb-0">
+      <RecordView slug={recipe.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <div className="grid gap-8 lg:grid-cols-[1fr_minmax(0,34rem)] lg:items-start lg:gap-12">

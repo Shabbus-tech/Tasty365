@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ALLERGEN_LABELS, ALLERGENS, BUDGET_LABELS, EQUIPMENT_NEED_LABELS, DIET_LABELS, HEALTH_TAG_RULES, NUTRIENT_KEYS, NUTRIENT_LABELS, brand, canSaveMore, formatAmount, personalWarnings, profileFromRow, cookingTermsIn, stepIngredients } from '@tasty365/core';
 import { getRecipe, photoCredit, photoFor } from '@tasty365/content';
@@ -13,6 +13,7 @@ import { Button, Card, Notice } from '@/components/ui';
 import { useAccount } from '@/lib/account';
 import { useEntitlement } from '@/lib/entitlement';
 import { useSaved } from '@/lib/saved';
+import { recordView } from '@/lib/recently-viewed';
 import { colors, radius, spacing, type, fonts } from '@/theme';
 
 export default function RecipeScreen() {
@@ -25,6 +26,9 @@ export default function RecipeScreen() {
   const [chosen, setServings] = useState<number | null>(null);
   const servings = chosen ?? Math.min(12, Math.max(1, household ?? recipe?.servings ?? 1));
   const { entitlement } = useEntitlement();
+  useEffect(() => {
+    if (recipe) void recordView(recipe.slug);
+  }, [recipe]);
   const stepUses = useMemo(() => (recipe ? stepIngredients(recipe.steps, recipe.ingredients) : []), [recipe]);
 
   if (!recipe) {

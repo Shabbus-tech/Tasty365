@@ -1,5 +1,13 @@
 # Changelog
 
+## Saved: search, sort, collections, recently viewed (stage 6)
+
+- **Search and sort** saved recipes: Recently saved, A–Z, Quickest, Highest protein, Lowest calories. Search covers titles, ingredients and cuisines.
+- **Collections:** make your own ("Weeknight dinners", "Tiffin ideas"), add a saved recipe to one or more from "Add to collection" under it, and rename or delete them. Deleting a collection keeps its recipes saved; unsaving a recipe takes it out of its collections. Names are unique per person (any letter case), up to 40 characters; up to 50 collections.
+- **Recently viewed:** the last recipes you opened, kept only on your device (also when signed out), with a Clear button. The privacy policy now says so.
+- **Recently cooked:** recipes you logged with "I cooked this" in the last 60 days.
+- Same on the phone app. **Database:** migration `20261209000000_recipe_collections` (apply it to the live project; see `docs/DATABASE.md`), with tests in `supabase/tests/recipe_collections.test.sql`.
+
 ## Grocery list: amounts, bought items, empty state (stage 5)
 
 - **Empty week:** "Your grocery list is waiting!" with a "Plan my meals" button, instead of a single line.
