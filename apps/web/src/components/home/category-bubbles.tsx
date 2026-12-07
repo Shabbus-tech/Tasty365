@@ -19,7 +19,7 @@ export function CategoryBubbles() {
               tabIndex={copy ? -1 : undefined}
               className="group flex w-[76px] flex-col items-center gap-2 text-center md:w-20"
             >
-              <span className="relative block h-[72px] w-[72px] overflow-hidden rounded-full bg-surface-muted ring-1 ring-border transition group-hover:ring-2 group-hover:ring-text md:h-20 md:w-20">
+              <span className="press-3d relative block h-[72px] w-[72px] overflow-hidden rounded-full bg-surface-muted shadow-sm ring-1 ring-border group-hover:-translate-y-1 group-hover:shadow-md group-hover:ring-2 group-hover:ring-text md:h-20 md:w-20">
                 {photo && <Image src={photo.path} alt="" fill sizes="80px" className="object-cover" />}
               </span>
               <span className="text-[13px] font-medium text-text">{c.label}</span>
@@ -30,7 +30,7 @@ export function CategoryBubbles() {
     </ul>
   );
   return (
-    <nav aria-label="Browse categories" className="marquee no-scrollbar -mx-4 px-4 pb-1 pt-1 md:mx-0 md:px-0">
+    <nav aria-label="Browse categories" className="marquee no-scrollbar -mx-4 px-4 pb-3 pt-2 md:mx-0 md:px-0">
       <div className="marquee-track flex w-max">
         {list(false)}
         {list(true)}

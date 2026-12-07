@@ -34,6 +34,12 @@
   --radius-lg: var(--t-radius-lg);
   --radius-xl: var(--t-radius-xl);
   --radius-2xl: var(--t-radius-2xl);
+  --shadow-sm: var(--t-shadow-sm);
+  --shadow-md: var(--t-shadow-md);
+  --shadow-lg: var(--t-shadow-lg);
+  --shadow-xl: var(--t-shadow-xl);
+  --shadow-pressed: var(--t-shadow-pressed);
+  --shadow-well: var(--t-shadow-well);
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
   --font-display: var(--font-playfair), ui-serif, Georgia, "Times New Roman", serif;
 }
@@ -97,6 +103,81 @@ h1,
     animation: none;
   }
   .marquee-copy {
+    display: none;
+  }
+}
+
+/*
+ * 3D look and feel (D33). Depth tokens come from @tasty365/design.
+ * .tilt: a card that turns toward the pointer (components/tilt.tsx sets --rx/--ry/--gx/--gy),
+ * lifts with a deeper shadow and catches a soft highlight; .tilt-pop children float above it.
+ * .press-3d: a raised control that rises on hover and presses into the page when clicked.
+ */
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  position: relative;
+  transform: perspective(var(--t-depth-perspective)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  box-shadow: var(--t-shadow-md);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), color-mix(in srgb, var(--t-color-surface) 34%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tilt[data-active],
+.group:hover .tilt,
+.group:focus-visible .tilt {
+  transform: perspective(var(--t-depth-perspective)) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--t-depth-lift));
+  box-shadow: var(--t-shadow-lg);
+}
+.tilt[data-active] {
+  transition-duration: 0.15s, 0.4s;
+}
+.tilt[data-active]::after {
+  opacity: 1;
+}
+.tilt[data-pressed] {
+  transform: perspective(var(--t-depth-perspective)) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--t-depth-press));
+  box-shadow: var(--t-shadow-sm);
+}
+.tilt-pop {
+  transform: translateZ(var(--t-depth-pop));
+}
+
+.press-3d {
+  transition-property: transform, box-shadow, background-color, color;
+  transition-duration: 0.18s;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.press-3d:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.press-3d:active:not(:disabled) {
+  transform: translateY(1px) scale(var(--t-depth-press));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .tilt[data-active],
+  .tilt[data-pressed],
+  .group:hover .tilt,
+  .group:focus-visible .tilt,
+  .tilt-pop,
+  .press-3d:hover:not(:disabled),
+  .press-3d:active:not(:disabled) {
+    transform: none;
+  }
+  .tilt::after {
     display: none;
   }
 }

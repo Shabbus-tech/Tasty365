@@ -52,7 +52,7 @@ export function PlannerClient() {
         <h1 className="text-4xl text-text md:text-5xl">Meal Planner</h1>
         <div className="space-y-3 rounded-3xl bg-surface-muted p-6 md:p-7">
           <p className="text-text-muted">Sign in to plan your week, get an automatic grocery list and share the menu with your cook.</p>
-          <Link href="/login?next=/planner" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary">
+          <Link href="/login?next=/planner" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary press-3d shadow-sm hover:shadow-md active:shadow-pressed">
             Sign in
           </Link>
         </div>
@@ -127,7 +127,7 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
           <Button variant="secondary" disabled={busy || entitlementLoading || fill.length === 0} onClick={fillWeek}>
             <Sparkles size={18} aria-hidden /> Fill empty slots
           </Button>
-          <Link href={`/grocery${week.query}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border hover:bg-surface-muted">
+          <Link href={`/grocery${week.query}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border hover:bg-surface-muted press-3d shadow-sm hover:shadow-md active:shadow-pressed">
             <ShoppingBasket size={18} aria-hidden /> Grocery list
           </Link>
         </div>

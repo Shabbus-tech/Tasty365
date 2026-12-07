@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { shadows } from '@tasty365/design';
 import { colors, fontSize, radius, spacing, type, fonts } from '@/theme';
+import { Press3D } from './press3d';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'dangerOutline';
 
@@ -19,14 +21,17 @@ export function Button({
 }) {
   const v = VARIANTS[variant];
   return (
-    <Pressable
+    <Press3D
       accessibilityRole="button"
       accessibilityState={{ disabled: disabled || busy, busy }}
       disabled={disabled || busy}
       onPress={onPress}
-      style={({ pressed }) => [styles.button, v.box, (disabled || busy) && styles.disabled, pressed && styles.pressed]}>
+      tilt={0}
+      elevation={variant === 'ghost' ? null : 'sm'}
+      pressedElevation={variant === 'ghost' ? null : 'pressed'}
+      style={[styles.button, v.box, (disabled || busy) && styles.disabled]}>
       {busy ? <ActivityIndicator color={v.text.color} /> : <Text style={[styles.buttonText, v.text]}>{title}</Text>}
-    </Pressable>
+    </Press3D>
   );
 }
 
@@ -52,14 +57,17 @@ export function Choice({
   multi?: boolean;
 }) {
   return (
-    <Pressable
+    <Press3D
       accessibilityRole={multi ? 'checkbox' : 'radio'}
       accessibilityState={{ checked: selected }}
       onPress={onPress}
+      tilt={2}
+      elevation={selected ? 'pressed' : 'sm'}
+      pressedElevation="pressed"
       style={[styles.choice, selected && styles.choiceSelected]}>
       <Text style={type.label}>{label}</Text>
       {hint ? <Text style={styles.hint}>{hint}</Text> : null}
-    </Pressable>
+    </Press3D>
   );
 }
 
@@ -70,7 +78,7 @@ export function Field({ label, help, ...input }: TextInputProps & { label: strin
       <TextInput
         accessibilityLabel={label}
         placeholderTextColor={colors.textSubtle}
-        style={styles.input}
+        style={[styles.input, { boxShadow: shadows.well }]}
         {...input}
       />
       {help ? <Text style={type.small}>{help}</Text> : null}
@@ -112,7 +120,6 @@ const styles = StyleSheet.create({
   },
   buttonText: { fontSize: fontSize.md, fontFamily: fonts.semibold },
   disabled: { opacity: 0.5 },
-  pressed: { opacity: 0.85 },
   choice: {
     backgroundColor: colors.surfaceMuted,
     borderRadius: radius.xl,
@@ -133,5 +140,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceMuted,
   },
   notice: { fontFamily: fonts.regular, borderRadius: radius.xl, padding: spacing.lg, overflow: 'hidden', fontSize: fontSize.sm, lineHeight: 20 },
-  card: { backgroundColor: colors.surfaceMuted, borderRadius: radius['2xl'], padding: spacing.xl, gap: spacing.md },
+  card: { backgroundColor: colors.surface, borderRadius: radius['2xl'], padding: spacing.xl, gap: spacing.md, boxShadow: shadows.md },
 });

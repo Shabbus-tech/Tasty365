@@ -7,6 +7,8 @@ import { CategoryBubbles } from "@/components/home/category-bubbles";
 import { ComingUp } from "@/components/home/coming-up";
 import { HomeRows } from "@/components/home/home-rows";
 import { TodayPlate } from "@/components/home/today-plate";
+import { Tilt } from "@/components/tilt";
+import { RAISED } from "@/components/ui";
 
 const SHORTCUTS = [
   { label: "Under 15 min", icon: Clock, href: "/discover?time=15" },
@@ -32,7 +34,7 @@ export default function HomePage() {
             name="q"
             type="search"
             placeholder="Search dal, paneer, smoothies, chicken…"
-            className="h-14 w-full rounded-full bg-surface-muted pl-13 pr-5 text-base outline-none ring-1 ring-transparent transition focus:bg-surface focus:ring-text"
+            className="h-14 w-full rounded-full bg-surface-muted pl-13 pr-5 text-base shadow-well outline-none ring-1 ring-transparent transition focus:bg-surface focus:shadow-md focus:ring-text"
           />
         </form>
         <CategoryBubbles />
@@ -49,17 +51,21 @@ export default function HomePage() {
       <HomeRows part="top" />
 
       <section aria-labelledby="planner-feature">
-        <Link href="/planner" className="group relative block overflow-hidden rounded-3xl">
-          <Image src="/recipe-photos/vegetable-khichdi.jpg" alt="" fill sizes="(min-width: 1200px) 1136px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
-          <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-          <span className="relative flex min-h-72 flex-col justify-end gap-3 p-6 text-on-primary md:min-h-96 md:max-w-lg md:p-12">
+        <Link href="/planner" className="group block">
+          <Tilt className="rounded-3xl" max={2.5}>
+          <span aria-hidden className="absolute inset-0 overflow-hidden rounded-3xl">
+            <Image src="/recipe-photos/vegetable-khichdi.jpg" alt="" fill sizes="(min-width: 1200px) 1136px, 100vw" className="object-cover" />
+            <span className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+          </span>
+          <span className="tilt-pop relative flex min-h-72 flex-col justify-end gap-3 p-6 text-on-primary md:min-h-96 md:max-w-lg md:p-12">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] opacity-90">Meal planner</span>
             <span id="planner-feature" className="font-display text-3xl leading-tight md:text-5xl">Plan your week in minutes</span>
             <span className="opacity-90">Drag recipes into your week and get a grocery list to share on WhatsApp.</span>
-            <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-surface px-5 py-2.5 text-sm font-semibold text-text">
+            <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-surface px-5 py-2.5 text-sm font-semibold text-text shadow-lg">
               Open planner <ArrowRight size={16} aria-hidden />
             </span>
           </span>
+          </Tilt>
         </Link>
       </section>
 
@@ -75,7 +81,7 @@ export default function HomePage() {
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {SHORTCUTS.map(({ label, icon: Icon, href }) => (
             <li key={label}>
-              <Link href={href} className="flex h-full items-center gap-3 rounded-2xl bg-surface-muted p-4 transition-colors hover:bg-secondary-soft">
+              <Link href={href} className={`flex h-full items-center gap-3 rounded-2xl bg-surface p-4 ring-1 ring-border hover:bg-surface-muted ${RAISED}`}>
                 <Icon size={20} className="shrink-0 text-text" aria-hidden />
                 <span className="text-sm font-semibold">{label}</span>
               </Link>

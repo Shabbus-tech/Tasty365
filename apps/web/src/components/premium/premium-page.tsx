@@ -116,7 +116,7 @@ export function PremiumPage() {
             ) : !signedIn ? (
               <Link
                 href="/login?next=/premium"
-                className="flex min-h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary hover:bg-primary-pressed"
+                className="flex min-h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary hover:bg-primary-pressed press-3d shadow-sm hover:shadow-md active:shadow-pressed"
               >
                 Sign in to join the Premium waitlist
               </Link>

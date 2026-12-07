@@ -17,7 +17,7 @@ export function RecipeRow({ id, title, subtitle, href, recipes }: { id: string; 
           See all <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
-      <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0">
+      <ul className="no-scrollbar -mx-4 -mb-6 -mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-7 pt-3 md:-mx-3 md:px-3">
         {recipes.map((r) => (
           <li key={r.slug} className="w-[44vw] shrink-0 snap-start sm:w-56 lg:w-[264px]">
             <RecipeCard recipe={r} />

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3D look and feel
+
+- **Depth everywhere** (web and phone app): soft layered shadows lift cards, photos and buttons off the page.
+- **Tilting photo cards:** recipe cards, Today's plate, the recipe photo, Explore tiles and the planner banner turn toward the mouse with a soft highlight, and the tag on each photo floats above it. On phones they lean toward your finger when pressed.
+- **Raised buttons:** buttons, chips, choices and shortcut tiles rise on hover and press into the page when tapped; selected options stay pressed in. The home search box sits sunk into the page.
+- **Reduce Motion** keeps the shadows and switches all tilting and pressing movement off.
+- Shared depth tokens and the tested `tiltFor()` maths live in `@tasty365/design` (decision D33).
+
 ## All recipe steps rewritten in the clear-step style
 
 - **The 112 older recipes** now have clear steps too: every step names each ingredient that goes in, with the heat, the time and how to tell it's done. Ingredients and quantities are unchanged, so nutrition is the same.

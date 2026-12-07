@@ -1,5 +1,7 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { shadows } from '@tasty365/design';
+import { Press3D } from '@/components/press3d';
 import { DIET_LABELS, HEALTH_TAG_RULES, balanceScore, indiaHour, plateOrder, type PickSlot, type Recipe } from '@tasty365/core';
 import { RecipeCard } from '@/components/recipe/recipe-card';
 import { RecipePhoto } from '@/components/recipe/recipe-photo';
@@ -33,10 +35,11 @@ export function TodayPlate() {
 
   return (
     <View style={{ gap: spacing.lg }}>
+      <View style={styles.heroShadow}>
       <View style={styles.hero}>
-        <Pressable onPress={() => router.push(`/recipe/${r.slug}`)} accessibilityRole="link" accessibilityLabel={r.title}>
+        <Press3D onPress={() => router.push(`/recipe/${r.slug}`)} accessibilityRole="link" accessibilityLabel={r.title} tilt={5} elevation={null} pressedElevation={null}>
           <RecipePhoto recipe={r} emojiSize={64} style={styles.photo} />
-        </Pressable>
+        </Press3D>
         <View style={styles.body}>
           <Text style={type.eyebrow}>{LABELS[hero!.slot]}</Text>
           <View style={styles.titleRow}>
@@ -87,6 +90,7 @@ export function TodayPlate() {
           ) : null}
         </View>
       </View>
+      </View>
       {alternatives.length ? (
         <>
           <Text style={type.label}>Or try</Text>
@@ -100,7 +104,8 @@ export function TodayPlate() {
 }
 
 const styles = StyleSheet.create({
-  hero: { borderRadius: radius['2xl'], overflow: 'hidden', backgroundColor: colors.surfaceMuted },
+  heroShadow: { borderRadius: radius['2xl'], backgroundColor: colors.surface, boxShadow: shadows.lg },
+  hero: { borderRadius: radius['2xl'], overflow: 'hidden', backgroundColor: colors.surface },
   photo: { width: '100%', aspectRatio: 4 / 3 },
   body: { padding: spacing.xl, gap: spacing.sm },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

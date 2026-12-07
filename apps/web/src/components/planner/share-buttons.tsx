@@ -13,7 +13,7 @@ export function ShareButtons({ text, label }: { text: string; label: string }) {
         href={whatsappShareUrl(text)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-pressed"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-pressed press-3d shadow-sm hover:shadow-md active:shadow-pressed"
       >
         <MessageCircle size={18} aria-hidden /> {label}
       </a>
@@ -28,7 +28,7 @@ export function ShareButtons({ text, label }: { text: string; label: string }) {
             /* clipboard unavailable */
           }
         }}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 text-sm font-semibold text-primary ring-1 ring-border hover:bg-surface-muted press-3d shadow-sm hover:shadow-md active:shadow-pressed"
       >
         <Copy size={18} aria-hidden /> {copied ? "Copied" : "Copy"}
       </button>

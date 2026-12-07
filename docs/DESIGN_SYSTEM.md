@@ -32,13 +32,23 @@ Automated tests check WCAG AA contrast (4.5:1) for the core text/background pair
 - Radius: sm 8 · md 12 · lg 16 (cards) · xl 24 · pill
 - Font sizes: 12 · 14 · 16 · 18 · 22 · 28 · 34. System fonts for now (fast, native feel); a brand typeface can be added later.
 
+## Depth (3D look and feel, D33)
+
+Tokens in `packages/design/src/depth.ts`, shared by web (CSS variables `--t-shadow-*`, `--t-depth-*`) and mobile (React Native `boxShadow` takes the same strings).
+
+- **Shadows** are layered (a contact shadow plus a soft ambient one) and tinted with the warm ink, never pure black: `sm` resting buttons and chips · `md` resting cards and photos · `lg` lifted cards and hero photos · `xl` dialogs · `pressed` a control pushed into the page · `well` an input sunk into the page.
+- **Tilt:** photo cards turn toward the pointer (web, `components/tilt.tsx`) or lean toward the finger while pressed (both apps; mobile `components/press3d.tsx`), up to 7°, lift and catch a soft highlight. Tags on a photo float above it (`tilt-pop`). Big surfaces use a smaller tilt (hero 4–5°, planner banner 2.5°). The maths is `tiltFor()` (tested).
+- **Raised controls:** primary and outline buttons, chips, choices and shortcut tiles rest on `sm`, rise on hover and press in (scale 0.97, `pressed` shadow) when clicked. Selected choices and chips stay pressed in. Web: the `RAISED` class string in `components/ui.tsx`.
+- **Reduce Motion:** shadows stay; tilt, lift and press movement are switched off on both platforms.
+- No 3D libraries or WebGL: everything is CSS transforms (web) and Reanimated (mobile), so pages stay light.
+
 ## Exceptions
 
 - The Google "G" mark on the sign-in button uses Google's own colours, as their branding guidelines require; it is the only hard-coded colour in the apps.
 
 ## Patterns
 
-- Mobile-first; spacious layouts; rounded cards with subtle borders; minimal clutter.
+- Mobile-first; spacious layouts; rounded cards on soft depth shadows; minimal clutter.
 - **Veg mark:** green square outline with green dot; **non-veg:** red. Always with an accessible label.
 - **Coming soon:** dashed card naming the delivery phase — never fake content.
 - Nutrition values: always with units and serving size; estimates labelled.

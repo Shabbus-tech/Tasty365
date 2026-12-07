@@ -11,6 +11,8 @@ import { BalanceCard } from "@/components/recipe/balance-card";
 import { NutritionPanel } from "@/components/recipe/nutrition-panel";
 import { PersonalNotice } from "@/components/recipe/personal-notice";
 import { RecipeArt } from "@/components/recipe/recipe-art";
+import { Tilt } from "@/components/tilt";
+import { RAISED } from "@/components/ui";
 import { RecipeActions } from "@/components/recipe/recipe-actions";
 import { SaveButton } from "@/components/recipe/save-button";
 import { VegMark } from "@/components/recipe/veg-mark";
@@ -108,7 +110,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
           )}
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href={`/recipes/${recipe.slug}/cook`} className="inline-flex min-h-12 items-center rounded-full bg-primary px-7 text-sm font-semibold text-on-primary hover:bg-primary-pressed">
+          <Link href={`/recipes/${recipe.slug}/cook`} className={`inline-flex min-h-12 items-center rounded-full bg-primary px-7 text-sm font-semibold text-on-primary hover:bg-primary-pressed ${RAISED}`}>
             Cook step by step
           </Link>
           <SaveButton slug={recipe.slug} />
@@ -117,7 +119,9 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
       </header>
 
       <figure className="order-first space-y-2 lg:order-last">
-        <RecipeArt slug={recipe.slug} emoji={recipe.emoji} title={recipe.title} priority sizes="(min-width: 1024px) 544px, 100vw" className="-mx-4 aspect-[4/3] sm:mx-0 sm:rounded-3xl" />
+        <Tilt className="-mx-4 sm:mx-0 sm:rounded-3xl" max={4}>
+          <RecipeArt slug={recipe.slug} emoji={recipe.emoji} title={recipe.title} priority sizes="(min-width: 1024px) 544px, 100vw" className="aspect-[4/3] sm:rounded-3xl" />
+        </Tilt>
         {photo && (
           <figcaption className="text-xs text-text-subtle">
             {photoCredit(photo)} ·{" "}
@@ -182,7 +186,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
       {/* Phones: keep the main actions in reach while scrolling, just above the tab bar. */}
       <div className="fixed inset-x-0 bottom-[calc(3.625rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 border-t border-border bg-background/95 px-4 py-2 backdrop-blur md:hidden">
         <SaveButton slug={recipe.slug} title={recipe.title} compact />
-        <Link href={`/recipes/${recipe.slug}/cook`} className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
+        <Link href={`/recipes/${recipe.slug}/cook`} className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary press-3d shadow-sm hover:shadow-md active:shadow-pressed">
           Cook step by step
         </Link>
       </div>
