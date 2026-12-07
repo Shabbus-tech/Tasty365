@@ -51,7 +51,7 @@ const DIETS = [
   ['non_veg', 'Non-veg'],
 ] as const;
 
-type Params = { q?: string; meal?: string; type?: string; time?: string; tag?: string; diet?: string; meat?: string; col?: string; jain?: string };
+type Params = { q?: string; meal?: string; type?: string; time?: string; tag?: string; diet?: string; meat?: string; col?: string };
 
 const oneOf = <T extends string>(list: readonly T[], v: string | undefined): T | undefined => (list as readonly string[]).includes(v ?? '') ? (v as T) : undefined;
 
@@ -70,7 +70,6 @@ export default function DiscoverScreen() {
   const nutritionFilters = hasFeature('nutrition_filters', entitlement);
 
   const veg = oneOf(['veg', 'vegan', 'non_veg'] as const, params.diet);
-  const jain = params.jain === '1';
   const meal = oneOf<MealType>(MEAL_TYPES, params.meal);
   const dishType = oneOf<DishType>(DISH_TYPES, params.type);
   const minutes = Number(params.time);
@@ -88,10 +87,10 @@ export default function DiscoverScreen() {
     () =>
       discoverRecipes(
         RECIPES,
-        { query, veg, jainOnly: jain || undefined, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType, protein, collection },
+        { query, veg, mealType: meal, maxMinutes: time, healthTag: nutritionFilters ? tag : undefined, dishType, protein, collection },
         user,
       ),
-    [query, veg, jain, meal, time, tag, state, nutritionFilters, dishType, protein, collection], // eslint-disable-line react-hooks/exhaustive-deps
+    [query, veg, meal, time, tag, state, nutritionFilters, dishType, protein, collection], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const header = (
@@ -115,11 +114,10 @@ export default function DiscoverScreen() {
           style={[styles.filters, open && styles.filtersOpen]}>
           <Text style={[styles.filtersText, open && { color: colors.onPrimary }]}>Filters{panelCount ? ` · ${panelCount}` : ''}</Text>
         </Pressable>
-        <Chip label="All" active={!veg && !jain} onPress={() => set({ diet: undefined, meat: undefined, jain: undefined })} />
+        <Chip label="All" active={!veg} onPress={() => set({ diet: undefined, meat: undefined })} />
         {DIETS.map(([v, label]) => (
           <Chip key={v} label={label} active={veg === v} onPress={() => set({ diet: veg === v ? undefined : v, meat: undefined })} />
         ))}
-        <Chip label="Jain" active={jain} onPress={() => set({ jain: jain ? undefined : '1' })} />
         <View style={styles.divider} />
         {COLLECTIONS.map(([t, label]) => (
           <Chip key={t} label={label} active={dishType === t} onPress={() => toggle('type', t, dishType)} />

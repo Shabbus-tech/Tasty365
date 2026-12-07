@@ -18,7 +18,6 @@ import type {
 
 export const USER_DIET_LABELS: Record<UserDiet, { label: string; hint: string }> = {
   vegan: { label: 'Vegan', hint: 'No animal-derived ingredients, including dairy and eggs.' },
-  jain: { label: 'Jain', hint: 'Vegetarian meals without onion, garlic or root vegetables.' },
   vegetarian: { label: 'Vegetarian', hint: 'No meat, fish or eggs.' },
   eggetarian: { label: 'Eggetarian', hint: 'Vegetarian meals that include eggs.' },
   pescatarian: { label: 'Pescatarian', hint: 'Vegetarian meals plus fish and seafood.' },

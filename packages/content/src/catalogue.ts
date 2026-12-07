@@ -12,7 +12,6 @@ interface CatalogueEntry {
   protein?: NonVegProtein;
   aisle: Aisle;
   allergens: Allergen[];
-  jainExcluded: boolean;
   approximate?: boolean;
   /** USDA portion label (e.g. 'medium (2-1/2" dia)') or grams. */
   piece?: string | number;
@@ -55,7 +54,6 @@ function toInfo(e: CatalogueEntry): IngredientInfo {
     protein: e.protein,
     aisle: e.aisle,
     allergens: e.allergens,
-    jainExcluded: e.jainExcluded,
     approximate: e.approximate,
     note: e.note,
   };

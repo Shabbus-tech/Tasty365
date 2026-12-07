@@ -124,9 +124,7 @@ export function scoreRecipe(recipe: Recipe, ctx: RecommendationContext, dateKey:
   // Several diets chosen (e.g. non-vegetarian + vegetarian): favour recipes that fit the stricter
   // choices too, so picks include a real mix instead of only the widest diet.
   const primary = primaryDiet(p.diets);
-  const extra = p.diets.find(
-    (d) => d !== primary && allowedRecipeDiets(d).includes(recipe.diet) && (d !== 'jain' || recipe.jainFriendly),
-  );
+  const extra = p.diets.find((d) => d !== primary && allowedRecipeDiets(d).includes(recipe.diet));
   if (extra) add(1.5, `Fits your ${USER_DIET_LABELS[extra].label.toLowerCase()} choice`);
 
   for (const g of p.goals) {

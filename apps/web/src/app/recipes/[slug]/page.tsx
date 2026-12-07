@@ -85,7 +85,6 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
         <p className="max-w-3xl text-lg leading-relaxed text-text-muted">{recipe.description}</p>
         <ul className="flex flex-wrap gap-2 text-sm" aria-label="Tags">
           <li className="rounded-full bg-surface-muted px-3.5 py-1.5">{DIET_LABELS[recipe.diet]}</li>
-          {recipe.jainFriendly && <li className="rounded-full bg-surface-muted px-3.5 py-1.5">Jain-friendly</li>}
           {recipe.healthTags.map((t) => (
             <li key={t} className="rounded-full bg-surface-muted px-3.5 py-1.5" title={HEALTH_TAG_RULES[t].rule}>
               {HEALTH_TAG_RULES[t].label}

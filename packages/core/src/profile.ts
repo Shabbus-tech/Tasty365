@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { jainRequired, normaliseDiets, primaryDiet, type UserConstraints } from './diet';
+import { normaliseDiets, primaryDiet, type UserConstraints } from './diet';
 import {
   ALLERGENS,
   BUDGET_BANDS,
@@ -150,6 +150,8 @@ export const needsOnboarding = (row: Pick<ProfileRow, 'onboarding_completed_at'>
  * Reads a stored row into a Profile. Unknown values (e.g. a vocabulary item removed
  * later) fall back to defaults rather than crashing the app.
  */
+const fromRemovedDiet = (d: string) => (d === 'jain' ? 'vegetarian' : d);
+
 export function profileFromRow(row: ProfileRow): Profile {
   const pick = <T extends string>(values: readonly T[], v: string | null, fallback: T): T =>
     v && (values as readonly string[]).includes(v) ? (v as T) : fallback;
@@ -159,7 +161,10 @@ export function profileFromRow(row: ProfileRow): Profile {
     vs.filter((v): v is T => (values as readonly string[]).includes(v));
   return {
     displayName: row.display_name,
-    diets: row.diets?.length ? normaliseDiets(keep(USER_DIETS, row.diets)) : [pick(USER_DIETS, row.diet, 'no_preference')],
+    // "jain" was removed in Dec 2026 (D34); a row saved before the migration reads as vegetarian.
+    diets: row.diets?.length
+      ? normaliseDiets(keep(USER_DIETS, row.diets.map(fromRemovedDiet)))
+      : [pick(USER_DIETS, row.diet && fromRemovedDiet(row.diet), 'no_preference')],
     cuisines: keep(CUISINES, row.cuisines),
     avoidCuisines: keep(CUISINES, row.avoid_cuisines ?? []),
     goals: keep(GOALS, row.goals),
@@ -239,7 +244,6 @@ export function toUserConstraints(p: Profile, dislikedIngredientIds: readonly st
   return {
     diet: primaryDiet(p.diets),
     diets: p.diets,
-    jain: jainRequired(p.diets),
     allergies: p.allergies,
     dislikedIngredientIds,
     hasCustomAllergies: p.customAllergies.length > 0,

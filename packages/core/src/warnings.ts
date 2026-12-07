@@ -35,7 +35,6 @@ export function personalWarnings(recipe: Recipe, profile: Profile): PersonalWarn
   const result = checkSuitability(recipe, user);
   if (!result.ok) {
     if (result.reason === 'diet') warnings.push(`This recipe doesn’t match your diet (${dietsLabel(profile.diets)}).`);
-    if (result.reason === 'jain') warnings.push('Not Jain-friendly: contains onion, garlic, root vegetables or sprouts.');
     if (result.reason === 'allergen') {
       const hits = recipe.allergens.filter((a) => user.allergies.includes(a)).map((a) => ALLERGEN_LABELS[a]);
       warnings.push(`Contains ${list(hits)} — you told us you’re allergic.`);

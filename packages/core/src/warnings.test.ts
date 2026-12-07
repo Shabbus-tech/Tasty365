@@ -4,7 +4,7 @@ import type { Recipe } from './recipe';
 import { ALLERGY_DISCLAIMER, personalWarnings } from './warnings';
 
 const recipe = {
-  slug: 'upma', diet: 'vegan', jainFriendly: false, allergens: ['gluten'], allergensReviewed: true,
+  slug: 'upma', diet: 'vegan', allergens: ['gluten'], allergensReviewed: true,
   ingredients: [{ ingredient: 'mustard_seeds', name: 'Mustard seeds (rai)', hindi: 'राई' }, { ingredient: 'karela', name: 'Karela (bitter gourd)' }],
   ingredientIds: ['mustard_seeds', 'karela'],
   difficulty: 'easy', equipment: { uses: ['stove'], essential: ['stove'] }, chilliIngredients: [],
@@ -27,7 +27,6 @@ describe('personalWarnings', () => {
   it('warns on unreviewed allergens and diet mismatch', () => {
     expect(personalWarnings({ ...recipe, allergensReviewed: false }, p({ customAllergies: ['celery'], allergyDataConsent: true })).warnings[0]).toMatch(/haven’t been checked by our team/);
     expect(personalWarnings({ ...recipe, diet: 'non_vegetarian' } as Recipe, p({ diets: ['vegetarian'] })).warnings[0]).toMatch(/Vegetarian/);
-    expect(personalWarnings(recipe, p({ diets: ['jain'] })).warnings[0]).toMatch(/Jain/);
   });
   it('notes disliked ingredients', () => {
     expect(personalWarnings(recipe, p({ dislikedIngredients: ['karela'] })).notes).toEqual(['Includes karela, which you said you don’t enjoy — skip or swap it if you like.']);

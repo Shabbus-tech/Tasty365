@@ -45,7 +45,6 @@ export function TodayPlate() {
           </View>
           <Text style={type.small}>
             {DIET_LABELS[r.diet]}
-            {r.jainFriendly ? ' · Jain-friendly' : ''}
             {tag ? ` · ${HEALTH_TAG_RULES[tag].label}` : ''}
           </Text>
           <Text style={type.small}>{r.totalMinutes} min · Serves {r.servings} · {DIFFICULTY[r.difficulty]}</Text>

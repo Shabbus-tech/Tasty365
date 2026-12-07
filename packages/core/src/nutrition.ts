@@ -96,7 +96,6 @@ export interface IngredientInfo {
   protein?: NonVegProtein;
   aisle: Aisle;
   allergens: Allergen[];
-  jainExcluded: boolean;
   /** Composition taken from the closest available food (e.g. paneer ← queso fresco). */
   approximate?: boolean;
   note?: string;

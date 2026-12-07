@@ -4,10 +4,9 @@
 export const RECIPE_DIETS = ['vegan', 'vegetarian', 'egg', 'pescatarian', 'non_vegetarian'] as const;
 export type RecipeDiet = (typeof RECIPE_DIETS)[number];
 
-/** What a user eats. Jain is vegetarian plus no onion, garlic or root vegetables. */
+/** What a user eats. */
 export const USER_DIETS = [
   'vegan',
-  'jain',
   'vegetarian',
   'eggetarian',
   'pescatarian',

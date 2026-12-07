@@ -70,7 +70,6 @@ export interface Recipe extends Omit<z.output<typeof recipeSourceSchema>, 'ingre
   ingredients: (IngredientLine & { name: string; hindi?: string; pieceName?: string; aliases?: string[]; aisle: Aisle; grams: number | null })[];
   totalMinutes: number;
   diet: RecipeDiet;
-  jainFriendly: boolean;
   allergens: Allergen[];
   allergensReviewed: boolean;
   healthTags: HealthTag[];
@@ -162,7 +161,6 @@ export function compileRecipe(source: RecipeSource, catalogue: ReadonlyMap<strin
     ingredients: r.ingredients.map((l, i) => ({ ...l, name: infos[i]!.name, hindi: infos[i]!.hindi, pieceName: infos[i]!.pieceName, aliases: infos[i]!.aliases, aisle: infos[i]!.aisle, grams: safeGrams(l, infos[i]!) })),
     totalMinutes: r.prepMinutes + r.cookMinutes,
     diet,
-    jainFriendly: (diet === 'vegan' || diet === 'vegetarian') && !infos.some((i) => i.jainExcluded),
     allergens,
     allergensReviewed: r.review.allergensReviewed,
     healthTags: deriveHealthTags(nutrition.perServing, nutrition.incomplete),

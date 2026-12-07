@@ -13,7 +13,7 @@ const per = (o: Partial<Record<keyof Nutrients, number | null>>) => ({
   kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0, sugar: 0, sodiumMg: 0, satFat: 0, ...o,
 });
 const ing = (id: string, o: Partial<IngredientInfo> = {}): IngredientInfo => ({
-  id, name: id, per100g: per({}), source: { dataset: 'TEST', fdcId: 1, description: id }, gramsPer: {}, animal: 'none', aisle: 'vegetables', allergens: [], jainExcluded: false, ...o,
+  id, name: id, per100g: per({}), source: { dataset: 'TEST', fdcId: 1, description: id }, gramsPer: {}, animal: 'none', aisle: 'vegetables', allergens: [], ...o,
 });
 
 const catalogue = new Map<string, IngredientInfo>([
@@ -21,7 +21,7 @@ const catalogue = new Map<string, IngredientInfo>([
   ['dal', ing('dal', { per100g: per({ kcal: 350, protein: 24, carbs: 60, fat: 1, fibre: 10, sugar: null, sodiumMg: 10, satFat: 0.2 }), gramsPer: { cup: 200 } })],
   ['oil', ing('oil', { per100g: per({ kcal: 900, fat: 100, satFat: 10 }), gramsPer: { tbsp: 13.6, cup: 218 } })],
   ['salt', ing('salt', { per100g: per({ sodiumMg: 38758 }), gramsPer: { tsp: 6 } })],
-  ['onion', ing('onion', { per100g: per({ kcal: 40, carbs: 9, fibre: 1.7, sugar: 4.2, sodiumMg: 4 }), gramsPer: { piece: 110 }, jainExcluded: true })],
+  ['onion', ing('onion', { per100g: per({ kcal: 40, carbs: 9, fibre: 1.7, sugar: 4.2, sodiumMg: 4 }), gramsPer: { piece: 110 } })],
   ['water', ing('water', { per100g: null, source: null })],
   ['ghee', ing('ghee', { animal: 'dairy', allergens: ['dairy'], per100g: per({ kcal: 876, fat: 99.5, satFat: 62 }), gramsPer: { tsp: 4.7 } })],
   ['egg', ing('egg', { animal: 'egg', allergens: ['eggs'], per100g: per({ kcal: 143, protein: 12.6, fat: 9.5, fibre: null, satFat: 3.1, sodiumMg: 142 }), gramsPer: { piece: 44 } })],
@@ -131,12 +131,7 @@ describe('compileRecipe', () => {
     const r = compileRecipe(src, catalogue);
     expect(r.diet).toBe('vegetarian');
     expect(r.allergens).toEqual(['dairy']);
-    expect(r.jainFriendly).toBe(true);
     expect(r.totalMinutes).toBe(25);
-  });
-  it('marks recipes with Jain-excluded ingredients as not Jain-friendly', () => {
-    const r = compileRecipe({ ...src, ingredients: [...src.ingredients, { ingredient: 'onion', quantity: 1, unit: 'piece' }] }, catalogue);
-    expect(r.jainFriendly).toBe(false);
   });
   it('rejects invalid recipes', () => {
     expect(() => compileRecipe({ ...src, slug: 'Bad Slug' }, catalogue)).toThrow();

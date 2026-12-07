@@ -18,7 +18,7 @@ import { MENU_LANGUAGES, MENU_LANGUAGE_CODES } from './menu-languages';
 import { MEAL_TYPES } from './vocabulary';
 
 const info = (id: string, o: Partial<IngredientInfo> = {}): IngredientInfo => ({
-  id, name: id[0]!.toUpperCase() + id.slice(1), per100g: null, source: null, gramsPer: {}, animal: 'none', aisle: 'vegetables', allergens: [], jainExcluded: false, ...o,
+  id, name: id[0]!.toUpperCase() + id.slice(1), per100g: null, source: null, gramsPer: {}, animal: 'none', aisle: 'vegetables', allergens: [], ...o,
 });
 const catalogue = new Map<string, IngredientInfo>([
   ['onion', info('onion', { gramsPer: { piece: 110 }, pieceName: 'medium', hindi: 'प्याज' })],
@@ -29,7 +29,7 @@ const catalogue = new Map<string, IngredientInfo>([
   ['jeera', info('jeera', { aisle: 'spices_pantry', gramsPer: { tsp: 2.1, tbsp: 6 } })],
 ]);
 const recipe = (slug: string, ingredients: Recipe['ingredients'], o: Partial<Recipe> = {}) =>
-  ({ slug, title: slug.toUpperCase(), servings: 2, ingredients, mealTypes: ['lunch'], diet: 'vegetarian', allergensReviewed: true, allergens: [], ingredientIds: [], jainFriendly: false, ...o }) as unknown as Recipe;
+  ({ slug, title: slug.toUpperCase(), servings: 2, ingredients, mealTypes: ['lunch'], diet: 'vegetarian', allergensReviewed: true, allergens: [], ingredientIds: [], ...o }) as unknown as Recipe;
 const R = new Map<string, Recipe>([
   ['a', recipe('a', [
     { ingredient: 'onion', quantity: 1, unit: 'piece', name: 'Onion' },

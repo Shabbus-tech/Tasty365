@@ -92,7 +92,6 @@ export function TodayPlate() {
           </h3>
           <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-text-muted" aria-label="Tags">
             <li>{DIET_LABELS[r.diet]}</li>
-            {r.jainFriendly && <li>· Jain-friendly</li>}
             {tag && <li>· {HEALTH_TAG_RULES[tag].label}</li>}
           </ul>
           <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-text">

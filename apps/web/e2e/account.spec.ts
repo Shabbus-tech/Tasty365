@@ -21,7 +21,7 @@ test("sign in, onboard, view profile and delete account", async ({ page }) => {
   await page.getByLabel("One-time code").fill("123456");
   await page.getByRole("button", { name: "Sign in with code" }).click();
   await expect(page.getByRole("heading", { name: "How do you eat?" })).toBeVisible();
-  await page.getByRole("checkbox", { name: /Jain/ }).click();
+  await page.getByRole("checkbox", { name: /^Vegetarian/ }).click();
   await page.getByRole("button", { name: "Continue" }).click();
 
   await page.getByRole("checkbox", { name: /Peanuts/ }).click();
@@ -37,7 +37,7 @@ test("sign in, onboard, view profile and delete account", async ({ page }) => {
   await page.getByRole("button", { name: "Finish" }).click();
   await expect(page).toHaveURL("/");
 
-  expect(sb.patch).toMatchObject({ diet: "jain", diets: ["jain"], allergies: ["peanuts"], cuisines: ["gujarati"], household_size: 3 });
+  expect(sb.patch).toMatchObject({ diet: "vegetarian", diets: ["vegetarian"], allergies: ["peanuts"], cuisines: ["gujarati"], household_size: 3 });
   expect(sb.patch!.allergy_data_consent_at).toBeTruthy();
   expect(sb.patch).not.toHaveProperty("id");
 

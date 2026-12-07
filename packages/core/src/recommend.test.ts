@@ -6,7 +6,7 @@ import { dayPart, indiaHour, personalPicks, planSuggestions, plateOrder, rankRec
 const r = (slug: string, o: Partial<Recipe> = {}): Recipe =>
   ({
     slug, title: slug, cuisine: 'north_indian', mealTypes: ['lunch', 'dinner'], totalMinutes: 30, diet: 'vegetarian', costBand: 'low',
-    healthTags: [], allergens: [], allergensReviewed: true, jainFriendly: false, ingredients: [], ingredientIds: [], difficulty: 'easy', lifestyle: [],
+    healthTags: [], allergens: [], allergensReviewed: true, ingredients: [], ingredientIds: [], difficulty: 'easy', lifestyle: [],
     equipment: { uses: ['stove'], essential: ['stove'] }, vegetableCount: 0, hasAddedSugar: false, chilliIngredients: [], ...o,
   }) as unknown as Recipe;
 

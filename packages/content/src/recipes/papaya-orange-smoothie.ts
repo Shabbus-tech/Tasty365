@@ -27,6 +27,6 @@ export default defineRecipe({
     {"text": "Blend on high for 45–60 seconds until completely smooth. Add a splash more water if it is too thick to pour.", "minutes": 1},
   ],
   tips: ['Chill the papaya beforehand for a refreshing summer drink.'],
-  substitutions: [{ ingredient: 'ginger', with: 'A pinch of black salt and roasted cumin', note: 'For a chatpata twist; also suitable for Jain diets.' }],
+  substitutions: [{ ingredient: 'ginger', with: 'A pinch of black salt and roasted cumin', note: 'For a chatpata twist.' }],
   review: DRAFT,
 });

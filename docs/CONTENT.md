@@ -1,7 +1,7 @@
 # Adding recipes and ingredients
 
 Recipes and ingredients are code, reviewed in pull requests. Everything that can be
-calculated — nutrition, diet type, allergens, Jain suitability, health tags — is derived
+calculated — nutrition, diet type, allergens, health tags — is derived
 automatically. Never type these by hand.
 
 ## Add a recipe
@@ -20,7 +20,7 @@ automatically. Never type these by hand.
 
 1. Find the food in USDA FoodData Central (SR Legacy) and note its FDC id.
 2. Add an entry to `packages/content/data/ingredients.json`: `animal`
-   (`none|dairy|egg|fish|shellfish|meat`), `allergens`, `jainExcluded`, and `piece` (a
+   (`none|dairy|egg|fish|shellfish|meat`), `allergens`, and `piece` (a
    USDA portion label or grams) if it is counted in pieces. Add `overrides` with a `note`
    when kitchen measures differ from USDA's.
 3. Regenerate the data:

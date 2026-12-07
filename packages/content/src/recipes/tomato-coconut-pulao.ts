@@ -38,7 +38,7 @@ export default defineRecipe({
     {"text": "Add the green peas, red chilli powder, turmeric and salt, then the coconut milk and water. Bring to a boil.", "minutes": 4},
     {"text": "Add the drained rice, stir once, cover and cook on the lowest heat for 15 minutes. Rest 5 minutes, fluff and top with the coriander leaves.", "minutes": 20},
   ],
-  tips: ["Suitable for Jain meals and fasting days when onion and garlic are avoided."],
+  tips: ["Good for days when you want a rice dish without onion or garlic."],
   substitutions: [
   ],
   review: DRAFT,

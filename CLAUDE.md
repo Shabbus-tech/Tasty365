@@ -26,5 +26,5 @@ Health-first Indian recipe and meal-planning app: web (Next.js) + Android/iOS (E
 - Update `docs/CHANGELOG.md`, `docs/ROADMAP.md` and other docs when decisions or features change.
 - Secrets never committed or bundled into clients. Apps only ever get the Supabase anon key. Server-only secrets (`SUPABASE_SERVICE_ROLE_KEY`, `REVENUECAT_WEBHOOK_SECRET`) are used only in `apps/web/src/app/api/**` route handlers.
 - Free/Premium limits live in `core/premium.ts` and the premium migration; change both (a sync test enforces it).
-- Nutrition, diet, allergens, Jain suitability and health tags are always **derived** by `compileRecipe`; never hand-write them.
+- Nutrition, diet, allergens and health tags are always **derived** by `compileRecipe`; never hand-write them.
 - Every schema change: new migration in `supabase/migrations`, RLS on every table, tests in `supabase/tests`, vocabulary sync test must pass.

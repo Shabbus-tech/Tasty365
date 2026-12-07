@@ -54,8 +54,8 @@ tasty365/
 
 ## Recipes and nutrition (Phase 3)
 
-- Recipes are TypeScript files in `packages/content/src/recipes/`, validated by `recipeSourceSchema` and compiled by `compileRecipe` when the package is imported. Compilation derives diet, allergens, Jain suitability, nutrition and health tags from the ingredient catalogue — so they cannot drift from the ingredients.
-- Ingredient nutrition comes from `usda.generated.ts`, produced by `scripts/build-ingredient-data.py` from USDA SR Legacy CSVs. The catalogue (`data/ingredients.json`) maps each ingredient to an FDC id and sets allergen/animal/Jain flags and any kitchen portion overrides (with a note why).
+- Recipes are TypeScript files in `packages/content/src/recipes/`, validated by `recipeSourceSchema` and compiled by `compileRecipe` when the package is imported. Compilation derives diet, allergens, nutrition and health tags from the ingredient catalogue — so they cannot drift from the ingredients.
+- Ingredient nutrition comes from `usda.generated.ts`, produced by `scripts/build-ingredient-data.py` from USDA SR Legacy CSVs. The catalogue (`data/ingredients.json`) maps each ingredient to an FDC id and sets allergen/animal flags and any kitchen portion overrides (with a note why).
 - Web renders recipe pages statically (`generateStaticParams`); per-user parts (save button, warnings, daily picks) are client components.
 - Daily picks are computed on the client from the date in India time, so cached pages never show yesterday's pick.
 - The database holds only user data referencing recipes by slug (`saved_recipes`, `cooked_log`); a removed recipe is skipped quietly.

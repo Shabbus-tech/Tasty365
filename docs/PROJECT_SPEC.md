@@ -18,7 +18,7 @@
 | D4 | **Sign-in: email OTP, Google and Sign in with Apple.** | Apple requires Sign in with Apple when other social logins are offered. |
 | D5 | **In-app account deletion.** | Apple requirement; also India's DPDP Act 2023. |
 | D6 | **"Tasty365" is a working name**, held in `packages/core/src/config.ts` and `apps/mobile/app.json`. | Possible conflict with BuzzFeed's "Tasty"; trademark not yet cleared. Store bundle IDs become permanent only at first submission. |
-| D7 | Diet types add **Jain** and treat **egg** as its own user diet (eggetarian). Fasting/vrat modes planned. | Common Indian dietary practices. |
+| D7 | Diet types add **Jain** (removed in D34) and treat **egg** as its own user diet (eggetarian). Fasting/vrat modes planned. | Common Indian dietary practices. |
 | D8 | Cost shown as **bands (low / medium / high)**, not exact rupees. | Prices vary by city and season; exact figures would often be wrong. |
 | D9 | Recipes containing a user's allergens are never shown. Recipes with **unreviewed allergen data are shown to users with allergies with a clear warning** (revised Dec 2026; originally hidden). | Originally fail-closed for safety; revised because no recipe had been reviewed yet, so allergy users saw nothing. Allergens are still derived from ingredients for every recipe. |
 | D10 | Mobile shows **5 tabs** (Home, Discover, Planner, Grocery, Profile); Saved lives under Profile. Web desktop shows all 6. | iOS tab bars collapse beyond 5 items. |
@@ -29,7 +29,7 @@
 | D15 | Phase 2 sign-in is **email one-time code**; Google and Sign in with Apple are added before store submission. Accounts are deleted in-app via a database function (no server secret needed). | Google/Apple need developer accounts; Apple requires in-app deletion. |
 | D17 | **Recipes are version-controlled content** (`packages/content`), compiled into the web and mobile apps. The database stores only user data (saved recipes, cooking log). Revisit when the admin dashboard is built. | Works offline, fully static SEO pages, reviewable in git, no backend needed to browse; mobile recipe updates ship via EAS Update. |
 | D18 | Nutrition data from **USDA FoodData Central (SR Legacy)**, public domain, until IFCT 2017 data is properly licensed from NIN. The open-source `ifct2017` package is AGPL and is **not** used. | Licence safety for a commercial app. |
-| D19 | Recipe **diet, allergens, Jain suitability and health tags are derived** from ingredients and calculated nutrition — never set by hand. Health tags use published per-serving thresholds (`HEALTH_TAG_RULES`). | Removes a whole class of human error. |
+| D19 | Recipe **diet, allergens and health tags are derived** from ingredients and calculated nutrition — never set by hand. Health tags use published per-serving thresholds (`HEALTH_TAG_RULES`). | Removes a whole class of human error. |
 | D20 | Sign-in accepts **either the email link or the typed code** (secure PKCE flow; the link works on the same device/browser). Typed codes need custom SMTP to edit email templates, which in turn needs a domain. | Founder has no domain yet; Supabase free plan locks templates without SMTP. |
 | D21 | The **grocery list is computed** from the week's plan every time; only ticks and custom items are stored. Weeks run Monday–Sunday in India time. Planner is free for now; which parts become Premium is decided in Phase 6. | Always consistent with the plan; less data to keep in sync. |
 | D22 | Recommendations are a **deterministic, explainable score** (`rec-v1` in `core/recommend.ts`) applied only after the safety filter. Today's picks are **pinned on the device** (per user, per day) rather than in a `daily_recommendations` table. | Explainability; no extra table or server job; works offline. Revisit if picks must sync across devices. |
@@ -42,8 +42,9 @@
 | D29 | **UI redesign (Dec 2026)**: calm, photo-led, editorial look. Warm near-black ink `#1D1B18` on white with warm greys (`#F8F6F2`, `#F1EEE8`); royal blue and amber stay as small brand accents and in the logo. Serif display headings (Fraunces) with Inter body text; pill buttons; borderless photo cards; recipe rows that scroll sideways on Home; advanced Discover filters behind a Filters panel. Applies to both the website and the phone app; Home rows and category shortcuts are shared data in `@tasty365/content`. Updates D24 (logo colours are no longer the main UI colours). | Founder request: the previous UI felt busy. |
 | D30 | **Lighter and Hearty meal collections** (founder request for weight-loss and weight-gain categories). They are calorie-based collections with published per-serving thresholds on derived nutrition. *Lighter meals*: no side dishes, ≤ 400 kcal, ≥ 12 g protein, ≥ 4 g fibre. *Hearty meals*: ≥ 450 kcal, ≥ 15 g protein. They are labelled by what the food is, never by outcome: no "weight loss" or "weight gain" wording. | AI_RULES §9 and FSSAI/ASCI guidance on health claims; the same calorie facts serve both goals honestly. |
 | D31 | **Main food focus at sign-up**: *Lose weight*, *Gain weight*, *Eat healthy* or *Tasty food* (single choice, optional, editable). It is the strongest preference after safety in the recommender. Lose weight lifts Lighter meals, gain weight lifts Hearty meals (D30 rules), eat healthy lifts Balanced and high-fibre recipes, and tasty food lifts comfort favourites (curries, rice dishes, parathas, rolls, snacks). Weight wording appears only as the user's own choice. Recipes and reasons describe the food. A not-medical-advice note is shown for the weight options. There are no calorie targets. | Founder request; stays within AI_RULES §9. |
-| D32 | **Several diets and focuses**. *How do you eat?* and *What are you mainly looking for?* are multi-select. Diets are a union: each choice means "show me this kind of food". Non-vegetarian alone shows meat, fish and egg dishes; add Vegetarian to see veg too. Eggetarian and pescatarian include vegetarian food, and No preference shows everything and stands alone. Jain rules apply when Jain is combined only with Vegan or Vegetarian. With several diets, recipes fitting the stricter choices get a small ranking lift. Lose weight and gain weight can't be combined (also enforced in the database). Supersedes the single-choice part of D31. | Founder request: non-vegetarians who also want vegetarian food. |
+| D32 | **Several diets and focuses**. *How do you eat?* and *What are you mainly looking for?* are multi-select. Diets are a union: each choice means "show me this kind of food". Non-vegetarian alone shows meat, fish and egg dishes; add Vegetarian to see veg too. Eggetarian and pescatarian include vegetarian food, and No preference shows everything and stands alone. With several diets, recipes fitting the stricter choices get a small ranking lift. Lose weight and gain weight can't be combined (also enforced in the database). Supersedes the single-choice part of D31. | Founder request: non-vegetarians who also want vegetarian food. |
 | D33 | **No 3D effects (Dec 2026)**: a 3D look (tilting cards, raised buttons) and a scroll-through WebGL home scene were tried and removed at the founder's request; the calm, flat, photo-led look of D29 stays. | Founder feedback: the 3D version did not look appealing. |
+| D34 | **Jain removed (Dec 2026)**: no Jain diet choice, Discover filter, Explore tile, "Jain-friendly" label or ingredient flag. Users who had chosen Jain become Vegetarian (migration `20261207000000_remove_jain_diet`) and can change it in their profile. Supersedes the Jain parts of D7, D19 and D32. | Founder request. |
 | D16 | Seed recipes move to **Phase 3**, with the nutrition engine, so no recipe ever ships with uncalculated nutrition. | AI_RULES §1. |
 
 ---
@@ -98,7 +99,7 @@ Personalised, attractive and useful: personal greeting · daily featured recipe(
 ## 5. Recipe system
 
 ### Classification
-- **Recipe diet** (what it contains): vegan, vegetarian, egg, pescatarian, non-vegetarian; plus a `jainFriendly` flag.
+- **Recipe diet** (what it contains): vegan, vegetarian, egg, pescatarian, non-vegetarian.
 - **Health tags** (rule-based, see [AI_RULES.md](AI_RULES.md)): balanced, high protein, high fibre, lower sodium, lower saturated fat, lighter portion. Outcome claims such as "weight loss" or "gut healing" are not used.
 - **Lifestyle:** under 15 minutes, under 30 minutes, budget-friendly, one-pot, family, meal-prep, beginner-friendly.
 - **Cuisine:** Andhra, Telangana, Tamil, Kerala, Karnataka, North Indian, Punjabi, Bengali, Maharashtrian, Gujarati, Indian fusion, other.
@@ -142,7 +143,7 @@ AI output must be structured and validated, prefer existing verified recipes, ne
 
 ## 8. Onboarding
 
-- **Diet:** vegetarian, Jain, eggetarian, vegan, pescatarian, non-vegetarian, no preference.
+- **Diet:** vegetarian, eggetarian, vegan, pescatarian, non-vegetarian, no preference.
 - **Cuisines** · **goals** (balanced eating, higher protein, meal-planning support, portion awareness, more vegetables, general wellness).
 - **Allergies:** dairy, peanuts, tree nuts, eggs, fish, shellfish, soy, gluten, sesame, plus custom.
 - Disliked ingredients · cooking time · budget · household size.

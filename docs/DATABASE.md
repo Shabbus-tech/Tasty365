@@ -11,8 +11,8 @@ All tables get primary keys, foreign keys, indexes on lookup columns, `created_a
 | ✅ `profiles` | id (= auth user), display_name, diet, cuisines[], goals[], allergies[], custom_allergies[], disliked_ingredients[] (free text until the ingredient table exists), cooking_time, budget, household_size, allergy_data_consent_at, onboarding_completed_at | Created by sign-up trigger. Owner-only RLS (select/update; column-level grants). Allergies require consent timestamp. |
 | ✅ `saved_recipes` | user_id, recipe_slug | Own rows only (select/insert/delete). |
 | ✅ `cooked_log` | user_id, recipe_slug, cooked_on, rating | North Star. One entry per recipe per day; rating editable. Own rows only. |
-| `recipes` *(deferred, D17)* | id, slug, title, description, image_url, diet, jain_friendly, cuisine, meal_types[], prep/cook/total_time, difficulty, servings, cost_band, status, source, review_status | Public read when `status = 'published'`. |
-| `ingredients` | id, name, canonical_name, category, food_composition_ref, allergen_tags[], is_root_vegetable | `is_root_vegetable` supports the Jain flag. |
+| `recipes` *(deferred, D17)* | id, slug, title, description, image_url, diet, cuisine, meal_types[], prep/cook/total_time, difficulty, servings, cost_band, status, source, review_status | Public read when `status = 'published'`. |
+| `ingredients` | id, name, canonical_name, category, food_composition_ref, allergen_tags[] |  |
 | `recipe_ingredients` | recipe_id, ingredient_id, quantity, unit, grams, preparation_note, optional | `grams` is the normalised quantity used by the nutrition engine. |
 | `recipe_nutrition` | recipe_id, serving_size_g, calories, protein, carbohydrates, fat, fibre, sugar, sodium, saturated_fat, data_source, calculation_version, is_estimate | Calculated, never AI-generated. |
 | `recipe_allergens` | recipe_id, allergen, reviewed_by, reviewed_at | Unreviewed ⇒ shown to users with allergies with a warning. |
@@ -44,5 +44,7 @@ it to unlock features); no write grants, so it can only be changed from the dash
 rice_cooker`, default `{}`), `profiles.spice_level` (`mild|medium|spicy|very_spicy`, nullable).
 `profiles.food_focus` (`lose_weight|gain_weight|healthy|tasty`, nullable; migration `20261205000000_food_focus.sql`): the main focus asked at sign-up, used only to rank picks.
 `profiles.diets` and `profiles.food_focuses` (text arrays, migration `20261206000000_multi_select_diet_focus.sql`): the multi-select answers. The CHECK constraints keep the values to the vocabulary and stop lose and gain weight being chosen together. `diet` still holds the widest chosen diet, and `food_focus` the first focus, for older app versions.
+
+Migration `20261207000000_remove_jain_diet.sql` removes `jain` from the `diet` and `diets` CHECK lists (D34) and switches existing Jain answers to `vegetarian`. **Apply it to the live Supabase project** (SQL editor or `supabase db push`); until then the app reads any stored `jain` as vegetarian.
 Null/empty means "not answered". `allergies` now also accepts `mustard`; `cuisines` and `goals`
 accept the new values. All sync-tested against `packages/core/src/vocabulary.ts`.

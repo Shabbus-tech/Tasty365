@@ -41,7 +41,6 @@ const GROUPS = [
   G("Diet", [
     { label: "Vegetarian", href: "/discover?diet=veg", match: (r) => isVegDiet(r.diet), photo: "aloo-gobi" },
     { label: "Vegan", href: "/discover?diet=vegan", match: (r) => r.diet === "vegan", photo: "mexican-bean-salad" },
-    { label: "Jain-friendly", href: "/discover?jain=1", match: (r) => r.jainFriendly, photo: "lauki-sabzi" },
     { label: "Chicken", href: "/discover?diet=non_veg&meat=chicken", match: (r) => r.proteins.includes("chicken"), photo: "tandoori-chicken" },
     { label: "Mutton", href: "/discover?diet=non_veg&meat=mutton", match: (r) => r.proteins.includes("mutton"), photo: "rogan-josh" },
     { label: "Fish & prawns", href: "/discover?diet=non_veg&meat=fish", match: (r) => r.proteins.includes("fish") || r.proteins.includes("prawn"), photo: "kerala-fish-curry" },

@@ -1,5 +1,10 @@
 # Changelog
 
+## Jain option removed
+
+- **Jain is gone** from sign-up and profile diet choices, the Discover filters, the Explore page, recipe labels ("Jain-friendly"), the FAQ and recipe tips.
+- **Existing Jain users** are switched to Vegetarian, so they keep seeing vegetarian recipes; they can change it in their profile. Database migration `20261207000000_remove_jain_diet` (decision D34).
+
 ## 3D effects removed
 
 - The 3D home scene, tilting cards, raised buttons and scroll-in effects are gone; the site and app are back to the calm, flat, photo-led look (decision D33).

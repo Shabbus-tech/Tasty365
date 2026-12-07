@@ -64,14 +64,6 @@ describe('recipes', () => {
     expect(getRecipe('chana-masala')!.diet).toBe('vegan');
   });
 
-  it('only marks dishes without onion, garlic or root vegetables as Jain-friendly', () => {
-    expect(getRecipe('jeera-rice')!.jainFriendly).toBe(true);
-    expect(getRecipe('masoor-dal-tadka')!.jainFriendly).toBe(false);
-    for (const r of RECIPES.filter((x) => x.jainFriendly)) {
-      for (const id of r.ingredientIds) expect(INGREDIENTS.get(id)!.jainExcluded, `${r.slug}:${id}`).toBe(false);
-    }
-  });
-
   it('derives allergens: upma has gluten, curd rice has dairy, fish curry has fish and coconut', () => {
     expect(getRecipe('vegetable-upma')!.allergens).toContain('gluten');
     expect(getRecipe('curd-rice')!.allergens).toContain('dairy');
@@ -160,12 +152,13 @@ describe('salads and claims in titles', () => {
     expect(getRecipe('paneer-salad')!.nutrition.approximations).toContain('Paneer');
     expect(getRecipe('chicken-curry')!.nutrition.approximations).toEqual([]);
   });
-  it('treats honey as vegetarian (not vegan) and not Jain-friendly', () => {
-    const fruit = getRecipe('fruit-salad')!;
-    expect(fruit.diet).toBe('vegetarian');
-    expect(fruit.jainFriendly).toBe(false);
+  it('treats honey as vegetarian (not vegan)', () => {
+    expect(getRecipe('fruit-salad')!.diet).toBe('vegetarian');
   });
-  it('uses curd-based dressings, so classic egg salads are vegetarian here', () => {
+  it('never mentions Jain (the Jain option was removed, D34)', () => {
+    for (const r of RECIPES) expect(JSON.stringify([r.description, r.tips, r.substitutions, r.steps]), r.slug).not.toMatch(/\bjain/i);
+  });
+    it('uses curd-based dressings, so classic egg salads are vegetarian here', () => {
     for (const slug of ['caesar-salad', 'coleslaw', 'russian-salad', 'waldorf-salad']) expect(getRecipe(slug)!.diet, slug).toBe('vegetarian');
   });
 });

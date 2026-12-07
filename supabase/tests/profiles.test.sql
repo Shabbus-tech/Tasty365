@@ -21,10 +21,24 @@ do $$ begin
   assert (select id from public.profiles) = '00000000-0000-0000-0000-00000000000a', 'visible row must be A';
 end $$;
 
-update public.profiles set diet = 'jain', cuisines = array['gujarati'], household_size = 4,
+update public.profiles set diet = 'eggetarian', cuisines = array['gujarati'], household_size = 4,
   onboarding_completed_at = now();
 do $$ begin
-  assert (select diet from public.profiles) = 'jain', 'A can update own profile';
+  assert (select diet from public.profiles) = 'eggetarian', 'A can update own profile';
+end $$;
+
+-- The Jain option was removed (D34): it can no longer be saved.
+do $$ begin
+  begin
+    update public.profiles set diet = 'jain';
+    raise exception 'jain diet must be rejected';
+  exception when check_violation then null;
+  end;
+  begin
+    update public.profiles set diets = array['jain'];
+    raise exception 'jain in diets must be rejected';
+  exception when check_violation then null;
+  end;
 end $$;
 
 do $$ declare n int; begin

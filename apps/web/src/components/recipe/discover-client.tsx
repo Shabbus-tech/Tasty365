@@ -51,7 +51,6 @@ function readFilters(p: URLSearchParams): RecipeFilters {
     difficulty: oneOf<Difficulty>(DIFFICULTIES, p.get("level")),
     maxMinutes: TIMES.includes(time as (typeof TIMES)[number]) ? time : undefined,
     healthTag: oneOf<HealthTag>(HEALTH_TAGS, p.get("tag")),
-    jainOnly: p.get("jain") === "1" || undefined,
     dishType: oneOf<DishType>(DISH_TYPES, p.get("type")),
     // The egg/chicken/… sub-filter only applies under Non-veg.
     protein: p.get("diet") === "non_veg" ? oneOf<NonVegProtein>(NON_VEG_PROTEINS, p.get("meat")) : undefined,
@@ -156,7 +155,6 @@ export function DiscoverClient() {
             <button className={chip(filters.veg === "veg")} aria-pressed={filters.veg === "veg"} onClick={() => { set("meat", undefined); set("diet", "veg"); }}>Veg</button>
             <button className={chip(filters.veg === "vegan")} aria-pressed={filters.veg === "vegan"} onClick={() => { set("meat", undefined); set("diet", "vegan"); }}>Vegan</button>
             <button className={chip(filters.veg === "non_veg")} aria-pressed={filters.veg === "non_veg"} onClick={() => set("diet", "non_veg")}>Non-veg</button>
-            <button className={chip(!!filters.jainOnly)} aria-pressed={!!filters.jainOnly} onClick={() => set("jain", filters.jainOnly ? undefined : "1")}>Jain</button>
             {COLLECTIONS.map(([t, label]) => (
               <button key={t} className={chip(filters.dishType === t)} aria-pressed={filters.dishType === t} onClick={() => set("type", filters.dishType === t ? undefined : t)}>
                 {label}

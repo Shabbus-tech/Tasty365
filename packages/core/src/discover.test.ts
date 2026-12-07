@@ -11,7 +11,6 @@ const r = (slug: string, o: Partial<Recipe> = {}): Recipe =>
     mealTypes: ['lunch'],
     totalMinutes: 30,
     diet: 'vegetarian',
-    jainFriendly: false,
     allergens: [],
     allergensReviewed: true,
     healthTags: [],
@@ -24,7 +23,7 @@ const all = [
   r('dal', { title: 'Masoor Dal', hindiTitle: 'मसूर दाल', ingredients: [{ ingredient: 'masoor', name: 'Red lentils', quantity: 1, unit: 'g' }] as Recipe['ingredients'], healthTags: ['high_fibre'] }),
   r('chicken', { diet: 'non_vegetarian', totalMinutes: 50 }),
   r('fish', { diet: 'pescatarian', cuisine: 'kerala', allergens: ['fish'] }),
-  r('rice', { jainFriendly: true, totalMinutes: 20 }),
+  r('rice', { totalMinutes: 20 }),
   r('poha', { mealTypes: ['breakfast'], diet: 'vegan', totalMinutes: 15 }),
   r('peanut-chaat', { mealTypes: ['snack'], allergens: ['peanuts'] }),
   r('draft', { allergensReviewed: false }),
@@ -61,7 +60,7 @@ describe('calorie-based collections', () => {
 });
 
 describe('discoverRecipes', () => {
-  it('filters by veg/non-veg, meal, cuisine, time, tag and Jain', () => {
+  it('filters by veg/non-veg, meal, cuisine, time and tag', () => {
     const slugs = (f: Parameters<typeof discoverRecipes>[1]) => discoverRecipes(all, f, null).recipes.map((x) => x.slug);
     expect(slugs({ veg: 'non_veg' })).toEqual(['chicken', 'fish']);
     expect(slugs({ veg: 'veg', mealType: 'breakfast' })).toEqual(['poha']);
@@ -70,7 +69,6 @@ describe('discoverRecipes', () => {
     expect(slugs({ cuisine: 'kerala' })).toEqual(['fish']);
     expect(slugs({ maxMinutes: 20 })).toEqual(['rice', 'poha']);
     expect(slugs({ healthTag: 'high_fibre' })).toEqual(['dal']);
-    expect(slugs({ jainOnly: true })).toEqual(['rice']);
   });
   it('always applies user safety constraints and reports how many were hidden', () => {
     const res = discoverRecipes(all, {}, { diet: 'vegetarian', allergies: ['peanuts'], dislikedIngredientIds: [] });

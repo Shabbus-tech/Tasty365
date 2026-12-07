@@ -28,7 +28,7 @@ Tasty365 helps you decide what to cook every day — healthy Indian home cooking
 
 • **Today's picks** — a veg, non-veg and breakfast idea chosen for you, with the reason why.
 • **Honest nutrition** — calories, protein, fibre, sodium and more per serving, calculated from ingredients using public food-composition data.
-• **Safe for your diet** — vegetarian, eggetarian, Jain, vegan or non-veg; recipes containing your allergens are never suggested.
+• **Safe for your diet** — vegetarian, eggetarian, vegan or non-veg; recipes containing your allergens are never suggested.
 • **Weekly meal planner** — plan breakfast, lunch and dinner for the family, with servings that match your household.
 • **Automatic grocery list** — combined quantities, grouped by shop section, ready to share.
 • **Share with your cook** — send the week's menu on WhatsApp with Hindi dish names.
@@ -41,7 +41,7 @@ Tasty365 offers general cooking guidance, not medical or dietary advice.
 
 ## Keywords (App Store, ≤100 chars)
 
-indian recipes,meal planner,healthy,veg,diet,grocery list,nutrition,tiffin,dal,jain
+indian recipes,meal planner,healthy,veg,diet,grocery list,nutrition,tiffin,dal,biryani
 
 ## Screenshots needed
 

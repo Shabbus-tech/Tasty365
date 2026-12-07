@@ -35,6 +35,6 @@ export default defineRecipe({
     { text: 'Heat the ghee, add cumin and mustard seeds and pour the sizzling tempering over the kadhi. Garnish with coriander.', minutes: 1 },
   ],
   tips: ['Keep stirring until the kadhi comes to a boil — this stops the yogurt from curdling.'],
-  substitutions: [{ ingredient: 'ginger', with: 'A pinch of dry ginger powder (sonth)', note: 'Makes the dish suitable for many Jain households.' }],
+  substitutions: [{ ingredient: 'ginger', with: 'A pinch of dry ginger powder (sonth)', note: 'For a gentler, warming flavour.' }],
   review: DRAFT,
 });

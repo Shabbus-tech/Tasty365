@@ -29,7 +29,6 @@ export default defineRecipe({
     { text: 'Add the water and salt and bring to a boil.', minutes: 4 },
     { text: 'Cover and cook on the lowest heat until the water is absorbed, then rest 5 minutes before fluffing with a fork.', minutes: 15 },
   ],
-  tips: ['Jain-friendly as written.'],
   substitutions: [{ ingredient: 'rice', with: 'Brown rice', note: 'More fibre; use 500 ml water and cook 35–40 minutes.' }],
   review: DRAFT,
 });

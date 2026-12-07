@@ -32,6 +32,6 @@ export default defineRecipe({
     { text: 'Just before serving, add lemon juice, salt, roasted cumin and coriander and toss.' },
   ],
   tips: ['Add salt and lemon only when serving so the salad stays crunchy.'],
-  substitutions: [{ ingredient: 'moong_sprouts', with: 'Boiled chickpeas', note: 'For a Jain-friendly version, also skip the onion.' }],
+  substitutions: [{ ingredient: 'moong_sprouts', with: 'Boiled chickpeas', note: 'A softer, heartier salad.' }],
   review: DRAFT,
 });

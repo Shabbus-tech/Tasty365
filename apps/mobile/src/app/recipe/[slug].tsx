@@ -66,7 +66,6 @@ export default function RecipeScreen() {
         <Text style={type.muted}>{recipe.description}</Text>
         <View style={styles.tags}>
           <Text style={styles.tagPlain}>{DIET_LABELS[recipe.diet]}</Text>
-          {recipe.jainFriendly && <Text style={styles.tagPlain}>Jain-friendly</Text>}
           {recipe.healthTags.map((t) => (
             <Text key={t} style={styles.tagPlain}>
               {HEALTH_TAG_RULES[t].label}

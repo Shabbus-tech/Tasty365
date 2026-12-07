@@ -56,7 +56,7 @@ describe('database mapping', () => {
   const row: ProfileRow = {
     id: 'u1',
     display_name: 'Asha',
-    diet: 'jain',
+    diet: 'jain', // removed diet: read as vegetarian
     cuisines: ['gujarati', 'removed_cuisine'],
     avoid_cuisines: ['mexican', 'gujarati'],
     goals: ['higher_protein'],
@@ -78,7 +78,8 @@ describe('database mapping', () => {
 
   it('reads rows, dropping values no longer in the vocabulary', () => {
     const p = profileFromRow(row);
-    expect(p.diets).toEqual(['jain']);
+    expect(p.diets).toEqual(['vegetarian']);
+    expect(profileFromRow({ ...row, diet: 'vegetarian', diets: ['jain', 'non_vegetarian'] }).diets).toEqual(['vegetarian', 'non_vegetarian']);
     expect(p.cuisines).toEqual(['gujarati']);
     expect(p.allergyDataConsent).toBe(true);
     expect(p.cookingSkill).toBe('beginner');
@@ -158,15 +159,11 @@ describe('toUserConstraints', () => {
   it('accepts several diets, strictest first, and filters by the widest', () => {
     const p = profileSchema.parse({ ...valid, diets: ['non_vegetarian', 'vegetarian', 'vegetarian'] });
     expect(p.diets).toEqual(['vegetarian', 'non_vegetarian']);
-    expect(toUserConstraints(p)).toMatchObject({ diet: 'non_vegetarian', jain: false });
+    expect(toUserConstraints(p)).toMatchObject({ diet: 'non_vegetarian' });
     expect(profileSchema.parse({ ...valid, diets: ['vegan', 'no_preference'] }).diets).toEqual(['no_preference']);
     expect(profileSchema.parse({ ...valid, diets: [] }).diets).toEqual(['no_preference']);
   });
 
-  it('keeps Jain rules when Jain is chosen with vegetarian only', () => {
-    expect(toUserConstraints({ ...valid, diets: ['jain', 'vegetarian'] })).toMatchObject({ diet: 'vegetarian', jain: true });
-    expect(toUserConstraints({ ...valid, diets: ['jain', 'eggetarian'] })).toMatchObject({ diet: 'eggetarian', jain: false });
-  });
 
 });
 

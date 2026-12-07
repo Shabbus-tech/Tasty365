@@ -3,7 +3,6 @@ import { checkSuitability, vegMark, type RecipeSafetyFacts, type UserConstraints
 
 const recipe = (over: Partial<RecipeSafetyFacts> = {}): RecipeSafetyFacts => ({
   diet: 'vegetarian',
-  jainFriendly: false,
   allergens: [],
   allergensReviewed: true,
   ingredientIds: ['rice', 'toor_dal'],
@@ -29,10 +28,6 @@ describe('diet rules', () => {
     expect(checkSuitability(recipe({ diet: 'vegan' }), user({ diet: 'vegan' })).ok).toBe(true);
     expect(checkSuitability(recipe({ diet: 'vegetarian' }), user({ diet: 'vegan' })).ok).toBe(false);
   });
-  it('requires the Jain flag for Jain users', () => {
-    expect(checkSuitability(recipe(), user({ diet: 'jain' }))).toEqual({ ok: false, reason: 'jain' });
-    expect(checkSuitability(recipe({ jainFriendly: true }), user({ diet: 'jain' })).ok).toBe(true);
-  });
   it('shows everything to no-preference users', () => {
     for (const diet of ['vegan', 'vegetarian', 'egg', 'pescatarian', 'non_vegetarian'] as const) {
       expect(checkSuitability(recipe({ diet }), user({ diet: 'no_preference' })).ok).toBe(true);
@@ -45,10 +40,6 @@ describe('diet rules', () => {
     const both = user({ diet: 'non_vegetarian', diets: ['vegetarian', 'non_vegetarian'] });
     expect(checkSuitability(recipe({ diet: 'vegetarian' }), both).ok).toBe(true);
     expect(checkSuitability(recipe({ diet: 'non_vegetarian' }), both).ok).toBe(true);
-  });
-  it('keeps Jain rules for Jain + vegetarian but not for Jain + non-vegetarian', () => {
-    expect(checkSuitability(recipe(), user({ diet: 'vegetarian', diets: ['jain', 'vegetarian'], jain: true })).ok).toBe(false);
-    expect(checkSuitability(recipe(), user({ diet: 'non_vegetarian', diets: ['jain', 'non_vegetarian'], jain: false })).ok).toBe(true);
   });
 });
 

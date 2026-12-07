@@ -56,7 +56,6 @@ export interface RecipeFilters {
   cuisine?: Cuisine;
   maxMinutes?: number;
   healthTag?: HealthTag;
-  jainOnly?: boolean;
   dishType?: DishType;
   /** Smart collection (see SMART_COLLECTIONS). */
   collection?: SmartCollection;
@@ -103,7 +102,6 @@ export function matchesFilters(r: Recipe, f: RecipeFilters): boolean {
   if (f.cuisine && r.cuisine !== f.cuisine) return false;
   if (f.maxMinutes !== undefined && r.totalMinutes > f.maxMinutes) return false;
   if (f.healthTag && !r.healthTags.includes(f.healthTag)) return false;
-  if (f.jainOnly && !r.jainFriendly) return false;
   if (f.dishType && r.dishType !== f.dishType) return false;
   if (f.protein && !r.proteins.includes(f.protein)) return false;
   if (f.collection && !SMART_COLLECTIONS[f.collection].match(r)) return false;
