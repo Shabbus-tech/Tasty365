@@ -1,5 +1,11 @@
 # Changelog
 
+## A 3D world to scroll through
+
+- **Home page in 3D:** scrolling now flies you through a day of food, built in 3D: a steel thali at sunrise, breakfast with idli, dosa and smoothies, a masala dabba with floating whole spices, a basket of vegetables, and a biryani handi lit by diyas under the stars. The sky changes from morning to night as you go, and a small clock shows the time of day. Content floats over the scene in frosted glass panels that swing into place.
+- **Scroll effects everywhere:** recipe cards, Explore tiles, recipe steps and recipe sections swing up in 3D as they scroll into view.
+- Loads only on the home page, after the content. Lighter on phones; with Reduce Motion the scene holds still; without WebGL the sky colours still change. Decision D34.
+
 ## 3D look and feel
 
 - **Depth everywhere** (web and phone app): soft layered shadows lift cards, photos and buttons off the page.

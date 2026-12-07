@@ -83,7 +83,7 @@ export default function ExplorePage() {
               {withCounts.map((t) => {
                 const photo = t.photo ? photoFor(t.photo) : undefined;
                 return (
-                  <li key={t.label}>
+                  <li key={t.label} className="reveal-3d">
                     <Link href={t.href} className="group block">
                       <Tilt className="aspect-[4/3] rounded-2xl bg-secondary-soft">
                       <span aria-hidden className="absolute inset-0 overflow-hidden rounded-2xl">

@@ -7,8 +7,9 @@ import { CategoryBubbles } from "@/components/home/category-bubbles";
 import { ComingUp } from "@/components/home/coming-up";
 import { HomeRows } from "@/components/home/home-rows";
 import { TodayPlate } from "@/components/home/today-plate";
+import { FoodWorld } from "@/components/scene/food-world";
 import { Tilt } from "@/components/tilt";
-import { RAISED } from "@/components/ui";
+import { PANEL, RAISED } from "@/components/ui";
 
 const SHORTCUTS = [
   { label: "Under 15 min", icon: Clock, href: "/discover?time=15" },
@@ -19,11 +20,13 @@ const SHORTCUTS = [
 
 export default function HomePage() {
   return (
-    <div className="space-y-14 md:space-y-20">
-      <section className="space-y-6 pt-2 md:pt-6">
+    <div className="space-y-14 md:space-y-28">
+      <FoodWorld />
+      <section className="flex min-h-[calc(100svh-9rem)] flex-col justify-between gap-6 pt-2 md:min-h-[calc(100svh-11rem)] md:pt-10">
+        <div className="max-w-xl space-y-6">
         <div className="space-y-2">
           <Greeting />
-          <h1 className="max-w-3xl text-[34px] leading-[1.08] text-text md:text-6xl">What shall we cook today?</h1>
+          <h1 className="max-w-3xl text-[34px] leading-[1.08] text-text md:text-7xl">What shall we cook today?</h1>
           <p className="max-w-xl text-text-muted md:text-lg">{RECIPES.length} healthy recipes from India and around the world, with honest nutrition.</p>
         </div>
         <form action="/discover" role="search" className="relative max-w-2xl">
@@ -37,10 +40,14 @@ export default function HomePage() {
             className="h-14 w-full rounded-full bg-surface-muted pl-13 pr-5 text-base shadow-well outline-none ring-1 ring-transparent transition focus:bg-surface focus:shadow-md focus:ring-text"
           />
         </form>
-        <CategoryBubbles />
+        </div>
+        <div className="space-y-3">
+          <p aria-hidden className="hidden text-xs font-semibold uppercase tracking-[0.16em] text-text-muted md:block">Scroll to walk through the day ↓</p>
+          <CategoryBubbles />
+        </div>
       </section>
 
-      <section aria-labelledby="plate" className="space-y-5">
+      <section aria-labelledby="plate" className={`space-y-5 ${PANEL}`}>
         <div className="flex items-end justify-between gap-4">
           <h2 id="plate" className="font-section text-2xl text-text md:text-[28px]">Today&rsquo;s plate</h2>
           <Link href="/what-can-i-cook" className="text-sm font-semibold text-text hover:underline">Cook with what I have →</Link>
@@ -50,7 +57,7 @@ export default function HomePage() {
 
       <HomeRows part="top" />
 
-      <section aria-labelledby="planner-feature">
+      <section aria-labelledby="planner-feature" className="reveal-3d">
         <Link href="/planner" className="group block">
           <Tilt className="rounded-3xl" max={2.5}>
           <span aria-hidden className="absolute inset-0 overflow-hidden rounded-3xl">
@@ -71,12 +78,12 @@ export default function HomePage() {
 
       <HomeRows part="rest" />
 
-      <section aria-labelledby="festive" className="space-y-5">
+      <section aria-labelledby="festive" className={`space-y-5 ${PANEL}`}>
         <h2 id="festive" className="font-section text-2xl text-text md:text-[28px]">Seasons &amp; festivals</h2>
         <ComingUp />
       </section>
 
-      <section aria-labelledby="shortcuts" className="space-y-5">
+      <section aria-labelledby="shortcuts" className={`space-y-5 ${PANEL}`}>
         <h2 id="shortcuts" className="font-section text-2xl text-text md:text-[28px]">Healthy shortcuts</h2>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {SHORTCUTS.map(({ label, icon: Icon, href }) => (

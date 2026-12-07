@@ -153,7 +153,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
           </ServingsProvider>
 
           {(recipe.tips.length > 0 || recipe.substitutions.length > 0) && (
-            <section aria-labelledby="tips" className="space-y-3">
+            <section aria-labelledby="tips" className="reveal-3d space-y-3">
               <h2 id="tips" className="font-section text-3xl text-text">Tips & swaps</h2>
               <ul className="space-y-3 rounded-3xl bg-surface-muted p-6 marker:text-text-subtle [&>li]:ml-5 [&>li]:list-disc">
                 {recipe.tips.map((t) => <li key={t}>{t}</li>)}
@@ -171,7 +171,7 @@ export default async function RecipePage({ params }: PageProps<"/recipes/[slug]"
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           <BalanceCard recipe={recipe} />
           <NutritionPanel recipe={recipe} />
-          <section aria-labelledby="allergens" className="rounded-3xl bg-surface-muted p-6">
+          <section aria-labelledby="allergens" className="reveal-3d rounded-3xl bg-surface-muted p-6">
             <h2 id="allergens" className="text-lg font-bold">Allergens</h2>
             <p className="mt-2 text-sm">
               {recipe.allergens.length ? `Contains: ${recipe.allergens.map((a) => ALLERGEN_LABELS[a]).join(", ")}.` : `None of the ${ALLERGENS.length} common allergens we track.`}

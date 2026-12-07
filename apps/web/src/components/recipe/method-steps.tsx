@@ -62,7 +62,7 @@ export function MethodSteps({ recipe }: { recipe: Recipe }) {
       </div>
       <ol className="divide-y divide-border">
         {recipe.steps.map((_, i) => (
-          <li key={i} className="flex gap-4 py-5 first:pt-2">
+          <li key={i} className="reveal-3d flex gap-4 py-5 first:pt-2">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary" aria-hidden>
               {i + 1}
             </span>

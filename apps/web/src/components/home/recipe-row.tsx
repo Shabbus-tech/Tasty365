@@ -4,10 +4,10 @@ import type { Recipe } from "@tasty365/core";
 import { RecipeCard } from "@/components/recipe/recipe-card";
 
 /** A titled, horizontally scrolling row of recipe cards with a "See all" link. */
-export function RecipeRow({ id, title, subtitle, href, recipes }: { id: string; title: string; subtitle?: string; href: string; recipes: Recipe[] }) {
+export function RecipeRow({ id, title, subtitle, href, recipes, className = "" }: { id: string; title: string; subtitle?: string; href: string; recipes: Recipe[]; className?: string }) {
   if (!recipes.length) return null;
   return (
-    <section aria-labelledby={id} className="space-y-4">
+    <section aria-labelledby={id} className={`space-y-4 ${className}`}>
       <div className="flex items-end justify-between gap-4">
         <div className="space-y-1">
           <h2 id={id} className="font-section text-2xl text-text md:text-[28px]">{title}</h2>

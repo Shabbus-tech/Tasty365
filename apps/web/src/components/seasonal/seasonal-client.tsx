@@ -70,7 +70,7 @@ export function SeasonalClient() {
               {recipes.length ? (
                 <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
                   {recipes.slice(0, limit(f.id)).map((r) => (
-                    <li key={r.slug}><RecipeCard recipe={r} /></li>
+                    <li key={r.slug} className="reveal-3d"><RecipeCard recipe={r} /></li>
                   ))}
                 </ul>
               ) : (

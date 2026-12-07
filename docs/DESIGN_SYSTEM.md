@@ -42,6 +42,14 @@ Tokens in `packages/design/src/depth.ts`, shared by web (CSS variables `--t-shad
 - **Reduce Motion:** shadows stay; tilt, lift and press movement are switched off on both platforms.
 - No 3D libraries or WebGL: everything is CSS transforms (web) and Reanimated (mobile), so pages stay light.
 
+## 3D home world and scroll reveal (D34)
+
+- **Home world** (`apps/web/src/components/scene`): a fixed WebGL canvas behind the home page. Scroll progress moves the camera along a path with five stops (`SCENE_STOPS`); the camera eases and lingers at each. Sky, ground and light blend through `SKY_KEYS` (sunrise → midday → golden hour → dusk → night); a clock pill shows 7:00 am → 9:00 pm. All maths and food colours are in `packages/design/src/scene.ts` (tested). Food colours colour 3D models only and never carry text.
+- **Everything is drawn in code** from simple shapes and canvas textures (roti spots, rice grains, rangoli). No downloaded models or images, so nothing to license.
+- **Content over the world** sits in frosted glass panels (`PANEL` in `components/ui.tsx`).
+- **Scroll reveal** (`.reveal-3d`): panels, recipe cards in grids, Explore tiles, recipe steps and recipe sections swing up out of the page as they scroll in. CSS scroll timelines; browsers without them just show the content.
+- **Performance and access:** three.js is loaded only on the home page, after the content. Phones and low-power devices get fewer particles, no shadows and a lower resolution; the loop pauses in background tabs. The canvas is hidden from screen readers. Reduce Motion: camera and objects stay still (sky colours still change) and reveals are off. No WebGL: the page background still follows the sky colours.
+
 ## Exceptions
 
 - The Google "G" mark on the sign-in button uses Google's own colours, as their branding guidelines require; it is the only hard-coded colour in the apps.

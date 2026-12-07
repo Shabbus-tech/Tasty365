@@ -8,6 +8,11 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "danger-outline";
  */
 export const RAISED = "press-3d shadow-sm hover:shadow-md active:shadow-pressed disabled:shadow-none";
 
+/**
+ * Frosted glass panel floating over the 3D home world (D34); flies in with a 3D turn on scroll.
+ */
+export const PANEL = "reveal-3d rounded-[28px] bg-surface/85 p-5 shadow-xl ring-1 ring-surface/70 backdrop-blur-xl md:p-8";
+
 const VARIANTS: Record<Variant, string> = {
   primary: `bg-primary text-on-primary hover:bg-primary-pressed disabled:opacity-60 ${RAISED}`,
   secondary: `bg-surface text-text ring-1 ring-border hover:bg-surface-muted disabled:opacity-60 ${RAISED}`,

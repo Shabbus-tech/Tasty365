@@ -32,6 +32,7 @@ tasty365/
 - Next.js 16 with `cacheComponents` (Partial Prerendering). Pages are static by default; dynamic data streams in.
 - **This Next.js version differs from older docs.** Read `node_modules/next/dist/docs/` before using an API (see `apps/web/AGENTS.md`).
 - Navigation: top bar on desktop (6 sections), bottom tab bar under 768px (5 tabs, Saved under Profile).
+- 3D home world (D34): `components/scene/world.ts` (three.js) is dynamically imported by `food-world.tsx` on the home page only (~140 KB gzipped, loaded after the content). Scene maths and colours live in `@tasty365/design` (`scene.ts`).
 
 ## Mobile (apps/mobile)
 

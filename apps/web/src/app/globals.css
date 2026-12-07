@@ -181,3 +181,81 @@ h1,
     display: none;
   }
 }
+
+/*
+ * 3D world behind the home page (D34, components/scene). The canvas is fixed behind everything;
+ * the page background follows the sky colour so the edges match while scrolling.
+ */
+body:has(.food-world) {
+  background: var(--world-sky, var(--t-color-surface-muted));
+  transition: background-color 0.3s linear;
+}
+.food-world {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.food-world.is-ready {
+  opacity: 1;
+}
+.world-hud {
+  position: fixed;
+  left: 16px;
+  bottom: calc(env(safe-area-inset-bottom) + 84px);
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--t-color-surface) 80%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--t-shadow-md);
+  color: var(--t-color-text);
+  font-size: 12px;
+  pointer-events: none;
+}
+.world-hud [data-clock] {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.world-hud [data-stop] {
+  color: var(--t-color-text-muted);
+}
+@media (min-width: 768px) {
+  .world-hud {
+    left: 24px;
+    bottom: 24px;
+    font-size: 13px;
+  }
+}
+
+/*
+ * Scroll-driven 3D entrance: panels and cards swing up out of the page as they scroll into view.
+ * Uses CSS scroll timelines where supported; elsewhere (and with reduced motion) they simply show.
+ */
+@keyframes reveal-3d {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(90px) translateZ(-160px) rotateX(24deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-3d {
+      transform-origin: 50% 100%;
+      animation: reveal-3d linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
