@@ -1,5 +1,13 @@
 # Changelog
 
+## Food diary and "Ask" (stage 8)
+
+- **Food diary** (Profile → Food diary, or from the planner): log what you ate by meal — a recipe from the safe recipe picker, or a short note like "2 rotis". Change servings in half steps, remove entries, move between days, and add the day's planned meals in one tap (each once). The day shows calories, protein, carbs, fat and fibre from the recipes' calculated nutrition; typed notes are kept but never counted, and estimates are marked. A "Last 7 days" table shows calories and protein per day. No calorie targets or judgements. Same on the phone app.
+- **Ask** (`/ask`, linked from the home search and Discover; "Ask" on the phone's home screen): ask for a recipe in your own words — "quick vegetarian dinner under 30 minutes", "what can I make with paneer and spinach", "Kerala fish curry". It shows what it understood as chips, then answers with existing recipes only, always filtered by your (and your family's) diet and allergies. Medical, diet and weight questions get a safe reply pointing to a doctor or registered dietitian; ingredient swaps say they're not available yet rather than guessing.
+- **No AI is used yet.** Ask runs on fixed rules over the recipe database (`core/assistant.ts`, `recipeDatabaseProvider`) behind an `AssistantProvider` interface. An AI provider can be added later — server-side, capped, and still checked by `checkSuitability` — once a provider and budget are chosen.
+- Privacy policy and data download include the food diary; the policy explains Ask questions aren't saved or sent to an AI service.
+- **Database:** migration `20261211000000_food_diary` (apply it to the live project; see `docs/DATABASE.md`), with tests in `supabase/tests/food_diary.test.sql`.
+
 ## Profile: sections, plan details, data download, family profiles (stage 7)
 
 - **Sections:** Account, Plan, Food preferences, Family and Your data, with quick links at the top. Preferences are grouped (Diet & allergies, Cuisines, Goals, Your kitchen) and each group's **Edit** opens that step directly.

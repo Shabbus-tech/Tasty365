@@ -88,6 +88,9 @@ export default function HomeScreen() {
       <View style={styles.section}>
         <Text style={type.title}>More ways to cook</Text>
         <View style={styles.shortcuts}>
+          <Shortcut icon="💬" title={`Ask ${brand.name}`} body="Ask for a recipe in your own words" onPress={() => router.push('/ask')} />
+        </View>
+        <View style={styles.shortcuts}>
           <Shortcut icon="🧺" title="What can I cook?" body="Use what you have" onPress={() => router.push('/what-can-i-cook')} />
           <Shortcut
             icon="🪔"

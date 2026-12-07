@@ -35,6 +35,9 @@ export default function HomePage() {
             className="h-14 w-full rounded-full bg-surface-muted pl-13 pr-5 text-base outline-none ring-1 ring-transparent transition focus:bg-surface focus:ring-text"
           />
         </form>
+        <p className="text-sm text-text-muted">
+          Or <Link href="/ask" className="font-semibold text-text hover:underline">ask in your own words</Link> — &ldquo;quick veg dinner under 30 minutes&rdquo;
+        </p>
         <CategoryBubbles />
       </section>
 

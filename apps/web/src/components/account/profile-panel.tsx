@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Download, Heart, Trophy } from "lucide-react";
+import { Download, Heart, NotebookPen, Trophy } from "lucide-react";
 import { deleteMyAccount, exportMyData, signOut } from "@tasty365/api";
 import {
   ALLERGEN_LABELS,
@@ -52,6 +52,9 @@ export function ProfilePanel() {
       <nav aria-label="More" className="divide-y divide-border border-y border-border">
         <Link href="/saved" className="flex items-center gap-3 p-4 font-medium hover:bg-surface-muted">
           <Heart size={20} className="text-primary" aria-hidden /> Saved recipes
+        </Link>
+        <Link href="/diary" className="flex items-center gap-3 p-4 font-medium hover:bg-surface-muted">
+          <NotebookPen size={20} className="text-primary" aria-hidden /> Food diary
         </Link>
         <Link href="/journey" className="flex items-center gap-3 p-4 font-medium hover:bg-surface-muted">
           <Trophy size={20} className="text-primary" aria-hidden /> My 365 Journey
@@ -265,7 +268,7 @@ function DownloadData() {
     <div className="space-y-3">
       <p className="text-sm text-text-muted">
         Download a copy of everything we store about you: your profile, family members, saved recipes and collections, meal plans,
-        grocery lists and cooking history.
+        grocery lists, food diary and cooking history.
       </p>
       <Button
         variant="secondary"

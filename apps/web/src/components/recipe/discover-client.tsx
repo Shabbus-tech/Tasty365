@@ -383,6 +383,9 @@ export function DiscoverClient() {
             <Link href="/what-can-i-cook" className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border">
               Cook with what you have
             </Link>
+            <Link href="/ask" className="inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border">
+              Ask in your own words
+            </Link>
           </div>
         </div>
       )}

@@ -1,7 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
-import { addPlanEntries, replacePlanEntry } from '@tasty365/api';
+import { addDiaryEntries, addPlanEntries, replacePlanEntry } from '@tasty365/api';
 import { MEAL_TYPE_LABELS, MEAL_TYPES, discoverRecipes, formatDay, hiddenNote, profileFromRow, type MealType } from '@tasty365/core';
 import { RECIPES, getRecipe } from '@tasty365/content';
 import { VegMark } from '@/components/recipe/veg-mark';
@@ -13,7 +13,7 @@ import { colors, radius, spacing, type, fonts } from '@/theme';
 
 /** Pick a recipe for a planner slot. Only recipes safe for the user are offered. */
 export default function PlanAddScreen() {
-  const { date, meal, replace, slug, servings } = useLocalSearchParams<{ date: string; meal: string; replace?: string; slug?: string; servings?: string }>();
+  const { date, meal, replace, slug, servings, diary } = useLocalSearchParams<{ date: string; meal: string; replace?: string; slug?: string; servings?: string; diary?: string }>();
   const mealType = ((MEAL_TYPES as readonly string[]).includes(meal) ? meal : 'lunch') as MealType;
   const { state } = useAccount();
   const user = constraintsFor(state);
@@ -27,17 +27,20 @@ export default function PlanAddScreen() {
   const replacing = replace && slug ? { id: Number(replace), date, mealType, recipeSlug: slug, servings: Number(servings) || household } : null;
   const pick = async (pick: string) => {
     if (!supabase) return;
-    const r = replacing
+    // From the food diary: log one serving instead of planning.
+    const r = diary
+      ? await addDiaryEntries(supabase, [{ date, mealType, recipeSlug: pick }])
+      : replacing
       ? await replacePlanEntry(supabase, replacing, { recipeSlug: pick })
       : await addPlanEntries(supabase, [{ date, mealType, recipeSlug: pick, servings: household }]);
     if (r.ok) router.back();
-    else if (r.limit) router.replace('/premium?from=plan_ahead');
+    else if ('limit' in r && r.limit) router.replace('/premium?from=plan_ahead');
     else setError(r.error);
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <Stack.Screen options={{ title: replacing ? `Swap ${getRecipe(replacing.recipeSlug)?.title ?? 'meal'}` : `${MEAL_TYPE_LABELS[mealType]} · ${formatDay(date)}`, presentation: 'modal' }} />
+      <Stack.Screen options={{ title: diary ? `Log ${MEAL_TYPE_LABELS[mealType].toLowerCase()}` : replacing ? `Swap ${getRecipe(replacing.recipeSlug)?.title ?? 'meal'}` : `${MEAL_TYPE_LABELS[mealType]} · ${formatDay(date)}`, presentation: 'modal' }} />
       <FlatList
         contentContainerStyle={{ padding: spacing.lg, gap: spacing.sm }}
         keyboardShouldPersistTaps="handled"

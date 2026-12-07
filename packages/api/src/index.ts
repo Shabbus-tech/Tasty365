@@ -11,3 +11,4 @@ export * from './contact';
 export * from './collections';
 export * from './family';
 export * from './export';
+export * from './diary';

@@ -24,3 +24,5 @@ export * from './cooking-terms';
 export * from './recipe-extras';
 export * from './saved';
 export * from './family';
+export * from './diary';
+export * from './assistant';

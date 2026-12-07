@@ -12,7 +12,8 @@
 | 5 | Personal, explainable recommendations (cuisines, goals, time, budget, dislikes, saved, ratings, recency, plan); picks pinned for the day with "show me something else"; personalised "fill empty slots" (web + mobile) | ✅ Built |
 | 6 | Free vs Premium rules enforced in the database; subscriptions table + RevenueCat webhook (server-verified); Premium page, paywalls and waitlist (web + mobile); store listing and privacy answers | ✅ Built — payments need store/RevenueCat accounts |
 | 6b | In-app purchases: RevenueCat SDK in a development build, store products, sandbox testing, first store submission; Sign in with Apple | Next (needs your accounts) |
-| 7 | AI features (ingredient-to-recipe, substitutions, meal-plan generator). Onboarding v2 preferences and their priority order are ready to feed generation; outputs must pass `checkSuitability` and the nutrition engine (AI_RULES). | |
+| 7a | Product brief stages 1–8: recipe cards, Discover sort and load more, share/print/similar, planner generate/regenerate and totals, grocery amounts, saved collections, profile sections and family profiles, food diary, "Ask" over the recipe database (web + mobile) | ✅ Built — run migrations `20261208`–`20261211` in Supabase |
+| 7 | AI features (ingredient-to-recipe, substitutions, meal-plan generator). "Ask" already has a provider interface (`core/assistant.ts`); an AI provider plugs in there, server-side and capped, once a provider and budget are chosen. Onboarding v2 preferences and their priority order are ready to feed generation; outputs must pass `checkSuitability` and the nutrition engine (AI_RULES). | |
 | 8 | Launch audit: security, accessibility, performance, SEO | |
 | Later | Regional languages for the whole app (the cook's menu is done), quick-commerce links, fasting modes, household sharing, community, videos | |
 

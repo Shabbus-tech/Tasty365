@@ -1,4 +1,4 @@
-import { compileRecipe, type Recipe } from '@tasty365/core';
+import { askableIngredients, compileRecipe, recipeDatabaseProvider, type Recipe } from '@tasty365/core';
 import { INGREDIENTS } from './catalogue';
 import protein_power_salad from './recipes/protein-power-salad';
 import mediterranean_chickpea_salad from './recipes/mediterranean-chickpea-salad';
@@ -770,3 +770,6 @@ export { INGREDIENTS, NUTRITION_SOURCE_NOTE } from './catalogue';
 export { ALLOWED_PHOTO_LICENSES, PHOTO_SLUGS, photoCredit, photoFor, type RecipePhoto } from './photos';
 export { BROWSE_CATEGORIES, HOME_ROWS, browseQuery, homeRowsFor, pickRecipes, type BrowseFilter, type HomeRow } from './browse';
 export { INGREDIENT_EMOJI, ingredientEmoji } from './ingredient-emoji';
+
+/** The "Ask" assistant over this recipe database (see core/assistant.ts). */
+export const askAssistant = recipeDatabaseProvider(RECIPES, askableIngredients(INGREDIENTS));

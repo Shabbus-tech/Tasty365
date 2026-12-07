@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, ArrowRightLeft, CalendarDays, Minus, Plus, RefreshCw, Shuffle, ShoppingBasket, Sparkles, X } from "lucide-react";
+import { AlertTriangle, ArrowRightLeft, CalendarDays, Minus, Plus, RefreshCw, Shuffle, NotebookPen, ShoppingBasket, Sparkles, X } from "lucide-react";
 import { addPlanEntries, listPlan, loadRecommendationInputs, removePlanEntries, removePlanEntry, replacePlanEntry, setPlanServings } from "@tasty365/api";
 import {
   MEAL_TYPE_LABELS,
@@ -181,6 +181,9 @@ function Planner({ week }: { week: ReturnType<typeof useWeek> }) {
           )}
           <Link href={`/grocery${week.query}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border hover:bg-surface-muted">
             <ShoppingBasket size={18} aria-hidden /> Grocery list
+          </Link>
+          <Link href="/diary" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-5 text-sm font-semibold text-text ring-1 ring-border hover:bg-surface-muted">
+            <NotebookPen size={18} aria-hidden /> Food diary
           </Link>
         </div>
       </header>

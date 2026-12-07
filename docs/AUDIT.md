@@ -82,10 +82,10 @@ This audit checks the code against the "UI/UX improvements & product enhancement
 - No data export.
 - The subscription section shows the testing period.
 
-**Not built yet**
+**Not built yet** (all built since: food diary and Ask in stage 8, family profiles in stage 7)
 - Food diary.
 - Family profiles.
-- "Ask Tasty365" assistant.
+- "Ask Tasty365" assistant. Built without a live AI provider: no provider, key or budget has been chosen, and AI_RULES §15 forbids presenting it as AI. It answers from the recipe database behind a provider interface, so an AI provider can be added later.
 
 **Jain:** the brief lists Jain, but the founder had it removed on 7 Dec 2026 (D34). It stays removed unless the founder asks for it back.
 
@@ -106,7 +106,7 @@ Each change gets its own migration, with row-level security and tests:
 | Saved collections | `recipe_collections` and `recipe_collection_items`, owner-only (done: `20261209000000_recipe_collections`) |
 | Grocery amounts | `amount` column on `grocery_items` (done: `20261208000000_grocery_amounts`) |
 | Recently viewed | Stays on the device; no table needed (done) |
-| Food diary | `food_diary_entries` (date, meal, recipe slug, servings), owner-only |
+| Food diary | `food_diary_entries` (date, meal, recipe slug or typed note, servings), owner-only, 40 a day (done: `20261211000000_food_diary`) |
 | Family profiles | `household_members` (name, diets, allergies, dislikes, included switch), owner-only (done: `20261210000000_household_members`) |
 | Notification preferences | Columns on `profiles` — not added: the app sends no notifications yet, so a settings screen would control nothing |
 | Popular sort | A security-definer function that returns save counts per recipe only, never who saved what |

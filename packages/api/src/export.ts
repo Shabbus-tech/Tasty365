@@ -10,6 +10,7 @@ const TABLES = [
   'cooked_log',
   'meal_plan_entries',
   'grocery_items',
+  'food_diary_entries',
   'subscriptions',
   'premium_waitlist',
 ] as const;
@@ -33,6 +34,7 @@ export async function exportMyData(client: SupabaseClient, now = new Date()): Pr
   const notes = [
     'Messages sent through the contact form are kept by our team to reply to you; ask us through the contact page for a copy.',
     'Recently viewed recipes and your menu language are stored only on your device, not on our servers.',
+    'Questions you type into Ask are not saved.',
   ];
   for (const [t, r] of results) {
     if (r.error) {

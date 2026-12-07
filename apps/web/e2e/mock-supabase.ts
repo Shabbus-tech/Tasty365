@@ -28,6 +28,7 @@ export async function mockSupabase(
     family: [] as { id: number; name: string; diets: string[]; allergies: string[]; custom_allergies: string[]; disliked_ingredients: string[]; included: boolean; allergy_data_consent_at: string | null }[],
     collections: [] as { id: number; name: string; created_at: string }[],
     collectionItems: [] as { collection_id: number; recipe_slug: string; created_at: string }[],
+    diary: [] as { id: number; entry_date: string; meal_type: string; recipe_slug: string | null; custom_label: string | null; servings: string }[],
     grocery: [] as { item_key: string; custom_label: string | null; checked: boolean; amount?: string | null }[],
     calls: [] as string[],
     otpEmail: "",
@@ -183,6 +184,21 @@ export async function mockSupabase(
         state.plan = state.plan.filter((x) => !ids.includes(x.id));
         return json(204);
       }
+    }
+    if (p === "/rest/v1/food_diary_entries") {
+      if (m === "GET") {
+        const from = url.searchParams.getAll("entry_date").find((v) => v.startsWith("gte."))?.slice(4) ?? "";
+        const to = url.searchParams.getAll("entry_date").find((v) => v.startsWith("lte."))?.slice(4) ?? "9999";
+        return json(200, state.diary.filter((d) => d.entry_date >= from && d.entry_date <= to));
+      }
+      if (m === "POST") {
+        for (const r of [req.postDataJSON()].flat())
+          state.diary.push({ id: (state.diary.at(-1)?.id ?? 0) + 1, recipe_slug: null, custom_label: null, ...r, servings: String(r.servings ?? 1) });
+        return json(201);
+      }
+      // numeric columns come back as strings, like PostgREST.
+      if (m === "PATCH") { const e = state.diary.find((x) => x.id === idEq()); if (e) e.servings = String(req.postDataJSON().servings); return json(204); }
+      if (m === "DELETE") { state.diary = state.diary.filter((x) => x.id !== idEq()); return json(204); }
     }
     if (p === "/rest/v1/grocery_items") {
       if (m === "GET") return json(200, state.grocery);

@@ -1,0 +1,43 @@
+import { expect, test } from "@playwright/test";
+import { mockSupabase, signIn } from "./mock-supabase";
+
+test("ask: example question, understood chips, recipes, shareable URL", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/");
+  await page.getByRole("link", { name: "ask in your own words" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Ask /);
+  await page.getByRole("button", { name: "High-protein breakfast" }).click();
+  await expect(page).toHaveURL("/ask?q=High-protein%20breakfast");
+  const answer = page.getByRole("region", { name: "Answer" });
+  await expect(answer.getByRole("list", { name: "Understood as" }).getByRole("listitem")).toHaveText(["Breakfast", "High protein"]);
+  await expect(answer.getByRole("article").first()).toBeVisible();
+  await expect(page.getByText(/No AI is used/)).toBeVisible();
+
+  // Typed question with ingredients.
+  await page.getByLabel("Your question").fill("what can I make with paneer and spinach");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(answer.getByText("Recipes that use paneer and spinach, best match first.")).toBeVisible();
+  await expect(answer.getByText(/You’d also need|You have the main ingredients/).first()).toBeVisible();
+
+  // Back returns to the previous answer.
+  await page.goBack();
+  await expect(answer.getByRole("list", { name: "Understood as" }).getByRole("listitem")).toHaveText(["Breakfast", "High protein"]);
+});
+
+test("ask: medical questions get a safe reply", async ({ page }) => {
+  await mockSupabase(page);
+  await page.goto("/ask?q=what%20should%20I%20eat%20for%20diabetes");
+  await expect(page.getByRole("region", { name: "Answer" }).getByText(/can’t give medical, diet or weight advice/)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Answer" }).getByRole("article")).toHaveCount(0);
+});
+
+test("ask: answers respect the signed-in user's allergies", async ({ page }) => {
+  await mockSupabase(page, {
+    profile: { onboarding_completed_at: "2026-01-01T00:00:00Z", diet: "vegetarian", diets: ["vegetarian"], allergies: ["peanuts"], allergy_data_consent_at: "2026-01-01T00:00:00Z" },
+  });
+  await signIn(page, "/ask?q=sabudana%20khichdi");
+  const answer = page.getByRole("region", { name: "Answer" });
+  await expect(answer.getByText("Safe for your profile")).toBeVisible();
+  await expect(answer.getByRole("article")).toHaveCount(0);
+  await expect(answer.getByText(/hidden/)).toBeVisible();
+});

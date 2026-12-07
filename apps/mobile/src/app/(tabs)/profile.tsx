@@ -50,6 +50,12 @@ export default function ProfileScreen() {
             <Text style={styles.chevron}>›</Text>
           </Pressable>
         </Link>
+        <Link href="/diary" asChild>
+          <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
+            <Text style={type.body}>Food diary</Text>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
+        </Link>
         <Link href="/journey" asChild>
           <Pressable style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
             <Text style={type.body}>My 365 Journey</Text>
@@ -134,7 +140,7 @@ function SignedIn({ email, row }: { email: string; row: ProfileRow | null }) {
 
       <Card>
         <Text style={type.title}>Your data</Text>
-        <Text style={type.muted}>Get a copy of everything we store about you: profile, family members, saved recipes and collections, meal plans, grocery lists and cooking history.</Text>
+        <Text style={type.muted}>Get a copy of everything we store about you: profile, family members, saved recipes and collections, meal plans, grocery lists, food diary and cooking history.</Text>
         <Button
           title="Share a copy of my data"
           variant="secondary"

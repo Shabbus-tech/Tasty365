@@ -30,6 +30,8 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="saved" options={{ title: 'Saved recipes' }} />
+        <Stack.Screen name="ask" options={{ title: 'Ask' }} />
+        <Stack.Screen name="diary" options={{ title: 'Food diary' }} />
         <Stack.Screen name="journey" options={{ title: 'My 365 Journey' }} />
         <Stack.Screen name="what-can-i-cook" options={{ title: 'What can I cook?' }} />
         <Stack.Screen name="seasonal" options={{ title: 'Festivals & seasons' }} />

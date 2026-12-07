@@ -23,6 +23,7 @@ export default function PrivacyPage() {
         <li><strong>Family members (optional):</strong> a name or nickname, diet, foods they don&rsquo;t enjoy and — only when you confirm you have their permission (or are their parent or guardian) — their allergies, used only to suggest recipes that suit everyone you cook for. You can switch a member off or remove them at any time.</li>
         <li><strong>Subscriptions:</strong> if you buy Premium, the app store (Apple or Google) processes the payment and our subscription provider, RevenueCat, tells us your plan and renewal date. We never see your card or UPI details.</li>
         <li><strong>Usage:</strong> recipes you save (and the collections you sort them into), plan or cook, used to show your lists and improve recommendations.</li>
+        <li><strong>Food diary (optional):</strong> what you log as eaten — recipes and servings, or short notes you type — with the date and meal, used only to show you your own totals. We don&rsquo;t set calorie targets or judge what you eat. Remove any entry at any time.</li>
       </ul>
       <p>We do not collect medical records, and we do not sell your personal data.</p>
 
@@ -47,6 +48,11 @@ export default function PrivacyPage() {
       <p>
         Some things stay only on your device and are never sent to us: the recipes you recently viewed and
         your menu language. Clearing your browser or app data removes them.
+      </p>
+      <p>
+        Questions you type into Ask are answered from our recipe database, not sent to an AI service, and are not
+        saved to your account. On the website the question is part of the page address, so it can appear in our
+        hosting provider&rsquo;s standard request logs.
       </p>
 
       <h2>Your rights</h2>
