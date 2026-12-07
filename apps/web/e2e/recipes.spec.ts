@@ -61,6 +61,22 @@ test.describe("signed out", () => {
 });
 
 test.describe("signed in", () => {
+  test("recipe cards show cuisine, diet, time, calories and protein, and the heart saves (one saved-list request)", async ({ page }) => {
+    const sb = await mockSupabase(page, { profile: { onboarding_completed_at: "2026-01-01T00:00:00Z", diet: "no_preference" } });
+    let savedListRequests = 0;
+    page.on("request", (r) => r.method() === "GET" && r.url().includes("/rest/v1/saved_recipes") && savedListRequests++);
+    await signIn(page, "/discover?q=rajma");
+    const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Vegetarian Rajma", exact: true }) });
+    await expect(card.getByText("Punjabi · Vegan")).toBeVisible();
+    await expect(card.getByText(/\d+ min/)).toBeVisible();
+    await expect(card.getByText(/\d+ kcal/)).toBeVisible();
+    await expect(card.getByText(/\d+(\.\d)? g protein/)).toBeVisible();
+    await card.getByRole("button", { name: "Save: Rajma" }).click();
+    await expect(card.getByRole("button", { name: "Remove from saved: Rajma" })).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => sb.saved).toEqual(["rajma"]);
+    expect(savedListRequests).toBe(1);
+  });
+
   test("save a recipe, see it in Saved, log it as cooked", async ({ page }) => {
     const sb = await mockSupabase(page, { profile: { onboarding_completed_at: "2026-01-01T00:00:00Z", diet: "no_preference" } });
     await signIn(page, "/recipes/rajma");

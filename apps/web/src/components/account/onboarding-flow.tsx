@@ -1,5 +1,6 @@
 "use client";
 
+import { reloadAccount } from "@/lib/use-account";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
@@ -111,6 +112,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
     if (!r.ok) return setError(r.error);
     track({ name: "onboarding_completed" });
     clearDraft(userId);
+    await reloadAccount(); // every screen sees the finished profile
     router.replace("/");
   }
 
@@ -136,6 +138,7 @@ export function OnboardingFlow({ existing, mode }: { existing: ProfileRow | null
       track({ name: "onboarding_completed" });
       clearDraft(userId);
     }
+    await reloadAccount(); // every screen sees the saved answers
     router.replace(mode === "edit" ? "/profile" : "/");
   }
 

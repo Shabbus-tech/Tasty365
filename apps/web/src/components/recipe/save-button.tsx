@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Heart } from "lucide-react";
 import { useState } from "react";
 import { canSaveMore } from "@tasty365/core";
@@ -12,16 +13,18 @@ export function SaveButton({ slug, title, compact = false }: { slug: string; tit
   const { state, signedIn, saved, toggle, error } = useSaved();
   const { entitlement } = useEntitlement();
   const [paywall, setPaywall] = useState(false);
+  const router = useRouter();
   if (state.status === "unconfigured") return null;
   if (compact) {
     // Heart-only button for recipe cards.
     const isSaved = signedIn && saved.has(slug);
     const round = "inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 text-primary shadow-sm hover:bg-surface";
+    // A button (not a second link) so each card has exactly one link to its recipe.
     if (!signedIn)
       return (
-        <Link href={`/login?next=/recipes/${slug}`} aria-label={`Sign in to save ${title ?? "this recipe"}`} className={round}>
+        <button type="button" onClick={() => router.push(`/login?next=/recipes/${slug}`)} aria-label={`Sign in to save ${title ?? "this recipe"}`} className={round}>
           <Heart size={18} aria-hidden />
-        </Link>
+        </button>
       );
     return (
       <>

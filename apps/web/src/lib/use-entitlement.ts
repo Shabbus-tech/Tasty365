@@ -23,6 +23,20 @@ function useTestingPeriod(): boolean | null {
   return on;
 }
 
+/** One entitlement request per signed-in user, shared by every component (e.g. each save heart). */
+const entitlements = new Map<string, Promise<Entitlement>>();
+function entitlementFor(userId: string, client: NonNullable<ReturnType<typeof getSupabase>>): Promise<Entitlement> {
+  let p = entitlements.get(userId);
+  if (!p) {
+    p = getMyEntitlement(client).catch((e) => {
+      entitlements.delete(userId);
+      throw e;
+    });
+    entitlements.set(userId, p);
+  }
+  return p;
+}
+
 /** The user's plan: everything unlocked during the free testing period; otherwise their subscription (Free when signed out). Limits are enforced by the database too. */
 export function useEntitlement(): { loading: boolean; entitlement: Entitlement } {
   const { state } = useAccount();
@@ -34,7 +48,7 @@ export function useEntitlement(): { loading: boolean; entitlement: Entitlement }
     const supabase = getSupabase();
     if (!userId || !supabase) return;
     let live = true;
-    getMyEntitlement(supabase).then((e) => live && setLoaded({ userId, entitlement: e }));
+    entitlementFor(userId, supabase).then((e) => live && setLoaded({ userId, entitlement: e }));
     return () => {
       live = false;
     };

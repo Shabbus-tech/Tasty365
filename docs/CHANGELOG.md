@@ -1,5 +1,13 @@
 # Changelog
 
+## Recipe cards and photos (product audit, stage 1)
+
+- **Product audit** in `docs/AUDIT.md`: what works today, what is missing against the UI/UX brief, the database changes needed later, and the order of work.
+- **Recipe cards** now show cuisine and diet, total time (prep and cooking split for screen readers), calories and protein per serving, and a save heart. Photos are 4:3 on every screen, matching the photos themselves. Same details on the phone app's cards.
+- **Recipes without a photo** show a calm "Photo coming soon" tile instead of a large emoji. `docs/PHOTO_GAPS.md` lists the 46 recipes still waiting for a real photo; a test keeps the list in sync.
+- **Fewer requests:** sign-in state, the saved list and the user's plan are now loaded once per page and shared, not once per component. Pages with many cards previously repeated the same profile request for each one.
+- Signed out, a card's heart opens sign-in.
+
 ## Jain option removed
 
 - **Jain is gone** from sign-up and profile diet choices, the Discover filters, the Explore page, recipe labels ("Jain-friendly"), the FAQ and recipe tips.

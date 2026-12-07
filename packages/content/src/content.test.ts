@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FESTIVALS, SEASONS, checkSuitability, cookWith, discoverRecipes, festivalRecipes, isVegDiet, journeySummary, noOnionGarlic, seasonalRecipes, stepIngredients, type Season } from '@tasty365/core';
 import { STEP_GAPS } from './step-gaps';
@@ -164,6 +164,12 @@ describe('salads and claims in titles', () => {
 });
 
 describe('recipe photos', () => {
+  it('docs/PHOTO_GAPS.md lists exactly the recipes without a photo', () => {
+    const doc = readFileSync(join(__dirname, '../../../docs/PHOTO_GAPS.md'), 'utf8');
+    const listed = [...doc.matchAll(/^- `([a-z0-9-]+)`/gm)].map((m) => m[1]).sort();
+    const missing = RECIPES.filter((r) => !photoFor(r.slug)).map((r) => r.slug).sort();
+    expect(listed).toEqual(missing);
+  });
   const dir = join(__dirname, '../../../apps/web/public/recipe-photos');
   it('every photo has a file, a free licence, an author and a source', () => {
     const files = readdirSync(dir).filter((f) => f.endsWith('.jpg')).map((f) => f.replace(/\.jpg$/, ''));
