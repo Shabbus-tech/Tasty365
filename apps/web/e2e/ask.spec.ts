@@ -65,6 +65,7 @@ test("a question that reaches Discover's search still finds recipes", async ({ p
   await mockSupabase(page);
   await page.goto("/discover?q=quick+vegetarian+dinner+under+30+minutes");
   await expect(page.getByRole("heading", { name: /No recipe contains all those words/ })).toBeVisible();
+  await expect(page.getByText(/^0 recipes/)).toHaveCount(0);
   await expect(page.getByRole("list", { name: "Understood as" }).getByRole("listitem")).toHaveText(["Dinner", "Ready in 30 min or less", "Vegetarian"]);
   await expect(page.getByRole("article").first()).toBeVisible();
   await page.getByRole("link", { name: "Open in Ask" }).click();
@@ -73,6 +74,7 @@ test("a question that reaches Discover's search still finds recipes", async ({ p
   // A plain search that finds nothing still says so.
   await page.goto("/discover?q=xyzzy");
   await expect(page.getByRole("heading", { name: "No recipes match" })).toBeVisible();
+  await expect(page.getByText("0 recipes", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Ask in your own words" })).toHaveAttribute("href", "/ask?q=xyzzy");
 });
 

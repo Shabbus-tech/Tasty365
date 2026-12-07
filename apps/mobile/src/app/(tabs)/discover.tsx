@@ -184,10 +184,15 @@ export default function DiscoverScreen() {
           </Group>
         </View>
       ) : null}
-      <Text style={type.small} accessibilityLiveRegion="polite">
-        {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'}
-        {hiddenForUser > 0 ? ` · ${hiddenNote(hiddenForUser, user)}` : ''}
-      </Text>
+      {/* With the question fallback, "0 recipes" would contradict the results shown. */}
+      {understood ? (
+        hiddenForUser > 0 ? <Text style={type.small}>{hiddenNote(hiddenForUser, user)}</Text> : null
+      ) : (
+        <Text style={type.small} accessibilityLiveRegion="polite">
+          {recipes.length} {recipes.length === 1 ? 'recipe' : 'recipes'}
+          {hiddenForUser > 0 ? ` · ${hiddenNote(hiddenForUser, user)}` : ''}
+        </Text>
+      )}
       {hasAnyAllergies(user) ? <Text style={type.small}>{ALLERGY_FILTER_NOTE}</Text> : null}
     </View>
   );

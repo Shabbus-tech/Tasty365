@@ -319,8 +319,10 @@ export function DiscoverClient() {
       <div className="space-y-3 border-t border-border pt-5 text-sm text-text-muted">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p aria-live="polite">
-            {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
-            {hiddenForUser > 0 && ` · ${hiddenNote(hiddenForUser, user)}`}
+            {/* With the question fallback below, "0 recipes" would contradict the results it shows. */}
+            {understood
+              ? hiddenForUser > 0 && hiddenNote(hiddenForUser, user)
+              : `${recipes.length} ${recipes.length === 1 ? "recipe" : "recipes"}${hiddenForUser > 0 ? ` · ${hiddenNote(hiddenForUser, user)}` : ""}`}
           </p>
           <div className="flex items-center gap-3">
             {anyFilter && (
