@@ -1,6 +1,6 @@
 # Recipes still waiting for a photo
 
-These 54 recipes have no openly licensed photo that truly shows the dish, so the app shows a neutral "Photo coming soon" tile. Never swap in a photo of a different dish.
+These 56 recipes have no openly licensed photo that truly shows the dish, so the app shows a neutral "Photo coming soon" tile. Never swap in a photo of a different dish.
 
 To add one, find a freely licensed Wikimedia Commons photo of this exact dish, add it with its credit as `docs/CONTENT.md` explains, then delete the line below. A test keeps this list in sync with `data/photos.json`.
 
@@ -11,6 +11,7 @@ To add one, find a freely licensed Wikimedia Commons photo of this exact dish, a
 - `chana-saag` — Chana Saag
 - `chettinad-chicken-biryani` — Chettinad Chicken Biryani
 - `chickpea-quinoa-bowl` — Chickpea Quinoa Power Bowl
+- `cocoa-almond-bites` — Cocoa Almond Coconut Bites
 - `coconut-milk-rice` — Coconut Milk Rice (Thengai Paal Choru)
 - `toor-dal-fry` — Dal Fry
 - `date-nut-ladoo` — Date & Nut Ladoo
@@ -49,6 +50,7 @@ To add one, find a freely licensed Wikimedia Commons photo of this exact dish, a
 - `rice-kheer` — Rice Kheer
 - `seviyan-kheer` — Seviyan Kheer
 - `sooji-halwa` — Sooji Halwa
+- `strawberry-shrikhand` — Strawberry Elaichi Shrikhand
 - `talawa-gosht-biryani` — Talawa Gosht Biryani
 - `til-rice` — Til Rice (Nuvvula Annam)
 - `tomato-coconut-pulao` — Tomato Coconut Pulao (No Onion, No Garlic)

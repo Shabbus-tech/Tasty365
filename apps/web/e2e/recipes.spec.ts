@@ -25,7 +25,7 @@ test.describe("signed out", () => {
 
   test("discover filters and search, kept in the URL", async ({ page }) => {
     await page.goto("/discover");
-    await expect(page.getByText(/^381 recipes/)).toBeVisible();
+    await expect(page.getByText(/^383 recipes/)).toBeVisible();
     await page.getByRole("button", { name: "Non-veg" }).click();
     await expect(page).toHaveURL(/diet=non_veg/);
     await expect(page.getByText(/^123 recipes/)).toBeVisible();
@@ -41,7 +41,7 @@ test.describe("signed out", () => {
     await page.goto("/discover");
     const cards = page.getByRole("main").getByRole("article");
     await expect(cards).toHaveCount(24);
-    await expect(page.getByText("Showing 24 of 381")).toBeVisible();
+    await expect(page.getByText("Showing 24 of 383")).toBeVisible();
     await page.getByRole("button", { name: "Load more recipes" }).click();
     await expect(cards).toHaveCount(48);
 
@@ -60,7 +60,7 @@ test.describe("signed out", () => {
     await expect(page).toHaveURL(/sort=protein/);
     await page.getByRole("button", { name: "Clear filters" }).click();
     await expect(page).toHaveURL(/\/discover\?sort=protein$/);
-    await expect(page.getByText(/^381 recipes/)).toBeVisible();
+    await expect(page.getByText(/^383 recipes/)).toBeVisible();
   });
 
   test("recipe page: nutrition, scaling, allergens, structured data", async ({ page }) => {

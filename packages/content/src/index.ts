@@ -386,6 +386,8 @@ import mango_shrikhand from './recipes/mango-shrikhand';
 import seviyan_kheer from './recipes/seviyan-kheer';
 import makhana_kheer from './recipes/makhana-kheer';
 import gajar_halwa from './recipes/gajar-halwa';
+import strawberry_shrikhand from './recipes/strawberry-shrikhand';
+import cocoa_almond_bites from './recipes/cocoa-almond-bites';
 const SOURCES = [
   protein_power_salad,
   mediterranean_chickpea_salad,
@@ -768,6 +770,8 @@ const SOURCES = [
   seviyan_kheer,
   makhana_kheer,
   gajar_halwa,
+  strawberry_shrikhand,
+  cocoa_almond_bites,
 ];
 
 /** All published recipes, compiled (nutrition, diet, allergens and tags derived). */

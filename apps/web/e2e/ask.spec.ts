@@ -94,13 +94,14 @@ test("desserts: Discover chip and Ask both find them", async ({ page }) => {
   await page.goto("/discover");
   await page.getByRole("button", { name: "Desserts", exact: true }).click();
   await expect(page).toHaveURL(/type=dessert/);
-  await expect(page.getByText(/^8 recipes/)).toBeVisible();
+  await expect(page.getByText(/^10 recipes/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Rice Kheer" })).toBeVisible();
   await page.goto("/ask?q=less%20sugar%20dessert");
   const answer = page.getByRole("region", { name: "Answer" });
   await expect(answer.getByRole("list", { name: "Understood as" }).getByRole("listitem")).toHaveText(["Lower sugar", "Desserts"]);
-  // No dessert has 5 g sugar or less a serving yet: say so rather than show something else.
-  await expect(answer.getByText(/No recipes match all of that yet/)).toBeVisible();
+  await expect(answer.getByRole("heading", { name: "Strawberry Elaichi Shrikhand" })).toBeVisible();
+  await expect(answer.getByRole("heading", { name: "Cocoa Almond Coconut Bites" })).toBeVisible();
+  await expect(answer.getByRole("article")).toHaveCount(2);
   await page.goto("/ask?q=something%20sweet");
   await expect(answer.getByRole("article").first()).toBeVisible();
 });
